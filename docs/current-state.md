@@ -9,8 +9,9 @@ Repository: <https://github.com/Abo-AL-Yaseen/voic-platform>.
 The approved migration starts with an opt-in NestJS MongoDB client, versioned catalog schema
 definitions and an internal reader. The public routes and existing workflows use the MySQL
 runtime. The second phase verified schema and transactions on `GM25_test`, then imported a
-read-only MySQL catalog snapshot and compared the two readers. The commands, actual rehearsal
-results and remaining work are in [the MongoDB catalog guide](mongodb-catalog.md).
+read-only MySQL catalog snapshot and compared the two readers. Phase three shares the editorial
+rules between the MySQL service and a scoped MongoDB workflow while preserving the live routes.
+Commands, actual results and remaining work are in [the MongoDB catalog guide](mongodb-catalog.md).
 
 ## Customer email codes — 2026-11-29
 
