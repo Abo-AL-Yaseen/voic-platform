@@ -31,7 +31,15 @@ export function useStableListHeight(pending: boolean, page: number) {
   }, []);
   useLayoutEffect(() => {
     fetching.current = pending;
-    if (pending || !content.current) return;
+    if (!content.current) return;
+    if (pending) {
+      // Native scroll anchoring can also move the viewport when the loading
+      // status changes above the results. Keep the requested position while
+      // the reserved height is in place.
+      if (updateScroll !== null)
+        window.scrollTo({ top: updateScroll, behavior: "instant" });
+      return;
+    }
     setHeight(Math.ceil(content.current.getBoundingClientRect().height));
     if (updateScroll !== null) {
       // Cancel native anchoring/focus movement after Apply/Refresh. The browser

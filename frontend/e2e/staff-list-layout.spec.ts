@@ -163,9 +163,11 @@ for (const kind of ["products", "inquiries"] as const)
         const submit = async (q: string, count: number, enter = false) => {
           await search.fill(q);
           await positionForm();
+          const trigger = enter ? search : apply;
+          await trigger.evaluate((el: HTMLElement) => el.focus({ preventScroll: true }));
           const size = (await layout()).outer,
             y = await page.evaluate(() => scrollY);
-          await (enter ? search.press("Enter") : apply.click());
+          await page.keyboard.press("Enter");
           await pending(size, y);
           await settled(count);
           await retainedOrClamped(y);
@@ -232,9 +234,10 @@ for (const kind of ["products", "inquiries"] as const)
         for (const count of [1, 0, 10]) {
           api.limit(count);
           await positionForm();
+          await refresh.evaluate((el: HTMLElement) => el.focus({ preventScroll: true }));
           const y = await page.evaluate(() => scrollY),
             height = (await layout()).outer;
-          await refresh.click();
+          await page.keyboard.press("Enter");
           await pending(height, y);
           await settled(count);
           await retainedOrClamped(y);

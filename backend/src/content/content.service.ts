@@ -152,20 +152,34 @@ export class ContentService {
       .getRepository(ContentDocument)
       .createQueryBuilder("d")
       .where("d.kind=:kind", { kind });
-    if (q)
-      b.andWhere("(d.id LIKE :q ESCAPE '!' OR d.slug LIKE :q ESCAPE '!')", {
+    const fields: readonly [string, string] | undefined =
+      kind === "products" ? ["nameAr", "nameEn"] :
+      kind === "recipes" ? ["titleAr", "titleEn"] :
+      kind === "pages" ? undefined : ["ar", "en"];
+    if (q) {
+      const titles = fields?.map(
+        (field) => `LOWER(JSON_UNQUOTE(JSON_EXTRACT(r.body, '$.${field}'))) LIKE LOWER(:q) ESCAPE '!'`,
+      ) ?? [];
+      if (titles.length) b.leftJoin(ContentRevision, "r", "r.id=d.draftId");
+      b.andWhere(`(${["d.id LIKE :q ESCAPE '!'", "d.slug LIKE :q ESCAPE '!'", ...titles].join(" OR ")})`, {
         q: `%${q.replace(/[!%_]/g, "!$&")}%`,
       });
+    }
     if (status === "archived") b.andWhere("d.archived=1");
     else if (status === "review") b.andWhere("d.reviewId IS NOT NULL");
     else if (status === "published") b.andWhere("d.publishedId IS NOT NULL");
-    else if (status === "draft") b.andWhere("(d.publishedId IS NULL OR d.draftId<>d.publishedId)");
+    else if (status === "draft")
+      b.andWhere("d.archived=0 AND (d.publishedId IS NULL OR d.draftId<>d.publishedId)");
     const [rows, total] = await b
       .orderBy("d.updatedAt", "DESC")
       .addOrderBy("d.key", "ASC")
       .skip((page - 1) * pageSize)
       .take(pageSize)
       .getManyAndCount();
+    const revisions = fields && rows.length
+      ? await this.source.getRepository(ContentRevision).findBy({ id: In(rows.map((d) => d.draftId)) })
+      : [];
+    const bodies = new Map(revisions.map((r) => [r.id, r.body]));
     return {
       items: rows.map((d) => ({
         id: d.id,
@@ -176,6 +190,11 @@ export class ContentService {
         review: !!d.reviewId,
         changed: d.draftId !== d.publishedId,
         updatedAt: d.updatedAt,
+        ...(fields ? {
+          nameAr: bodies.get(d.draftId)?.[fields[0]] ?? "",
+          nameEn: bodies.get(d.draftId)?.[fields[1]] ?? "",
+          image: bodies.get(d.draftId)?.image ?? null,
+        } : {}),
       })),
       page,
       pageSize,
@@ -277,6 +296,8 @@ export class ContentService {
         if (kind === "pages") bad();
         validateContent(kind, input.body);
         if (input.body.id !== id) bad();
+        if (await m.existsBy(ContentDocument, { kind, slug: input.body.slug }))
+          throw new ConflictException({ code: "CONTENT_UNIQUE" });
         d = m.create(ContentDocument, {
           key: target,
           kind,
@@ -298,10 +319,18 @@ export class ContentService {
       } else {
         if (!d) throw new NotFoundException();
         if (input.version !== d.version) throw new ConflictException({ code: "CONTENT_CONFLICT" });
+        if (d.archived && kind !== "pages")
+          throw new ConflictException({ code: "CONTENT_ARCHIVED" });
         const previous = await m.findOneByOrFail(ContentRevision, { id: d.draftId });
         if (input.action === "save") {
           validateContent(kind, input.body);
           if (input.body.id !== d.id || input.body.slug !== d.slug) bad();
+          if (
+            kind === "products" && previous.body.packages.some(
+              (pack: { id: string }) => !input.body.packages.some((next: { id: string }) => next.id === pack.id),
+            )
+          )
+            throw new ConflictException({ code: "CONTENT_REFERENCE" });
           if (
             kind === "pages" &&
             (JSON.stringify(Object.keys(input.body.texts).sort()) !==

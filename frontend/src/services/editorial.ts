@@ -28,12 +28,19 @@ export type EditorialList = {
     review: boolean;
     changed: boolean;
     updatedAt: string;
+    nameAr?: string;
+    nameEn?: string;
+    image?: string | null;
   }[];
   total: number;
   page: number;
   pageSize: number;
   totalPages: number;
 };
+export type EditorialListItem = EditorialList["items"][number];
+export function savedName(item: EditorialListItem, locale: "ar" | "en") {
+  return (locale === "ar" ? item.nameAr : item.nameEn)?.trim();
+}
 export type Media = {
   id: string;
   url: string;

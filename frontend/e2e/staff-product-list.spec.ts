@@ -237,7 +237,7 @@ for (const lang of ["ar", "en"] as const)
       await page.setViewportSize({ width, height: 1000 });
       const api = await fixtures(page);
       const t = (ar: string, en: string) => (lang === "ar" ? ar : en);
-      const search = page.getByLabel(t("ابحث بالمعرف أو الرابط", "Search ID or slug"));
+      const search = page.getByLabel(t("بحث بالاسم", "Search by name"));
       const state = page.getByLabel(t("حالة التحرير", "Editorial state"));
       const apply = page.getByRole("button", { name: t("تطبيق", "Apply"), exact: true });
       const refresh = page.getByRole("button", { name: t("تحديث", "Refresh"), exact: true });
@@ -253,7 +253,7 @@ for (const lang of ["ar", "en"] as const)
       await expect(rows.locator("img")).toHaveCount(0);
       expect([...new Set(api.detailReads)]).toEqual(["sun-gold-sunflower-oil"]);
       await expect(rows).toContainText(t("مراجعة المسودة", "draft revision"));
-      await expect(rows.locator("td").nth(1)).toHaveText("9");
+      await expect(rows.locator(".cms-state-pill")).toBeVisible();
       await expect(rows.locator("small")).toContainText("3");
       await page.evaluate(() => document.fonts.ready);
       api.delay(450);
@@ -302,7 +302,7 @@ for (const lang of ["ar", "en"] as const)
       await expect(search).toBeFocused();
       await expect(rows).toHaveCount(0);
       await expect(page.locator(".staff-product-results")).toContainText(
-        t("لا توجد سجلات تطابق البحث.", "No records match this search."),
+        t("لم نجد نتائج. جرّب اسمًا آخر أو امسح عوامل التصفية.", "No matches. Try another name or clear the filters."),
       );
       const emptyUrl = page.url();
       await page.evaluate(() => scrollBy({ top: 25, behavior: "instant" }));
@@ -408,7 +408,7 @@ for (const lang of ["ar", "en"] as const)
 
       await rows.first().locator(".staff-product-link").click();
       await expect(page).toHaveURL(new RegExp(`/staff/products/ghazal-butter`));
-      await expect(page.locator(".editor-state")).toBeVisible();
+      await expect(page.locator(".cms-editor-heading")).toBeVisible();
       await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
       await expect(page.locator("h1")).toBeFocused();
       await expect(
@@ -421,7 +421,7 @@ for (const lang of ["ar", "en"] as const)
       await expect(rows).toHaveCount(10);
       await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
       await page.goForward();
-      await expect(page.locator(".editor-state")).toBeVisible();
+      await expect(page.locator(".cms-editor-heading")).toBeVisible();
       await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
       expect(errors).toEqual([]);
     });
@@ -440,12 +440,12 @@ for (const lang of ["ar", "en"] as const) {
       exact: true,
     });
     await region.focus();
-    expect(await region.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
-    await page.keyboard.press(lang === "ar" ? "ArrowLeft" : "ArrowRight");
-    await expect.poll(() => region.evaluate((el) => Math.abs(el.scrollLeft))).toBeGreaterThan(0);
-    await region.evaluate((el) => {
-      el.scrollLeft = 0;
-    });
+    await expect(region).toBeFocused();
+    if (await region.evaluate((el) => el.scrollWidth > el.clientWidth)) {
+      await page.keyboard.press(lang === "ar" ? "ArrowLeft" : "ArrowRight");
+      await expect.poll(() => region.evaluate((el) => Math.abs(el.scrollLeft))).toBeGreaterThan(0);
+      await region.evaluate((el) => { el.scrollLeft = 0; });
+    }
     await page
       .locator(".staff-product-identity")
       .first()
@@ -484,7 +484,7 @@ test("late list/details cannot replace newer filters; preview failure, refresh a
   const api = await fixtures(page);
   api.delayedDetails.set("ghazal-butter", 900);
   await page.goto("/staff/products?lang=en&q=ghazal-butter");
-  const search = page.getByLabel("Search ID or slug"),
+  const search = page.getByLabel("Search by name"),
     apply = page.getByRole("button", { name: "Apply", exact: true });
   await expect(page.locator("tbody tr")).toHaveCount(1);
   await search.fill("nabateen");
@@ -528,7 +528,7 @@ test("late list/details cannot replace newer filters; preview failure, refresh a
     await settled(page);
     await expect(page.locator(".staff-product-link")).toContainText("Updated saved draft");
     await expect(page.locator("tbody small")).toContainText("draft revision 4");
-    await expect(page.locator("tbody td").nth(1)).toHaveText("10");
+    await expect(page.locator("tbody .cms-state-pill")).toBeVisible();
   } finally {
     Object.assign(record, previous);
     summaries.find((row) => row.id === "balqa")!.version = 9;

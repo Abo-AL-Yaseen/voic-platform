@@ -140,6 +140,13 @@ export async function checkContent({ app, source, base, front, password }) {
         ...original,
         descriptionEn: "Synthetic editorial change kept private until approval",
       };
+    for (const name of [original.nameAr, original.nameEn.toLowerCase()]) {
+      const results = await editor.call(`/staff/content/products?q=${encodeURIComponent(name)}`);
+      const item = results.items.find((row) => row.id === r.id);
+      assert.equal(item?.nameAr, original.nameAr);
+      assert.equal(item?.nameEn, original.nameEn);
+      assert.equal(item?.image, original.image);
+    }
     const key = randomUUID(),
       request = { key, version: r.version, action: "save", body: draft };
     const eventsBefore = await source.getRepository(EditorialEvent).count();
@@ -262,6 +269,7 @@ export async function checkContent({ app, source, base, front, password }) {
       ],
     };
     let product = await create("products", newProduct);
+    await action(editor, product, "save", { ...newProduct, packages: newProduct.packages.slice(1) }, {}, 409);
     await editor.call(
       "/staff/content/products/synthetic-product/actions",
       { key: randomUUID(), version: 0, action: "create", body: newProduct },
@@ -273,6 +281,27 @@ export async function checkContent({ app, source, base, front, password }) {
     product = await action(admin, product, "unpublish");
     await anon.call("/products/synthetic-product", undefined, 404);
     product = await action(admin, product, "archive");
+    await action(admin, product, "save", newProduct, {}, 409);
+    await action(admin, product, "publish", undefined, {}, 409);
+    assert.equal((await get(editor, "products", product.id)).draft.body.packages.length, 2);
+    await anon.call("/products/synthetic-product", undefined, 404);
+    stage = "new recipe publication and archival";
+    const recipeFixture = (await get(editor, "recipes", "semolina-maamoul")).draft.body;
+    const newRecipeBody = {
+      ...recipeFixture, id: "synthetic-new-recipe", slug: "synthetic-new-recipe",
+      titleEn: "Findable synthetic recipe",
+    };
+    let newRecipe = await create("recipes", newRecipeBody);
+    const nameResults = await editor.call("/staff/content/recipes?q=FINDABLE");
+    assert.equal(nameResults.items[0]?.nameEn, newRecipeBody.titleEn);
+    await anon.call("/recipes/synthetic-new-recipe", undefined, 404);
+    newRecipe = await publish(newRecipe);
+    assert.equal((await anon.call("/recipes/synthetic-new-recipe?lang=en")).titleEn, newRecipeBody.titleEn);
+    await action(editor, newRecipe, "archive", undefined, {}, 403);
+    newRecipe = await action(admin, newRecipe, "archive");
+    await anon.call("/recipes/synthetic-new-recipe", undefined, 404);
+    assert.equal(newRecipe.archived, true);
+    assert.deepEqual(newRecipe.draft.body, newRecipeBody);
     stage = "recipe page and contact publication";
     let recipe = await get(editor, "recipes", "semolina-maamoul");
     const recipeOriginal = structuredClone(recipe.draft.body);
