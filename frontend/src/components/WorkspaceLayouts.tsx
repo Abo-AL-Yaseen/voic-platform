@@ -141,6 +141,7 @@ export function StaffLayout({
                 }
                 go={go}
                 className={active === item.href ? "active" : undefined}
+                aria-current={active === item.href ? "page" : undefined}
               >
                 {msg(
                   lang,

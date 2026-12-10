@@ -233,3 +233,33 @@ test("recipe sections preserve bilingual data and provide a name-based product p
     .toBeLessThanOrEqual(390);
   await page.screenshot({ path: info.outputPath("recipe-en-mobile.png"), fullPage: true });
 });
+
+test("long names and a large list stay paged on a narrow screen", async ({ page }) => {
+  await fixtures(page);
+  const requests: number[] = [];
+  await page.route("**/api/v1/staff/content/products?*", (route) => {
+    const params = new URL(route.request().url()).searchParams;
+    const current = Number(params.get("page"));
+    const size = Number(params.get("pageSize"));
+    requests.push(current);
+    expect(size).toBe(10);
+    const items = Array.from({ length: size }, (_, index) => {
+      const number = (current - 1) * size + index + 1;
+      return {
+        id: `fixture-${number}`, slug: `fixture-${number}`, nameAr: `منتج اختباري ${number}`,
+        nameEn: `Fixture ${number} ${"Extra-long product name ".repeat(7)}`, image: null, version: 1,
+        archived: false, published: true, review: false, changed: false, updatedAt: "2026-12-10T12:00:00.000Z",
+      };
+    });
+    return route.fulfill({ json: { items, total: 240, totalPages: 24, page: current, pageSize: size } });
+  });
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.goto("/staff/products?lang=en&page=18");
+  await expect(page.locator("tbody tr")).toHaveCount(10);
+  await expect(page.locator("tbody tr").first()).toContainText("Fixture 171");
+  await page.getByRole("button", { name: "Next", exact: true }).click();
+  await expect(page.locator("tbody tr").first()).toContainText("Fixture 181");
+  await expect(page.locator("tbody tr")).toHaveCount(10);
+  expect(requests).toContain(19);
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});

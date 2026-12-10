@@ -122,6 +122,7 @@ export default function EditorialWorkspace({ lang, go, path, search }: Props) {
     kind = (parts[2] === "content" ? "pages" : parts[2]) as ContentKind | "media",
     id = parts[3] || "";
   const listPath = `/staff/${route(kind)}`;
+  const unavailable = parts.length > 4 || (kind === "media" && !!id) || (kind === "pages" && id === "new");
   const returnTo = new URLSearchParams(search).get("returnTo");
   const back = withLang(returnTo?.startsWith(listPath + "?") ? returnTo : listPath, lang);
   return (
@@ -151,12 +152,19 @@ export default function EditorialWorkspace({ lang, go, path, search }: Props) {
           {pick(lang, "لوحة الموظفين", "Staff dashboard")}
         </AppLink>
       </div>
-      {!id && (
+      {!id && !unavailable && (
         <header className="workspace-page-heading cms-editor-heading">
           <h1>{label(kind, lang)}</h1>
         </header>
       )}
-      {kind === "media" ? (
+      {unavailable ? (
+        <section className="cms-message">
+          <h1>{pick(lang, "الصفحة غير موجودة", "Page not found")}</h1>
+          <AppLink className="text-link" go={go} href={withLang(listPath, lang)}>
+            {pick(lang, "العودة إلى القائمة", "Back to list")}
+          </AppLink>
+        </section>
+      ) : kind === "media" ? (
         <MediaLibrary lang={lang} />
       ) : id ? (
         <EditorRoute key={`${kind}:${id}`} kind={kind} id={id} lang={lang} go={go} back={back} />
@@ -736,6 +744,14 @@ function Editor({
     ? pick(lang, "تحديث النسخة المنشورة", "Update published version")
     : pick(lang, "نشر", "Publish");
   const workflowDisabled = pending || dirty || stale || conflict;
+  const publicationHint = !canWrite || stale || conflict || pending ? "" :
+    dirty && current ? pick(lang, "احفظ التعديلات قبل مراجعة النسخة الجديدة.", "Save changes before submitting the new revision for review.") :
+    needsReview ? canPublish
+      ? pick(lang, "أرسل المسودة للمراجعة لإظهار زر النشر.", "Submit this draft for review to enable publishing.")
+      : pick(lang, "أرسل المسودة للمراجعة كي ينشرها مسؤول.", "Send the draft for an administrator to publish.")
+    : readyToPublish && !canPublish
+      ? pick(lang, "بانتظار أن ينشر مسؤول هذه المسودة.", "An administrator can now publish this draft.")
+      : "";
   const state = current?.archived ? pick(lang, "مؤرشف", "Archived")
     : readyToPublish ? pick(lang, "بانتظار المراجعة", "In review")
     : current?.publishedId && current.publishedId === current.draftId ? pick(lang, "منشور", "Published")
@@ -852,6 +868,7 @@ function Editor({
           {notice || (dirty ? pick(lang, "تغييرات غير محفوظة", "Unsaved changes")
             : pick(lang, "الحفظ للمسودة فقط.", "Saves to draft."))}
         </small>}
+        {publicationHint && <small>{publicationHint}</small>}
       </div>
     </form>
     {canPublish && current?.publishedId && (

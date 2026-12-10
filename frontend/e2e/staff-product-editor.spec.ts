@@ -391,3 +391,54 @@ test("read-only editor offers preview without mutations", async ({ page }) => {
   await expect(button(page, "Save changes")).toHaveCount(0);
   await expect(button(page, "Archive")).toHaveCount(0);
 });
+
+test("publishing guidance reflects the saved draft, review status and staff role", async ({ page }, info) => {
+  await fixtures(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(path + "?lang=en");
+  await expect(page.getByText("Send the draft for an administrator to publish.", { exact: true })).toBeVisible();
+  await button(page, "Submit for review").click();
+  await expect(page.getByText("An administrator can now publish this draft.", { exact: true })).toBeVisible();
+  await expect(button(page, "Update published version")).toHaveCount(0);
+  await expect(page.getByRole("navigation", { name: "Staff navigation" }).getByRole("link", { name: "Products", exact: true }))
+    .toHaveAttribute("aria-current", "page");
+  await page.screenshot({ path: info.outputPath("review-guidance-mobile.png"), fullPage: true });
+});
+
+test("unsupported content and media URLs display recovery links without crashing", async ({ page }) => {
+  await fixtures(page, true);
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.name));
+  for (const [url, destination] of [
+    ["/staff/content/new", "/staff/content"],
+    ["/staff/media/unknown", "/staff/media"],
+    ["/staff/products/fixture-product/unknown", "/staff/products"],
+  ]) {
+    await page.goto(url + "?lang=en");
+    await expect(page.getByRole("heading", { name: "Page not found", exact: true })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Back to list", exact: true })).toHaveAttribute("href", destination + "?lang=en");
+  }
+  expect(errors).toEqual([]);
+});
+
+test("preview keeps keyboard focus inside the dialog and returns it to the opener", async ({ page }) => {
+  await fixtures(page);
+  await page.goto(path + "?lang=en");
+  const preview = button(page, "Preview");
+  await preview.click();
+  const dialog = page.getByRole("dialog");
+  const close = dialog.getByRole("button", { name: "Close dialog", exact: true });
+  await expect(close).toBeFocused();
+  await dialog.evaluate((element) => {
+    const hidden = document.createElement("div");
+    hidden.hidden = true;
+    hidden.append(document.createElement("button"));
+    element.append(hidden);
+  });
+  await page.keyboard.press("Shift+Tab");
+  await expect(close).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(close).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(preview).toBeFocused();
+});

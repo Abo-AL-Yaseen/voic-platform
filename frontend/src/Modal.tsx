@@ -35,10 +35,13 @@ export default function Modal({
       aria-labelledby={titleId}
       onKeyDown={(event) => {
         if (event.key !== "Tab") return;
-        const focusable = Array.from(
-          ref.current!.querySelectorAll<HTMLElement>(
-            'button:not([disabled]), a[href], input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex="0"]',
-          ),
+        const focusable = Array.from(event.currentTarget.querySelectorAll<HTMLElement>(
+          'button, a[href], input, textarea, select, details > summary:first-of-type, [tabindex]',
+        )).filter((element) =>
+          (element.tabIndex >= 0 || (!element.hasAttribute("tabindex") && element.matches("summary"))) &&
+          !element.matches(":disabled") &&
+          element.getClientRects().length > 0 &&
+          getComputedStyle(element).visibility === "visible",
         );
         const first = focusable[0];
         const last = focusable[focusable.length - 1];
