@@ -618,7 +618,7 @@
   padding: 24px;
 }
 .recipe-card > div > span {
-  color: #92985b;
+  color: #626936;
   font-size: 11px;
 }
 .recipe-card h2 {
@@ -982,4 +982,30 @@
   .method-panel {
     margin-top: 35px;
   }
+}
+
+.chooser-selections {
+  display: grid;
+  gap: 8px;
+  max-inline-size: 760px;
+  padding: 0;
+  margin: 18px 0 0;
+  list-style: none;
+}
+.chooser-selections > li {
+  display: grid;
+  gap: 5px;
+  padding: 10px 12px;
+  border: 1px solid #dddfcc;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.chooser-selection-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+}
+.chooser-selection-actions > button {
+  min-block-size: 32px;
 }

@@ -30,6 +30,7 @@ import {
   visibleData,
 } from "./hooks/products/queries";
 import type { Recipe } from "./recipes";
+import { uniqueProductIds } from "./utils/productScope";
 
 type PageProps = { lang: Lang; go: (href: string) => void; search?: string };
 
@@ -336,10 +337,8 @@ export function ChooserPage({ lang, go }: PageProps) {
   const [notice, setNotice] = useState("");
   const chooserQuery = useAllProducts({ locale: lang, use: use ? [use] : undefined });
   const filtersQuery = useProductFilters(lang);
-  const selectionQueries = useSelectedProducts(
-    [...new Set([...selected, ...inquirySelected])],
-    lang,
-  );
+  const selectionIds = uniqueProductIds([...selected, ...inquirySelected]);
+  const selectionQueries = useSelectedProducts(selectionIds, lang);
   const useMatches = use ? (chooserQuery.data ?? []) : [];
   const chooserUseLabel = (key: UseKey) =>
     filtersQuery.data?.recommendationUses.find((c) => c.value === key)?.label ??
@@ -606,6 +605,7 @@ export function ChooserPage({ lang, go }: PageProps) {
           {selected.length > 0 && (
             <button
               className="button button-secondary chooser-compare-button"
+              disabled={selected.length < 2}
               onClick={() =>
                 go(
                   withLang(
@@ -622,6 +622,9 @@ export function ChooserPage({ lang, go }: PageProps) {
               )}
             </button>
           )}
+          {selected.length === 1 && (
+            <p className="field-hint">{pick(lang, "اختر منتجًا آخر للمقارنة.", "Select one more product to compare.")}</p>
+          )}
           {inquirySelected.length > 0 && (
             <PageLink
               href={withLang(`/inquiries/new?products=${inquirySelected.join(",")}`, lang)}
@@ -637,23 +640,40 @@ export function ChooserPage({ lang, go }: PageProps) {
           )}
         </section>
       )}
-      {[...new Set([...selected, ...inquirySelected])].map((id, index) => (
-        <div key={id}>
-          <CatalogStatus query={selectionQueries[index]} lang={lang} />
-          <button
-            className="text-link"
-            onClick={() => {
-              setSelected((v) => v.filter((x) => x !== id));
-              setInquirySelected((v) => v.filter((x) => x !== id));
-            }}
-          >
-            {pick(lang, "إزالة", "Remove")}{" "}
-            {visibleData(selectionQueries[index])
-              ? productName(visibleData(selectionQueries[index])!, lang) || id
-              : id}
-          </button>
-        </div>
-      ))}
+      {selectionIds.length > 0 && (
+        <ul className="chooser-selections" aria-label={pick(lang, "منتجاتك المحددة", "Selected products")}>
+          {selectionIds.map((id, index) => {
+            const query = selectionQueries[index];
+            const product = visibleData(query);
+            const name = product ? productName(product, lang) || id : id;
+            return (
+              <li key={id}>
+                <strong><bdi>{name}</bdi></strong>
+                <CatalogStatus query={query} lang={lang} />
+                <div className="chooser-selection-actions">
+                  {selected.includes(id) && (
+                    <button type="button" className="text-link"
+                      aria-label={pick(lang, `إزالة ${name} من المقارنة`, `Remove ${name} from comparison`)}
+                      onClick={() => {
+                        setSelected((ids) => ids.filter((value) => value !== id));
+                        setNotice("");
+                      }}>
+                      {pick(lang, "إزالة من المقارنة", "Remove from comparison")}
+                    </button>
+                  )}
+                  {inquirySelected.includes(id) && (
+                    <button type="button" className="text-link"
+                      aria-label={pick(lang, `إزالة ${name} من الاستفسار`, `Remove ${name} from inquiry`)}
+                      onClick={() => setInquirySelected((ids) => ids.filter((value) => value !== id))}>
+                      {pick(lang, "إزالة من الاستفسار", "Remove from inquiry")}
+                    </button>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
       {quick && <RemoteQuickView id={quick} lang={lang} onClose={() => setQuick(null)} go={go} />}
     </main>
   );
@@ -661,10 +681,13 @@ export function ChooserPage({ lang, go }: PageProps) {
 
 export function BusinessPage({ lang, go, search = "" }: PageProps) {
   const params = new URLSearchParams(search);
-  const initialProductIds = [
+  const initialProductIds = uniqueProductIds([
     ...(params.get("product") ? [params.get("product")!] : []),
     ...(params.get("products")?.split(",") || []),
-  ];
+  ]);
+  const inquiryParams = new URLSearchParams();
+  if (initialProductIds.length) inquiryParams.set("products", initialProductIds.join(","));
+  const inquiryHref = withLang(`/inquiries/new${inquiryParams.size ? `?${inquiryParams}` : ""}`, lang);
   const professionalIds = ["kawakeb", "nabateen", "balqa", "mumtaz", "aseel", "kawkab-soybean-oil"];
   const professionalQuery = useProductLookup(professionalIds, lang);
   const contentQuery = usePublishedPage("business", lang),
@@ -678,7 +701,7 @@ export function BusinessPage({ lang, go, search = "" }: PageProps) {
           <p className="eyebrow">{content.texts["text-39"][lang]}</p>
           <h1>{content.texts["text-40"][lang]}</h1>
           <p className="lead">{content.texts["text-41"][lang]}</p>
-          <PageLink className="button button-light" href={withLang("/inquiries/new", lang)} go={go}>
+          <PageLink className="button button-light" href={inquiryHref} go={go}>
             {pick(lang, "ابدأ استفسارك", "Start an inquiry")}
           </PageLink>
         </div>
@@ -763,10 +786,7 @@ export function BusinessPage({ lang, go, search = "" }: PageProps) {
           <strong>{content.texts["text-50"][lang]}</strong>
           <p>{content.texts["text-51"][lang]}</p>
           <PageLink
-            href={withLang(
-              `/inquiries/new${initialProductIds.length ? `?products=${initialProductIds.join(",")}` : ""}`,
-              lang,
-            )}
+            href={inquiryHref}
             go={go}
             className="button button-primary"
           >
@@ -1163,7 +1183,7 @@ export function RecipeDetailPage({ recipe, lang, go }: PageProps & { recipe: Rec
           <h2>{pick(lang, "طريقة التحضير", "Method")}</h2>
           <ol>
             {(lang === "ar" ? recipe.stepsAr : recipe.stepsEn).map((step, index) => (
-              <li key={step}>
+              <li key={index}>
                 <span>{index + 1}</span>
                 <p>{step}</p>
               </li>
@@ -1171,7 +1191,9 @@ export function RecipeDetailPage({ recipe, lang, go }: PageProps & { recipe: Rec
           </ol>
         </section>
       </div>
-      <CatalogStatus query={linkedQuery} lang={lang} empty={linkedQuery.data?.items.length === 0} />
+      {recipe.productIds.length > 0 && (
+        <CatalogStatus query={linkedQuery} lang={lang} empty={linkedQuery.data?.items.length === 0} />
+      )}
       {linkedProducts.length > 0 ? (
         <section className="section-pad recipe-products">
           <div className="page-section-heading">

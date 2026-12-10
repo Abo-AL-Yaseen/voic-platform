@@ -137,7 +137,10 @@ function RouteContent({
   useEffect(() => {
     const apply = () => {
       const main = document.querySelector("main");
-      main?.setAttribute("id", "main-content");
+      if (main) {
+        main.id = "main-content";
+        main.tabIndex = -1;
+      }
       if (!focus.current || path === "/") {
         focus.current = false;
         return !!main;
