@@ -1,44 +1,8 @@
 # VOIC platform current state
 
-Original application baseline:
+Inspected: 2026-11-29. Application baseline:
 `9c9c0310b74c3df34a10ad2828104bf9bc94e897` (`chore: import VOIC frontend baseline`).
 Repository: <https://github.com/Abo-AL-Yaseen/voic-platform>.
-
-## MongoDB integration on `mahmoud` — 2026-12-10
-
-`mahmoud` includes the catalog foundation (`1bb4a35`) and the catalog and editorial
-rehearsals from `origin/main` (`0155c5c` and `6004271`). The application source matches
-the latter commit. The branch policy and verification workflow still target `mahmoud`.
-Public reads, accounts, sessions, encrypted MFA factors and B2B inquiries still use
-MySQL/InnoDB. A read-only check found all eight TypeORM migrations in the existing
-local development database. The checkout ran against a separate loopback MySQL 8.0.44
-instance with fresh schemas, private test keys and capture mail.
-
-Both packages passed unit tests (42 backend, 19 frontend), type checks and builds.
-Liveness and readiness returned HTTP 200. Catalog and product editor browser tests
-passed (20), as did the eight focused email-code test groups. The unmodified full
-journey runner stopped at the production catalog assertion in
-`backend/scripts/check-content.mjs`: its fixture switches `CatalogService.env`, but
-the MySQL reader now owns that setting. A temporary copy that switched the reader's
-setting passed the auth, MFA, B2B, content and catalog journeys. An independent read
-of the isolated baseline returned 11 development products and zero production-approved
-products. The original runner still needs a fixture update.
-
-The MongoDB catalog and editorial schema dry runs passed. The isolated MySQL export
-contained 11 products, 22 translations, 14 packages and 23 terms. Both live MongoDB
-suites skipped because this checkout had no `MONGODB_TEST_URI`. A future cutover still
-requires a verified target, decisions on account/session/MFA and inquiry migration,
-and a tested rollback. The [store locator direction](b2c-store-locator.md) records
-future product scope.
-
-## MongoDB Atlas foundation and catalog reader — 2026-12-05
-
-The approved migration starts with an opt-in NestJS MongoDB client, versioned catalog schema
-definitions and an internal reader. The public routes and existing workflows use the MySQL
-runtime. The second phase verified schema and transactions on `GM25_test`, then imported a
-read-only MySQL catalog snapshot and compared the two readers. Phase three shares the editorial
-rules between the MySQL service and a scoped MongoDB workflow while preserving the live routes.
-Commands, actual results and remaining work are in [the MongoDB catalog guide](mongodb-catalog.md).
 
 ## Customer email codes — 2026-11-29
 

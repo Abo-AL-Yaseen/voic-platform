@@ -22,11 +22,10 @@ documentation. Work directly with Codex and the ordinary project documentation.
   recipe associations, original assets, Alexandria fonts/license, and Git LFS attributes.
 - Do not infer that authentication, inquiries, staff permissions, or React Query hooks are
   integrated merely because their frontend screens or infrastructure exist.
-- Approved direction: migrate storage gradually to MongoDB Atlas within NestJS and TypeScript.
-  The internal MongoDB catalog reader is optional. Catalog rehearsal writes are limited to
-  `GM25_test`. Public routes and existing storage use MySQL with InnoDB and explicit TypeORM
-  migrations. See `docs/mongodb-catalog.md` and `backend/README.md` for the operator commands.
-- The existing local MySQL runtime uses native MySQL Server, managed through MySQL Workbench (a separate
+- Approved backend stack: NestJS + TypeScript, MySQL with InnoDB, and TypeORM migrations.
+  Backend setup and API conventions are in `backend/README.md`. Business schemas and catalog
+  contracts still require their own decisions; never enable schema synchronization.
+- The chosen local setup is native MySQL Server, managed through MySQL Workbench (a separate
   client). Configure connections through environment variables. Do not use Docker or modify
   containers/volumes for this setup; startup and migrations have no Docker dependency.
 - Inspect current code and real API contracts; integrate one feature at a time through

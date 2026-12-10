@@ -1,9 +1,5 @@
 # VOIC backend foundation
 
-[MongoDB Atlas catalog guide](../docs/mongodb-catalog.md) documents the internal reader,
-connection checks and the catalog rehearsal isolated in `GM25_test`. Public APIs and existing
-workflows use the MySQL setup below.
-
 Local SMTP update (2026-11-29): [Mailtrap fitmind sandbox setup](../docs/mailtrap-sandbox.md)
 uses the existing transport, hidden local credential entry and one isolated test message.
 The exact sandbox host/2525/STARTTLS target is now also accepted for opted-in local staff

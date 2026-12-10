@@ -1,13 +1,7 @@
 import { Controller, Get, Module, Param, Query } from "@nestjs/common";
 import { DatabaseModule } from "../database/database.module.js";
-import { MongoModule } from "../database/mongodb/mongodb.module.js";
-import { PUBLIC_CATALOG_READER } from "./catalog-reader.js";
 import { CatalogService } from "./catalog.service.js";
 import { parseCatalogQuery } from "./catalog.query.js";
-import { MongoCatalogReader } from "./mongo-catalog.reader.js";
-import { MySqlCatalogReader } from "./mysql-catalog.reader.js";
-
-export const MONGO_CATALOG = Symbol("MONGO_CATALOG");
 
 @Controller("products")
 class CatalogController {
@@ -46,19 +40,8 @@ class CatalogController {
   }
 }
 @Module({
-  imports: [DatabaseModule, MongoModule],
+  imports: [DatabaseModule],
   controllers: [CatalogController],
-  providers: [
-    CatalogService,
-    MySqlCatalogReader,
-    MongoCatalogReader,
-    { provide: PUBLIC_CATALOG_READER, useExisting: MySqlCatalogReader },
-    {
-      provide: MONGO_CATALOG,
-      inject: [MongoCatalogReader],
-      useFactory: (reader: MongoCatalogReader) => new CatalogService(reader),
-    },
-  ],
-  exports: [MONGO_CATALOG],
+  providers: [CatalogService],
 })
 export class CatalogModule {}
