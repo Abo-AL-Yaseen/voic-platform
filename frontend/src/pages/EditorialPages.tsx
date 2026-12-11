@@ -200,6 +200,15 @@ function EditorialList({
   const [archivedNotice, setArchivedNotice] = useState("");
   const [searchText, setSearchText] = useState(filters.q),
     [status, setStatus] = useState(filters.status);
+  const [lastSearch, setLastSearch] = useState(search);
+  if (lastSearch !== search) {
+    const previous = editorialListFilters(lastSearch);
+    setLastSearch(search);
+    if (previous.q !== filters.q || previous.status !== filters.status) {
+      setSearchText(filters.q);
+      setStatus(filters.status);
+    }
+  }
   const products = kind === "products";
   const {
     content: results,
@@ -208,11 +217,6 @@ function EditorialList({
     prepareUpdate,
   } = useStableListHeight(q.isFetching, filters.page, search);
   const [previewRefresh, setPreviewRefresh] = useState(0);
-  useEffect(() => {
-    const next = editorialListFilters(search);
-    setSearchText(next.q);
-    setStatus(next.status);
-  }, [search]);
   const navigate = (page = 1) =>
     go(
       withLang(

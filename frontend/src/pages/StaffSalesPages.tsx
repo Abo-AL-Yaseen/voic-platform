@@ -1,5 +1,5 @@
 import { ContentDashboard } from "./EditorialPages";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useStableListHeight } from "../hooks/useStableListHeight";
 import AppLink from "../components/AppLink";
 import { StaffLayout } from "../components/WorkspaceLayouts";
@@ -200,7 +200,19 @@ function StaffInquiryList({ lang, go, search }: { lang: Lang; go: Props["go"]; s
   const filters = staffInquiryFilters(search),
     query = useStaffInquiryList(filters);
   const [values, setValues] = useState(filters);
-  useEffect(() => setValues(staffInquiryFilters(search)), [search]);
+  const [lastSearch, setLastSearch] = useState(search);
+  if (lastSearch !== search) {
+    const previous = staffInquiryFilters(lastSearch);
+    setLastSearch(search);
+    if (
+      previous.q !== filters.q ||
+      previous.status !== filters.status ||
+      previous.destination !== filters.destination ||
+      previous.sort !== filters.sort
+    ) {
+      setValues(filters);
+    }
+  }
   const {
     content: results,
     minHeight: resultsHeight,
