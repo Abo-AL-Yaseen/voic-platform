@@ -282,6 +282,16 @@ export class CatalogService {
     );
     return { items, unavailableIds: ids.filter((id) => !items.some((p) => p.id === id)) };
   }
+  async locatorProducts(lang: Locale) {
+    const { projected } = await this.snapshot(lang);
+    return projected.flatMap(({ product }) => product.translationAvailable ? [{
+      id: product.id,
+      slug: product.slug,
+      name: lang === "ar" ? product.name : product.englishName,
+      image: product.image ?? null,
+      categoryKey: product.categoryKey,
+    }] : []);
+  }
   async featured(lang: Locale) {
     const { projected } = await this.snapshot(lang);
     return {

@@ -118,6 +118,7 @@ function UnsupportedStaffSection({ lang, path }: { lang: Lang; path: string }) {
 }
 function StaffDashboard({ lang, go }: { lang: Lang; go: Props["go"] }) {
   const query = useStaffInquiryStats();
+  const canManageStores = useAuth().session?.permissions?.includes("stores:manage");
   return (
     <>
       <AccountHeading
@@ -128,6 +129,11 @@ function StaffDashboard({ lang, go }: { lang: Lang; go: Props["go"] }) {
           "Statistics for all submitted inquiries only; customer drafts and list filters are excluded.",
         )}
       />
+      {canManageStores && <div className="page-actions">
+        <AppLink className="button button-secondary" href={withLang("/staff/stores", lang)} go={go}>
+          {t(lang, "إدارة نقاط البيع", "Manage points of sale")}
+        </AppLink>
+      </div>}
       {query.isPending ? (
         <p role="status">{t(lang, "جارٍ تحميل الإحصاءات…", "Loading statistics…")}</p>
       ) : query.error ? (

@@ -75,6 +75,7 @@ export function AccountLayout({
 
 export const staffNavigation: NavItem[] = [
   { href: "/staff", label: "Dashboard" },
+  { href: "/staff/stores", label: "Points of sale" },
   { href: "/staff/inquiries", label: "Inquiries" },
   { href: "/staff/products", label: "Products" },
   { href: "/staff/categories", label: "Categories" },
@@ -106,7 +107,9 @@ export function StaffLayout({
     href === "/staff/security" ||
     (href === "/staff"
       ? permissions.includes("staff:access")
-      : href === "/staff/employees"
+      : href === "/staff/stores"
+        ? permissions.includes("stores:manage")
+        : href === "/staff/employees"
         ? permissions.includes("employees:manage")
         : href === "/staff/audit-log"
           ? permissions.includes("audit:read")
@@ -114,7 +117,7 @@ export function StaffLayout({
             ? permissions.includes("inquiries:manage")
             : permissions.includes("content:edit"));
   return (
-    <main className="workspace-shell staff-shell">
+    <main className={`workspace-shell staff-shell${active === "/staff/stores" ? " staff-store-workspace" : ""}`}>
       <aside className="workspace-sidebar staff-sidebar">
         <AppLink href={withLang("/", lang)} go={go} className="workspace-brand">
           VOIC
@@ -149,6 +152,7 @@ export function StaffLayout({
                     {
                       "Staff security": { ar: "أمان الموظف", en: "Staff security" },
                       Dashboard: { ar: "لوحة الموظفين", en: "Dashboard" },
+                      "Points of sale": { ar: "نقاط البيع", en: "Points of sale" },
                       Inquiries: { ar: "الاستفسارات", en: "Inquiries" },
                       Products: { ar: "المنتجات", en: "Products" },
                       Categories: { ar: "الفئات", en: "Categories" },

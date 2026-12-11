@@ -34,6 +34,7 @@ export class ApiErrorFilter implements ExceptionFilter {
       "INTERNAL_ERROR",
       "The request could not be completed.",
     ];
+    let field: string | undefined;
     if ([400, 409, 403, 429].includes(statusCode) && exception instanceof HttpException) {
       const detail = exception.getResponse();
       if (
@@ -82,16 +83,24 @@ export class ApiErrorFilter implements ExceptionFilter {
           "LAST_ADMINISTRATOR",
           "EMPLOYEE_CONFLICT",
           "INVITATION_EXISTS",
+          "INVALID_STORE_FIELD",
+          "STORE_CHANGED",
         ].includes(String(detail.code))
       )
         code = String(detail.code);
+      if (code === "INVALID_STORE_FIELD" && typeof detail === "object" && "field" in detail &&
+          typeof detail.field === "string" && [
+            "name", "country", "region", "city", "address", "phone", "productIds",
+            "latitude", "longitude", "precisionLevel",
+          ].includes(detail.field))
+        field = detail.field;
     }
     response.setHeader("Cache-Control", "no-store");
     if (statusCode === 429)
       response.setHeader("Retry-After", code === "EMAIL_CODE_COOLDOWN" ? "60" : "900");
     response
       .status(statusCode)
-      .json({ statusCode, code, message, requestId: response.getHeader("X-Request-Id") });
+      .json({ statusCode, code, message, requestId: response.getHeader("X-Request-Id"), field });
     // Deliberately excludes exception, SQL, URLs, headers, cookies and request bodies.
     if (statusCode >= 500)
       process.stderr.write(

@@ -81,6 +81,8 @@ const StaffWorkspace = lazy(() =>
   import("./pages/StaffSalesPages").then((m) => ({ default: m.StaffWorkspace })),
 );
 const EditorialWorkspace = lazy(() => import("./pages/EditorialPages"));
+const StoreLocatorPage = lazy(() => import("./pages/StoreLocatorPage"));
+const StaffStoresPage = lazy(() => import("./pages/StaffStoresPage"));
 const NewInquiryPage = lazy(() => import("./pages/NewInquiryPage"));
 const PrivacyPage = lazy(() => import("./pages/PrivacyPage"));
 
@@ -243,7 +245,9 @@ export default function App() {
     updatePageMetadata(path, lang);
     document.querySelector("main")?.setAttribute("id", "main-content");
     const routeTitle =
-      path === "/"
+      path === "/store-locator" || path === "/staff/stores"
+        ? t.stores
+        : path === "/"
         ? pick(lang, "الرئيسية", "Home")
         : path.startsWith("/products")
           ? t.products
@@ -345,6 +349,12 @@ export default function App() {
     setLocation(href);
   }
 
+  function updateLocatorSearch(href: string) {
+    if (href === window.location.pathname + window.location.search) return;
+    window.history.replaceState(window.history.state, "", href);
+    setLocation(href);
+  }
+
   function setLanguage(nextLang: Lang) {
     const next = new URL(window.location.href);
     if (nextLang === "ar") next.searchParams.delete("lang");
@@ -358,6 +368,7 @@ export default function App() {
 
   const navItems = [
     ["/products", t.products],
+    ["/store-locator", t.stores],
     ["/find-your-product", t.chooser],
     ["/recipes", t.recipes],
     ["/about", t.about],
@@ -402,6 +413,8 @@ export default function App() {
     );
   } else if (path === "/find-your-product") {
     page = <ChooserPage lang={lang} go={go} search={url.search} />;
+  } else if (path === "/store-locator") {
+    page = <StoreLocatorPage lang={lang} go={go} search={url.search} updateSearch={updateLocatorSearch} />;
   } else if (path === "/business") {
     page = <BusinessPage lang={lang} go={go} search={url.search} />;
   } else if (path === "/about") {
@@ -452,11 +465,13 @@ export default function App() {
         lang={lang}
         go={go}
         staff
-        administration={/^\/staff\/(employees|audit-log)(\/|$)/.test(path)}
+        administration={/^\/staff\/(employees|audit-log|stores)(\/|$)/.test(path)}
         inquiries={path.startsWith("/staff/inquiries")}
         content={/^\/staff\/(products|categories|uses|recipes|content|media)(\/|$)/.test(path)}
       >
-        {/^\/staff\/(products|categories|uses|recipes|content|media)(\/|$)/.test(path) ? (
+        {path === "/staff/stores" ? (
+          <StaffStoresPage lang={lang} go={go} />
+        ) : /^\/staff\/(products|categories|uses|recipes|content|media)(\/|$)/.test(path) ? (
           <EditorialWorkspace lang={lang} go={go} path={path} search={url.search} />
         ) : path === "/staff/employees" ? (
           <EmployeesPage lang={lang} go={go} />
@@ -747,6 +762,7 @@ function SiteFooter({ lang, go }: { lang: Lang; go: (href: string) => void }) {
           <div className="footer-link-list">
             {[
               ["/products", ui[lang].products],
+              ["/store-locator", ui[lang].stores],
               ["/find-your-product", ui[lang].chooser],
               ["/recipes", ui[lang].recipes],
               ["/about", ui[lang].about],

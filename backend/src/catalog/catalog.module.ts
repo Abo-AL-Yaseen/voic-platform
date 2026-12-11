@@ -43,5 +43,6 @@ class CatalogController {
   imports: [DatabaseModule],
   controllers: [CatalogController],
   providers: [CatalogService],
+  exports: [CatalogService],
 })
 export class CatalogModule {}

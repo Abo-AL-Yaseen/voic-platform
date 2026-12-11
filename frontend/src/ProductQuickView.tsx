@@ -1,5 +1,3 @@
-import { usePublishedPage } from "./hooks/content/queries";
-import ContentStatus from "./components/ContentStatus";
 import { packageLabel, productUseLabel } from "./utils/productLabels";
 import type { ReactNode } from "react";
 import type { Product } from "./catalog";
@@ -14,8 +12,8 @@ import {
   arrow,
   type Lang,
 } from "./i18n";
-import { productInquiryHref } from "./InquiryForm";
 import Modal from "./Modal";
+import { storeRoute } from "./utils/storeLocator";
 
 export default function ProductQuickView({
   product,
@@ -31,11 +29,9 @@ export default function ProductQuickView({
   feedback?: ReactNode;
 }) {
   const t = ui[lang];
-  const sharedQuery = usePublishedPage("shared", lang);
   return (
     <Modal title={productName(product, lang)} onClose={onClose} lang={lang}>
       {feedback}
-      <ContentStatus query={sharedQuery} lang={lang} />
       <div className="product-detail">
         {product.image ? (
           <img crossOrigin="anonymous" src={product.image} alt={productName(product, lang)} />
@@ -80,22 +76,20 @@ export default function ProductQuickView({
               className="button button-primary"
               onClick={() => {
                 onClose();
-                go(withLang(`/inquiries/new?products=${product.id}`, lang));
+                go(storeRoute(lang, product.id));
               }}
             >
-              {t.inquiry}
+              {t.whereToBuy}
             </button>
-            <p>{t.emailHint}</p>
-            <a
+            <button
               className="text-link quick-full-link"
-              href={
-                sharedQuery.data && !sharedQuery.isError
-                  ? productInquiryHref(product, lang, sharedQuery.data.links.email)
-                  : undefined
-              }
+              onClick={() => {
+                onClose();
+                go(withLang(`/business?products=${product.id}`, lang));
+              }}
             >
-              {lang === "ar" ? "تواصل بالبريد بدلًا من ذلك" : "Contact by email instead"}
-            </a>
+              {t.business}
+            </button>
             <button
               className="text-link quick-full-link"
               onClick={() => {
