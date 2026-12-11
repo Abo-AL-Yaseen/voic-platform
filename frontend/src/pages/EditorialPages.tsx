@@ -206,7 +206,7 @@ function EditorialList({
     minHeight,
     preparePageChange,
     prepareUpdate,
-  } = useStableListHeight(q.isFetching, filters.page);
+  } = useStableListHeight(q.isFetching, filters.page, search);
   const [previewRefresh, setPreviewRefresh] = useState(0);
   useEffect(() => {
     const next = editorialListFilters(search);

@@ -69,9 +69,9 @@ test("real API: all 11 direct product links and quick views in Arabic and Englis
   test.setTimeout(120_000);
   for (const lang of ["ar", "en"])
     for (const p of baseline) {
-      await page.goto(`/products/${p.slug}?lang=${lang}`);
+      await page.goto(`/products/${p.slug}?lang=${lang}`, { waitUntil: "domcontentloaded" });
       await expect(page.locator("main h1")).toHaveText(lang === "ar" ? p.name : p.englishName);
-      await page.goto(`/products?product=${p.id}&lang=${lang}`);
+      await page.goto(`/products?product=${p.id}&lang=${lang}`, { waitUntil: "domcontentloaded" });
       await expect(page.getByRole("dialog")).toBeVisible();
       await expect(page.getByRole("dialog").getByRole("heading", { level: 2 })).toHaveText(
         lang === "ar" ? p.name : p.englishName,
@@ -84,7 +84,7 @@ test("real API: all 11 direct product links and quick views in Arabic and Englis
 test("real API: pagination, independent comparison/inquiry selection, filter reset and browser history", async ({
   page,
 }) => {
-  await page.goto("/products?lang=en");
+  await page.goto("/products?lang=en&business=1");
   await expect(page.locator(cards)).toHaveCount(6);
   const firstName = await page.locator(cards).first().locator("h3").innerText();
   await page.locator(cards).first().getByRole("checkbox").check();
@@ -118,7 +118,7 @@ test("real API: pagination, independent comparison/inquiry selection, filter res
   await page.goForward();
   await expect(page.locator(cards)).toHaveCount(6);
   await page.getByRole("button", { name: "Continue inquiry", exact: true }).click();
-  await expect(page.locator(".inquiry-product.selected")).toHaveCount(4);
+  await expect(page.locator(".business-selection .inquiry-product-selection button")).toHaveCount(4);
   expect(new URL(page.url()).searchParams.get("products")!.split(",")).toHaveLength(4);
 });
 

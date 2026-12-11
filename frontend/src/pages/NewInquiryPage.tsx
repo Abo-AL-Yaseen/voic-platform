@@ -226,9 +226,6 @@ function DraftEditor({
   useEffect(() => {
     heading.current?.focus({ preventScroll: true });
   }, [step]);
-  useEffect(() => {
-    setStep(1);
-  }, [lang]);
   // Explicit reload resolves conflicts without silently overwriting unsaved local edits.
   const refresh = () => {
     go(withLang(`/account/inquiries/${record.id}`, lang));

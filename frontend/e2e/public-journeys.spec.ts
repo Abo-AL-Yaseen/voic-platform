@@ -43,12 +43,13 @@ test("chooser removes selections independently and carries business selections f
   await page.getByRole("link", { name: "Start a business inquiry", exact: true }).click();
   const ids = new URL(page.url()).searchParams.get("products");
   expect(ids).toBeTruthy();
-  for (const label of ["Start an inquiry", "Continue with your inquiry"]) {
-    const href = await page.getByRole("link", { name: label, exact: true }).getAttribute("href");
-    const target = new URL(href!, page.url());
-    expect(target.pathname).toBe("/inquiries/new");
-    expect(target.searchParams.get("products")).toBe(ids);
-  }
+  await page.locator(".business-hero-actions").getByRole("link", {
+    name: "Start a supply inquiry",
+    exact: true,
+  }).click();
+  expect(new URL(page.url()).pathname).toBe("/inquiries/new");
+  expect(new URL(page.url()).searchParams.get("products")).toBe(ids);
+  await expect(page.locator(".inquiry-choice input:checked")).toHaveCount(ids!.split(",").length);
 });
 
 test("the prepared contact message can be selected when clipboard access is denied", async ({ page }, info) => {
@@ -80,6 +81,14 @@ test("recipe category text passes mobile contrast, and an unlinked recipe offers
   await page.screenshot({ path: info.outputPath("recipes-contrast.png"), fullPage: true });
   await page.goto("/recipes/fish-with-vegetables?lang=en");
   await expect(page.locator("main h1")).toBeVisible();
+  const double = page.getByRole("button", { name: "Double", exact: true });
+  await expect(double).toHaveAttribute("aria-pressed", "false");
+  await double.press("Enter");
+  await expect(double).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "Original", exact: true })).toHaveAttribute(
+    "aria-pressed",
+    "false",
+  );
   await expect(page.locator(".generic-catalog-cta a")).toHaveAttribute("href", "/products?lang=en");
   await expect(page.getByText("No products available here.", { exact: true })).toHaveCount(0);
 });
@@ -93,7 +102,7 @@ test("catalog keeps both comparison choices after a delayed page and filter chan
       await route.fulfill({ response });
     } else await route.continue();
   });
-  await page.goto("/products?lang=en");
+  await page.goto("/products?lang=en&business=1");
   const cards = page.locator(".catalog-card");
   const firstName = await cards.first().locator("h3").innerText();
   await cards.first().getByRole("checkbox").check();

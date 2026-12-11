@@ -616,10 +616,10 @@
   line-height: 1.8;
   color: #626653;
 }
-.staff-product-results,
-.staff-inquiry-results {
-  /* Transient rows/pager must not become browser scroll anchors when replaced. */
+html:has(.staff-product-results, .staff-inquiry-results) {
+  /* The list owns scroll restoration while results and focused controls change. */
   overflow-anchor: none;
+  scroll-behavior: auto;
 }
 .staff-list-heading:focus-visible {
   outline: 2px solid #4b5b35;
@@ -984,6 +984,9 @@
   color: #dfe6d2;
   font-size: 11px;
 }
+.staff-menu-toggle {
+  display: none;
+}
 .staff-sidebar nav a {
   color: #eef0e7;
 }
@@ -1285,6 +1288,44 @@
   }
   .workspace-sidebar nav {
     grid-template-columns: repeat(2, 1fr);
+  }
+  .staff-sidebar {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 6px 12px;
+    padding: 10px 18px;
+  }
+  .staff-sidebar > span {
+    display: none;
+  }
+  .staff-menu-toggle {
+    display: flex;
+    justify-self: end;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 10px;
+    border: 1px solid #bec7ad;
+    border-radius: 8px;
+    background: transparent;
+    color: #faf7e8;
+    font: inherit;
+    font-size: .82rem;
+  }
+  .staff-menu-toggle[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+  }
+  .staff-menu-toggle:focus-visible,
+  .staff-sidebar nav a:focus-visible {
+    outline: 2px solid #faf7e8;
+    outline-offset: 3px;
+  }
+  .staff-sidebar nav {
+    grid-column: 1 / -1;
+  }
+  .staff-menu-toggle[aria-expanded="false"] + nav {
+    display: none;
   }
   .staff-content {
     padding-top: 0;

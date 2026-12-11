@@ -1,22 +1,29 @@
 import { useLayoutEffect, useRef, useState } from "react";
+import { staffListRestore } from "../utils/staffListNavigation";
 
 /** Reserve the last settled layout only for the duration of the next request. */
-export function useStableListHeight(pending: boolean, page: number) {
+export function useStableListHeight(pending: boolean, page: number, search: string) {
   const content = useRef<HTMLDivElement>(null);
   const [height, setHeight] = useState(0);
   const [updateScroll, setUpdateScroll] = useState<number | null>(null);
   const fetching = useRef(pending);
-  const pageChange = useRef<{ page: number; focus: boolean } | null>(null);
+  const pageChange = useRef<{ page: number; top: number; focus: boolean } | null>(null);
+  const historyScroll = useRef<number | null>(null);
   useLayoutEffect(() => {
     const cancelUpdate = () => {
       setUpdateScroll(null);
       pageChange.current = null;
+      historyScroll.current = null;
     };
-    window.addEventListener("popstate", cancelUpdate);
+    const restore = (event: Event) => {
+      cancelUpdate();
+      historyScroll.current = (event as CustomEvent<number>).detail;
+    };
+    window.addEventListener(staffListRestore, restore);
     window.addEventListener("wheel", cancelUpdate, { passive: true });
     window.addEventListener("touchmove", cancelUpdate, { passive: true });
     return () => {
-      window.removeEventListener("popstate", cancelUpdate);
+      window.removeEventListener(staffListRestore, restore);
       window.removeEventListener("wheel", cancelUpdate);
       window.removeEventListener("touchmove", cancelUpdate);
     };
@@ -36,11 +43,16 @@ export function useStableListHeight(pending: boolean, page: number) {
       // Native scroll anchoring can also move the viewport when the loading
       // status changes above the results. Keep the requested position while
       // the reserved height is in place.
-      if (updateScroll !== null)
-        window.scrollTo({ top: updateScroll, behavior: "instant" });
+      const top = updateScroll ?? pageChange.current?.top;
+      if (top !== undefined) window.scrollTo({ top, behavior: "instant" });
       return;
     }
     setHeight(Math.ceil(content.current.getBoundingClientRect().height));
+    if (historyScroll.current !== null) {
+      window.scrollTo({ top: historyScroll.current, behavior: "instant" });
+      historyScroll.current = null;
+      return;
+    }
     if (updateScroll !== null) {
       // Cancel native anchoring/focus movement after Apply/Refresh. The browser
       // may clamp this to the natural end of a shorter document; never add space.
@@ -59,16 +71,21 @@ export function useStableListHeight(pending: boolean, page: number) {
       content.current
         .querySelector<HTMLElement>(".staff-list-heading")
         ?.focus({ preventScroll: true });
-  }, [pending, page, updateScroll]);
+  }, [pending, page, search, updateScroll]);
   const preparePageChange = (nextPage: number) => {
+    historyScroll.current = null;
     setUpdateScroll(null);
+    if (content.current) setHeight(Math.ceil(content.current.getBoundingClientRect().height));
     pageChange.current = {
       page: nextPage,
+      top: window.scrollY,
       focus: !!document.activeElement?.closest(".record-pager"),
     };
   };
   const prepareUpdate = () => {
+    historyScroll.current = null;
     pageChange.current = null;
+    if (content.current) setHeight(Math.ceil(content.current.getBoundingClientRect().height));
     setUpdateScroll(window.scrollY);
   };
   return {

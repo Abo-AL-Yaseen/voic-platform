@@ -206,7 +206,7 @@ function StaffInquiryList({ lang, go, search }: { lang: Lang; go: Props["go"]; s
     minHeight: resultsHeight,
     preparePageChange,
     prepareUpdate,
-  } = useStableListHeight(query.isFetching, filters.page);
+  } = useStableListHeight(query.isFetching, filters.page, search);
   const navigate = (patch: Partial<typeof filters>) =>
     go(withLang(staffInquiryLocation({ ...filters, ...patch }, search), lang));
   return (

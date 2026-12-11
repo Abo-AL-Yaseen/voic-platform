@@ -499,6 +499,14 @@
   .locator-sheet-peek .locator-store-products.is-expanded { order: 2; }
 }
 
+@media (max-width: 360px) {
+  .locator-filters {
+    grid-template-columns: minmax(0, 1fr) minmax(0, .68fr) minmax(64px, .32fr);
+  }
+  .locator-filter-control > :is(svg, img) {
+    display: none;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .locator-workspace *, .locator-map-picker * { scroll-behavior: auto; transition-duration: 0s; }
 }

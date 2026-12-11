@@ -21,9 +21,9 @@ const records = Array.from({ length: 12 }, (_, index) => ({
 }));
 
 async function fixtures(page: Page) {
-  let delay = 0,
-    fail = false,
+  let fail = false,
     reads = 0;
+  let held: Promise<void> | undefined;
   await page.route("**/api/v1/**", async (route) => {
     const url = new URL(route.request().url());
     const p = url.searchParams;
@@ -55,7 +55,7 @@ async function fixtures(page: Page) {
     } else if (url.pathname === "/api/v1/staff/inquiries") {
       reads++;
       const shouldFail = fail;
-      await new Promise((resolve) => setTimeout(resolve, delay));
+      await held;
       if (shouldFail) return route.fulfill({ status: 503, json: { code: "UNAVAILABLE" } });
       const items = records
         .filter(
@@ -86,8 +86,13 @@ async function fixtures(page: Page) {
     await route.fulfill({ json: body });
   });
   return {
-    setDelay: (value: number) => {
-      delay = value;
+    hold() {
+      const { promise, resolve } = Promise.withResolvers<void>();
+      held = promise;
+      return () => {
+        held = undefined;
+        resolve();
+      };
     },
     setFail: (value: boolean) => {
       fail = value;
@@ -103,7 +108,11 @@ async function positionForm(page: Page) {
   expect(await page.evaluate(() => scrollY)).toBeGreaterThan(30);
 }
 
-async function preserved(page: Page, action: () => Promise<unknown>, loading = false) {
+async function preserved(
+  page: Page,
+  action: () => Promise<unknown>,
+  hold: () => () => void,
+) {
   const before = await page.evaluate(() => {
     const form = document.querySelector(".staff-inquiry-toolbar")!;
     const results = document.querySelector(".staff-inquiry-results")!;
@@ -113,8 +122,9 @@ async function preserved(page: Page, action: () => Promise<unknown>, loading = f
       height: results.getBoundingClientRect().height,
     };
   });
-  await action();
-  if (loading) {
+  const release = hold();
+  try {
+    await action();
     await expect(page.locator(".staff-inquiry-results")).toHaveAttribute("aria-busy", "true");
     expect(
       await page
@@ -122,6 +132,8 @@ async function preserved(page: Page, action: () => Promise<unknown>, loading = f
         .evaluate((el) => el.getBoundingClientRect().height),
     ).toBeGreaterThanOrEqual(before.height);
     expect(Math.abs((await page.evaluate(() => scrollY)) - before.y)).toBeLessThanOrEqual(1);
+  } finally {
+    release();
   }
   await expect(page.locator(".staff-inquiry-results")).toHaveAttribute("aria-busy", "false");
   const expectedY = await page.evaluate(
@@ -141,6 +153,7 @@ for (const lang of ["ar", "en"] as const) {
     test(`${lang} ${width}px: list actions, focus, loading, history and dashboard navigation`, async ({
       page,
     }, testInfo) => {
+      test.setTimeout(60_000);
       await page.setViewportSize({ width, height: 1000 });
       const api = await fixtures(page);
       const text = (ar: string, en: string) => (lang === "ar" ? ar : en);
@@ -209,10 +222,9 @@ for (const lang of ["ar", "en"] as const) {
         fullPage: true,
       });
 
-      api.setDelay(500);
       await search.fill("VOIC-TEST-000");
       await positionForm(page);
-      await preserved(page, () => apply.click(), true);
+      await preserved(page, () => apply.click(), api.hold);
       await expect(count).toHaveText(text("نتيجة واحدة", "1 result"));
       await expect(apply).toBeFocused();
       const oneUrl = page.url();
@@ -225,7 +237,7 @@ for (const lang of ["ar", "en"] as const) {
       await search.fill("missing");
       await positionForm(page);
       const oneY = await page.evaluate(() => scrollY);
-      await preserved(page, () => search.press("Enter"), true);
+      await preserved(page, () => search.press("Enter"), api.hold);
       await expect(search).toBeFocused();
       await expect(count).toHaveText(text("لا توجد نتائج", "0 results"));
       const zeroUrl = page.url();
@@ -245,7 +257,7 @@ for (const lang of ["ar", "en"] as const) {
       await expect(search).toHaveValue("missing");
 
       await positionForm(page);
-      await preserved(page, () => clear.click(), true);
+      await preserved(page, () => clear.click(), api.hold);
       await expect(clear).toBeFocused();
       await expect(count).toHaveText(text("١٢ نتيجة", "12 results"));
       await expect(search).toHaveValue("");
@@ -256,27 +268,29 @@ for (const lang of ["ar", "en"] as const) {
       await sort.selectOption("asc");
       expect(page.url()).toBe(clearUrl); // Existing sort semantics: apply with the form.
       await positionForm(page);
-      await preserved(page, () => apply.click(), true);
+      await preserved(page, () => apply.click(), api.hold);
       expect(new URL(page.url()).searchParams.get("sort")).toBe("asc");
       await expect(page.locator("tbody tr").first()).toContainText("VOIC-TEST-000");
       const beforeReads = api.reads();
       await positionForm(page);
-      await preserved(page, () => refresh.click(), true);
+      await preserved(page, () => refresh.click(), api.hold);
       expect(api.reads()).toBeGreaterThan(beforeReads);
       await expect(refresh).toBeFocused();
 
       await destination.fill("Nablus");
       await positionForm(page);
-      await preserved(page, () => destination.press("Enter"), true);
+      await preserved(page, () => destination.press("Enter"), api.hold);
       await expect(count).toHaveText(text("نتيجتان", "2 results"));
       await expect(page.locator("tbody tr")).toHaveCount(2);
       await expect(sort).toHaveValue("asc");
       api.setFail(true);
-      await preserved(page, () => refresh.click(), true);
+      await refresh.scrollIntoViewIfNeeded();
+      await preserved(page, () => refresh.click(), api.hold);
       await expect(page.locator(".staff-inquiry-results [role=alert]")).toBeVisible();
       await expect(count).toHaveCount(0); // A failed real read stays explicit.
       api.setFail(false);
-      await preserved(page, () => refresh.click(), true);
+      await refresh.scrollIntoViewIfNeeded();
+      await preserved(page, () => refresh.click(), api.hold);
       await expect(count).toHaveText(text("نتيجتان", "2 results"));
 
       const accessibility = await new AxeBuilder({ page })
@@ -286,6 +300,12 @@ for (const lang of ["ar", "en"] as const) {
       expect(accessibility.violations).toEqual([]);
 
       // Route navigation still scrolls to the top and focuses the new heading.
+      if (width <= 800) {
+        const menu = page.getByRole("button", { name: text("قائمة الموظفين", "Staff menu") });
+        await expect(menu).toHaveAttribute("aria-expanded", "false");
+        await menu.press("Enter");
+        await expect(menu).toHaveAttribute("aria-expanded", "true");
+      }
       await page
         .locator('.staff-sidebar a[href="/staff' + (lang === "en" ? "?lang=en" : "") + '"]')
         .click();

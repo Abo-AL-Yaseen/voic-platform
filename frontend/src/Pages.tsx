@@ -1159,6 +1159,7 @@ export function RecipeDetailPage({ recipe, lang, go }: PageProps & { recipe: Rec
               <button
                 key={value}
                 className={multiplier === value ? "is-selected" : ""}
+                aria-pressed={multiplier === value}
                 onClick={() => setMultiplier(value as number)}
                 type="button"
               >

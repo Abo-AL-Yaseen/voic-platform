@@ -3,7 +3,7 @@ import { usePublishedPage } from "./hooks/content/queries";
 import ContentStatus from "./components/ContentStatus";
 import { updatePageMetadata } from "./utils/pageMetadata";
 import { focusBusinessProducts } from "./utils/businessInquiry";
-import { isSameStaffList } from "./utils/staffListNavigation";
+import { isSameStaffList, isStaffList, staffListRestore } from "./utils/staffListNavigation";
 import { sizeLabel } from "./utils/productLabels";
 import { lazy, Suspense, useEffect, useRef, useState, type ComponentType } from "react";
 import { assets } from "./catalog";
@@ -190,12 +190,14 @@ export default function App() {
   const homeScroll = useRef(0);
   const routeFocus = useRef(false);
   const historyPosition = useRef<number>(window.history.state?.voicPosition ?? 0);
+  const staffScroll = useRef(new Map<number, number>());
   const reversingNavigation = useRef(false);
   useEffect(() => {
     window.history.replaceState(
       { ...window.history.state, voicPosition: historyPosition.current },
       "",
     );
+    if (isStaffList(window.location.pathname)) window.history.scrollRestoration = "manual";
   }, [location]);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const navRef = useRef<HTMLElement>(null);
@@ -223,11 +225,17 @@ export default function App() {
         window.history.go(historyPosition.current - nextPosition);
         return;
       }
-      historyPosition.current = nextPosition;
       const preserveListScroll = isSameStaffList(path, window.location.pathname);
+      if (isStaffList(path)) staffScroll.current.set(historyPosition.current, window.scrollY);
+      historyPosition.current = nextPosition;
+      if (preserveListScroll) {
+        window.history.scrollRestoration = "manual";
+        const top = staffScroll.current.get(nextPosition) ?? window.history.state?.voicStaffScroll;
+        window.dispatchEvent(new CustomEvent(staffListRestore, { detail: top ?? 0 }));
+      }
       setLocation(window.location.pathname + window.location.search);
       setMenuOpen(false);
-      // Let the browser restore each list history entry's own scroll position.
+      // Restore once the destination list has rendered, when its full height is available.
       if (preserveListScroll) return;
       requestAnimationFrame(() => {
         if (focusBusinessProducts(new URL(window.location.href))) return;
@@ -319,6 +327,21 @@ export default function App() {
     return () => document.removeEventListener("keydown", closeOnEscape);
   }, [menuOpen]);
 
+  function pushLocation(href: string) {
+    if (isStaffList(path)) {
+      const top = window.scrollY;
+      staffScroll.current.set(historyPosition.current, top);
+      window.history.replaceState({ ...window.history.state, voicStaffScroll: top }, "");
+    }
+    const position = historyPosition.current + 1;
+    for (const entry of staffScroll.current.keys())
+      if (entry >= position) staffScroll.current.delete(entry);
+    historyPosition.current = position;
+    window.history.pushState({ voicPosition: position }, "", href);
+    const nextPath = window.location.pathname;
+    window.history.scrollRestoration = isStaffList(nextPath) ? "manual" : "auto";
+  }
+
   function go(href: string) {
     if (
       !window.dispatchEvent(
@@ -328,9 +351,11 @@ export default function App() {
       return;
     const nextPath = new URL(href, window.location.origin).pathname;
     const preserveListScroll = isSameStaffList(path, nextPath);
+    if (preserveListScroll && new URL(href, window.location.origin).href === window.location.href)
+      return;
     routeFocus.current = nextPath !== path;
     if (path === "/") homeScroll.current = window.scrollY;
-    window.history.pushState({ voicPosition: ++historyPosition.current }, "", href);
+    pushLocation(href);
     setLocation(window.location.pathname + window.location.search);
     setMenuOpen(false);
     // Filtering this list updates history without navigating to a different page.
@@ -348,7 +373,7 @@ export default function App() {
     if (lang !== "ar") params.set("lang", lang);
     else params.delete("lang");
     const href = `/products${params.size ? `?${params}` : ""}`;
-    window.history.pushState({ voicPosition: ++historyPosition.current }, "", href);
+    pushLocation(href);
     setLocation(href);
   }
 
@@ -364,7 +389,7 @@ export default function App() {
     else next.searchParams.set("lang", nextLang);
     if (path === "/products") next.searchParams.delete("page");
     const href = `${next.pathname}${next.search}${next.hash}`;
-    window.history.pushState({ voicPosition: ++historyPosition.current }, "", href);
+    pushLocation(href);
     setLocation(href);
     setMenuOpen(false);
   }
