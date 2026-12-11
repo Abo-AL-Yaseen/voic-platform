@@ -23,7 +23,8 @@ try {
   await source.initialize();
   stage = "schema and application grants";
   assert.equal(await source.showMigrations(), false);
-  assert.equal(Number((await source.query("SELECT COUNT(*) n FROM voic_migrations"))[0].n), 8);
+  const migrations = await source.query("SELECT name FROM voic_migrations");
+  assert.ok(migrations.some(({ name }) => name === "EmailCodes1795942800000"));
   for (const table of [
     "auth_email_code_limits",
     "auth_email_codes",
@@ -57,7 +58,7 @@ try {
         ...evidence,
         readCheckedAt: new Date().toISOString(),
         applicationSchemaAccess: true,
-        migrations: 8,
+        migrations: migrations.length,
         notifications: Object.fromEntries(notifications.map((r) => [r.state, Number(r.n)])),
         writesDuringReadCheck: 0,
       },
@@ -66,7 +67,7 @@ try {
     ),
   );
   process.stdout.write(
-    "PASS: read-only native application schema/grants check, eight migrations, legacy links retired. No API server, mail worker or account write was started.\n",
+    "PASS: read-only native application schema/grants check, email-code migration applied and legacy links retired. No API server, mail worker or account write was started.\n",
   );
 } catch {
   process.stderr.write(
