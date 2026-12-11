@@ -497,7 +497,7 @@ try {
       "PASS: targeted diagnostic probe only; full browser/restore acceptance still required.\n",
     );
   } else {
-    phase("real browser flows and private cache isolation");
+    phase("browser fixture startup");
     // New app resets only its in-memory limits. The disposable database remains intact.
     await app.close();
     app = undefined;
@@ -528,12 +528,18 @@ try {
       },
     );
     fs.closeSync(output);
+    let webReady = false;
     for (let i = 0; i < 100; i++) {
       try {
-        if ((await fetch(front)).ok) break;
+        if ((await fetch(front)).ok) {
+          webReady = true;
+          break;
+        }
       } catch {}
       await new Promise((r) => setTimeout(r, 200));
     }
+    assert.ok(webReady, "The isolated browser fixture did not become ready");
+    phase("real browser flows and private cache isolation");
     const browserResult = ["staff", "content", "security"].includes(scope)
       ? undefined
       : await runAuthUi({
@@ -676,6 +682,8 @@ try {
   process.stderr.write(
     `Disposable auth verification failed during: ${stage}. Secrets and SQL are not logged.\n`,
   );
+  const checkLine = /\bcheck-auth\.mjs:(\d+):\d+/.exec(String(error?.stack))?.[1];
+  if (checkLine) process.stderr.write(`Verification source: check-auth.mjs:${checkLine}\n`);
   process.exitCode = 1;
 } finally {
   if (webProcess?.pid && webProcess.exitCode === null) {
