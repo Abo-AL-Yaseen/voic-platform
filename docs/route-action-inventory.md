@@ -19,8 +19,8 @@ an inventory of actual behavior, not authorization for new business features.
 | `/privacy` | Structured legal draft, shared email link. Human approval remains required; local publication is not production approval. |
 | `/login` | Shared customer/staff password login, safe return/selection, recovery/register links. Staff routes to enrollment/challenge until MFA succeeds. |
 | `/register` | Individual/company account creation, field validation/password confirmation/privacy link. Customer role only. |
-| `/verify-email` | Fragment-token confirmation, resend, expiry/reuse feedback and return link; no token in ordinary URLs/logs. |
-| `/forgot-password`, `/reset-password` | Generic recovery request, single-use expiring reset, own new password, error/retry and login return. Staff factor remains enrolled. |
+| `/verify-email` | Email-code confirmation, resend, expiry/reuse feedback, and return link. Codes travel in protected request bodies. |
+| `/forgot-password`, `/reset-password` | Generic recovery request, single-use email code, short-lived reset authorization, password change, and login return. Staff factor remains enrolled. |
 | `/inquiries/new` | Authentication/verification gating; owned draft create/save/reload, explicit known-package or discussion choice, quantity/destination, review/submit, idempotent retry and lost-response resolution. |
 | `/account` | Owned inquiry counts, navigation/profile/security/verification actions. No employee permission from frontend claims. |
 | `/account/profile` | Read/save own individual/company profile, explicit field errors. Email/role/ownership injection denied. |
@@ -32,7 +32,7 @@ an inventory of actual behavior, not authorization for new business features.
 | `/staff` | Actual submitted-inquiry counts for administrator/sales; editor's content dashboard/links. Refresh, explicit read-only/environment feedback; no invented revenue/stock data. |
 | `/staff/inquiries` | Administrator/sales submitted-only search/status filters/list/pager/detail; customer drafts excluded. |
 | `/staff/inquiries/:id` | Administrator/sales review, request information, commercial response, close with reason, separate private note, scoped messages/history/notes and paging. Version/idempotency/conflict checks. No reopening closed inquiries is the approved policy. |
-| `/staff/products`, `/staff/categories`, `/staff/uses`, `/staff/recipes`, `/staff/content` | Administrator/editor lists/create/detail, bilingual structured draft edit, version history/restore, review request and preview; administrator-only reviewed publish/unpublish/archive and explicit production/locale/legal gates. Slugs/IDs/package relationships preserved. |
+| `/staff/products`, `/staff/categories`, `/staff/uses`, `/staff/recipes`, `/staff/content` | Administrator/editor lists and bilingual drafts, preview, conflict comparison and review request. The four catalog/recipe sections also allow creating drafts. Only administrators can publish reviewed revisions or unpublish/archive. Slugs, IDs, saved packages, and revision history are retained. |
 | `/staff/media` | Administrator/editor raster upload, alt text, selection, private preview, retained-reference listing and archive/delete confirmation. Referenced files and original assets cannot be deleted. |
 | `/staff/employees` | Administrator-only list/filter/detail, existing-account lookup and explicit promotion, invitations/resend/revoke, role/status/session-revoke/MFA-reset with recent authentication/reason/version and confirmation. Last active administrator protected under concurrency; no hard delete. |
 | `/staff/audit-log` | Administrator-only consolidated read, exact actor/action/target/date filters and bounded pager. Safe metadata; no update/delete/bulk export control. |
