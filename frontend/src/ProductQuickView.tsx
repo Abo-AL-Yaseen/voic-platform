@@ -1,4 +1,4 @@
-import { packageLabel, productUseLabel } from "./utils/productLabels";
+import { productUseLabel } from "./utils/productLabels";
 import type { ReactNode } from "react";
 import type { Product } from "./catalog";
 import {
@@ -13,7 +13,8 @@ import {
   type Lang,
 } from "./i18n";
 import Modal from "./Modal";
-import { storeRoute } from "./utils/storeLocator";
+import WhereToBuyLink from "./components/WhereToBuyLink";
+import ProductPackages from "./components/ProductPackages";
 
 export default function ProductQuickView({
   product,
@@ -64,23 +65,14 @@ export default function ProductQuickView({
           {(product.packaging?.length || product.sizes.length > 0) && (
             <>
               <h3>{pick(lang, "الأحجام وخيارات التعبئة", "Sizes and packaging")}</h3>
-              <p>
-                {(product.packaging || product.sizes)
-                  .map((value) => packageLabel(product, value, lang))
-                  .join(" • ")}
-              </p>
+              <p><ProductPackages product={product} lang={lang} /></p>
             </>
           )}
           <div className="product-inquiry">
-            <button
-              className="button button-primary"
-              onClick={() => {
-                onClose();
-                go(storeRoute(lang, product.id));
-              }}
-            >
-              {t.whereToBuy}
-            </button>
+            <WhereToBuyLink productId={product.id} lang={lang} go={(href) => {
+              onClose();
+              go(href);
+            }} />
             <button
               className="text-link quick-full-link"
               onClick={() => {

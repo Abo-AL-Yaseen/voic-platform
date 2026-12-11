@@ -553,3 +553,26 @@
     padding: 20px;
   }
 }
+
+.button.where-to-buy {
+  gap: 7px;
+  color: #faf7e8;
+  background: #4b5b35;
+}
+.button.where-to-buy :where(span, svg) { color: inherit; }
+.button.where-to-buy:is(:hover, :active) { color: #faf7e8; background: #394629; }
+.button.where-to-buy:focus-visible {
+  outline: 2px solid #394629;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #faf7e8;
+}
+.button.where-to-buy:is(:disabled, [aria-disabled="true"]) {
+  color: #434c38;
+  background: #ececd9;
+  box-shadow: none;
+  transform: none;
+}
+
+.product-package-summaries { display: inline-flex; flex-wrap: wrap; gap: 4px 9px; max-width: 100%; }
+.product-package-summary { max-width: 100%; unicode-bidi: isolate; overflow-wrap: anywhere; }
+.product-package-summary + .product-package-summary { border-inline-start: 1px solid #d1d5c3; padding-inline-start: 9px; }

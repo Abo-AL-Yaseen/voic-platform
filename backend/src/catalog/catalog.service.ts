@@ -44,7 +44,21 @@ export type PublicProduct = {
   sizeLabels: Record<string, string>;
   packagingLabels: Record<string, string>;
   packageOptions: { id: string; label: string }[];
+  packageSummaries: { size: string; detail: string | null }[];
 };
+
+function packageSummary(pack: CatalogPackage, lang: Locale) {
+  const size = pack[lang === "ar" ? "sizeAr" : "sizeEn"].trim();
+  let detail = pack.packagingPublished ? pack[lang === "ar" ? "packagingAr" : "packagingEn"]?.trim() : "";
+  if (detail === size) detail = "";
+  else if (detail?.startsWith(size)) {
+    const remainder = detail.slice(size.length);
+    if (/^\s*[—–·-]\s*/.test(remainder)) detail = remainder.replace(/^\s*[—–·-]\s*/, "");
+  }
+  if (detail === "تنك" && lang === "ar") detail = "تنكة";
+  if (detail === "tin" && lang === "en") detail = "Tin";
+  return { size, detail: detail || null };
+}
 
 @Injectable()
 export class CatalogService {
@@ -113,15 +127,11 @@ export class CatalogService {
             sizes: [...new Set(pack.map((p) => p.sizeAr))],
             packageOptions: pack
               .filter((p) => p.amount !== null && p.unit !== null)
-              .map((p) => ({
-                id: p.id,
-                label: [
-                  lang === "ar" ? p.sizeAr : p.sizeEn,
-                  p.packagingPublished ? (lang === "ar" ? p.packagingAr : p.packagingEn) : null,
-                ]
-                  .filter(Boolean)
-                  .join(" · "),
-              })),
+              .map((p) => {
+                const { size, detail } = packageSummary(p, lang);
+                return { id: p.id, label: detail ? size + " · " + detail : size };
+              }),
+            packageSummaries: pack.map((p) => packageSummary(p, lang)),
             sizeLabels: Object.fromEntries(
               pack.map((p) => [p.sizeAr, lang === "ar" ? p.sizeAr : p.sizeEn]),
             ),
@@ -161,6 +171,7 @@ export class CatalogService {
             product.descriptionEn = "";
             product.sizes = [];
             product.packageOptions = [];
+            product.packageSummaries = [];
             product.useKeys = [];
             product.uses = [];
             product.useLabels = {};

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, lazy, Suspense, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import LocatorIcon from "../components/LocatorIcon";
 import AppLink from "../components/AppLink";
 import type { MapStore } from "../components/StoreMap";
@@ -12,6 +12,19 @@ import "../locator.css";
 
 const StoreMap = lazy(() => import("../components/StoreMap"));
 const noStores: PublicStore[] = [];
+
+function resultCount(total: number, lang: Lang) {
+  const count = new Intl.NumberFormat(lang).format(total);
+  if (lang === "en") return count + (total === 1 ? " store" : " stores");
+  switch (new Intl.PluralRules("ar").select(total)) {
+    case "zero": return "لا توجد متاجر";
+    case "one": return "متجر واحد";
+    case "two": return "متجران";
+    case "few": return count + " متاجر";
+    case "many": return count + " متجرًا";
+    default: return count + " متجر";
+  }
+}
 
 function StoreCard({
   store, selected, lang, select, products, position, short,
@@ -33,8 +46,15 @@ function StoreCard({
   return (
     <li className={"locator-store" + (selected ? " is-selected" : "") + (short ? "" : " locator-peek-hidden")} data-card={store.id}>
       <button type="button" className="locator-store-select" aria-pressed={selected} onClick={select}>
-        <span className="locator-list-pin"><LocatorIcon name="pin" size={20} /></span>
-        <span><strong dir="auto">{store.name}</strong><span className="locator-address" dir="auto">{address}</span></span>
+        <span className="locator-list-pin"><LocatorIcon name="store" size={20} /></span>
+        <span>
+          <strong><bdi>{store.name}</bdi></strong>
+          <span className="locator-address">
+            {[store.address, mapLabel(lang, store.city), mapLabel(lang, store.country)].map((part, index) => (
+              <Fragment key={index}>{index > 0 && pick(lang, "، ", ", ")}<bdi>{part}</bdi></Fragment>
+            ))}
+          </span>
+        </span>
         <LocatorIcon name="chevron" size={16} />
       </button>
       {(approximate || missing || (coordinates && position)) && (
@@ -51,7 +71,7 @@ function StoreCard({
             <li key={product.id} title={product.name}>
               {product.image ? <img src={product.image} alt="" width={38} height={38} loading="lazy" />
                 : <span className="locator-product-placeholder"><LocatorIcon name="products" size={17} /></span>}
-              <span className={selected ? "" : "visually-hidden"}>{product.name}</span>
+              <bdi className={selected ? "" : "visually-hidden"}>{product.name}</bdi>
             </li>
           ))}
           {!selected && names.length > thumbnails.length && <li className="locator-more-products">+{names.length - thumbnails.length}</li>}
@@ -234,8 +254,15 @@ export default function StoreLocatorPage({ lang, search, go, updateSearch }: {
             <span />
           </button>
           <header className="locator-results-head">
-            <h2>{pick(lang, "المتاجر", "Stores")}</h2>
-            <span className="locator-count" role="status">{results.data ? new Intl.NumberFormat(lang).format(results.data.total) : "…"}</span>
+            <h2>
+              <span role="status">
+                {results.isPlaceholderData || deferred !== filters
+                  ? pick(lang, "جارٍ تحديث النتائج…", "Updating results…")
+                  : results.data && !results.isError ? (
+                    <>{resultCount(results.data.total, lang)}{product && <>{pick(lang, " لمنتج ", " for ")}<bdi>{product.name}</bdi></>}</>
+                  ) : pick(lang, "المتاجر", "Stores")}
+              </span>
+            </h2>
             <div className="locator-views" role="group" aria-label={pick(lang, "طريقة العرض", "Results view")}>
               <button type="button" aria-pressed={sheet !== "list"} onClick={() => setSheet("peek")}><LocatorIcon name="map" size={16} />{pick(lang, "خريطة", "Map")}</button>
               <button type="button" aria-pressed={sheet === "list"} onClick={() => setSheet("list")}><LocatorIcon name="list" size={16} />{pick(lang, "قائمة", "List")}</button>
@@ -247,7 +274,6 @@ export default function StoreLocatorPage({ lang, search, go, updateSearch }: {
             <button type="button" className="locator-outline" onClick={() => void results.refetch()}>{pick(lang, "إعادة المحاولة", "Retry")}</button>
           </div>}
           {results.isPending && <div className="locator-results-message" role="status">{pick(lang, "جارٍ تحميل المتاجر…", "Loading stores…")}</div>}
-          {results.isPlaceholderData && <span className="visually-hidden" role="status">{pick(lang, "جارٍ تحديث النتائج…", "Updating results…")}</span>}
           {!results.isError && !results.isPending && !items.length && (
             <div className="locator-results-message">
               <LocatorIcon name="search" size={25} />

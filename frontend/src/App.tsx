@@ -349,8 +349,8 @@ export default function App() {
     setLocation(href);
   }
 
-  function updateLocatorSearch(href: string) {
-    if (href === window.location.pathname + window.location.search) return;
+  function replacePageSearch(href: string) {
+    if (href === window.location.pathname + window.location.search + window.location.hash) return;
     window.history.replaceState(window.history.state, "", href);
     setLocation(href);
   }
@@ -414,9 +414,9 @@ export default function App() {
   } else if (path === "/find-your-product") {
     page = <ChooserPage lang={lang} go={go} search={url.search} />;
   } else if (path === "/store-locator") {
-    page = <StoreLocatorPage lang={lang} go={go} search={url.search} updateSearch={updateLocatorSearch} />;
+    page = <StoreLocatorPage lang={lang} go={go} search={url.search} updateSearch={replacePageSearch} />;
   } else if (path === "/business") {
-    page = <BusinessPage lang={lang} go={go} search={url.search} />;
+    page = <BusinessPage lang={lang} go={go} search={url.search} updateSearch={replacePageSearch} />;
   } else if (path === "/about") {
     page = <AboutPage lang={lang} go={go} search={url.search} />;
   } else if (path === "/contact") {

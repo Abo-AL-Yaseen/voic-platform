@@ -66,6 +66,9 @@ test("return destinations allow only application routes and public selection con
     safeReturnPath("/inquiries/new?products=ghazal,nabateen&password=secret#private"),
     "/inquiries/new?products=ghazal%2Cnabateen",
   );
+  assert.equal(safeReturnPath("/inquiries/new?products=balqa&sector=bakery"), "/inquiries/new?products=balqa&sector=bakery");
+  assert.equal(safeReturnPath("/inquiries/new?sector=unlisted"), "/inquiries/new");
+  assert.equal(safeReturnPath("/account?sector=restaurant"), "/account");
 });
 test("hashes and CSRF derivation are one way, bounded and bound to each session", async () => {
   assert.equal(hashToken("a"), hashToken("a"));

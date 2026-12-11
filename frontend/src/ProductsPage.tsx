@@ -1,4 +1,4 @@
-import { sizeLabel, packageLabel, productUseLabel } from "./utils/productLabels";
+import { sizeLabel, productUseLabel } from "./utils/productLabels";
 import { useEffect, useState } from "react";
 import type { Product } from "./catalog";
 import type { FilterKey } from "./services/products";
@@ -23,8 +23,8 @@ import {
   type Lang,
 } from "./i18n";
 import Modal from "./Modal";
-import AppLink from "./components/AppLink";
-import { storeRoute } from "./utils/storeLocator";
+import WhereToBuyLink from "./components/WhereToBuyLink";
+import ProductPackages from "./components/ProductPackages";
 
 export default function ProductsPage({
   search,
@@ -319,9 +319,7 @@ export default function ProductsPage({
                       >
                         {t.details}
                       </button>
-                      <AppLink className="button button-primary" href={storeRoute(lang, product.id)} go={go}>
-                        {t.whereToBuy}
-                      </AppLink>
+                      <WhereToBuyLink productId={product.id} lang={lang} go={go} />
                       {businessCatalog && <button
                         className={`inquiry-select-button ${inquirySelected.includes(product.id) ? "is-selected" : ""}`}
                         aria-pressed={inquirySelected.includes(product.id)}
@@ -568,9 +566,7 @@ export default function ProductsPage({
                   {compared.map((product) => (
                     <td key={product.id}>
                       {(product.packaging || product.sizes).length
-                        ? (product.packaging || product.sizes)
-                            .map((value) => packageLabel(product, value, lang))
-                            .join(" • ")
+                        ? <ProductPackages product={product} lang={lang} />
                         : "—"}
                     </td>
                   ))}

@@ -24,6 +24,7 @@ export type Product = {
   sizeLabels?: Record<string, string>;
   packagingLabels?: Record<string, string>;
   packageOptions?: { id: string; label: string }[];
+  packageSummaries?: { size: string; detail: string | null }[];
   id: string;
   slug: string;
   name: string;

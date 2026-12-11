@@ -4,7 +4,7 @@ import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { pick, type Lang } from "../i18n";
 import type { Coordinates } from "../utils/storeLocator";
-import LocatorIcon from "./LocatorIcon";
+import LocatorIcon, { storeIconPath } from "./LocatorIcon";
 
 setWorkerUrl(workerUrl);
 
@@ -142,6 +142,14 @@ export default function StoreMap(props: Props) {
         if (!marker) {
           const label = store.approximate ? store.name + " · " + pick(lang, "موقع تقريبي", "Approximate location") : store.name;
           const button = buttonMarker("locator-pin", label, () => latest.current.onSelect?.(id));
+          const namespace = "http://www.w3.org/2000/svg";
+          const icon = document.createElementNS(namespace, "svg");
+          icon.setAttribute("viewBox", "0 0 24 24");
+          icon.setAttribute("aria-hidden", "true");
+          const outline = document.createElementNS(namespace, "path");
+          outline.setAttribute("d", storeIconPath);
+          icon.append(outline);
+          button.append(icon);
           button.dataset.storeId = id;
           if (pickMode) button.tabIndex = -1;
           const siblings = stores.filter(({ position }) => position[0] === store.position[0] && position[1] === store.position[1]);

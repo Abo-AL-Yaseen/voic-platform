@@ -115,6 +115,9 @@ export function safeReturnPath(value: unknown): string {
       )
         p.set(key, v);
     }
+    const sector = url.searchParams.get("sector");
+    if (url.pathname === "/inquiries/new" && sector && /^(restaurant|sweets|bakery|distribution)$/.test(sector))
+      p.set("sector", sector);
     return url.pathname + (p.size ? `?${p}` : "");
   } catch {
     return "/account";

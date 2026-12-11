@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import AppLink from "../components/AppLink";
 import SessionGate from "../components/SessionGate";
+import InquiryProductSelector from "../components/InquiryProductSelector";
 import { SelectField, TextAreaField, TextField } from "../components/FormFields";
 import { useAllProducts } from "../hooks/products/queries";
 import CatalogStatus from "../components/CatalogStatus";
@@ -9,6 +10,7 @@ import { useAuth } from "../hooks/auth/queries";
 import { useInquiry, useInquiryWrite, inquiryFailure } from "../hooks/inquiries/queries";
 import type { Inquiry, InquiryFields, InquiryItem } from "../services/inquiries";
 import { inquiryPayload } from "../utils/inquiryPayload";
+import { businessSectorNote, inquiryLocation } from "../utils/businessInquiry";
 
 type Props = {
   lang: Lang;
@@ -73,12 +75,17 @@ function Selection({ lang, go, search = "" }: Props) {
     write = useInquiryWrite();
   const [ids, setIds] = useState(() => idsFrom(search)),
     [key] = useState(() => crypto.randomUUID());
-  const returnTo = `/inquiries/new?products=${ids.join(",")}`;
+  const sector = new URLSearchParams(search).get("sector");
+  const sectorNote = businessSectorNote(search, lang);
+  const returnTo = inquiryLocation(ids, sector);
+  const canContinue = ids.length > 0 && !catalog.isError && ids.every((id) =>
+    catalog.data?.some((product) => product.id === id && product.translationAvailable !== false));
   return (
     <main className="inquiry-flow section-pad">
       <Heading lang={lang} />
       <section className="flow-panel">
         <h2>{t(lang, "اختر المنتجات", "Choose products")}</h2>
+        {sectorNote && <p>{sectorNote}</p>}
         <p>
           {t(
             lang,
@@ -87,45 +94,7 @@ function Selection({ lang, go, search = "" }: Props) {
           )}
         </p>
         <CatalogStatus query={catalog} lang={lang} empty={catalog.data?.length === 0} />
-        {ids
-          .filter((id) => catalog.data && !catalog.data.some((p) => p.id === id))
-          .map((id) => (
-            <p key={id}>
-              {id} — {t(lang, "غير متاح", "Unavailable")}{" "}
-              <button onClick={() => setIds(ids.filter((x) => x !== id))}>
-                {t(lang, "إزالة", "Remove")}
-              </button>
-            </p>
-          ))}
-        <div className="inquiry-product-grid">
-          {catalog.data?.map((p) => (
-            <article
-              className={`inquiry-product ${ids.includes(p.id) ? "selected" : ""}`}
-              key={p.id}
-            >
-              {p.image && <img src={p.image} alt="" />}
-              <div>
-                <h3>{productName(p, lang)}</h3>
-                <label className="check-option">
-                  <input
-                    type="checkbox"
-                    checked={ids.includes(p.id)}
-                    disabled={
-                      p.translationAvailable === false || (!ids.includes(p.id) && ids.length >= 30)
-                    }
-                    onChange={() =>
-                      setIds(ids.includes(p.id) ? ids.filter((x) => x !== p.id) : [...ids, p.id])
-                    }
-                  />
-                  {t(lang, "أضف للاستفسار", "Add to inquiry")}
-                </label>
-              </div>
-            </article>
-          ))}
-        </div>
-        <p role="status">
-          {ids.length} {t(lang, "منتج مختار", "selected products")}
-        </p>
+        <InquiryProductSelector products={catalog.data} ids={ids} change={setIds} lang={lang} disabled={write.isPending} />
         {auth.pending ? (
           <p role="status">{t(lang, "جارٍ التحقق من الجلسة…", "Checking session…")}</p>
         ) : auth.error ? (
@@ -137,11 +106,11 @@ function Selection({ lang, go, search = "" }: Props) {
           user.role === "customer" ? (
             <button
               className="button button-primary"
-              disabled={!ids.length || write.isPending}
+              disabled={!canContinue || write.isPending}
               onClick={async () => {
                 try {
                   const d = await write.mutateAsync({ type: "create", creationKey: key, lang });
-                  go(withLang(`/inquiries/new?draft=${d.id}&products=${ids.join(",")}`, lang));
+                  go(withLang(inquiryLocation(ids, sector, d.id), lang));
                 } catch {}
               }}
             >
@@ -237,7 +206,10 @@ function DraftEditor({
     catalog = useAllProducts({ locale: lang }),
     write = useInquiryWrite();
   const [record, setRecord] = useState(initial),
-    [fields, setFields] = useState<InquiryFields>(initial.fields);
+    [fields, setFields] = useState<InquiryFields>(() => {
+      const note = initial.revision === 1 && !initial.fields.notes ? businessSectorNote(search, lang) : "";
+      return note ? { ...initial.fields, notes: note } : initial.fields;
+    });
   const [items, setItems] = useState<InquiryItem[]>(() =>
     initial.items.length ? initial.items : initial.revision === 1 ? idsFrom(search).map(blank) : [],
   );
@@ -264,6 +236,10 @@ function DraftEditor({
   const set = (key: keyof InquiryFields, value: string) => setFields({ ...fields, [key]: value });
   const update = (id: string, patch: Partial<InquiryItem>) =>
     setItems(items.map((x) => (x.productId === id ? { ...x, ...patch } : x)));
+  const selectProducts = (ids: string[]) => {
+    setItems(ids.map((id) => items.find((item) => item.productId === id) ?? blank(id)));
+    setPackageChoice((current) => Object.fromEntries(Object.entries(current).filter(([id]) => ids.includes(id))));
+  };
   const validate = () => {
     if (catalog.isPending || catalog.isError)
       return t(
@@ -424,7 +400,7 @@ function DraftEditor({
                       <button
                         type="button"
                         className="text-link"
-                        onClick={() => setItems(items.filter((x) => x !== item))}
+                        onClick={() => selectProducts(items.filter((line) => line !== item).map(({ productId }) => productId))}
                       >
                         {t(lang, "إزالة المنتج", "Remove product")}
                       </button>
@@ -547,26 +523,11 @@ function DraftEditor({
                   );
                 })}
               </div>
-              <SelectField
-                label={t(lang, "إضافة منتج", "Add product")}
-                value=""
-                disabled={items.length >= 30}
-                onChange={(e) => {
-                  if (e.target.value) setItems([...items, blank(e.target.value)]);
-                }}
-              >
-                <option value="">{t(lang, "اختر منتجًا", "Choose product")}</option>
-                {products
-                  .filter(
-                    (p) =>
-                      !items.some((x) => x.productId === p.id) && p.translationAvailable !== false,
-                  )
-                  .map((p) => (
-                    <option value={p.id} key={p.id}>
-                      {productName(p, lang)}
-                    </option>
-                  ))}
-              </SelectField>
+              <details className="inquiry-edit-products">
+                <summary>{t(lang, "تعديل المنتجات المختارة", "Edit selected products")}</summary>
+                <InquiryProductSelector products={catalog.data} ids={items.map(({ productId }) => productId)}
+                  change={selectProducts} lang={lang} />
+              </details>
             </>
           )}
           {step === 2 && (
