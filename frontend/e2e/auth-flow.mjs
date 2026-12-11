@@ -37,6 +37,8 @@ export async function runAuthUi({
       const ar = lang === "ar",
         t = (en, arabic) => (ar ? arabic : en);
       async function responsive(name) {
+        await page.locator(".auth-page").waitFor({ state: "visible" });
+        await page.evaluate(() => document.fonts.ready);
         for (const width of [390, 1440]) {
           await page.setViewportSize({ width, height: 900 });
           assert.equal(
