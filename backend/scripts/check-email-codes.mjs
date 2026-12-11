@@ -72,8 +72,15 @@ try {
   phase("additive migration and legacy link retirement");
   // Apply the existing baseline, preserve a real account and outstanding historical token,
   // then apply only the additive OTP migration.
-  const last = source.migrations.pop();
-  assert.equal(last.name, "EmailCodes1795942800000");
+  source.migrations.sort((a, b) =>
+    (a.name ?? a.constructor.name).slice(-13).localeCompare((b.name ?? b.constructor.name).slice(-13)),
+  );
+  const migrationIndex = source.migrations.findIndex(
+    (m) => m.name === "EmailCodes1795942800000",
+  );
+  assert.notEqual(migrationIndex, -1);
+  const laterMigrations = source.migrations.splice(migrationIndex);
+  const [emailCodeMigration, ...followingMigrations] = laterMigrations;
   assert.equal((await source.runMigrations()).length, 7);
   const preserved = "00000000-0000-4000-8000-000000000001";
   await source.query(
@@ -85,10 +92,12 @@ try {
     ["a".repeat(64), preserved],
   );
   const before = await source.query("SELECT * FROM auth_users");
-  source.migrations.push(last);
+  source.migrations.push(emailCodeMigration);
   assert.equal((await source.runMigrations()).length, 1);
   assert.deepEqual(await source.query("SELECT * FROM auth_users"), before);
   assert.ok((await source.query("SELECT consumedAt FROM auth_action_tokens"))[0].consumedAt);
+  source.migrations.push(...followingMigrations);
+  assert.equal((await source.runMigrations()).length, followingMigrations.length);
   assert.equal((await source.runMigrations()).length, 0);
   checked.push(stage);
   app = await NestFactory.create(AppModule, {
