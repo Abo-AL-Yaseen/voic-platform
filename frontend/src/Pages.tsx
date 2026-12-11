@@ -36,7 +36,7 @@ import WhereToBuyLink from "./components/WhereToBuyLink";
 import ProductPackages from "./components/ProductPackages";
 import InquiryProductSelector from "./components/InquiryProductSelector";
 import LocatorIcon from "./components/LocatorIcon";
-import { businessSectors, inquiryHref } from "./utils/businessInquiry";
+import { businessSectors, focusBusinessProducts, inquiryHref } from "./utils/businessInquiry";
 import { storeRoute } from "./utils/storeLocator";
 
 type PageProps = { lang: Lang; go: (href: string) => void; search?: string };
@@ -688,6 +688,10 @@ export function BusinessPage({ lang, go, search = "", updateSearch }: PageProps 
   const contentQuery = usePublishedPage("business", lang);
   const shared = usePublishedPage("shared", lang);
   const content = contentQuery.data;
+  const hasContent = !!content && !contentQuery.isError;
+  useEffect(() => {
+    if (hasContent) focusBusinessProducts(new URL(window.location.href));
+  }, [hasContent]);
   if (!content || contentQuery.isError) return <ContentStatus query={contentQuery} lang={lang} />;
 
   function selectProducts(ids: string[]) {
@@ -707,7 +711,9 @@ export function BusinessPage({ lang, go, search = "", updateSearch }: PageProps 
           <p className="lead">{content.texts["text-41"][lang]}</p>
           <div className="business-hero-actions">
             <PageLink className="button button-light business-start" href={startHref} go={go}>{startLabel}</PageLink>
-            <a className="button business-choose" href="#business-products">{pick(lang, "اختر المنتجات", "Choose products")}</a>
+            <PageLink className="button business-choose" href={withLang("/business" + search + "#business-products", lang)} go={go}>
+              {pick(lang, "اختر المنتجات", "Choose products")}
+            </PageLink>
           </div>
         </div>
         <img crossOrigin="anonymous" src={content.images.hero} alt={content.texts["text-43"][lang]} />

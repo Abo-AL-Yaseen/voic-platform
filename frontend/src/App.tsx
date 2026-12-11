@@ -2,6 +2,7 @@ import { queryClient } from "./services/queryClient";
 import { usePublishedPage } from "./hooks/content/queries";
 import ContentStatus from "./components/ContentStatus";
 import { updatePageMetadata } from "./utils/pageMetadata";
+import { focusBusinessProducts } from "./utils/businessInquiry";
 import { isSameStaffList } from "./utils/staffListNavigation";
 import { sizeLabel } from "./utils/productLabels";
 import { lazy, Suspense, useEffect, useRef, useState, type ComponentType } from "react";
@@ -228,12 +229,13 @@ export default function App() {
       setMenuOpen(false);
       // Let the browser restore each list history entry's own scroll position.
       if (preserveListScroll) return;
-      requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        if (focusBusinessProducts(new URL(window.location.href))) return;
         window.scrollTo({
           top: window.location.pathname === "/" ? homeScroll.current : 0,
           behavior: "instant",
-        }),
-      );
+        });
+      });
     };
     window.addEventListener("popstate", handlePop);
     return () => window.removeEventListener("popstate", handlePop);
@@ -334,6 +336,7 @@ export default function App() {
     // Filtering this list updates history without navigating to a different page.
     if (preserveListScroll) return;
     requestAnimationFrame(() => {
+      if (focusBusinessProducts(new URL(window.location.href))) return;
       window.scrollTo({
         top: href.split("?")[0] === "/" ? homeScroll.current : 0,
         behavior: "instant",

@@ -28,3 +28,12 @@ export function businessSectorNote(search: string, lang: Lang) {
   const sector = businessSectors.find((item) => item.id === id);
   return sector ? pick(lang, "نوع النشاط: " + sector.ar, "Business type: " + sector.en) : "";
 }
+
+export function focusBusinessProducts(url: URL) {
+  if (url.pathname !== "/business" || url.hash !== "#business-products") return false;
+  const section = document.getElementById("business-products");
+  if (!section) return false;
+  section.scrollIntoView({ block: "start", behavior: "instant" });
+  section.focus({ preventScroll: true });
+  return true;
+}
