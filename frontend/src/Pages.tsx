@@ -1,5 +1,6 @@
 import { usePublishedPage, useRecipes, useRecipe } from "./hooks/content/queries";
 import ContentStatus from "./components/ContentStatus";
+import RecipeImage from "./components/RecipeImage";
 import { sizeLabel, packageLabel, productUseLabel } from "./utils/productLabels";
 import { useEffect, useState } from "react";
 import { type Product, type UseKey } from "./catalog";
@@ -267,7 +268,7 @@ export function ProductDetailPage({ product, lang, go }: PageProps & { product: 
                 go={go}
                 className="related-recipe"
               >
-                <img crossOrigin="anonymous" src={recipe.image} alt="" loading="lazy" />
+                <RecipeImage image={recipe.image} alt="" lang={lang} placement="related" lazy />
                 <strong>{pick(lang, recipe.titleAr, recipe.titleEn)}</strong>
               </PageLink>
             ))}
@@ -1017,17 +1018,19 @@ export function RecipesPage({ lang, go }: PageProps) {
       <ContentStatus query={recipesQuery} lang={lang} />
       <CatalogStatus query={linkedQuery} lang={lang} />
       <div className="recipe-grid">
-        {visible.map((recipe) => {
+        {visible.map((recipe, index) => {
           const linked = recipe.productIds
             .map((id) => products.find((product) => product.id === id))
             .filter(Boolean);
           return (
             <article className="recipe-card" key={recipe.slug}>
               <PageLink href={withLang(`/recipes/${recipe.slug}`, lang)} go={go}>
-                <img
-                  crossOrigin="anonymous"
-                  src={recipe.image}
+                <RecipeImage
+                  image={recipe.image}
                   alt={pick(lang, recipe.titleAr, recipe.titleEn)}
+                  lang={lang}
+                  placement="card"
+                  lazy={index >= 2}
                 />
               </PageLink>
               <div>
@@ -1115,26 +1118,27 @@ export function RecipeDetailPage({ recipe, lang, go }: PageProps & { recipe: Rec
             { label: pick(lang, recipe.titleAr, recipe.titleEn) },
           ]}
         />
+        <section className="recipe-hero">
+          <div>
+            <p className="eyebrow">
+              {recipe.category === "sweets-baking"
+                ? pick(lang, "حلويات ومخبوزات", "Sweets & baking")
+                : pick(lang, "أطباق رئيسية", "Main dishes")}
+            </p>
+            <h1>{pick(lang, recipe.titleAr, recipe.titleEn)}</h1>
+            <p>{pick(lang, recipe.descriptionAr, recipe.descriptionEn)}</p>
+            {(recipe.knownTimeAr || recipe.knownTimeEn) && (
+              <span>{pick(lang, recipe.knownTimeAr || "", recipe.knownTimeEn || "")}</span>
+            )}
+          </div>
+          <RecipeImage
+            image={recipe.image}
+            alt={pick(lang, recipe.titleAr, recipe.titleEn)}
+            lang={lang}
+            placement="detail"
+          />
+        </section>
       </div>
-      <section className="recipe-hero">
-        <img
-          crossOrigin="anonymous"
-          src={recipe.image}
-          alt={pick(lang, recipe.titleAr, recipe.titleEn)}
-        />
-        <div>
-          <p className="eyebrow">
-            {recipe.category === "sweets-baking"
-              ? pick(lang, "حلويات ومخبوزات", "Sweets & baking")
-              : pick(lang, "أطباق رئيسية", "Main dishes")}
-          </p>
-          <h1>{pick(lang, recipe.titleAr, recipe.titleEn)}</h1>
-          <p>{pick(lang, recipe.descriptionAr, recipe.descriptionEn)}</p>
-          {(recipe.knownTimeAr || recipe.knownTimeEn) && (
-            <span>{pick(lang, recipe.knownTimeAr || "", recipe.knownTimeEn || "")}</span>
-          )}
-        </div>
-      </section>
       <div className="recipe-body section-pad">
         <section className="ingredients-panel">
           <div className="recipe-section-title">
@@ -1233,7 +1237,7 @@ export function RecipeDetailPage({ recipe, lang, go }: PageProps & { recipe: Rec
                 go={go}
                 className="related-recipe"
               >
-                <img crossOrigin="anonymous" src={item.image} alt="" loading="lazy" />
+                <RecipeImage image={item.image} alt="" lang={lang} placement="related" lazy />
                 <strong>{pick(lang, item.titleAr, item.titleEn)}</strong>
               </PageLink>
             ))}

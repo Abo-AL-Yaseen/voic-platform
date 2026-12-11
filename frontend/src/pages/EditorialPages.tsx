@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode, type RefObject } from "rea
 import StaffProductIdentity from "../components/StaffProductIdentity";
 import ProductEditorFields, { ProductPicture, type ProductSection } from "../components/ProductEditorFields";
 import RecipeEditorFields, { type RecipeSection } from "../components/RecipeEditorFields";
+import { RecipeImagePreview } from "../components/RecipeImage";
 import { EditorialImage, EditorTabs } from "../components/EditorialControls";
 import { editorIssues, newEditorialIdentity, type EditorIssue, type EditorSection } from "../utils/editorialValidation";
 import { ApiError } from "../services/api";
@@ -394,7 +395,11 @@ function EditorialList({
                               <AppLink go={go} href={href} className="cms-list-identity">
                                 {(products || kind === "recipes") && (
                                   <span className="cms-list-thumbnail">
-                                    <EditorialImage value={i.image} className="cms-list-photo" />
+                                    {kind === "recipes" ? (
+                                      <RecipeImagePreview image={i.image} lang={lang} thumbnail />
+                                    ) : (
+                                      <EditorialImage value={i.image} className="cms-list-photo" />
+                                    )}
                                   </span>
                                 )}
                                 <bdi>{name}</bdi>
@@ -1085,7 +1090,7 @@ function DraftPreview({ body, lang }: { body: Body; lang: Lang }) {
     const suffix = lang === "ar" ? "Ar" : "En";
     return <section className="draft-preview">
       <h2>{body[`title${suffix}`] || pick(lang, "عنوان غير متاح", "Title unavailable")}</h2>
-      <ProductPicture value={body.image} lang={lang} />
+      <RecipeImagePreview image={body.image} title={body[`title${suffix}`]} lang={lang} />
       <p className="cms-plain">{body[`description${suffix}`]}</p>
       <h3>{pick(lang, "المكونات", "Ingredients")}</h3>
       <ul>{body.ingredients.map((ingredient: Body, index: number) =>

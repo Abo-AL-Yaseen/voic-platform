@@ -1589,6 +1589,7 @@
 .cms-list-thumbnail { display: grid; place-items: center; background: #f4f4e8; border-radius: 8px;
   inline-size: 48px; block-size: 50px; flex: 0 0 48px; }
 .cms-list-photo { width: 44px; height: 46px; object-fit: contain; }
+.cms-list-thumbnail > .recipe-photo { border-radius: 4px; }
 .cms-message, .cms-empty { margin-block: 8px; padding: 10px 14px; background: #f3f4e7;
   border: 1px solid #dddfcc; border-radius: 8px; }
 .cms-message p { margin-block: 0 7px; }
@@ -1597,6 +1598,10 @@
 .cms-advanced > :not(summary) { margin-block: 7px; }
 .cms-image-panel { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
 .cms-image-panel .product-editor-picture, .draft-preview .product-editor-picture { width: 150px; height: 132px; margin: 0; }
+.cms-image-panel .recipe-photo, .draft-preview .recipe-photo {
+  max-width: 360px;
+  border-radius: 8px;
+}
 .cms-image-panel .product-image-empty { padding: 12px; }
 .cms-image-panel .page-actions { margin: 0; }
 .cms-compact-rows, .cms-recipe-rows, .cms-chips { list-style: none; margin: 0; padding: 0; }

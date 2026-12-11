@@ -8,7 +8,7 @@ import { pick, type Lang } from "../i18n";
 import type { Body } from "../services/editorial";
 import { LanguageTabs, RelatedPicker } from "./EditorialControls";
 import { SelectField, TextAreaField, TextField } from "./FormFields";
-import { ProductPicture } from "./ProductEditorFields";
+import { RecipeImagePreview } from "./RecipeImage";
 
 type Ingredient = {
   nameAr: string;
@@ -45,7 +45,7 @@ export default function RecipeEditorFields({
     return (
       <>
         <div className="cms-image-panel">
-          <ProductPicture value={body.image} lang={lang} />
+          <RecipeImagePreview image={body.image} title={body[pick(lang, "titleAr", "titleEn")]} lang={lang} />
           {image}
           {errors.image && (
             <p className="field-error" role="alert" tabIndex={-1} data-cms-field="image">
