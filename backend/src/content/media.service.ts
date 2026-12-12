@@ -148,7 +148,7 @@ export class ContentMediaService {
     const b = this.content.source.getRepository(ContentMedia).createQueryBuilder("m");
     if (f.q)
       b.where(
-        "(m.altAr LIKE :q ESCAPE '!' OR m.altEn LIKE :q ESCAPE '!' OR m.id LIKE :q ESCAPE '!')",
+        "(m.altAr LIKE :q ESCAPE '!' OR m.altEn LIKE :q ESCAPE '!' OR m.altDe LIKE :q ESCAPE '!' OR m.id LIKE :q ESCAPE '!')",
         { q: `%${f.q.replace(/[%_!]/g, "!$&")}%` },
       );
     const [items, total] = await b

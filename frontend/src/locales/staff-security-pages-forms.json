@@ -7,7 +7,7 @@
   "signInToYourStaffAccount": {
     "ar": "تسجيل الدخول إلى حساب الموظف",
     "en": "Sign in to your staff account",
-    "de": "Melden Sie sich in Ihrem Personalkonto an"
+    "de": "Melden Sie sich mit Ihrem Mitarbeiterkonto an"
   },
   "accountSuspended": {
     "ar": "الحساب موقوف",
@@ -17,7 +17,7 @@
   "contactAVoicAdministrator": {
     "ar": "راجع مسؤول VOIC.",
     "en": "Contact a VOIC administrator.",
-    "de": "Kontaktiere einen VOIC-Administrator."
+    "de": "Wenden Sie sich an die VOIC-Administration."
   },
   "logOut": {
     "ar": "تسجيل الخروج",
@@ -27,17 +27,17 @@
   "staffSecurityAndMfa": {
     "ar": "أمان الموظف والتحقق بخطوتين",
     "en": "Staff security and MFA",
-    "de": "Personalsicherheit und MFA"
+    "de": "Sicherheit und Zwei-Faktor-Authentifizierung"
   },
   "checking": {
     "ar": "جارٍ التحقق…",
     "en": "Checking…",
-    "de": "Überprüfung ..."
+    "de": "Wird geprüft …"
   },
   "verifyYourEmailFirst": {
     "ar": "أكد بريدك الإلكتروني أولًا",
     "en": "Verify your email first",
-    "de": "Überprüfen Sie zuerst Ihre E-Mail"
+    "de": "Bestätigen Sie zuerst Ihre E-Mail-Adresse"
   },
   "thisSessionIsRestrictedForFiveMinutesStaff": {
     "ar": "الجلسة مقيدة لخمس دقائق. لا تتاح بيانات الموظفين قبل إكمال التحقق. عند انتهائها سجّل الدخول مجددًا.",
@@ -52,17 +52,17 @@
   "recoveryCodes": {
     "ar": "رموز الاسترداد",
     "en": "Recovery codes",
-    "de": "Wiedereinziehungscodes"
+    "de": "Wiederherstellungscodes"
   },
   "storeTheseCodesPrivately": {
     "ar": "احفظ الرموز بشكل خاص",
     "en": "Store these codes privately",
-    "de": "Speichern Sie diese Codes privat"
+    "de": "Bewahren Sie diese Codes sicher auf"
   },
   "theseAppearOnlyOnceEachCodeWorksOnce": {
     "ar": "تظهر مرة واحدة فقط. كل رمز صالح لاستخدام واحد. لا تشاركها في المحادثات أو البريد.",
     "en": "These appear only once. Each code works once. Keep them private and out of chats or email.",
-    "de": "Diese werden nur einmal angezeigt. Jeder Code funktioniert einmal. Halten Sie sie privat und außerhalb von Chats oder E-Mails."
+    "de": "Die Codes werden nur einmal angezeigt und jeder Code ist einmal verwendbar. Bewahren Sie sie vertraulich auf und verschicken Sie sie weder per Chat noch per E-Mail."
   },
   "iStoredTheCodesSecurely": {
     "ar": "حفظت الرموز بشكل آمن",
@@ -72,17 +72,17 @@
   "connectYourAuthenticator": {
     "ar": "اربط تطبيق المصادقة",
     "en": "Connect your authenticator",
-    "de": "Verbinden Sie Ihren Authenticator"
+    "de": "Authentifizierungs-App verbinden"
   },
   "authenticatorSetupQrCode": {
     "ar": "رمز إعداد تطبيق المصادقة",
     "en": "Authenticator setup QR code",
-    "de": "QR-Code für das Authentifikations-Setup"
+    "de": "QR-Code zur Einrichtung der Authentifizierungs-App"
   },
   "privateManualSetupKey": {
     "ar": "المفتاح اليدوي الخاص:",
     "en": "Private manual setup key:",
-    "de": "Private manuelle Einrichtungsschlüssel:"
+    "de": "Geheimer Schlüssel für die manuelle Einrichtung:"
   },
   "enterTheCodeToActivateMfaThisStep": {
     "ar": "أدخل الرمز لتفعيل العامل. تنتهي هذه الخطوة خلال خمس دقائق.",
@@ -92,27 +92,27 @@
   "remainingRecoveryCodes": {
     "ar": "رموز الاسترداد المتبقية:",
     "en": "Remaining recovery codes:",
-    "de": "Verbleibende Wiedereinziehungscodes:"
+    "de": "Verbleibende Wiederherstellungscodes:"
   },
   "securityAction": {
     "ar": "الإجراء الأمني",
     "en": "Security action",
-    "de": "Sicherheitsmaßnahmen"
+    "de": "Sicherheitsaktion"
   },
   "reauthenticateForSensitiveActions": {
     "ar": "تأكيد حديث للإجراءات الحساسة",
     "en": "Reauthenticate for sensitive actions",
-    "de": "Reauthentifiziert für sensible Aktionen"
+    "de": "Identität für geschützte Aktionen erneut bestätigen"
   },
   "replaceAuthenticator": {
     "ar": "استبدال تطبيق المصادقة",
     "en": "Replace authenticator",
-    "de": "Authentifikator ersetzen"
+    "de": "Authentifizierungs-App wechseln"
   },
   "regenerateRecoveryCodes": {
     "ar": "إنشاء رموز استرداد جديدة",
     "en": "Regenerate recovery codes",
-    "de": "Wiederfindungscodes"
+    "de": "Neue Wiederherstellungscodes erstellen"
   },
   "changePassword": {
     "ar": "تغيير كلمة المرور",
@@ -122,7 +122,7 @@
   "replacementPasswordChangesAndCodeRegenerationRevokeOther": {
     "ar": "الاستبدال أو تغيير كلمة المرور أو الرموز يلغي الجلسات الأخرى. الرموز القديمة تُلغى عند التجديد.",
     "en": "Replacement, password changes and code regeneration revoke other sessions. Regeneration invalidates old recovery codes.",
-    "de": "Durch Austausch, Passwortänderungen und Code-Regeneration werden andere Sitzungen aufgehoben; durch Regeneration werden alte Wiederherstellungscodes ungültig."
+    "de": "Wenn Sie die App wechseln, das Passwort ändern oder neue Codes erstellen, werden andere Sitzungen beendet. Neue Codes machen die bisherigen ungültig."
   },
   "currentPassword": {
     "ar": "كلمة المرور الحالية",
@@ -152,22 +152,22 @@
   "verifying": {
     "ar": "جارٍ التحقق…",
     "en": "Verifying…",
-    "de": "Überprüfung ..."
+    "de": "Wird geprüft …"
   },
   "confirmEnrollment": {
     "ar": "تأكيد التفعيل",
     "en": "Confirm enrollment",
-    "de": "Bestätigen Sie die Registrierung"
+    "de": "Einrichtung bestätigen"
   },
   "startMfaSetup": {
     "ar": "بدء إعداد التحقق",
     "en": "Start MFA setup",
-    "de": "Starten der MFA-Einrichtung"
+    "de": "Zwei-Faktor-Authentifizierung einrichten"
   },
   "confirm": {
     "ar": "تأكيد",
     "en": "Confirm",
-    "de": "Bestätigung"
+    "de": "Bestätigen"
   },
   "cancelSetup": {
     "ar": "إلغاء الإعداد",
@@ -187,17 +187,17 @@
   "acceptStaffInvitation": {
     "ar": "قبول دعوة الموظف",
     "en": "Accept staff invitation",
-    "de": "Einladung des Personals annehmen"
+    "de": "Einladung für Mitarbeitende annehmen"
   },
   "setYourOwnPasswordMfaEnrollmentIsRequired": {
     "ar": "اختر كلمة مرورك الخاصة. بعد الدخول يلزم إعداد التحقق بخطوتين.",
     "en": "Set your own password. MFA enrollment is required after sign-in.",
-    "de": "Legen Sie Ihr eigenes Passwort fest. Die MFA-Registrierung ist nach der Anmeldung erforderlich."
+    "de": "Legen Sie Ihr eigenes Passwort fest. Nach der Anmeldung müssen Sie die Zwei-Faktor-Authentifizierung einrichten."
   },
   "yourAccountIsReadySignInAndComplete": {
     "ar": "تم إنشاء حسابك. سجّل الدخول وأكمل التحقق.",
     "en": "Your account is ready. Sign in and complete MFA.",
-    "de": "Ihr Konto ist bereit. Melden Sie sich an und füllen Sie MFA aus."
+    "de": "Ihr Konto ist bereit. Melden Sie sich an und richten Sie die Zwei-Faktor-Authentifizierung ein."
   },
   "signIn": {
     "ar": "تسجيل الدخول",

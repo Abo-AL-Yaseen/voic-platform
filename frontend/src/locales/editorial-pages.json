@@ -552,12 +552,12 @@
   "uploadImage": {
     "ar": "رفع صورة",
     "en": "Upload image",
-    "de": "Hochladendes Bild"
+    "de": "Bild hochladen"
   },
   "uploadImage2": {
     "ar": "رفع صورة فعلية",
     "en": "Upload image",
-    "de": "Hochladendes Bild"
+    "de": "Bilddatei hochladen"
   },
   "pngJpegOrWebpUpTo5Mib": {
     "ar": "PNG أو JPEG أو WebP، حتى 5 ميغابايت و6000 بكسل لكل بُعد و24 مليون بكسل؛ لا SVG أو صور متحركة.",
@@ -582,12 +582,12 @@
   "uploadImage3": {
     "ar": "رفع الصورة",
     "en": "Upload image",
-    "de": "Hochladendes Bild"
+    "de": "Bild hochladen"
   },
   "searchMedia": {
     "ar": "بحث الوسائط",
     "en": "Search media",
-    "de": "Suchmedien"
+    "de": "Medien durchsuchen"
   },
   "altTextMissing": {
     "ar": "النص البديل ناقص",
@@ -597,7 +597,7 @@
   "selectImage": {
     "ar": "اختيار الصورة",
     "en": "Select image",
-    "de": "Auswählbild"
+    "de": "Bild auswählen"
   },
   "propertiesAndUsage": {
     "ar": "الخصائص والاستخدام",
@@ -607,7 +607,7 @@
   "noMediaMatchThisSearch": {
     "ar": "لا توجد وسائط تطابق البحث.",
     "en": "No media match this search.",
-    "de": "Keine Medien passen zu dieser Suche."
+    "de": "Keine Medien gefunden."
   },
   "mediaPropertiesAndUsage": {
     "ar": "خصائص الوسيط واستخدامه",
@@ -617,7 +617,7 @@
   "referencesInRetainedRevisions": {
     "ar": "عدد المراجع في النسخ المحتفظ بها",
     "en": "References in retained revisions",
-    "de": "Verweise in beibehaltenen Revisionen"
+    "de": "Verweise in gespeicherten Revisionen"
   },
   "saveAltText": {
     "ar": "حفظ النص البديل",
@@ -632,12 +632,12 @@
   "confirmThisActionOnThisUnusedFile": {
     "ar": "تأكيد الإجراء على هذا الملف غير المستخدم؟",
     "en": "Confirm this action on this unused file?",
-    "de": "Bestätigen Sie diese Aktion in dieser unbenutzten Datei?"
+    "de": "Möchten Sie die Aktion für diese ungenutzte Datei bestätigen?"
   },
   "confirmAction": {
     "ar": "تأكيد الإجراء",
     "en": "Confirm action",
-    "de": "Bestätigung der Maßnahme"
+    "de": "Aktion bestätigen"
   },
   "germanName": {
     "ar": "الاسم بالألمانية",

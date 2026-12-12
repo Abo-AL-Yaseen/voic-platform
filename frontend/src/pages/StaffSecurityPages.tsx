@@ -401,11 +401,27 @@ export function StaffInvitationPage({ lang, go }: Props) {
     identity.current=next;
   },[auth.pending,auth.session?.user?.id,auth.session?.user?.role]);
   useEffect(() => {
-    window.history.replaceState(
-      window.history.state,
-      "",
-      window.location.pathname + window.location.search,
-    );
+    const readInvitation = () => {
+      const next = new URLSearchParams(window.location.hash.slice(1)).get("token");
+      if (!next) return;
+      request.current?.abort();
+      request.current = null;
+      setToken(next);
+      setName("");
+      setCountry("");
+      setPassword("");
+      setError(null);
+      setBusy(false);
+      setDone(false);
+      window.history.replaceState(
+        window.history.state,
+        "",
+        window.location.pathname + window.location.search,
+      );
+    };
+    readInvitation();
+    window.addEventListener("hashchange", readInvitation);
+    return () => window.removeEventListener("hashchange", readInvitation);
   }, []);
   async function submit(e: FormEvent) {
     e.preventDefault();
@@ -427,7 +443,10 @@ export function StaffInvitationPage({ lang, go }: Props) {
     } catch (e) {
       if(!controller.signal.aborted)setError(e);
     } finally {
-      setBusy(false);
+      if (request.current === controller) {
+        request.current = null;
+        setBusy(false);
+      }
     }
   }
   return (

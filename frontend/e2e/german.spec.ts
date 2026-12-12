@@ -89,3 +89,18 @@ test("switching language preserves unsaved customer form values", async ({ page 
   await page.locator(".site-header select").selectOption("de");
   await expect(page.getByLabel("Vollständiger Name", { exact: true })).toHaveValue("Müller");
 });
+
+test("German staff invitation reads a new fragment on the same page and clears old inputs", async ({ page }) => {
+  await page.goto("/staff-invitation?lang=de#token=" + "a".repeat(64));
+  const name = page.getByLabel("Name", { exact: true });
+  const password = page.getByLabel("Passwort", { exact: true });
+  await expect(name).toBeVisible();
+  await expect.poll(() => new URL(page.url()).hash).toBe("");
+  await name.fill("Frühere Einladung");
+  await password.fill("temporary test input");
+  await page.evaluate(() => { window.location.hash = "token=" + "b".repeat(64); });
+  await expect(name).toHaveValue("");
+  await expect(password).toHaveValue("");
+  await expect.poll(() => new URL(page.url()).hash).toBe("");
+  await expect(page.locator("html")).toHaveAttribute("lang", "de");
+});

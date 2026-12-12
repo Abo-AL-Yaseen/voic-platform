@@ -96,8 +96,8 @@ function StoreEditor({ store, lang, onClose, onSaved }: {
           {input("city", translate(lang, "staff-stores-page:city"), 100)}
           {input("address", translate(lang, "staff-stores-page:streetAddress"), 250)}
           {input("phone", translate(lang, "staff-stores-page:phoneOptional"), 40)}
-          <label><span>{translate(lang, "staff-stores-page:locationAccuracy")}</span>
-            <select value={form.precisionLevel} onChange={(event) => setForm({ ...form, precisionLevel: event.target.value as LocationPrecision })}>
+          <label><span id="staff-store-location-accuracy">{translate(lang, "staff-stores-page:locationAccuracy")}</span>
+            <select aria-labelledby="staff-store-location-accuracy" value={form.precisionLevel} onChange={(event) => setForm({ ...form, precisionLevel: event.target.value as LocationPrecision })}>
               <option value="missing">{translate(lang, "staff-stores-page:locationUnavailable")}</option>
               <option value="approximate">{translate(lang, "staff-stores-page:approximateArea")}</option>
               <option value="exact">{translate(lang, "staff-stores-page:exactAddress")}</option>
@@ -207,7 +207,7 @@ export default function StaffStoresPage({ lang, go }: { lang: Lang; go: (href: s
           <label><span>{translate(lang, "staff-stores-page:search")}</span><input type="search" value={search} maxLength={160}
             placeholder={translate(lang, "staff-stores-page:nameAddressOrCity")}
             onChange={(event) => { setSearch(event.target.value); setPage(1); }} /></label>
-          <label><span>{translate(lang, "staff-stores-page:status")}</span><select value={status} onChange={(event) => { setStatus(event.target.value); setPage(1); }}>
+          <label><span id="staff-store-status-label">{translate(lang, "staff-stores-page:status")}</span><select aria-labelledby="staff-store-status-label" value={status} onChange={(event) => { setStatus(event.target.value); setPage(1); }}>
             <option value="">{translate(lang, "staff-stores-page:allStores")}</option>
             <option value="active">{translate(lang, "staff-stores-page:active")}</option>
             <option value="inactive">{translate(lang, "staff-stores-page:inactive")}</option>

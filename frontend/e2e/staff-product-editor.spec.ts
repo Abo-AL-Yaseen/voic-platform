@@ -400,6 +400,7 @@ test("publishing guidance reflects the saved draft, review status and staff role
   await button(page, "Submit for review").click();
   await expect(page.getByText("An administrator can now publish this draft.", { exact: true })).toBeVisible();
   await expect(button(page, "Update published version")).toHaveCount(0);
+  await button(page, "Staff menu").click();
   await expect(page.getByRole("navigation", { name: "Staff navigation" }).getByRole("link", { name: "Products", exact: true }))
     .toHaveAttribute("aria-current", "page");
   await page.screenshot({ path: info.outputPath("review-guidance-mobile.png"), fullPage: true });

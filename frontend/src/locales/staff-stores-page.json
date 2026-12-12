@@ -2,7 +2,7 @@
   "thisStoreHasChangedCloseTheDialogAnd": {
     "ar": "عدّل شخص آخر هذا السجل. أغلق النافذة وأعد تحميل القائمة.",
     "en": "This store has changed. Close the dialog and reload the list.",
-    "de": "Dieser Speicher hat sich geändert. Schließen Sie den Dialog und laden Sie die Liste neu."
+    "de": "Diese Verkaufsstelle wurde geändert. Schließen Sie den Dialog und laden Sie die Liste neu."
   },
   "aProductIsNoLongerAvailableSelectProducts": {
     "ar": "تغيّرت حالة أحد المنتجات. أعد اختياره من الكتالوج.",
@@ -32,17 +32,17 @@
   "editStore": {
     "ar": "تعديل نقطة بيع",
     "en": "Edit store",
-    "de": "Editieren Store"
+    "de": "Verkaufsstelle bearbeiten"
   },
   "addStore": {
     "ar": "إضافة نقطة بيع",
     "en": "Add store",
-    "de": "Speicher hinzufügen"
+    "de": "Verkaufsstelle hinzufügen"
   },
   "storeName": {
     "ar": "اسم المتجر",
     "en": "Store name",
-    "de": "Speichername"
+    "de": "Name der Verkaufsstelle"
   },
   "country": {
     "ar": "البلد",
@@ -52,7 +52,7 @@
   "stateOrRegion": {
     "ar": "الولاية أو المنطقة",
     "en": "State or region",
-    "de": "Staat oder Region"
+    "de": "Bundesland oder Region"
   },
   "city": {
     "ar": "المدينة",
@@ -72,7 +72,7 @@
   "locationAccuracy": {
     "ar": "دقة الموقع",
     "en": "Location accuracy",
-    "de": "Ortsgenauigkeit"
+    "de": "Standortgenauigkeit"
   },
   "locationUnavailable": {
     "ar": "الموقع غير محدد",
@@ -82,7 +82,7 @@
   "approximateArea": {
     "ar": "موقع تقريبي",
     "en": "Approximate area",
-    "de": "Näheres Gebiet"
+    "de": "Ungefähre Lage"
   },
   "exactAddress": {
     "ar": "عنوان دقيق",
@@ -132,7 +132,7 @@
   "demo": {
     "ar": "تجريبي",
     "en": "Demo",
-    "de": "Demontage"
+    "de": "Demo"
   },
   "searchProducts": {
     "ar": "البحث عن منتج",
@@ -142,12 +142,12 @@
   "loadingProducts": {
     "ar": "جارٍ تحميل المنتجات…",
     "en": "Loading products…",
-    "de": "Beladeprodukte..."
+    "de": "Produkte werden geladen …"
   },
   "couldNotLoadProducts": {
     "ar": "تعذّر تحميل المنتجات.",
     "en": "Could not load products.",
-    "de": "Konnte keine Produkte laden."
+    "de": "Die Produkte konnten nicht geladen werden."
   },
   "retry": {
     "ar": "إعادة المحاولة",
@@ -167,7 +167,7 @@
   "newStoresStayInactiveUntilActivatedFromThe": {
     "ar": "يُحفظ المتجر غير مفعّل إلى أن تفعّله من القائمة.",
     "en": "New stores stay inactive until activated from the list.",
-    "de": "Neue Stores bleiben inaktiv, bis sie von der Liste aktiviert werden."
+    "de": "Neue Verkaufsstellen bleiben inaktiv, bis Sie sie in der Liste aktivieren."
   },
   "cancel": {
     "ar": "إلغاء",
@@ -177,12 +177,12 @@
   "saving": {
     "ar": "جارٍ الحفظ…",
     "en": "Saving…",
-    "de": "Rettung..."
+    "de": "Wird gespeichert …"
   },
   "saveStore": {
     "ar": "حفظ المتجر",
     "en": "Save store",
-    "de": "Speicherplatz"
+    "de": "Verkaufsstelle speichern"
   },
   "pointsOfSale": {
     "ar": "نقاط البيع",
@@ -192,12 +192,12 @@
   "storeDeleted": {
     "ar": "حُذف المتجر.",
     "en": "Store deleted.",
-    "de": "Speicher gelöscht."
+    "de": "Verkaufsstelle gelöscht."
   },
   "storeStatusUpdated": {
     "ar": "تم تحديث حالة المتجر.",
     "en": "Store status updated.",
-    "de": "Speicherstatus aktualisiert."
+    "de": "Status der Verkaufsstelle aktualisiert."
   },
   "manageStoresLocationsAndAssociatedProducts": {
     "ar": "إدارة المتاجر ومواقعها والمنتجات المرتبطة بها.",
@@ -207,7 +207,7 @@
   "addStore2": {
     "ar": "إضافة متجر",
     "en": "Add store",
-    "de": "Speicher hinzufügen"
+    "de": "Verkaufsstelle hinzufügen"
   },
   "search": {
     "ar": "بحث",
@@ -227,7 +227,7 @@
   "allStores": {
     "ar": "كل المتاجر",
     "en": "All stores",
-    "de": "Alle Lagerräume"
+    "de": "Alle Verkaufsstellen"
   },
   "active": {
     "ar": "مفعّل",
@@ -237,7 +237,7 @@
   "inactive": {
     "ar": "غير مفعّل",
     "en": "Inactive",
-    "de": "inaktiv"
+    "de": "Inaktiv"
   },
   "viewPublicMap": {
     "ar": "عرض الخريطة العامة",
@@ -247,7 +247,7 @@
   "reloadList": {
     "ar": "تحديث القائمة",
     "en": "Reload list",
-    "de": "Reloadliste"
+    "de": "Liste neu laden"
   },
   "loadingStores": {
     "ar": "جارٍ تحميل المتاجر…",
@@ -257,22 +257,22 @@
   "couldNotLoadStores": {
     "ar": "تعذّر تحميل المتاجر.",
     "en": "Could not load stores.",
-    "de": "Konnte keine Speicher laden."
+    "de": "Die Verkaufsstellen konnten nicht geladen werden."
   },
   "stores": {
     "ar": "المتاجر",
     "en": "Stores",
-    "de": "Geschäfte"
+    "de": "Verkaufsstellen"
   },
   "noStoresInThisView": {
     "ar": "لا توجد متاجر في هذه القائمة.",
     "en": "No stores in this view.",
-    "de": "Keine Stores in dieser Ansicht."
+    "de": "Keine Verkaufsstellen für diese Auswahl."
   },
   "associatedProducts2": {
     "ar": "منتجات مرتبطة",
     "en": "associated products",
-    "de": "zugehörige Erzeugnisse"
+    "de": "zugeordnete Produkte"
   },
   "approximateLocation": {
     "ar": "موقع تقريبي",
@@ -302,12 +302,12 @@
   "delete": {
     "ar": "حذف",
     "en": "Delete",
-    "de": "Löschung"
+    "de": "Löschen"
   },
   "storePages": {
     "ar": "صفحات المتاجر",
     "en": "Store pages",
-    "de": "Speicherseiten"
+    "de": "Seiten der Verkaufsstellenliste"
   },
   "previous": {
     "ar": "السابق",
@@ -322,17 +322,17 @@
   "storeSaved": {
     "ar": "حُفظ المتجر.",
     "en": "Store saved.",
-    "de": "Speichern gespeichert."
+    "de": "Verkaufsstelle gespeichert."
   },
   "deleteStore": {
     "ar": "حذف المتجر؟",
     "en": "Delete store?",
-    "de": "Speicher löschen?"
+    "de": "Verkaufsstelle löschen?"
   },
   "thisRemovesTheStoreFromTheMapAnd": {
     "ar": "سيختفي المتجر من الخريطة ومن قائمة الإدارة.",
     "en": "This removes the store from the map and the management list.",
-    "de": "Dadurch wird der Speicher von der Karte und der Verwaltungsliste entfernt."
+    "de": "Die Verkaufsstelle wird von der Karte und aus der Verwaltungsliste entfernt."
   },
   "confirmDeletion": {
     "ar": "تأكيد الحذف",

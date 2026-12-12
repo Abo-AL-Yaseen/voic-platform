@@ -154,10 +154,10 @@ export class ContentService {
       .getRepository(ContentDocument)
       .createQueryBuilder("d")
       .where("d.kind=:kind", { kind });
-    const fields: readonly [string, string] | undefined =
-      kind === "products" ? ["nameAr", "nameEn"] :
-      kind === "recipes" ? ["titleAr", "titleEn"] :
-      kind === "pages" ? undefined : ["ar", "en"];
+    const fields: readonly [string, string, string] | undefined =
+      kind === "products" ? ["nameAr", "nameEn", "nameDe"] :
+      kind === "recipes" ? ["titleAr", "titleEn", "titleDe"] :
+      kind === "pages" ? undefined : ["ar", "en", "de"];
     if (q) {
       const titles = fields?.map(
         (field) => `LOWER(JSON_UNQUOTE(JSON_EXTRACT(r.body, '$.${field}'))) LIKE LOWER(:q) ESCAPE '!'`,
@@ -195,7 +195,7 @@ export class ContentService {
         ...(fields ? {
           nameAr: bodies.get(d.draftId)?.[fields[0]] ?? "",
           nameEn: bodies.get(d.draftId)?.[fields[1]] ?? "",
-          nameDe: bodies.get(d.draftId)?.[fields[1].replace(/En$/, "De")] ?? "",
+          nameDe: bodies.get(d.draftId)?.[fields[2]] ?? "",
           image: bodies.get(d.draftId)?.image ?? null,
         } : {}),
       })),

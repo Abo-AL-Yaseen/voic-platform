@@ -24,6 +24,8 @@ Editors can save German fields and request review. Authorized publishers use the
 
 Verification and recovery messages use the locale requested when a code is issued. Resending retains that locale. Inquiry notifications use the inquiry’s persisted locale, including staff copies about that inquiry. Existing records keep their saved locale. An email-code request without a locale defaults to Arabic.
 
+Staff invitations issued or resent from the German workspace use German email copy and open the German acceptance form. Staff editorial searches include German product and recipe names, taxonomy labels and media alt text.
+
 ## Existing development database
 
 Use an interactive terminal in `backend/`. Build the backend, then run the additive migration. The helper prompts for the existing MySQL migration password locally. It verifies the VOIC loopback target and requires the German migration to be the only pending migration.
@@ -46,9 +48,23 @@ The command checks source text and adds a revision for each eligible development
 
 The development import updated 33 documents. `products:aseel` was unpublished, and `recipes:fish-with-vegetables` had a pending review. Their German baseline translations remain available for editorial use. The import preserved the existing publication and review states. A follow-up refined the German cooking instructions for the three eligible recipes after checking the ingredient names and steps against the source. It matched the prior German values before adding new revisions.
 
+## Production crawlability and release requirements
+
+The initial HTML is a shared React shell. The route’s content, language, title, description, canonical URL and reciprocal language links depend on JavaScript and, for editorial pages, successful published API calls. A browser DOM check demonstrates what that browser rendered. It cannot establish what a crawler indexed. The example proxy also rewrites frontend paths to the shell, so a missing route or unavailable locale can return HTTP 200 at the page URL even when the content API returns 404. This can produce a soft 404. [Google’s JavaScript SEO guide](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)
+
+The current default build emits a `noindex, nofollow` meta tag and a blocking `robots.txt`. The uninstalled proxy example also sends an `X-Robots-Tag` noindex header. Crawlers need an allowed fetch to see a page’s noindex directive. Keep staging behind access controls. Preserve the current gates until publication and indexing are explicitly approved. [Google’s noindex guidance](https://developers.google.com/search/docs/crawling-indexing/block-indexing)
+
+Before requesting indexing approval:
+
+1. Confirm the approved HTTPS origin and inventory the approved, actually published versions of each route. Keep untranslated entries and private routes out of language alternates and any sitemap.
+2. Make the initial production response verifiable. Prefer server rendering or prerendering for published locale variants, with translated HTML and metadata in the first response. Return meaningful HTTP status codes for missing routes and locale variants. Keep private, preview and unavailable URLs on a route-specific noindex policy.
+3. Test representative Arabic, English and German direct URLs in a release-like environment without a stored locale preference. Compare raw HTTP with the JavaScript-rendered page. Verify localized titles, visible content, status, self-canonical URLs, reciprocal self-inclusive `hreflang`, x-default and any sitemap entries. Check that the required scripts, styles and published API reads are reachable, and that a failed content read cannot expose private data or an indexable empty page. [Google’s localized versions guidance](https://developers.google.com/search/docs/specialty/international/localized-versions)
+4. At the approved rollout, coordinate the build setting, robots directives and proxy headers for eligible public routes. Use the approved host only. After rollout, check live and indexed inspection results on the verified property and address rendering, indexing and soft-404 discrepancies before broadening coverage.
+
 ## Copy review
 
-Arrange native German review before public release, particularly for preparation wording and the staff and supply inquiry flows. The German privacy text reflects the existing source and requires review by the appropriate legal owner for the intended audience.
+- **Pending native-speaker review** for German copy before public release, especially preparation wording, staff workflows and supply inquiries.
+- **Pending legal review** of the German privacy text by the appropriate legal owner for the intended audience.
 
 ## Verification
 
@@ -56,3 +72,13 @@ Arrange native German review before public release, particularly for preparation
 - Development API readiness and published German home and product reads passed. Al-Nabatin displayed `1,7 kg`. German Fish with Vegetables returned 404 while the English recipe remained published.
 - Frontend and backend unit suites, type checks and builds passed. Playwright ran 21 German, Arabic and English cases for URL state, catalog, the chooser, comparison, recipes, the planner and store selection. Desktop and mobile German views were inspected.
 - Disposable browser verification used a dedicated test customer for German registration, captured email verification, sign-in and inquiry submission. A dedicated administrator enrolled in MFA, previewed a German product draft, requested review and published it. Arabic and English descriptions matched their originals. Inquiry and verification email stayed in local capture.
+
+### Follow-up verification
+
+- Chrome and disposable MySQL verified the German password-recovery email, invalid, expired and reused codes, password confirmation, reset, revocation of the prior session and sign-in with the new password. The old password was rejected. The expiry case aged only the synthetic challenge.
+- Dedicated administrator, sales and content editor accounts verified German role access and denials; MFA enrollment and a recovery-code challenge; employee invitations, acceptance and account actions; audit filters and empty results; store validation and management; sales dashboard, inquiry list and detail, and the disconnected customer directory; and editorial lists, editors and previews for products, categories, uses, recipes and page content. Desktop and narrow views were checked, along with dialog focus and dismissal. Injected transient errors in audit and editorial reads verified localized feedback and recovery.
+- A synthetic image verified media upload validation and invalid-file feedback, search and edits using German alt text, dialog focus and deletion. German-only terms found product, recipe, category and use records in staff searches.
+- The sales workflow verified German empty-message validation, an internal note, a status change and the cancel and confirm paths for closing an inquiry.
+- Read-only development snapshots matched before and after verification. Al-Aseel remains unpublished. Fish with Vegetables retains its pending review and existing publication. The German API returned 404 for both records, and the English fish recipe returned 200.
+- Backend and frontend type checks, builds and 58 unit tests passed. Of 42 selected Playwright cases, 37 passed on the first run and five passed on focused reruns. Two needed test fixes for recipe image and mobile navigation locators. Three passed without further changes to those tests.
+- The default local build produced a shared HTML shell with no initial route content, canonical or alternate links, plus noindex/nofollow and blocking robots directives. Verification used local environments only.

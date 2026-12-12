@@ -1,3 +1,4 @@
+import { resolveLocale } from "../locales.js";
 import {
   Inject,
   Injectable,
@@ -263,13 +264,16 @@ export class AdministrationService {
   }
   private async deliver(invite: StaffInvitation, token: string, lang: string) {
     const link = new URL("/staff-invitation", this.config.appUrl);
-    link.searchParams.set("lang", lang === "en" ? "en" : "ar");
+    const locale = resolveLocale(lang);
+    link.searchParams.set("lang", locale);
     link.hash = new URLSearchParams({ token }).toString();
     try {
       return await this.mail.deliver({
         to: invite.email,
-        subject: "VOIC: staff invitation / دعوة موظف",
-        text: `VOIC\n${link.href}\nSet your own password. Staff MFA enrollment is mandatory. / عيّن كلمة مرورك ثم فعّل التحقق بخطوتين.`,
+        subject: locale === "de" ? "VOIC: Einladung für Mitarbeitende" : "VOIC: staff invitation / دعوة موظف",
+        text: locale === "de"
+          ? `VOIC\n${link.href}\nLegen Sie Ihr eigenes Passwort fest. Nach der Anmeldung müssen Sie die Zwei-Faktor-Authentifizierung einrichten.`
+          : `VOIC\n${link.href}\nSet your own password. Staff MFA enrollment is mandatory. / عيّن كلمة مرورك ثم فعّل التحقق بخطوتين.`,
       });
     } catch {
       return "failed";

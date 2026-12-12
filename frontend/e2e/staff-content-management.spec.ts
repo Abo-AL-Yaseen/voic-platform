@@ -211,7 +211,8 @@ test("recipe sections preserve bilingual data and provide a name-based product p
   await tab("العربية").click();
   await expect(page.getByLabel("Step 2")).toHaveValue("اخبز");
   await tab("Image and related products").click();
-  await expect(page.locator(".product-editor-picture")).toBeVisible();
+  await expect(page.getByRole("tabpanel", { name: "Image and related products" })
+    .getByRole("img", { name: "Oat recipe" })).toBeVisible();
   await button("Choose Related products").click();
   await page.getByLabel("Search options").fill("Harvest");
   await expect(page.getByRole("checkbox", { name: "Harvest oil" })).toBeChecked();
