@@ -61,17 +61,15 @@ export async function runContentUi({ front, base, password, source, AuthUser, pe
       await login(a, "workflow-admin@example.test");
       await login(e, "content-editor@example.test");
       await e.goto(`/staff/products/ghazal?lang=${lang}`);
-      const previewDescription = ar
-        ? await e.getByLabel("وصف المنتج — مطلوب للنشر", { exact: true }).inputValue()
-        : `CMS_UI_PRIVATE_DRAFT_${lang}`;
+      const previewDescription = `CMS_UI_PRIVATE_DRAFT_${lang}`;
       await e.getByRole("tab", { name: /English/ }).click();
       await e
-        .getByLabel(t("Description — required for publication", "وصف المنتج — مطلوب للنشر"), {
+        .getByLabel(t("Description — required for publication", "الوصف — مطلوب للنشر"), {
           exact: true,
         })
         .waitFor();
       const description = e.getByLabel(
-        t("Description — required for publication", "وصف المنتج — مطلوب للنشر"),
+        t("Description — required for publication", "الوصف — مطلوب للنشر"),
         {
           exact: true,
         },
@@ -80,25 +78,26 @@ export async function runContentUi({ front, base, password, source, AuthUser, pe
       await description.fill(`CMS_UI_PRIVATE_DRAFT_${lang}`);
       assert.equal(
         await e
-          .getByRole("button", { name: t("Approve and publish", "اعتماد ونشر"), exact: true })
+          .getByRole("button", { name: t("Update published version", "تحديث النسخة المنشورة"), exact: true })
           .count(),
         0,
       );
       await a.goto(`/staff/products/ghazal?lang=${lang}`);
       await a.getByRole("tab", { name: /English/ }).click();
       await a
-        .getByLabel(t("Description — required for publication", "وصف المنتج — مطلوب للنشر"), {
+        .getByLabel(t("Description — required for publication", "الوصف — مطلوب للنشر"), {
           exact: true,
         })
         .fill(`CMS_UI_OTHER_DRAFT_${lang}`);
       let ack = a.waitForResponse(
         (r) => r.url().endsWith("/staff/content/products/ghazal/actions") && r.ok(),
       );
-      await a.getByRole("button", { name: t("Save draft", "حفظ المسودة"), exact: true }).click();
+      await a.getByRole("button", { name: t("Save changes", "حفظ التغييرات"), exact: true }).click();
       await ack;
+      await e.getByRole("button", { name: t("Compare revisions", "مقارنة النسخ"), exact: true }).waitFor({ timeout: 25000 });
       await e
         .getByRole("button", {
-          name: t("Refresh and compare, keeping input", "تحديث ومقارنة مع الاحتفاظ بالمدخلات"),
+          name: t("Compare revisions", "مقارنة النسخ"),
           exact: true,
         })
         .click();
@@ -107,8 +106,8 @@ export async function runContentUi({ front, base, password, source, AuthUser, pe
       await e
         .getByRole("button", {
           name: t(
-            "I reviewed the comparison; keep my input for saving",
-            "راجعت المقارنة؛ احتفظ بمدخلاتي للحفظ",
+            "Keep my changes",
+            "الاحتفاظ بمدخلاتي",
           ),
           exact: true,
         })
@@ -116,14 +115,14 @@ export async function runContentUi({ front, base, password, source, AuthUser, pe
       ack = e.waitForResponse(
         (r) => r.url().endsWith("/staff/content/products/ghazal/actions") && r.ok(),
       );
-      await e.getByRole("button", { name: t("Save draft", "حفظ المسودة"), exact: true }).click();
+      await e.getByRole("button", { name: t("Save changes", "حفظ التغييرات"), exact: true }).click();
       await ack;
       await p.goto("/products/ghazal?lang=en");
       await p.locator("main h1").waitFor();
       assert.ok(!(await p.locator("body").innerText()).includes(`CMS_UI_PRIVATE_DRAFT_${lang}`));
       phase(`${lang} private preview review and admin publication`);
       await e
-        .getByRole("button", { name: t("Preview draft", "معاينة المسودة"), exact: true })
+        .getByRole("button", { name: t("Preview", "معاينة"), exact: true })
         .click();
       await e.getByRole("dialog").locator(".draft-preview").waitFor();
       await e.getByRole("dialog").getByText(previewDescription, { exact: true }).waitFor();
@@ -131,66 +130,52 @@ export async function runContentUi({ front, base, password, source, AuthUser, pe
       ack = e.waitForResponse(
         (r) => r.url().endsWith("/staff/content/products/ghazal/actions") && r.ok(),
       );
-      await e.getByRole("button", { name: t("Request review", "طلب مراجعة"), exact: true }).click();
+      await e.getByRole("button", { name: t("Submit for review", "إرسال للمراجعة"), exact: true }).click();
       await ack;
+      await a.reload();
+      await a.getByRole("tab", { name: "English", exact: true }).click();
       await a
-        .getByRole("button", {
-          name: t("Refresh and compare, keeping input", "تحديث ومقارنة مع الاحتفاظ بالمدخلات"),
-          exact: true,
-        })
-        .click();
-      await a.getByRole("dialog").waitFor();
-      await a
-        .getByRole("button", {
-          name: t(
-            "Replace my input with this revision after review",
-            "استبدال مدخلاتي بهذه النسخة بعد المراجعة",
-          ),
-          exact: true,
-        })
-        .click();
-      await a
-        .getByRole("button", { name: t("Approve and publish", "اعتماد ونشر"), exact: true })
+        .getByRole("button", { name: t("Update published version", "تحديث النسخة المنشورة"), exact: true })
         .click();
       await a.getByRole("dialog").waitFor();
       assert.ok(await a.evaluate(() => !!document.activeElement.closest('[role="dialog"],dialog')));
       await a.keyboard.press("Escape");
       await a
-        .getByRole("button", { name: t("Approve and publish", "اعتماد ونشر"), exact: true })
+        .getByRole("button", { name: t("Update published version", "تحديث النسخة المنشورة"), exact: true })
         .click();
       ack = a.waitForResponse(
         (r) => r.url().endsWith("/staff/content/products/ghazal/actions") && r.ok(),
       );
       await a
-        .getByRole("button", { name: t("Confirm action", "تأكيد الإجراء"), exact: true })
+        .getByRole("button", { name: t("Confirm publication", "تأكيد النشر"), exact: true })
         .click();
       await ack;
       await p.reload();
       await p.getByText(`CMS_UI_PRIVATE_DRAFT_${lang}`, { exact: true }).waitFor();
       phase(`${lang} restore editorial test change`);
       await a
-        .getByLabel(t("Description — required for publication", "وصف المنتج — مطلوب للنشر"), {
+        .getByLabel(t("Description — required for publication", "الوصف — مطلوب للنشر"), {
           exact: true,
         })
         .fill(oldDescription);
       ack = a.waitForResponse(
         (r) => r.url().endsWith("/staff/content/products/ghazal/actions") && r.ok(),
       );
-      await a.getByRole("button", { name: t("Save draft", "حفظ المسودة"), exact: true }).click();
+      await a.getByRole("button", { name: t("Save changes", "حفظ التغييرات"), exact: true }).click();
       await ack;
       ack = a.waitForResponse(
         (r) => r.url().endsWith("/staff/content/products/ghazal/actions") && r.ok(),
       );
-      await a.getByRole("button", { name: t("Request review", "طلب مراجعة"), exact: true }).click();
+      await a.getByRole("button", { name: t("Submit for review", "إرسال للمراجعة"), exact: true }).click();
       await ack;
       await a
-        .getByRole("button", { name: t("Approve and publish", "اعتماد ونشر"), exact: true })
+        .getByRole("button", { name: t("Update published version", "تحديث النسخة المنشورة"), exact: true })
         .click();
       ack = a.waitForResponse(
         (r) => r.url().endsWith("/staff/content/products/ghazal/actions") && r.ok(),
       );
       await a
-        .getByRole("button", { name: t("Confirm action", "تأكيد الإجراء"), exact: true })
+        .getByRole("button", { name: t("Confirm publication", "تأكيد النشر"), exact: true })
         .click();
       await ack;
       phase(`${lang} media upload and library`);
@@ -236,9 +221,10 @@ export async function runContentUi({ front, base, password, source, AuthUser, pe
       await a.screenshot({ path: `.tmp/content-library-${lang}.png`, fullPage: true });
       phase(`${lang} registered image selection and preview`);
       await a.goto(`/staff/products/ghazal?lang=${lang}`);
+      await a.getByRole("tab", { name: t("Image", "الصورة"), exact: true }).click();
       await a
         .getByRole("button", {
-          name: t("Change image from library", "تغيير الصورة من المكتبة"),
+          name: t("Replace image", "استبدال الصورة"),
           exact: true,
         })
         .click();
@@ -253,7 +239,7 @@ export async function runContentUi({ front, base, password, source, AuthUser, pe
         .getByRole("button", { name: t("Select image", "اختيار الصورة"), exact: true })
         .click();
       await a
-        .getByRole("button", { name: t("Preview draft", "معاينة المسودة"), exact: true })
+        .getByRole("button", { name: t("Preview", "معاينة"), exact: true })
         .click();
       await a.getByRole("dialog").locator('img[src*="/preview"]').first().waitFor();
       await a.keyboard.press("Escape");
@@ -267,7 +253,7 @@ export async function runContentUi({ front, base, password, source, AuthUser, pe
       );
       const originalEmail = await emailField.inputValue();
       const saveReviewPublish = async () => {
-        for (const button of [t("Save draft", "حفظ المسودة"), t("Request review", "طلب مراجعة")]) {
+        for (const button of [t("Save changes", "حفظ التغييرات"), t("Submit for review", "إرسال للمراجعة")]) {
           const response = a.waitForResponse(
             (r) => r.url().endsWith("/staff/content/pages/shared/actions") && r.ok(),
           );
@@ -275,13 +261,13 @@ export async function runContentUi({ front, base, password, source, AuthUser, pe
           await response;
         }
         await a
-          .getByRole("button", { name: t("Approve and publish", "اعتماد ونشر"), exact: true })
+          .getByRole("button", { name: t("Update published version", "تحديث النسخة المنشورة"), exact: true })
           .click();
         const response = a.waitForResponse(
           (r) => r.url().endsWith("/staff/content/pages/shared/actions") && r.ok(),
         );
         await a
-          .getByRole("button", { name: t("Confirm action", "تأكيد الإجراء"), exact: true })
+          .getByRole("button", { name: t("Confirm publication", "تأكيد النشر"), exact: true })
           .click();
         await response;
       };
@@ -330,6 +316,61 @@ export async function runContentUi({ front, base, password, source, AuthUser, pe
       await p.unroute("**/api/v1/recipes?*");
       await p.getByRole("button", { name: t("Retry", "إعادة المحاولة"), exact: true }).click();
       await p.locator(".recipe-card").first().waitFor();
+      if (!ar) {
+        phase("create, preview, publish and archive a recipe through staff pages");
+        await a.goto("/staff/recipes?lang=en");
+        await a.getByRole("link", { name: "Add recipe", exact: true }).click();
+        const tab = (name) => a.getByRole("tab", { name, exact: true });
+        const field = (name) => a.getByLabel(name, { exact: true });
+        const click = (name) => a.getByRole("button", { name, exact: true }).click();
+        const action = async (label) => {
+          const response = a.waitForResponse(
+            (r) => /\/staff\/content\/recipes\/[^/]+\/actions$/.test(r.url()) && r.ok(),
+          );
+          await click(label);
+          return (await response).json();
+        };
+        await field("Recipe title — required for publication").fill("Isolated browser recipe");
+        await field("Description — required for publication").fill("Browser test description.");
+        await tab("العربية").click();
+        await field("Recipe title — required for publication").fill("وصفة اختبار معزولة");
+        await field("Description — required for publication").fill("وصف تجريبي.");
+        await tab("Ingredients").click();
+        await click("Add ingredient");
+        await field("Ingredient 1").fill("شوفان");
+        await tab("English").click();
+        await field("Ingredient 1").fill("Oats");
+        assert.equal(await field("Quantity").inputValue(), "");
+        await tab("Preparation").click();
+        await field("Step 1").fill("Stir.");
+        await tab("العربية").click();
+        await field("Step 1").fill("حرّك.");
+        await tab("Image and related products").click();
+        await click("Upload or choose image");
+        await a.getByRole("dialog").getByLabel("Search media", { exact: true }).fill("UI media English en");
+        await a.getByRole("dialog").getByRole("button", { name: "Select image", exact: true }).first().click();
+        await click("Choose Related products");
+        await field("Search options").fill("ghazal");
+        await a.getByRole("checkbox", { name: /ghazal/i }).first().check();
+        const created = await action("Save changes");
+        await a.waitForURL((url) => url.pathname === `/staff/recipes/${created.id}`);
+        await click("Preview");
+        await a.getByRole("dialog").getByRole("heading", { name: "Isolated browser recipe", exact: true }).waitFor();
+        await a.keyboard.press("Escape");
+        assert.equal((await p.request.get(base + `/recipes/${created.slug}?lang=en`)).status(), 404);
+        await action("Submit for review");
+        await click("Publish");
+        await action("Confirm publication");
+        const publicRecipe = await p.request.get(base + `/recipes/${created.slug}?lang=en`);
+        assert.equal(publicRecipe.status(), 200);
+        const published = await publicRecipe.json();
+        assert.equal(published.titleEn, "Isolated browser recipe");
+        assert.ok(published.productIds.length);
+        assert.equal(published.ingredients[0].amount, undefined);
+        await click("Archive");
+        await action("Confirm archive");
+        assert.equal((await p.request.get(base + `/recipes/${created.slug}?lang=en`)).status(), 404);
+      }
       phase(`${lang} public structured content and staff denial`);
       for (const url of ["/", "/about", "/business", "/contact", "/privacy"]) {
         await p.goto(`${url}?lang=${lang}`);
@@ -340,7 +381,7 @@ export async function runContentUi({ front, base, password, source, AuthUser, pe
       await a.goto(`/staff/products/ghazal?lang=${lang}`);
       await a.getByRole("tab", { name: /English/ }).click();
       await a
-        .getByLabel(t("Description — required for publication", "وصف المنتج — مطلوب للنشر"), {
+        .getByLabel(t("Description — required for publication", "الوصف — مطلوب للنشر"), {
           exact: true,
         })
         .waitFor();
@@ -348,7 +389,7 @@ export async function runContentUi({ front, base, password, source, AuthUser, pe
       await a.screenshot({ path: `.tmp/content-editor-${lang}.png`, fullPage: true });
       // Revocation clears private editor caches and unsaved state without restoring a late response.
       await a
-        .getByLabel(t("Description — required for publication", "وصف المنتج — مطلوب للنشر"), {
+        .getByLabel(t("Description — required for publication", "الوصف — مطلوب للنشر"), {
           exact: true,
         })
         .fill("PRIVATE_UNSAVED_EDITOR");
@@ -357,17 +398,11 @@ export async function runContentUi({ front, base, password, source, AuthUser, pe
         .findOneByOrFail({ email: "workflow-admin@example.test" });
       await source.getRepository(AuthUser).update({ id: user.id }, { role: "sales" });
       await a
-        .getByRole("button", {
-          name: t("Refresh and compare, keeping input", "تحديث ومقارنة مع الاحتفاظ بالمدخلات"),
-          exact: true,
-        })
-        .click();
-      await a
         .getByRole("heading", {
           name: t("You do not have access to this workspace", "لا تملك صلاحية الوصول لهذه المساحة"),
           exact: true,
         })
-        .waitFor();
+        .waitFor({ timeout: 25000 });
       assert.equal(
         await a.evaluate(async () => {
           const { queryClient } = await import("/src/services/queryClient.ts");

@@ -1,6 +1,8 @@
 import { usePublishedPage, useRecipes, useRecipe } from "./hooks/content/queries";
 import ContentStatus from "./components/ContentStatus";
-import { sizeLabel, packageLabel, productUseLabel } from "./utils/productLabels";
+import RecipeImage from "./components/RecipeImage";
+import { KitchenEntry } from "./features/heritageKitchen/KitchenEntries";
+import { sizeLabel, productUseLabel } from "./utils/productLabels";
 import { useEffect, useState } from "react";
 import { type Product, type UseKey } from "./catalog";
 import {
@@ -16,7 +18,7 @@ import {
   withLang,
   type Lang,
 } from "./i18n";
-import InquiryForm, { productInquiryHref } from "./InquiryForm";
+import InquiryForm from "./InquiryForm";
 import Modal from "./Modal";
 import RemoteQuickView from "./components/RemoteQuickView";
 import CatalogStatus, { ProductTranslation } from "./components/CatalogStatus";
@@ -30,6 +32,13 @@ import {
   visibleData,
 } from "./hooks/products/queries";
 import type { Recipe } from "./recipes";
+import { uniqueProductIds } from "./utils/productScope";
+import WhereToBuyLink from "./components/WhereToBuyLink";
+import ProductPackages from "./components/ProductPackages";
+import InquiryProductSelector from "./components/InquiryProductSelector";
+import LocatorIcon from "./components/LocatorIcon";
+import { businessSectors, focusBusinessProducts, inquiryHref } from "./utils/businessInquiry";
+import { storeRoute } from "./utils/storeLocator";
 
 type PageProps = { lang: Lang; go: (href: string) => void; search?: string };
 
@@ -154,6 +163,7 @@ function ProductMiniCard({
           >
             {ui[lang].fullProduct} {arrow(lang)}
           </PageLink>
+          <WhereToBuyLink productId={product.id} lang={lang} go={go} />
         </div>
         {selectable && (
           <label className="check-option compare-option">
@@ -182,7 +192,6 @@ export function ProductDetailPage({ product, lang, go }: PageProps & { product: 
   const related = relatedQuery.data?.items ?? [];
   const recipeQuery = useRecipes({ lang, productId: product.id, pageSize: 3 });
   const relatedRecipes = recipeQuery.isError ? [] : recipeQuery.data?.items || [];
-  const sharedQuery = usePublishedPage("shared", lang);
   return (
     <main id="main-content" className="page-shell product-page section-pad">
       <Breadcrumb
@@ -217,11 +226,7 @@ export function ProductDetailPage({ product, lang, go }: PageProps & { product: 
           {(product.packaging?.length || product.sizes.length > 0) && (
             <div className="detail-block">
               <h2>{pick(lang, "الأحجام وخيارات التعبئة", "Sizes and packaging")}</h2>
-              <p>
-                {(product.packaging || product.sizes)
-                  .map((value) => packageLabel(product, value, lang))
-                  .join(" • ")}
-              </p>
+              <p><ProductPackages product={product} lang={lang} /></p>
             </div>
           )}
           {product.ingredientsAr && (
@@ -231,24 +236,14 @@ export function ProductDetailPage({ product, lang, go }: PageProps & { product: 
             </div>
           )}
           <div className="product-page-actions">
+            <WhereToBuyLink productId={product.id} lang={lang} go={go} />
             <PageLink
-              className="button button-primary"
-              href={withLang(`/inquiries/new?products=${product.id}`, lang)}
+              className="text-link"
+              href={withLang(`/business?products=${product.id}`, lang)}
               go={go}
             >
-              {ui[lang].inquiry}
+              {ui[lang].business}
             </PageLink>
-            <small>{ui[lang].emailHint}</small>
-            <a
-              className="text-link"
-              href={
-                sharedQuery.data && !sharedQuery.isError
-                  ? productInquiryHref(product, lang, sharedQuery.data.links.email)
-                  : undefined
-              }
-            >
-              {pick(lang, "تواصل بالبريد بدلًا من ذلك", "Contact by email instead")}
-            </a>
           </div>
         </div>
       </section>
@@ -266,7 +261,7 @@ export function ProductDetailPage({ product, lang, go }: PageProps & { product: 
                 go={go}
                 className="related-recipe"
               >
-                <img crossOrigin="anonymous" src={recipe.image} alt="" loading="lazy" />
+                <RecipeImage image={recipe.image} alt="" lang={lang} placement="related" lazy />
                 <strong>{pick(lang, recipe.titleAr, recipe.titleEn)}</strong>
               </PageLink>
             ))}
@@ -336,10 +331,8 @@ export function ChooserPage({ lang, go }: PageProps) {
   const [notice, setNotice] = useState("");
   const chooserQuery = useAllProducts({ locale: lang, use: use ? [use] : undefined });
   const filtersQuery = useProductFilters(lang);
-  const selectionQueries = useSelectedProducts(
-    [...new Set([...selected, ...inquirySelected])],
-    lang,
-  );
+  const selectionIds = uniqueProductIds([...selected, ...(audience === "business" ? inquirySelected : [])]);
+  const selectionQueries = useSelectedProducts(selectionIds, lang);
   const useMatches = use ? (chooserQuery.data ?? []) : [];
   const chooserUseLabel = (key: UseKey) =>
     filtersQuery.data?.recommendationUses.find((c) => c.value === key)?.label ??
@@ -544,13 +537,13 @@ export function ChooserPage({ lang, go }: PageProps) {
                   selectable
                   selected={selected.includes(product.id)}
                   onSelect={() => toggleCompare(product.id)}
-                  onInquiry={() =>
+                  onInquiry={audience === "business" ? () =>
                     setInquirySelected((current) =>
                       current.includes(product.id)
                         ? current.filter((id) => id !== product.id)
                         : [...current, product.id],
                     )
-                  }
+                  : undefined}
                   inquirySelected={inquirySelected.includes(product.id)}
                   reason={pick(
                     lang,
@@ -606,6 +599,7 @@ export function ChooserPage({ lang, go }: PageProps) {
           {selected.length > 0 && (
             <button
               className="button button-secondary chooser-compare-button"
+              disabled={selected.length < 2}
               onClick={() =>
                 go(
                   withLang(
@@ -622,9 +616,12 @@ export function ChooserPage({ lang, go }: PageProps) {
               )}
             </button>
           )}
-          {inquirySelected.length > 0 && (
+          {selected.length === 1 && (
+            <p className="field-hint">{pick(lang, "اختر منتجًا آخر للمقارنة.", "Select one more product to compare.")}</p>
+          )}
+          {audience === "business" && inquirySelected.length > 0 && (
             <PageLink
-              href={withLang(`/inquiries/new?products=${inquirySelected.join(",")}`, lang)}
+              href={withLang(`/business?products=${inquirySelected.join(",")}`, lang)}
               go={go}
               className="button button-primary chooser-inquiry-button"
             >
@@ -637,82 +634,105 @@ export function ChooserPage({ lang, go }: PageProps) {
           )}
         </section>
       )}
-      {[...new Set([...selected, ...inquirySelected])].map((id, index) => (
-        <div key={id}>
-          <CatalogStatus query={selectionQueries[index]} lang={lang} />
-          <button
-            className="text-link"
-            onClick={() => {
-              setSelected((v) => v.filter((x) => x !== id));
-              setInquirySelected((v) => v.filter((x) => x !== id));
-            }}
-          >
-            {pick(lang, "إزالة", "Remove")}{" "}
-            {visibleData(selectionQueries[index])
-              ? productName(visibleData(selectionQueries[index])!, lang) || id
-              : id}
-          </button>
-        </div>
-      ))}
+      {selectionIds.length > 0 && (
+        <ul className="chooser-selections" aria-label={pick(lang, "منتجاتك المحددة", "Selected products")}>
+          {selectionIds.map((id, index) => {
+            const query = selectionQueries[index];
+            const product = visibleData(query);
+            const name = product ? productName(product, lang) || id : id;
+            return (
+              <li key={id}>
+                <strong><bdi>{name}</bdi></strong>
+                <CatalogStatus query={query} lang={lang} />
+                <div className="chooser-selection-actions">
+                  {selected.includes(id) && (
+                    <button type="button" className="text-link"
+                      aria-label={pick(lang, `إزالة ${name} من المقارنة`, `Remove ${name} from comparison`)}
+                      onClick={() => {
+                        setSelected((ids) => ids.filter((value) => value !== id));
+                        setNotice("");
+                      }}>
+                      {pick(lang, "إزالة من المقارنة", "Remove from comparison")}
+                    </button>
+                  )}
+                  {audience === "business" && inquirySelected.includes(id) && (
+                    <button type="button" className="text-link"
+                      aria-label={pick(lang, `إزالة ${name} من الاستفسار`, `Remove ${name} from inquiry`)}
+                      onClick={() => setInquirySelected((ids) => ids.filter((value) => value !== id))}>
+                      {pick(lang, "إزالة من الاستفسار", "Remove from inquiry")}
+                    </button>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
       {quick && <RemoteQuickView id={quick} lang={lang} onClose={() => setQuick(null)} go={go} />}
     </main>
   );
 }
 
-export function BusinessPage({ lang, go, search = "" }: PageProps) {
+export function BusinessPage({ lang, go, search = "", updateSearch }: PageProps & {
+  updateSearch: (href: string) => void;
+}) {
   const params = new URLSearchParams(search);
-  const initialProductIds = [
+  const selected = uniqueProductIds([
     ...(params.get("product") ? [params.get("product")!] : []),
     ...(params.get("products")?.split(",") || []),
-  ];
+  ]).slice(0, 30);
+  const startHref = inquiryHref(lang, selected);
+  const startLabel = pick(lang, "ابدأ طلب توريد", "Start a supply inquiry");
   const professionalIds = ["kawakeb", "nabateen", "balqa", "mumtaz", "aseel", "kawkab-soybean-oil"];
   const professionalQuery = useProductLookup(professionalIds, lang);
-  const contentQuery = usePublishedPage("business", lang),
-    content = contentQuery.data;
+  const catalog = useAllProducts({ locale: lang });
+  const contentQuery = usePublishedPage("business", lang);
+  const shared = usePublishedPage("shared", lang);
+  const content = contentQuery.data;
+  const hasContent = !!content && !contentQuery.isError;
+  useEffect(() => {
+    if (hasContent) focusBusinessProducts(new URL(window.location.href));
+  }, [hasContent]);
   if (!content || contentQuery.isError) return <ContentStatus query={contentQuery} lang={lang} />;
+
+  function selectProducts(ids: string[]) {
+    params.delete("product");
+    if (ids.length) params.set("products", ids.join(","));
+    else params.delete("products");
+    updateSearch(withLang("/business?" + params + window.location.hash, lang));
+  }
+
   return (
-    <main className="page-shell business-page">
+    <main id="main-content" className="page-shell business-page">
       <section className="business-page-hero section-pad">
         <div>
           <Breadcrumb lang={lang} go={go} items={[{ label: ui[lang].business }]} />
           <p className="eyebrow">{content.texts["text-39"][lang]}</p>
           <h1>{content.texts["text-40"][lang]}</h1>
           <p className="lead">{content.texts["text-41"][lang]}</p>
-          <PageLink className="button button-light" href={withLang("/inquiries/new", lang)} go={go}>
-            {pick(lang, "ابدأ استفسارك", "Start an inquiry")}
-          </PageLink>
+          <div className="business-hero-actions">
+            <PageLink className="button button-light business-start" href={startHref} go={go}>{startLabel}</PageLink>
+            <PageLink className="button business-choose" href={withLang("/business" + search + "#business-products", lang)} go={go}>
+              {pick(lang, "اختر المنتجات", "Choose products")}
+            </PageLink>
+          </div>
         </div>
-        <img
-          crossOrigin="anonymous"
-          src={content.images.hero}
-          alt={content.texts["text-43"][lang]}
-        />
+        <img crossOrigin="anonymous" src={content.images.hero} alt={content.texts["text-43"][lang]} />
       </section>
       <section className="section-pad audience-section">
         <div className="page-section-heading">
           <h2>{content.texts["text-44"][lang]}</h2>
         </div>
         <div className="audience-grid">
-          {[
-            ["مطاعم ومطابخ مهنية", "Restaurants & professional kitchens", "cooking"],
-            ["محلات الحلويات", "Sweet shops", "oriental-sweets"],
-            ["المخابز", "Bakeries", "baking"],
-            ["موزعون ومستوردون", "Distributors & importers", ""],
-          ].map(([ar, en, use]) => (
-            <PageLink
-              key={ar}
-              href={withLang(
-                use
-                  ? `/products?usage=${encodeURIComponent(useLabel(use as UseKey, "ar"))}`
-                  : "/products",
-                lang,
-              )}
-              go={go}
-              className="audience-path"
-            >
-              <strong>{pick(lang, ar, en)}</strong>
-              <span>{arrow(lang)}</span>
-            </PageLink>
+          {businessSectors.map((sector) => (
+            <article key={sector.id} className="audience-path">
+              <span className="audience-icon"><LocatorIcon name={sector.id} size={25} /></span>
+              <h3>{pick(lang, sector.ar, sector.en)}</h3>
+              <p>{pick(lang, sector.descriptionAr, sector.descriptionEn)}</p>
+              <PageLink href={inquiryHref(lang, selected, sector.id)} go={go} className="text-link">
+                {pick(lang, "ابدأ طلبًا لهذا القطاع", "Start a sector inquiry")} {arrow(lang)}
+              </PageLink>
+            </article>
           ))}
         </div>
       </section>
@@ -722,69 +742,73 @@ export function BusinessPage({ lang, go, search = "" }: PageProps) {
           <h2>{content.texts["text-46"][lang]}</h2>
         </div>
         <div className="professional-list">
-          <CatalogStatus
-            query={professionalQuery}
-            lang={lang}
-            empty={professionalQuery.data?.items.length === 0}
-          />
-          {professionalQuery.data?.items.map((product) => {
-            const id = product.id;
-            return (
-              <ProductTranslation key={id} product={product} lang={lang}>
-                <PageLink
-                  href={withLang(`/products/${product.slug}`, lang)}
-                  go={go}
-                  className="professional-row"
-                >
-                  <ProductImage product={product} lang={lang} />
-                  <div>
-                    <strong>{productName(product, lang)}</strong>
-                    <span>
-                      {(product.packaging || product.sizes)
-                        .map((value) => packageLabel(product, value, lang))
-                        .join(" • ")}
-                    </span>
-                  </div>
-                  <b>{arrow(lang)}</b>
-                </PageLink>
-              </ProductTranslation>
-            );
-          })}
+          <CatalogStatus query={professionalQuery} lang={lang} empty={professionalQuery.data?.items.length === 0} />
+          {professionalQuery.data?.items.map((product) => (
+            <ProductTranslation key={product.id} product={product} lang={lang}>
+              <PageLink href={withLang(`/products/${product.slug}`, lang)} go={go} className="professional-row">
+                <ProductImage product={product} lang={lang} />
+                <div>
+                  <strong>{productName(product, lang)}</strong>
+                  <ProductPackages product={product} lang={lang} />
+                </div>
+                <b aria-hidden="true">{arrow(lang)}</b>
+              </PageLink>
+            </ProductTranslation>
+          ))}
         </div>
       </section>
-      <section className="section-pad inquiry-section" id="business-inquiry">
+      <section className="section-pad inquiry-section business-selection" id="business-products" tabIndex={-1}>
         <div className="page-section-heading">
-          <p className="eyebrow">{content.texts["text-47"][lang]}</p>
-          <h2>{content.texts["text-48"][lang]}</h2>
-          <p>{content.texts["text-49"][lang]}</p>
+          <h2>{pick(lang, "اختر منتجات طلب التوريد", "Choose products for a supply inquiry")}</h2>
+          <p>{pick(lang, "تحدد العبوات والكميات والوجهة في المسودة بعد تسجيل الدخول.", "Set packs, quantities, and the destination in your draft after signing in.")}</p>
         </div>
-        <InquiryForm lang={lang} mode="business" initialProductIds={initialProductIds} />
-        <div className="business-inquiry-path">
-          <strong>{content.texts["text-50"][lang]}</strong>
-          <p>{content.texts["text-51"][lang]}</p>
-          <PageLink
-            href={withLang(
-              `/inquiries/new${initialProductIds.length ? `?products=${initialProductIds.join(",")}` : ""}`,
-              lang,
-            )}
-            go={go}
-            className="button button-primary"
-          >
-            {pick(lang, "متابعة استفسار التوريد", "Continue with your inquiry")}
+        <CatalogStatus query={catalog} lang={lang} empty={catalog.data?.length === 0} />
+        <InquiryProductSelector products={catalog.data} ids={selected} change={selectProducts} lang={lang} />
+        <div className="business-selection-actions">
+          <PageLink href={startHref} go={go} className="button button-primary">{startLabel}</PageLink>
+          <PageLink href={withLang("/account/inquiries", lang)} go={go} className="button button-secondary">
+            {pick(lang, "استفساراتي ومتابعة الردود", "My inquiries and replies")}
           </PageLink>
         </div>
+        {shared.data && !shared.isError && <a className="text-link business-email" href={`mailto:${shared.data.links.email}`}>
+          {pick(lang, "راسلنا بالبريد (يفتح تطبيق البريد)", "Email us (opens your email app)")}
+        </a>}
       </section>
       <section className="section-pad faq-section">
-        <div className="page-section-heading">
-          <h2>{content.texts["text-53"][lang]}</h2>
-        </div>
+        <div className="page-section-heading"><h2>{content.texts["text-53"][lang]}</h2></div>
         <div className="faq-list">
-          {content.rows.map(([qAr, qEn, aAr, aEn]) => (
-            <details key={qAr}>
+          {content.rows.map(([qAr, qEn, aAr, aEn]) => {
+            let answer = pick(lang, aAr, aEn);
+            let link: { href: string; text: string } | undefined;
+            switch (qEn) {
+              case "How do I request a quotation?":
+                answer = pick(lang,
+                  "ابدأ طلب توريد، واختر المنتجات ثم سجّل الدخول واحفظ مسودتك. راجع التفاصيل وأكّد بريدك قبل إرسال الطلب. تجد رد الشركة في استفساراتي.",
+                  "Start a supply inquiry, choose products, then sign in and save your draft. Review the details and verify your email before submitting. Company replies appear in My inquiries.");
+                link = { href: startHref, text: startLabel };
+                break;
+              case "Can I inquire about supply to Germany?":
+                answer = pick(lang, "اذكر ألمانيا كوجهة في طلب التوريد لمناقشة الخيارات مع الشركة. للبحث عن متجر، استخدم دليل نقاط البيع.",
+                  "Enter Germany as the destination in your supply inquiry to discuss options with the company. To find a shop, use the store locator.");
+                link = { href: storeRoute(lang), text: ui[lang].stores };
+                break;
+              case "Can I buy directly from the website?":
+                answer = pick(lang, "طلبات التوريد تتيح التواصل مع الشركة بشأن التوريد. للشراء من متجر، ابحث عن المنتج في دليل نقاط البيع وتحقّق من توفره لدى المتجر.",
+                  "Supply inquiries let you discuss supply with the company. To buy from a shop, find the product in Points of sale and check availability with the store.");
+                link = { href: storeRoute(lang), text: ui[lang].stores };
+                break;
+              case "How do I obtain packaging and specification details?":
+                answer = pick(lang, "اختر المنتج والعبوة المعروضة أو خيار مناقشة التعبئة في المسودة، وأضف ما تحتاجه من تفاصيل. تابع الرد في استفساراتي.",
+                  "Choose the product and a listed pack or the packaging discussion option in your draft. Add the details you need and follow the response in My inquiries.");
+                link = { href: withLang("/account/inquiries", lang), text: pick(lang, "استفساراتي", "My inquiries") };
+                break;
+            }
+            return <details key={qAr}>
               <summary>{pick(lang, qAr, qEn)}</summary>
-              <p>{pick(lang, aAr, aEn)}</p>
-            </details>
-          ))}
+              <p>{answer}</p>
+              {link && <PageLink href={link.href} go={go} className="text-link">{link.text}</PageLink>}
+            </details>;
+          })}
         </div>
       </section>
     </main>
@@ -964,6 +988,7 @@ export function RecipesPage({ lang, go }: PageProps) {
           )}
         </p>
       </section>
+      <KitchenEntry lang={lang} go={go} />
       <div className="recipe-filters">
         <label>
           <span>{pick(lang, "ابحث عن وصفة", "Search recipes")}</span>
@@ -997,17 +1022,19 @@ export function RecipesPage({ lang, go }: PageProps) {
       <ContentStatus query={recipesQuery} lang={lang} />
       <CatalogStatus query={linkedQuery} lang={lang} />
       <div className="recipe-grid">
-        {visible.map((recipe) => {
+        {visible.map((recipe, index) => {
           const linked = recipe.productIds
             .map((id) => products.find((product) => product.id === id))
             .filter(Boolean);
           return (
             <article className="recipe-card" key={recipe.slug}>
               <PageLink href={withLang(`/recipes/${recipe.slug}`, lang)} go={go}>
-                <img
-                  crossOrigin="anonymous"
-                  src={recipe.image}
+                <RecipeImage
+                  image={recipe.image}
                   alt={pick(lang, recipe.titleAr, recipe.titleEn)}
+                  lang={lang}
+                  placement="card"
+                  lazy={index >= 2}
                 />
               </PageLink>
               <div>
@@ -1095,26 +1122,27 @@ export function RecipeDetailPage({ recipe, lang, go }: PageProps & { recipe: Rec
             { label: pick(lang, recipe.titleAr, recipe.titleEn) },
           ]}
         />
+        <section className="recipe-hero">
+          <div>
+            <p className="eyebrow">
+              {recipe.category === "sweets-baking"
+                ? pick(lang, "حلويات ومخبوزات", "Sweets & baking")
+                : pick(lang, "أطباق رئيسية", "Main dishes")}
+            </p>
+            <h1>{pick(lang, recipe.titleAr, recipe.titleEn)}</h1>
+            <p>{pick(lang, recipe.descriptionAr, recipe.descriptionEn)}</p>
+            {(recipe.knownTimeAr || recipe.knownTimeEn) && (
+              <span>{pick(lang, recipe.knownTimeAr || "", recipe.knownTimeEn || "")}</span>
+            )}
+          </div>
+          <RecipeImage
+            image={recipe.image}
+            alt={pick(lang, recipe.titleAr, recipe.titleEn)}
+            lang={lang}
+            placement="detail"
+          />
+        </section>
       </div>
-      <section className="recipe-hero">
-        <img
-          crossOrigin="anonymous"
-          src={recipe.image}
-          alt={pick(lang, recipe.titleAr, recipe.titleEn)}
-        />
-        <div>
-          <p className="eyebrow">
-            {recipe.category === "sweets-baking"
-              ? pick(lang, "حلويات ومخبوزات", "Sweets & baking")
-              : pick(lang, "أطباق رئيسية", "Main dishes")}
-          </p>
-          <h1>{pick(lang, recipe.titleAr, recipe.titleEn)}</h1>
-          <p>{pick(lang, recipe.descriptionAr, recipe.descriptionEn)}</p>
-          {(recipe.knownTimeAr || recipe.knownTimeEn) && (
-            <span>{pick(lang, recipe.knownTimeAr || "", recipe.knownTimeEn || "")}</span>
-          )}
-        </div>
-      </section>
       <div className="recipe-body section-pad">
         <section className="ingredients-panel">
           <div className="recipe-section-title">
@@ -1133,6 +1161,7 @@ export function RecipeDetailPage({ recipe, lang, go }: PageProps & { recipe: Rec
               <button
                 key={value}
                 className={multiplier === value ? "is-selected" : ""}
+                aria-pressed={multiplier === value}
                 onClick={() => setMultiplier(value as number)}
                 type="button"
               >
@@ -1163,7 +1192,7 @@ export function RecipeDetailPage({ recipe, lang, go }: PageProps & { recipe: Rec
           <h2>{pick(lang, "طريقة التحضير", "Method")}</h2>
           <ol>
             {(lang === "ar" ? recipe.stepsAr : recipe.stepsEn).map((step, index) => (
-              <li key={step}>
+              <li key={index}>
                 <span>{index + 1}</span>
                 <p>{step}</p>
               </li>
@@ -1171,7 +1200,9 @@ export function RecipeDetailPage({ recipe, lang, go }: PageProps & { recipe: Rec
           </ol>
         </section>
       </div>
-      <CatalogStatus query={linkedQuery} lang={lang} empty={linkedQuery.data?.items.length === 0} />
+      {recipe.productIds.length > 0 && (
+        <CatalogStatus query={linkedQuery} lang={lang} empty={linkedQuery.data?.items.length === 0} />
+      )}
       {linkedProducts.length > 0 ? (
         <section className="section-pad recipe-products">
           <div className="page-section-heading">
@@ -1211,7 +1242,7 @@ export function RecipeDetailPage({ recipe, lang, go }: PageProps & { recipe: Rec
                 go={go}
                 className="related-recipe"
               >
-                <img crossOrigin="anonymous" src={item.image} alt="" loading="lazy" />
+                <RecipeImage image={item.image} alt="" lang={lang} placement="related" lazy />
                 <strong>{pick(lang, item.titleAr, item.titleEn)}</strong>
               </PageLink>
             ))}

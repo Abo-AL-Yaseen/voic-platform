@@ -122,6 +122,9 @@ test("auth return destinations reject foreign origins/loops and preserve only pu
     "/inquiries/new?products=ghazal%2Cnabateen",
   );
   assert.equal(safeInternalPath("/account/security?lang=de"), "/account/security");
+  assert.equal(safeInternalPath("/inquiries/new?products=balqa&sector=bakery"), "/inquiries/new?products=balqa&sector=bakery");
+  assert.equal(safeInternalPath("/inquiries/new?sector=unlisted"), "/inquiries/new");
+  assert.equal(safeInternalPath("/account?sector=restaurant"), "/account");
 });
 test("logout cancellation prevents a late private response restoring old data and retains public catalog", async () => {
   queryClient.setQueryData(["products", "public"], [{ id: "ghazal" }]);

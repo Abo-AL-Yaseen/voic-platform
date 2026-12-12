@@ -5,6 +5,7 @@ export const permissionMatrix = {
     "inquiries:manage",
     "content:edit",
     "content:publish",
+    "stores:manage",
     "employees:manage",
     "audit:read",
   ],

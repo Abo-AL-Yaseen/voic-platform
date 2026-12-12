@@ -17,12 +17,16 @@ export async function runAuthUi({
   AuthSession,
   AuthUser,
 }) {
-  const browser = await chromium.launch({ channel: "chrome", headless: true });
   const checked = [];
-  let debugPage,
-    step = "initial";
+  let browser,
+    debugPage,
+    locale = "en",
+    step = "launch browser";
   try {
+    browser = await chromium.launch({ channel: "chrome", headless: true });
     for (const lang of ["en", "ar"]) {
+      locale = lang;
+      step = "public catalog cache";
       const context = await browser.newContext({
         baseURL: front,
         viewport: { width: 390, height: 900 },
@@ -33,6 +37,8 @@ export async function runAuthUi({
       const ar = lang === "ar",
         t = (en, arabic) => (ar ? arabic : en);
       async function responsive(name) {
+        await page.locator(".auth-page").waitFor({ state: "visible" });
+        await page.evaluate(() => document.fonts.ready);
         for (const width of [390, 1440]) {
           await page.setViewportSize({ width, height: 900 });
           assert.equal(
@@ -443,6 +449,10 @@ export async function runAuthUi({
         "registration, capture verification/reload, sign-in/redirect/selection, profile/save/reload, logout/private cache cancellation, capture recovery/reset/reload, password change, role restriction/staff redirect, expiry, account switching, mobile RTL/LTR, pending, service failure/recovery, expired/used codes and retired legacy links, rate-limit feedback",
     };
   } catch (error) {
+    const line = /\bauth-flow\.mjs:(\d+):\d+/.exec(String(error?.stack))?.[1];
+    process.stderr.write(
+      `Auth browser verification stopped at ${locale}/${step}${line ? ` (auth-flow.mjs:${line})` : ""}.\n`,
+    );
     const detail = String(error?.message || "UI verification failed")
       .replace(/[a-f0-9]{64}/gi, "[redacted]")
       .replace(/https?:\/\/[^\s"']+/g, "[url]")
@@ -460,6 +470,6 @@ export async function runAuthUi({
     );
     throw new Error("UI verification failed");
   } finally {
-    await browser.close();
+    await browser?.close();
   }
 }

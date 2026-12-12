@@ -1,5 +1,5 @@
 import { ContentDashboard } from "./EditorialPages";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useStableListHeight } from "../hooks/useStableListHeight";
 import AppLink from "../components/AppLink";
 import { StaffLayout } from "../components/WorkspaceLayouts";
@@ -118,6 +118,7 @@ function UnsupportedStaffSection({ lang, path }: { lang: Lang; path: string }) {
 }
 function StaffDashboard({ lang, go }: { lang: Lang; go: Props["go"] }) {
   const query = useStaffInquiryStats();
+  const canManageStores = useAuth().session?.permissions?.includes("stores:manage");
   return (
     <>
       <AccountHeading
@@ -128,6 +129,11 @@ function StaffDashboard({ lang, go }: { lang: Lang; go: Props["go"] }) {
           "Statistics for all submitted inquiries only; customer drafts and list filters are excluded.",
         )}
       />
+      {canManageStores && <div className="page-actions">
+        <AppLink className="button button-secondary" href={withLang("/staff/stores", lang)} go={go}>
+          {t(lang, "إدارة نقاط البيع", "Manage points of sale")}
+        </AppLink>
+      </div>}
       {query.isPending ? (
         <p role="status">{t(lang, "جارٍ تحميل الإحصاءات…", "Loading statistics…")}</p>
       ) : query.error ? (
@@ -194,13 +200,25 @@ function StaffInquiryList({ lang, go, search }: { lang: Lang; go: Props["go"]; s
   const filters = staffInquiryFilters(search),
     query = useStaffInquiryList(filters);
   const [values, setValues] = useState(filters);
-  useEffect(() => setValues(staffInquiryFilters(search)), [search]);
+  const [lastSearch, setLastSearch] = useState(search);
+  if (lastSearch !== search) {
+    const previous = staffInquiryFilters(lastSearch);
+    setLastSearch(search);
+    if (
+      previous.q !== filters.q ||
+      previous.status !== filters.status ||
+      previous.destination !== filters.destination ||
+      previous.sort !== filters.sort
+    ) {
+      setValues(filters);
+    }
+  }
   const {
     content: results,
     minHeight: resultsHeight,
     preparePageChange,
     prepareUpdate,
-  } = useStableListHeight(query.isFetching, filters.page);
+  } = useStableListHeight(query.isFetching, filters.page, search);
   const navigate = (patch: Partial<typeof filters>) =>
     go(withLang(staffInquiryLocation({ ...filters, ...patch }, search), lang));
   return (

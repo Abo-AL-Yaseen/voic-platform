@@ -37,7 +37,9 @@ try {
   );
   assert.equal(Number(before.n), 0, "Disposable database must start empty");
   stage = "migration and repeatable import";
-  assert.equal((await source.runMigrations()).length, 8);
+  const migrations = await source.runMigrations();
+  assert.equal(migrations.length, 9);
+  assert.ok(migrations.some(({ name }) => name === "StoreLocator1796983200000"));
   assert.equal((await source.runMigrations()).length, 0);
   assert.deepEqual(await seedCatalog(source), { inserted: 11, skipped: 0 });
   assert.deepEqual(await seedCatalog(source), { inserted: 0, skipped: 11 });
@@ -211,12 +213,15 @@ try {
   await app.close();
   app = undefined;
   stage = "rollback and restoration on disposable database";
-  for (let i = 0; i < 8; i++) await source.undoLastMigration();
+  for (const _migration of migrations) await source.undoLastMigration();
   const [remaining] = await source.query(
     "SELECT COUNT(*) AS n FROM information_schema.tables WHERE table_schema=DATABASE() AND table_name LIKE 'catalog%'",
   );
   assert.equal(Number(remaining.n), 0);
-  assert.equal((await source.runMigrations()).length, 8);
+  assert.deepEqual(
+    (await source.runMigrations()).map(({ name }) => name),
+    migrations.map(({ name }) => name),
+  );
   await seedCatalog(source);
   assert.deepEqual(await snapshot(), originalSnapshot);
   const restored = await source

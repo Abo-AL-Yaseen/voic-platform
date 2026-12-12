@@ -11,7 +11,7 @@ export function updatePageMetadata(path: string, lang: Lang) {
     /* A local build has no public domain. */
   }
   const publicRoute =
-    /^\/(?:products(?:\/[a-z0-9-]+)?|recipes(?:\/[a-z0-9-]+)?|about|business|contact|privacy|find-your-product)?$/.test(
+    /^\/(?:products(?:\/[a-z0-9-]+)?|recipes(?:\/[a-z0-9-]+)?|about|business|contact|privacy|find-your-product|store-locator)?$/.test(
       path,
     );
   const indexable =

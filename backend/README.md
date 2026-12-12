@@ -1,15 +1,13 @@
-# VOIC backend foundation
-
-[MongoDB Atlas catalog guide](../docs/mongodb-catalog.md) documents the internal reader,
-connection checks and the catalog rehearsal isolated in `GM25_test`. Public APIs and existing
-workflows use the MySQL setup below.
+# VOIC backend
 
 Local SMTP update (2026-11-29): [Mailtrap fitmind sandbox setup](../docs/mailtrap-sandbox.md)
 uses the existing transport, hidden local credential entry and one isolated test message.
 The exact sandbox host/2525/STARTTLS target is now also accepted for opted-in local staff
 workflows; other SMTP targets and production business writes remain denied.
 
-Current staff authentication/permissions are superseded by the implemented [staff security and administration guide](../docs/staff-security.md). Mandatory MFA now protects every staff endpoint; employee and audit workspaces are connected. Production business writes remain disabled pending explicit operational approval. Earlier phase verification below is historical.
+Staff access requires MFA. The [staff security and administration guide](../docs/staff-security.md)
+describes roles, enrollment and employee and audit workspaces. Production business writes
+remain disabled pending explicit operational approval. Earlier phase verification below is historical.
 
 This is a local development backend, not a production deployment. The public product
 catalog now uses explicit TypeORM entities/migrations and native MySQL, integrated with the
@@ -29,8 +27,7 @@ See [authentication](../docs/authentication.md)
 for endpoints, CSRF, mail capture, SMTP settings and security/deployment limits.
 Arabic and English are the only product languages. Project rules: [project plan](../docs/project-plan.md).
 Schema, publication rules, API contracts, import and checks: [catalog implementation](../docs/catalog-implementation.md).
-The team works on `main` and tracks `origin/main`. Fetch before integrating or pushing and
-preserve existing branch history. See [the repository workflow](../AGENTS.md#workflow-and-verification).
+All VOIC work stays on the permanent `mahmoud` branch; do not create feature/task branches.
 The application and migrations have **no Docker dependency**. Their MySQL connection uses
 only `DB_*` environment settings. The chosen local setup (2026-11-23) is native MySQL
 Server on Windows, managed through the separate MySQL Workbench client. Do not use Docker
@@ -38,8 +35,9 @@ or operate containers/volumes for this setup. Legacy Compose files are retained,
 
 ## Verified baseline and official references
 
-Verified on 2026-11-23 using official documentation and npm package metadata. Exact direct
-versions and transitive resolutions are committed in `package.json` and `pnpm-lock.yaml`:
+The versions below describe the verified Windows setup and the local check on 2026-11-23.
+Use `package.json`, `pnpm-lock.yaml` and the
+[CI workflow](../.github/workflows/verification.yml) for current dependency and toolchain pins.
 
 | Component | Version used |
 | --- | --- |
@@ -202,10 +200,10 @@ on Unix. Graceful shutdown requires the process manager to deliver supported sig
 
 ## Explicit migrations
 
-The current application has eight explicit migrations, ending with
-`EmailCodes1795942800000`; it adds keyed customer verification/recovery codes and retires
-historical email-link authority. See [email-code operation](../docs/email-codes.md) for the
-independent private key, guarded native migration and Git Bash commands.
+The current application has nine explicit migrations. `EmailCodes1795942800000` adds keyed
+customer verification and recovery codes. `StoreLocator1796983200000` adds store and
+store/product tables. See [email-code operation](../docs/email-codes.md) for private key
+initialization and the [store locator guide](../docs/store-locator.md) for seed commands and reruns.
 `synchronize`, `dropSchema` and `migrationsRun` are all false. Startup never applies migrations.
 `voic_migrations` records operator-run migrations. Inspect the target before applying changes;
 never test rollback on development. Full DDL/import behavior is in [the catalog guide](../docs/catalog-implementation.md).
@@ -351,8 +349,9 @@ or feature integration were added. See [the full verification record](../docs/cu
 
 ## Catalog development workflow
 
-The native server/user are already provisioned on this workstation. Do not rerun initial
-provisioning over existing resources. From `backend/`:
+After initial setup, check the target and apply outstanding migrations once with the schema
+operator. Run the catalog import with the local application configuration from `backend/`.
+The first two commands below require the authorized migration configuration.
 
 ```powershell
 pnpm.cmd migration:show

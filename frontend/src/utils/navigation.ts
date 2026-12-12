@@ -29,6 +29,9 @@ export function safeInternalPath(value: string | null, fallback = "/account") {
       )
         p.set(key, v);
     }
+    const sector = url.searchParams.get("sector");
+    if (url.pathname === "/inquiries/new" && sector && /^(restaurant|sweets|bakery|distribution)$/.test(sector))
+      p.set("sector", sector);
     return url.pathname + (p.size ? `?${p}` : "");
   } catch {
     return fallback;

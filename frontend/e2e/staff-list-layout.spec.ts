@@ -11,6 +11,7 @@ const pages = JSON.parse(
 async function fixture(page: Page, kind: "products" | "inquiries") {
   let total = 11,
     delay = 450;
+  let held: Promise<void> | undefined;
   const items = products.map((p: any, index: number) =>
     kind === "products"
       ? {
@@ -74,6 +75,7 @@ async function fixture(page: Page, kind: "products" | "inquiries") {
         totalPages: Math.max(1, Math.ceil(filtered.length / size)),
       };
       await new Promise((resolve) => setTimeout(resolve, delay));
+      await held;
     } else if (url.pathname.startsWith("/api/v1/staff/content/products/")) {
       const p = products.find((p: any) => p.id === url.pathname.split("/").at(-1));
       body = {
@@ -95,8 +97,48 @@ async function fixture(page: Page, kind: "products" | "inquiries") {
     delay: (value: number) => {
       delay = value;
     },
+    hold() {
+      const { promise, resolve } = Promise.withResolvers<void>();
+      held = promise;
+      return () => {
+        held = undefined;
+        resolve();
+      };
+    },
   };
 }
+
+test("back restores the deep list position after a cold, delayed request", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 850 });
+  const api = await fixture(page, "products");
+  const results = page.locator(".staff-product-results");
+  await page.goto("/staff/products?lang=en");
+  await expect(results.locator("tbody tr")).toHaveCount(10);
+  await page.evaluate(() => document.fonts.ready);
+
+  const next = results.getByRole("button", { name: "Next", exact: true });
+  await next.evaluate((button: HTMLElement) => {
+    button.scrollIntoView({ block: "center", behavior: "instant" });
+    button.focus({ preventScroll: true });
+  });
+  const top = await page.evaluate(() => scrollY);
+  await page.keyboard.press("Enter");
+  await expect(results.locator("tbody tr")).toHaveCount(1);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(results.locator("tbody tr")).toHaveCount(1);
+  expect(await page.evaluate(() => document.documentElement.scrollHeight - innerHeight))
+    .toBeLessThan(top);
+
+  const release = api.hold();
+  await page.goBack();
+  try {
+    await expect(results).toHaveAttribute("aria-busy", "true");
+  } finally {
+    release();
+  }
+  await expect(results.locator("tbody tr")).toHaveCount(10);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(top);
+});
 
 for (const kind of ["products", "inquiries"] as const)
   for (const lang of ["ar", "en"] as const)
@@ -151,6 +193,15 @@ for (const kind of ["products", "inquiries"] as const)
           expect((await layout()).outer).toBeGreaterThanOrEqual(height - 1);
           expect(await page.evaluate(() => scrollY)).toBe(y);
         };
+        const enterAndCheckPending = async (height: number, y: number) => {
+          const release = api.hold();
+          try {
+            await page.keyboard.press("Enter");
+            await pending(height, y);
+          } finally {
+            release();
+          }
+        };
         const retainedOrClamped = async (y: number) => {
           const actual = await page.evaluate(() => scrollY);
           const lowest = await page.evaluate(
@@ -163,10 +214,11 @@ for (const kind of ["products", "inquiries"] as const)
         const submit = async (q: string, count: number, enter = false) => {
           await search.fill(q);
           await positionForm();
+          const trigger = enter ? search : apply;
+          await trigger.evaluate((el: HTMLElement) => el.focus({ preventScroll: true }));
           const size = (await layout()).outer,
             y = await page.evaluate(() => scrollY);
-          await (enter ? search.press("Enter") : apply.click());
-          await pending(size, y);
+          await enterAndCheckPending(size, y);
           await settled(count);
           await retainedOrClamped(y);
           await expect(enter ? search : apply).toBeFocused();
@@ -183,8 +235,7 @@ for (const kind of ["products", "inquiries"] as const)
           el.focus({ preventScroll: true });
         });
         const deepY = await page.evaluate(() => scrollY);
-        await page.keyboard.press("Enter");
-        await pending(fullHeight, deepY);
+        await enterAndCheckPending(fullHeight, deepY);
         await settled(1);
         expect((await layout()).outer).toBeLessThan(fullHeight / 2);
         expect(
@@ -209,8 +260,7 @@ for (const kind of ["products", "inquiries"] as const)
         });
         await previous.evaluate((el: HTMLElement) => el.focus({ preventScroll: true }));
         const visibleY = await page.evaluate(() => scrollY);
-        await page.keyboard.press("Enter");
-        await pending((await layout()).outer, visibleY);
+        await enterAndCheckPending((await layout()).outer, visibleY);
         await settled(10);
         expect(await page.evaluate(() => scrollY)).toBe(visibleY);
 
@@ -232,10 +282,10 @@ for (const kind of ["products", "inquiries"] as const)
         for (const count of [1, 0, 10]) {
           api.limit(count);
           await positionForm();
+          await refresh.evaluate((el: HTMLElement) => el.focus({ preventScroll: true }));
           const y = await page.evaluate(() => scrollY),
             height = (await layout()).outer;
-          await refresh.click();
-          await pending(height, y);
+          await enterAndCheckPending(height, y);
           await settled(count);
           await retainedOrClamped(y);
           await expect(refresh).toBeFocused();

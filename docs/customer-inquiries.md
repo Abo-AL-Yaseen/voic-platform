@@ -8,6 +8,12 @@ Current operational commands, seven-migration state, shared production limits an
 
 # Customer supply inquiries
 
+The business page links to the saved, in-site inquiry flow. Its product search shares the
+selector used on the new inquiry and in draft editing. Product IDs and an optional known sector
+survive authentication in the inquiry URL. The sector initializes the notes of a new draft and
+can be edited there. Follow-up stays in My inquiries. The secondary email link opens the user's
+email application. Store discovery is available from the Points of sale page.
+
 Update 2026-11-25: known Al-Ghazal package options are present in MySQL and the public DTO.
 New inquiry forms now require an explicit known-package or discussion choice instead of
 preselecting discussion; unknown specifications remain unknown. Closure preserves unsent

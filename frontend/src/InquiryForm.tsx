@@ -1,6 +1,6 @@
 import { usePublishedPage } from "./hooks/content/queries";
 import ContentStatus from "./components/ContentStatus";
-import { useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { Product } from "./catalog";
 import { useAllProducts, useSelectedProducts, visibleData } from "./hooks/products/queries";
 import CatalogStatus, { ProductTranslation } from "./components/CatalogStatus";
@@ -120,6 +120,13 @@ export default function InquiryForm({
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [copied, setCopied] = useState(false);
+  const formId = useId();
+  const manualMessage = useRef<HTMLTextAreaElement>(null);
+  useEffect(() => {
+    if (!errors.copy) return;
+    manualMessage.current?.focus();
+    manualMessage.current?.select();
+  }, [errors.copy]);
   const catalogQuery = useAllProducts({ locale: lang });
   const selectedQueries = useSelectedProducts(values.productIds, lang);
   const selectedProducts = selectedQueries.flatMap((q) => {
@@ -205,19 +212,21 @@ export default function InquiryForm({
     type = "text",
   ) => (
     <label className="form-field">
-      <span>
+      <span id={`${formId}-${key}-label`}>
         {lang === "ar" ? labelAr : labelEn}
-        {required && " *"}
+        {required && <span aria-hidden="true"> *</span>}
       </span>
       <input
         type={type}
+        required={required}
         value={values[key] as string}
         onChange={(event) => set(key, event.target.value)}
+        aria-labelledby={`${formId}-${key}-label`}
         aria-invalid={!!errors[key]}
-        aria-describedby={errors[key] ? `${key}-error` : undefined}
+        aria-describedby={errors[key] ? `${formId}-${key}-error` : undefined}
       />
       {errors[key] && (
-        <small className="field-error" id={`${key}-error`}>
+        <small className="field-error" id={`${formId}-${key}-error`}>
           {errors[key]}
         </small>
       )}
@@ -374,7 +383,20 @@ export default function InquiryForm({
           {msg(lang, { ar: "تم نسخ نص الرسالة.", en: "Message copied." })}
         </p>
       )}
-      {errors.copy && <p className="field-error">{errors.copy}</p>}
+      {errors.copy && (
+        <label className="form-field">
+          <span id={`${formId}-copy-label`}>{msg(lang, { ar: "نص الرسالة للنسخ", en: "Message text to copy" })}</span>
+          <textarea
+            ref={manualMessage}
+            value={message}
+            readOnly
+            rows={5}
+            aria-labelledby={`${formId}-copy-label`}
+            aria-describedby={`${formId}-copy-error`}
+          />
+          <small id={`${formId}-copy-error`} className="field-error" role="alert">{errors.copy}</small>
+        </label>
+      )}
     </form>
   );
 }

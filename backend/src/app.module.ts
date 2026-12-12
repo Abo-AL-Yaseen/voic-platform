@@ -7,6 +7,7 @@ import { CatalogModule } from "./catalog/catalog.module.js";
 import { AuthModule } from "./auth/auth.module.js";
 import { InquiryModule } from "./inquiries/inquiry.module.js";
 import { InquiryWorkflowModule } from "./inquiries/workflow.module.js";
+import { StoreModule } from "./stores/store.module.js";
 
 @Module({
   imports: [
@@ -18,6 +19,7 @@ import { InquiryWorkflowModule } from "./inquiries/workflow.module.js";
     InquiryWorkflowModule,
     ContentModule,
     AdministrationModule,
+    StoreModule,
   ],
 })
 export class AppModule {}

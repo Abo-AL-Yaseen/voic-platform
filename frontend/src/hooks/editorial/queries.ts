@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { useQuery, useMutation } from "@tanstack/react-query";
+import { useQuery, useQueries, useMutation } from "@tanstack/react-query";
 import { useAuth } from "../auth/queries";
 import { authKeys } from "../auth/keys";
 import { queryClient } from "../../services/queryClient";
@@ -44,12 +44,12 @@ async function checked<T>(read: () => Promise<T>) {
     throw e;
   }
 }
-export function useEditorialList(kind: string, f: api.EditorialFilters) {
+export function useEditorialList(kind: string, f: api.EditorialFilters, enabled = true) {
   const s = useScope();
   return useQuery({
     ...policy,
     queryKey: [...editorialKeys.lists(s.id, s.role, s.epoch, kind), f],
-    enabled: s.enabled,
+    enabled: s.enabled && enabled,
     queryFn: ({ signal }) =>
       checked(() => api.editorialGet<api.EditorialList>(`/${kind}?${api.filterParams(f)}`, signal)),
   });
@@ -64,6 +64,19 @@ export function useEditorialDetail(kind: string, id: string) {
       checked(() =>
         api.editorialGet<api.EditorialRecord>(`/${kind}/${encodeURIComponent(id)}`, signal),
       ),
+  });
+}
+export function useRelatedProductDetails(ids: string[]) {
+  const s = useScope();
+  return useQueries({
+    queries: ids.map((id) => ({
+      ...policy,
+      queryKey: editorialKeys.detail(s.id, s.role, s.epoch, "products", id),
+      enabled: s.enabled,
+      queryFn: ({ signal }: { signal: AbortSignal }) => checked(() =>
+        api.editorialGet<api.EditorialRecord>(`/products/${encodeURIComponent(id)}`, signal),
+      ),
+    })),
   });
 }
 export function useEditorialMetadata() {
@@ -193,6 +206,10 @@ export function useEditorialMutation<T = api.EditorialRecord>() {
           queryKey: editorialKeys.lists(s.id, s.role, s.epoch, input.kind),
         });
         if (["publish", "unpublish", "archive"].includes(input.body.action)) {
+          if (input.kind === "categories" || input.kind === "uses")
+            await queryClient.invalidateQueries({
+              queryKey: [...editorialKeys.scope(s.id, s.role, s.epoch), "taxonomy", input.kind],
+            });
           const families =
             input.kind === "products" ||
             ["categories", "uses"].includes(input.kind) ||
@@ -220,18 +237,20 @@ export function editorialFailure(e: unknown, lang: "ar" | "en") {
   const ar = lang === "ar",
     code = e instanceof ApiError ? (e.details as any)?.code : "",
     status = e instanceof ApiError ? e.status : 0;
-  if (status === 409)
-    return ar
-      ? "تغيرت النسخة أو تعارضت هوية أو علاقة. بقيت مدخلاتك؛ حدّث وراجع قبل الحفظ."
-      : "The version, identity or a relationship conflicts. Your input remains; refresh and review before saving.";
   if (code === "CONTENT_MEDIA")
     return ar
       ? "اختر صورة مسجلة غير مؤرشفة وأكمل النص البديل باللغتين."
       : "Select registered active media with both localized alt texts.";
   if (code === "CONTENT_REFERENCE")
     return ar
-      ? "توجد علاقة تمنع الإجراء. راجع المنتجات والوصفات والنسخ المحتفظ بها."
-      : "A retained relationship prevents this action. Review products, recipes and retained revisions.";
+      ? "هذا المحتوى مرتبط بسجل آخر أو بمراجعة محفوظة، لذلك تعذّر تنفيذ الإجراء."
+      : "This item is linked to another record or a retained revision, so the action could not be completed.";
+  if (code === "CONTENT_ARCHIVED")
+    return ar ? "هذا السجل مؤرشف ولا يمكن تعديله أو نشره." : "This item is archived and cannot be edited or published.";
+  if (status === 409)
+    return ar
+      ? "تغيرت النسخة أو تعارضت الهوية. بقيت مدخلاتك؛ قارن النسخ قبل الحفظ."
+      : "The version or identity conflicts. Your input is retained. Compare revisions before saving.";
   if (code === "STAFF_WRITES_DISABLED")
     return ar
       ? "الكتابة غير مفعلة في هذه البيئة أو البريد غير مؤكد."

@@ -416,13 +416,14 @@ export async function checkStaffWorkflow({ app, source, base, front, password, c
     );
     assert.equal((await admin.call(url)).permissions.writesEnabled, false);
     conf.writesEnabled = true;
+    const migrationHistory = await source.query("SELECT name FROM voic_migrations ORDER BY id");
     const rollbackProbe = source.createQueryRunner();
     try {
       await assert.rejects(new StaffInquiryWorkflow1795525200000().down(rollbackProbe));
     } finally {
       await rollbackProbe.release();
     }
-    assert.equal(Number((await source.query("SELECT COUNT(*) n FROM voic_migrations"))[0].n), 8);
+    assert.deepEqual(await source.query("SELECT name FROM voic_migrations ORDER BY id"), migrationHistory);
     const ordered = await source
       .getRepository(CustomerInquiry)
       .createQueryBuilder("i")

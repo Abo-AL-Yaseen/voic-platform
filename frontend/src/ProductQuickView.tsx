@@ -1,6 +1,4 @@
-import { usePublishedPage } from "./hooks/content/queries";
-import ContentStatus from "./components/ContentStatus";
-import { packageLabel, productUseLabel } from "./utils/productLabels";
+import { productUseLabel } from "./utils/productLabels";
 import type { ReactNode } from "react";
 import type { Product } from "./catalog";
 import {
@@ -14,8 +12,9 @@ import {
   arrow,
   type Lang,
 } from "./i18n";
-import { productInquiryHref } from "./InquiryForm";
 import Modal from "./Modal";
+import WhereToBuyLink from "./components/WhereToBuyLink";
+import ProductPackages from "./components/ProductPackages";
 
 export default function ProductQuickView({
   product,
@@ -31,11 +30,9 @@ export default function ProductQuickView({
   feedback?: ReactNode;
 }) {
   const t = ui[lang];
-  const sharedQuery = usePublishedPage("shared", lang);
   return (
     <Modal title={productName(product, lang)} onClose={onClose} lang={lang}>
       {feedback}
-      <ContentStatus query={sharedQuery} lang={lang} />
       <div className="product-detail">
         {product.image ? (
           <img crossOrigin="anonymous" src={product.image} alt={productName(product, lang)} />
@@ -68,34 +65,23 @@ export default function ProductQuickView({
           {(product.packaging?.length || product.sizes.length > 0) && (
             <>
               <h3>{pick(lang, "الأحجام وخيارات التعبئة", "Sizes and packaging")}</h3>
-              <p>
-                {(product.packaging || product.sizes)
-                  .map((value) => packageLabel(product, value, lang))
-                  .join(" • ")}
-              </p>
+              <p><ProductPackages product={product} lang={lang} /></p>
             </>
           )}
           <div className="product-inquiry">
+            <WhereToBuyLink productId={product.id} lang={lang} go={(href) => {
+              onClose();
+              go(href);
+            }} />
             <button
-              className="button button-primary"
+              className="text-link quick-full-link"
               onClick={() => {
                 onClose();
-                go(withLang(`/inquiries/new?products=${product.id}`, lang));
+                go(withLang(`/business?products=${product.id}`, lang));
               }}
             >
-              {t.inquiry}
+              {t.business}
             </button>
-            <p>{t.emailHint}</p>
-            <a
-              className="text-link quick-full-link"
-              href={
-                sharedQuery.data && !sharedQuery.isError
-                  ? productInquiryHref(product, lang, sharedQuery.data.links.email)
-                  : undefined
-              }
-            >
-              {lang === "ar" ? "تواصل بالبريد بدلًا من ذلك" : "Contact by email instead"}
-            </a>
             <button
               className="text-link quick-full-link"
               onClick={() => {

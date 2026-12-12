@@ -4,17 +4,20 @@ export default function AppLink({
   href,
   go,
   className,
+  "aria-current": current,
   children,
 }: {
   href: string;
   go: (href: string) => void;
   className?: string;
+  "aria-current"?: "page";
   children: ReactNode;
 }) {
   return (
     <a
       href={href}
       className={className}
+      aria-current={current}
       onClick={(event) => {
         if (
           event.button === 0 &&

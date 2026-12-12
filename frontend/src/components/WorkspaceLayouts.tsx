@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 import AppLink from "./AppLink";
 import { msg, ui, withLang, type Lang } from "../i18n";
 import { useLogout, useAuth, authFailure } from "../hooks/auth/queries";
@@ -75,6 +75,7 @@ export function AccountLayout({
 
 export const staffNavigation: NavItem[] = [
   { href: "/staff", label: "Dashboard" },
+  { href: "/staff/stores", label: "Points of sale" },
   { href: "/staff/inquiries", label: "Inquiries" },
   { href: "/staff/products", label: "Products" },
   { href: "/staff/categories", label: "Categories" },
@@ -102,11 +103,15 @@ export function StaffLayout({
   preview?: boolean;
 }) {
   const permissions = useAuth().session?.permissions || [];
+  const [menuOpen, setMenuOpen] = useState(false);
+  const navigationId = useId();
   const visible = (href: string) =>
     href === "/staff/security" ||
     (href === "/staff"
       ? permissions.includes("staff:access")
-      : href === "/staff/employees"
+      : href === "/staff/stores"
+        ? permissions.includes("stores:manage")
+        : href === "/staff/employees"
         ? permissions.includes("employees:manage")
         : href === "/staff/audit-log"
           ? permissions.includes("audit:read")
@@ -114,13 +119,26 @@ export function StaffLayout({
             ? permissions.includes("inquiries:manage")
             : permissions.includes("content:edit"));
   return (
-    <main className="workspace-shell staff-shell">
+    <main className={`workspace-shell staff-shell${active === "/staff/stores" ? " staff-store-workspace" : ""}`}>
       <aside className="workspace-sidebar staff-sidebar">
         <AppLink href={withLang("/", lang)} go={go} className="workspace-brand">
           VOIC
         </AppLink>
         <span>{msg(lang, { ar: "مساحة الموظفين", en: "Staff workspace" })}</span>
+        <button
+          type="button"
+          className="staff-menu-toggle"
+          aria-expanded={menuOpen}
+          aria-controls={navigationId}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {msg(lang, { ar: "قائمة الموظفين", en: "Staff menu" })}
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+            <path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.5" />
+          </svg>
+        </button>
         <nav
+          id={navigationId}
           aria-label={msg(lang, {
             ar: "تنقل الموظفين",
             en: "Staff navigation",
@@ -139,8 +157,12 @@ export function StaffLayout({
                       )
                     : withLang(item.href, lang)
                 }
-                go={go}
+                go={(href) => {
+                  setMenuOpen(false);
+                  go(href);
+                }}
                 className={active === item.href ? "active" : undefined}
+                aria-current={active === item.href ? "page" : undefined}
               >
                 {msg(
                   lang,
@@ -148,6 +170,7 @@ export function StaffLayout({
                     {
                       "Staff security": { ar: "أمان الموظف", en: "Staff security" },
                       Dashboard: { ar: "لوحة الموظفين", en: "Dashboard" },
+                      "Points of sale": { ar: "نقاط البيع", en: "Points of sale" },
                       Inquiries: { ar: "الاستفسارات", en: "Inquiries" },
                       Products: { ar: "المنتجات", en: "Products" },
                       Categories: { ar: "الفئات", en: "Categories" },

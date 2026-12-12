@@ -2,7 +2,8 @@ import { queryClient } from "./services/queryClient";
 import { usePublishedPage } from "./hooks/content/queries";
 import ContentStatus from "./components/ContentStatus";
 import { updatePageMetadata } from "./utils/pageMetadata";
-import { isSameStaffList } from "./utils/staffListNavigation";
+import { focusBusinessProducts } from "./utils/businessInquiry";
+import { isSameStaffList, isStaffList, staffListRestore } from "./utils/staffListNavigation";
 import { sizeLabel } from "./utils/productLabels";
 import { lazy, Suspense, useEffect, useRef, useState, type ComponentType } from "react";
 import { assets } from "./catalog";
@@ -31,6 +32,8 @@ import {
 } from "./Pages";
 import ProductsPage from "./ProductsPage";
 import { useFeaturedProducts } from "./hooks/products/queries";
+import { WeeklyTable } from "./features/heritageKitchen/KitchenEntries";
+import { kitchenPath, kitchenTitle } from "./features/heritageKitchen/planner";
 import CatalogStatus, { ProductTranslation } from "./components/CatalogStatus";
 import { decodeRouteSegment } from "./utils/productScope";
 
@@ -81,8 +84,11 @@ const StaffWorkspace = lazy(() =>
   import("./pages/StaffSalesPages").then((m) => ({ default: m.StaffWorkspace })),
 );
 const EditorialWorkspace = lazy(() => import("./pages/EditorialPages"));
+const StoreLocatorPage = lazy(() => import("./pages/StoreLocatorPage"));
+const StaffStoresPage = lazy(() => import("./pages/StaffStoresPage"));
 const NewInquiryPage = lazy(() => import("./pages/NewInquiryPage"));
 const PrivacyPage = lazy(() => import("./pages/PrivacyPage"));
+const HeritageKitchen = lazy(() => import("./features/heritageKitchen/HeritageKitchen"));
 
 type PreviewProps = { lang: Lang; go: (href: string) => void; search: string };
 const previewModulePath = "/src/pages/PreviewPage.tsx";
@@ -137,7 +143,10 @@ function RouteContent({
   useEffect(() => {
     const apply = () => {
       const main = document.querySelector("main");
-      main?.setAttribute("id", "main-content");
+      if (main) {
+        main.id = "main-content";
+        main.tabIndex = -1;
+      }
       if (!focus.current || path === "/") {
         focus.current = false;
         return !!main;
@@ -184,12 +193,14 @@ export default function App() {
   const homeScroll = useRef(0);
   const routeFocus = useRef(false);
   const historyPosition = useRef<number>(window.history.state?.voicPosition ?? 0);
+  const staffScroll = useRef(new Map<number, number>());
   const reversingNavigation = useRef(false);
   useEffect(() => {
     window.history.replaceState(
       { ...window.history.state, voicPosition: historyPosition.current },
       "",
     );
+    if (isStaffList(window.location.pathname)) window.history.scrollRestoration = "manual";
   }, [location]);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const navRef = useRef<HTMLElement>(null);
@@ -217,18 +228,25 @@ export default function App() {
         window.history.go(historyPosition.current - nextPosition);
         return;
       }
-      historyPosition.current = nextPosition;
       const preserveListScroll = isSameStaffList(path, window.location.pathname);
+      if (isStaffList(path)) staffScroll.current.set(historyPosition.current, window.scrollY);
+      historyPosition.current = nextPosition;
+      if (preserveListScroll) {
+        window.history.scrollRestoration = "manual";
+        const top = staffScroll.current.get(nextPosition) ?? window.history.state?.voicStaffScroll;
+        window.dispatchEvent(new CustomEvent(staffListRestore, { detail: top ?? 0 }));
+      }
       setLocation(window.location.pathname + window.location.search);
       setMenuOpen(false);
-      // Let the browser restore each list history entry's own scroll position.
+      // Restore once the destination list has rendered, when its full height is available.
       if (preserveListScroll) return;
-      requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        if (focusBusinessProducts(new URL(window.location.href))) return;
         window.scrollTo({
           top: window.location.pathname === "/" ? homeScroll.current : 0,
           behavior: "instant",
-        }),
-      );
+        });
+      });
     };
     window.addEventListener("popstate", handlePop);
     return () => window.removeEventListener("popstate", handlePop);
@@ -240,7 +258,9 @@ export default function App() {
     updatePageMetadata(path, lang);
     document.querySelector("main")?.setAttribute("id", "main-content");
     const routeTitle =
-      path === "/"
+      path === "/store-locator" || path === "/staff/stores"
+        ? t.stores
+        : path === "/"
         ? pick(lang, "الرئيسية", "Home")
         : path.startsWith("/products")
           ? t.products
@@ -294,7 +314,7 @@ export default function App() {
                                           en: "Privacy Policy",
                                         })
                                       : pick(lang, "صفحة غير موجودة", "Page not found");
-    document.title = `${routeTitle} | VOIC`;
+    document.title = `${path === kitchenPath ? msg(lang, kitchenTitle) : routeTitle} | VOIC`;
   }, [lang, path, t]);
 
   useEffect(() => {
@@ -310,6 +330,21 @@ export default function App() {
     return () => document.removeEventListener("keydown", closeOnEscape);
   }, [menuOpen]);
 
+  function pushLocation(href: string) {
+    if (isStaffList(path)) {
+      const top = window.scrollY;
+      staffScroll.current.set(historyPosition.current, top);
+      window.history.replaceState({ ...window.history.state, voicStaffScroll: top }, "");
+    }
+    const position = historyPosition.current + 1;
+    for (const entry of staffScroll.current.keys())
+      if (entry >= position) staffScroll.current.delete(entry);
+    historyPosition.current = position;
+    window.history.pushState({ voicPosition: position }, "", href);
+    const nextPath = window.location.pathname;
+    window.history.scrollRestoration = isStaffList(nextPath) ? "manual" : "auto";
+  }
+
   function go(href: string) {
     if (
       !window.dispatchEvent(
@@ -319,14 +354,17 @@ export default function App() {
       return;
     const nextPath = new URL(href, window.location.origin).pathname;
     const preserveListScroll = isSameStaffList(path, nextPath);
+    if (preserveListScroll && new URL(href, window.location.origin).href === window.location.href)
+      return;
     routeFocus.current = nextPath !== path;
     if (path === "/") homeScroll.current = window.scrollY;
-    window.history.pushState({ voicPosition: ++historyPosition.current }, "", href);
+    pushLocation(href);
     setLocation(window.location.pathname + window.location.search);
     setMenuOpen(false);
     // Filtering this list updates history without navigating to a different page.
     if (preserveListScroll) return;
     requestAnimationFrame(() => {
+      if (focusBusinessProducts(new URL(window.location.href))) return;
       window.scrollTo({
         top: href.split("?")[0] === "/" ? homeScroll.current : 0,
         behavior: "instant",
@@ -338,7 +376,13 @@ export default function App() {
     if (lang !== "ar") params.set("lang", lang);
     else params.delete("lang");
     const href = `/products${params.size ? `?${params}` : ""}`;
-    window.history.pushState({ voicPosition: ++historyPosition.current }, "", href);
+    pushLocation(href);
+    setLocation(href);
+  }
+
+  function replacePageSearch(href: string) {
+    if (href === window.location.pathname + window.location.search + window.location.hash) return;
+    window.history.replaceState(window.history.state, "", href);
     setLocation(href);
   }
 
@@ -348,13 +392,14 @@ export default function App() {
     else next.searchParams.set("lang", nextLang);
     if (path === "/products") next.searchParams.delete("page");
     const href = `${next.pathname}${next.search}${next.hash}`;
-    window.history.pushState({ voicPosition: ++historyPosition.current }, "", href);
+    pushLocation(href);
     setLocation(href);
     setMenuOpen(false);
   }
 
   const navItems = [
     ["/products", t.products],
+    ["/store-locator", t.stores],
     ["/find-your-product", t.chooser],
     ["/recipes", t.recipes],
     ["/about", t.about],
@@ -399,14 +444,20 @@ export default function App() {
     );
   } else if (path === "/find-your-product") {
     page = <ChooserPage lang={lang} go={go} search={url.search} />;
+  } else if (path === "/store-locator") {
+    page = <StoreLocatorPage lang={lang} go={go} search={url.search} updateSearch={replacePageSearch} />;
   } else if (path === "/business") {
-    page = <BusinessPage lang={lang} go={go} search={url.search} />;
+    page = <BusinessPage lang={lang} go={go} search={url.search} updateSearch={replacePageSearch} />;
   } else if (path === "/about") {
     page = <AboutPage lang={lang} go={go} search={url.search} />;
   } else if (path === "/contact") {
     page = <ContactPage lang={lang} go={go} search={url.search} />;
   } else if (path === "/recipes") {
     page = <RecipesPage lang={lang} go={go} search={url.search} />;
+  } else if (path === kitchenPath) {
+    const planParams = new URLSearchParams(url.search);
+    planParams.delete("lang");
+    page = <HeritageKitchen key={planParams.toString()} lang={lang} go={go} search={url.search} />;
   } else if (recipeMatch) {
     page = <RecipeRoutePage id={decodeRouteSegment(recipeMatch[1])} lang={lang} go={go} />;
   } else if (path === "/login") {
@@ -449,11 +500,13 @@ export default function App() {
         lang={lang}
         go={go}
         staff
-        administration={/^\/staff\/(employees|audit-log)(\/|$)/.test(path)}
+        administration={/^\/staff\/(employees|audit-log|stores)(\/|$)/.test(path)}
         inquiries={path.startsWith("/staff/inquiries")}
         content={/^\/staff\/(products|categories|uses|recipes|content|media)(\/|$)/.test(path)}
       >
-        {/^\/staff\/(products|categories|uses|recipes|content|media)(\/|$)/.test(path) ? (
+        {path === "/staff/stores" ? (
+          <StaffStoresPage lang={lang} go={go} />
+        ) : /^\/staff\/(products|categories|uses|recipes|content|media)(\/|$)/.test(path) ? (
           <EditorialWorkspace lang={lang} go={go} path={path} search={url.search} />
         ) : path === "/staff/employees" ? (
           <EmployeesPage lang={lang} go={go} />
@@ -691,6 +744,7 @@ function HomePage({ lang, go }: { lang: Lang; go: (href: string) => void }) {
           ))}
         </div>
       </section>
+      <WeeklyTable lang={lang} go={go} />
       <section className="story-section section-pad" id="story">
         <div className="story-copy">
           <p className="eyebrow">{content.texts["text-20"][lang]}</p>
@@ -744,6 +798,7 @@ function SiteFooter({ lang, go }: { lang: Lang; go: (href: string) => void }) {
           <div className="footer-link-list">
             {[
               ["/products", ui[lang].products],
+              ["/store-locator", ui[lang].stores],
               ["/find-your-product", ui[lang].chooser],
               ["/recipes", ui[lang].recipes],
               ["/about", ui[lang].about],

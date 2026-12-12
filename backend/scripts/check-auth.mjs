@@ -112,6 +112,8 @@ try {
     )
   ).map((r) => r.name);
   const owned = [
+    "locator_store_products",
+    "locator_stores",
     "auth_password_reset_grants",
     "auth_email_codes",
     "auth_email_code_limits",
@@ -147,9 +149,10 @@ try {
   assert.ok(names.every((n) => owned.includes(n)));
   for (const name of owned) if (names.includes(name)) await source.query(`DROP TABLE \`${name}\``);
   phase("migrations and catalog preservation");
-  assert.equal((await source.runMigrations()).length, 8);
+  assert.equal((await source.runMigrations()).length, 9);
   assert.equal((await source.runMigrations()).length, 0);
   assert.deepEqual(await seedCatalog(source), { inserted: 11, skipped: 0 });
+  phase("legacy inquiry preservation fixtures");
   await source.query(
     "INSERT INTO auth_users (id,email,passwordHash,role,kind,name,company,country,phone,emailVerifiedAt,securityVersion,createdAt) VALUES ('00000000-0000-4000-8000-000000000001','preserved@example.test','test-only','customer','individual','Preserved',NULL,'PS',NULL,NULL,0,UTC_TIMESTAMP())",
   );
@@ -210,12 +213,14 @@ try {
   const snapshotBefore = JSON.stringify(
     await source.getRepository(InquiryLine).findOneBy({ inquiryId: preserveId }),
   );
+  phase("additive migration rollback and reapplication");
+  await source.undoLastMigration();
   await source.undoLastMigration();
   await source.undoLastMigration();
   await source.undoLastMigration();
   assert.equal(Number((await source.query("SELECT COUNT(*) AS n FROM auth_users"))[0].n), 1);
   assert.equal(Number((await source.query("SELECT COUNT(*) AS n FROM catalog_products"))[0].n), 11);
-  assert.equal((await source.runMigrations()).length, 3);
+  assert.equal((await source.runMigrations()).length, 4);
   assert.equal(
     JSON.stringify(await source.getRepository(CustomerInquiry).findOneBy({ id: preserveId })),
     legacyBefore,
@@ -492,7 +497,7 @@ try {
       "PASS: targeted diagnostic probe only; full browser/restore acceptance still required.\n",
     );
   } else {
-    phase("real browser flows and private cache isolation");
+    phase("browser fixture startup");
     // New app resets only its in-memory limits. The disposable database remains intact.
     await app.close();
     app = undefined;
@@ -523,12 +528,18 @@ try {
       },
     );
     fs.closeSync(output);
+    let webReady = false;
     for (let i = 0; i < 100; i++) {
       try {
-        if ((await fetch(front)).ok) break;
+        if ((await fetch(front)).ok) {
+          webReady = true;
+          break;
+        }
       } catch {}
       await new Promise((r) => setTimeout(r, 200));
     }
+    assert.ok(webReady, "The isolated browser fixture did not become ready");
+    phase("real browser flows and private cache isolation");
     const browserResult = ["staff", "content", "security"].includes(scope)
       ? undefined
       : await runAuthUi({
@@ -661,6 +672,9 @@ try {
     JSON.stringify({
       stage,
       kind: error?.name,
+      ...(typeof error?.code === "string" && /^ER_[A-Z_]+$/.test(error.code)
+        ? { databaseError: error.code }
+        : {}),
       ...(typeof error?.actual === "number" ? { actual: error.actual } : {}),
       ...(typeof error?.expected === "number" ? { expected: error.expected } : {}),
     }),
@@ -668,6 +682,8 @@ try {
   process.stderr.write(
     `Disposable auth verification failed during: ${stage}. Secrets and SQL are not logged.\n`,
   );
+  const checkLine = /\bcheck-auth\.mjs:(\d+):\d+/.exec(String(error?.stack))?.[1];
+  if (checkLine) process.stderr.write(`Verification source: check-auth.mjs:${checkLine}\n`);
   process.exitCode = 1;
 } finally {
   if (webProcess?.pid && webProcess.exitCode === null) {

@@ -1,11 +1,14 @@
-import { Injectable, BadRequestException, NotFoundException } from "@nestjs/common";
+import {
+  Injectable,
+  BadRequestException,
+  ConflictException,
+  NotFoundException,
+} from "@nestjs/common";
 import { randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
-import { ContentService } from "./content.service.js";
-import { mysqlEditorialUnit } from "./editorial-storage.js";
-import { validateMediaAction } from "./editorial-workflow.js";
+import { ContentService, editorLock } from "./content.service.js";
 import { ContentMedia, ContentMediaUsage } from "./content.entities.js";
 import { bad, exact, text } from "./content.validation.js";
 import type { AuthRequest } from "../auth/auth.service.js";
@@ -217,12 +220,53 @@ export class ContentMediaService {
     }
   }
   async mutate(req: AuthRequest, id: string, input: any) {
-    validateMediaAction(input);
-    const removed: string | null = await this.content.write(req, (m, u) =>
-      this.content.editorial.changeMedia(mysqlEditorialUnit(m), u, id, input, correlation(req)),
-    );
+    exact(input, ["key", "version", "action", "altAr", "altEn"]);
+    if (!["save", "archive", "delete"].includes(input.action) || !Number.isInteger(input.version))
+      bad();
+    let removed: string | null = null;
+    const result = await this.content.write(req, async (m, u) => {
+      const target = `media:${id}`,
+        old = await this.content.receipt(
+          m,
+          u.id,
+          input.key,
+          this.content.fingerprint(target, input),
+        );
+      if (old) return { completed: true };
+      const media = await m.findOneBy(ContentMedia, { id });
+      if (!media) throw new NotFoundException();
+      if (media.version !== input.version)
+        throw new ConflictException({ code: "CONTENT_CONFLICT" });
+      if (input.action === "save") {
+        text(input.altAr, 300);
+        text(input.altEn, 300);
+        media.altAr = input.altAr.trim();
+        media.altEn = input.altEn.trim();
+        media.version++;
+        await m.save(media);
+      } else {
+        const referenced = await m.countBy(ContentMediaUsage, { mediaId: id });
+        const [snapshots] = await m.query(
+          "SELECT COUNT(*) n FROM customer_inquiry_lines WHERE CAST(snapshot AS CHAR) LIKE ?",
+          [`%${media.url.replace(/[\\%_]/g, "\\$&")}%`],
+        );
+        if (referenced || Number(snapshots.n))
+          throw new ConflictException({ code: "CONTENT_REFERENCE" });
+        if (input.action === "delete") {
+          if (media.source !== "upload") throw new ConflictException({ code: "CONTENT_REFERENCE" });
+          removed = media.filename;
+          await m.delete(ContentMedia, { id });
+        } else {
+          media.archived = true;
+          media.version++;
+          await m.save(media);
+        }
+      }
+      await this.content.audit(m, u, target, input, media.version, null, correlation(req));
+      return { completed: true };
+    });
     if (removed) await this.storage.remove(removed);
-    return { completed: true };
+    return result;
   }
   async publicFile(filename: string) {
     await this.content.ready();

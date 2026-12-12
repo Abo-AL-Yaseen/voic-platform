@@ -1,7 +1,7 @@
 # VOIC platform
 
-This repository contains the existing VOIC frontend, future backend work, and platform
-documentation. Work directly with Codex and the ordinary project documentation.
+This repository contains the VOIC frontend, the MySQL-backed API, and platform documentation.
+Start with the [README](README.md) and the [documentation index](docs/README.md).
 
 ## Project guidance
 
@@ -22,11 +22,10 @@ documentation. Work directly with Codex and the ordinary project documentation.
   recipe associations, original assets, Alexandria fonts/license, and Git LFS attributes.
 - Do not infer that authentication, inquiries, staff permissions, or React Query hooks are
   integrated merely because their frontend screens or infrastructure exist.
-- Approved direction: migrate storage gradually to MongoDB Atlas within NestJS and TypeScript.
-  The internal MongoDB catalog reader is optional. Catalog rehearsal writes are limited to
-  `GM25_test`. Public routes and existing storage use MySQL with InnoDB and explicit TypeORM
-  migrations. See `docs/mongodb-catalog.md` and `backend/README.md` for the operator commands.
-- The existing local MySQL runtime uses native MySQL Server, managed through MySQL Workbench (a separate
+- Approved backend stack: NestJS + TypeScript, MySQL with InnoDB, and TypeORM migrations.
+  Backend setup and API conventions are in `backend/README.md`. Business schemas and catalog
+  contracts still require their own decisions; never enable schema synchronization.
+- The chosen local setup is native MySQL Server, managed through MySQL Workbench (a separate
   client). Configure connections through environment variables. Do not use Docker or modify
   containers/volumes for this setup; startup and migrations have no Docker dependency.
 - Inspect current code and real API contracts; integrate one feature at a time through
@@ -37,10 +36,11 @@ documentation. Work directly with Codex and the ordinary project documentation.
 
 ## Workflow and verification
 
-- Use `main` as the shared working branch for VOIC and track `origin/main`. Fetch before
-  integrating or pushing. Preserve uncommitted changes, unique commits and existing branch
-  references, including `mahmoud`. Fast-forward when possible. Review divergence before a
-  regular merge. Never force-push or rewrite shared history.
+- Use the permanent working branch `mahmoud` for all VOIC work. Do not create feature/task
+  branches. Preserve uncommitted changes and unique commits; consolidate and verify all tips
+  on remote `mahmoud` before deleting another local or remote branch. Never force-push or
+  rewrite history. `mahmoud` should be the GitHub default; retain the old default temporarily
+  if permissions prevent changing it and report the exact required GitHub setting.
 - Do not start, stop, restart or modify unrelated projects' containers, databases or volumes.
   Never delete database volumes. Use a suitable existing MySQL only with a separate VOIC
   database/user. If provisioning needs administrator credentials, request local entry without
@@ -55,4 +55,4 @@ documentation. Work directly with Codex and the ordinary project documentation.
   commands. Do not reuse or reset an existing database/volume or expose local database ports.
 - Review staged files for secrets and unintended application or asset changes before committing.
 - Never commit local credentials, session exports, generated runtime state or private
-  environment files. Commit and push relevant work to `main` under the policy above.
+  environment files. Commit and push relevant work to `mahmoud` under the policy above.

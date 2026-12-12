@@ -1,23 +1,41 @@
 # VOIC platform current state
 
-Original application baseline:
+Inspected: 2026-11-29. Application baseline:
 `9c9c0310b74c3df34a10ad2828104bf9bc94e897` (`chore: import VOIC frontend baseline`).
 Repository: <https://github.com/Abo-AL-Yaseen/voic-platform>.
 
-## Shared working branch
+## Current runtime
 
-The team works on `main`, tracking `origin/main`. The MongoDB catalog foundation commit
-`1bb4a35` is in its history. GitHub verification follows pushes and pull requests targeting
-`main`. References to `mahmoud` below record the branch used at the time of each phase.
+The application runs on native MySQL/InnoDB with explicit TypeORM migrations. The current
+schema ends with `StoreLocator1796983200000`. Public catalog, recipes, company pages and store
+search read published data. Customer accounts and supply inquiries are connected. Staff MFA
+protects the administration, sales and editorial workspaces. See the [documentation index](README.md)
+for current instructions. The dated records below report the implementation and tests at each milestone.
 
-## MongoDB Atlas foundation and catalog reader — 2026-12-05
+`mahmoud` is the permanent working and default branch. The older `main` branch retained
+experimental [catalog migration](https://github.com/Abo-AL-Yaseen/voic-platform/commit/0155c5c)
+and [editorial storage](https://github.com/Abo-AL-Yaseen/voic-platform/commit/6004271) commits.
+The [historical rehearsal guide](https://github.com/Abo-AL-Yaseen/voic-platform/blob/6004271092b4133194385c7ea769d44aecd9defe/docs/mongodb-catalog.md)
+documents the test-only work. The [MySQL baseline restoration](https://github.com/Abo-AL-Yaseen/voic-platform/commit/88d7f32)
+removed that path from the operating application. Its commands remain historical.
 
-The approved migration starts with an opt-in NestJS MongoDB client, versioned catalog schema
-definitions and an internal reader. The public routes and existing workflows use the MySQL
-runtime. The second phase verified schema and transactions on `GM25_test`, then imported a
-read-only MySQL catalog snapshot and compared the two readers. Phase three shares the editorial
-rules between the MySQL service and a scoped MongoDB workflow while preserving the live routes.
-Commands, actual results and remaining work are in [the MongoDB catalog guide](mongodb-catalog.md).
+## Sufra from Nablus — 2026-12-12
+
+The frontend port of GM25 commit `62b5936f577cc392f7528e2ca4c08112066ad068` adds the
+weekly table after the homepage’s featured products and a planner entry above the recipe filters.
+`/recipes/heritage-kitchen` supports Arabic RTL and English LTR. The planner estimates shopping
+quantities from its own portions and keeps the units separate. Saving is local to the browser
+and site origin. Shared links carry the occasion, guest count, time and selected dishes.
+Recipe images and recipe and product links use the current published services and `RecipeImage`.
+
+Frontend unit tests (24), typecheck and production build passed. Seven Chrome planner tests
+covered both entry cards, the direct route, 320/390/1440px layouts, link availability, calculation,
+language switching, clipboard fallback, sharing and browser-storage failures. Browser tests used
+the running VOIC public read endpoints with an isolated guest session. Twenty public and staff
+regression cases passed across the main run and focused reruns. Two Arabic desktop staff
+scroll-position assertions failed in the combined run and passed when rerun individually.
+Staff journeys used browser-local fixtures. The port requires no server-side writes or
+configuration changes.
 
 ## Customer email codes — 2026-11-29
 
@@ -339,7 +357,9 @@ by the backend; drafts remain owner-only. No real employee identity is created a
 [Staff guide](staff-inquiries.md) records contracts, transition matrix, safe local provisioning,
 Git Bash commands and numbered two-session manual testing. Earlier records below are historical.
 
-## Implemented and present
+## Baseline at the staff-inquiry milestone
+
+This snapshot predates the later staff security and administration work. See the current runtime summary above.
 
 - One platform repository: the existing application lives in `frontend/` and the backend
   and public catalog live in `backend/`. The catalog is connected locally; no deployed API exists.
@@ -377,7 +397,7 @@ Git Bash commands and numbered two-session manual testing. Earlier records below
 - Vite imports `.figma/make/site.json`; retain the required Figma configuration. Original
   images/fonts use the existing Git LFS attributes; retain those attributes and font license.
 
-## Account integration and remaining boundaries
+## Account integration at the staff-inquiry milestone
 
 - Customer auth/account screens are connected to real registration, verification, recovery,
   server-side sessions, own-profile editing and password change; [authentication](authentication.md)
@@ -521,8 +541,8 @@ Git Bash commands and numbered two-session manual testing. Earlier records below
 - [Product data notes](../frontend/docs/product-data-notes.md) preserve unresolved availability,
   sizes, packaging, imagery, ingredient, translation, and export-content questions. Keep these
   notes internal and obtain content approval rather than combining conflicting source claims.
-- The production plan was found at `D:\voic_website\VOIC_Production_Plan_AR.md` and is preserved
-  byte-for-byte at [the reference snapshot](reference/VOIC_Production_Plan_AR.md).
+- The production plan is preserved byte-for-byte at
+  [the reference snapshot](reference/VOIC_Production_Plan_AR.md).
   SHA-256: `d19ac4c8ab002a4d044e2f50e6f579ef7c9a05173320d993efa628f43c4689cc`.
 - The reference plan is dated 2026-11-22. Its older `voic-project` inventory reports missing
   `Pages.tsx`, `InquiryForm.tsx`, `recipes.ts`, and `i18n.ts`; those files now exist in this
@@ -568,10 +588,10 @@ On 2026-11-23, from `frontend/`:
 These checks validate the maintenance change; they do not claim a live backend, production
 deployment, end-to-end browser coverage, capacity or legal/content approval.
 
-## Historical backend foundation verification and branch
+## Backend foundation verification and permanent branch
 
-At this milestone VOIC used `mahmoud` as its permanent working branch. Prior branch tips
-and the foundation were preserved through ordinary commits,
+All VOIC work now uses the permanent `mahmoud` branch. Feature/task branches must not be
+created. Prior branch tips and the current foundation are preserved through ordinary commits,
 without rewriting history. `mahmoud` is pushed with upstream `origin/mahmoud` and verified as
 the GitHub default branch. After verifying every old tip was an ancestor of remote `mahmoud`,
 local and remote `main`, `chore/spec-kit-setup` and `001-public-product-catalog` branch

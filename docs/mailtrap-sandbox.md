@@ -12,10 +12,10 @@
 
 ## الإعداد المحلي الآمن
 
-من PowerShell، دون إيقاف الخوادم الجارية:
+من جذر المستودع في PowerShell، مع إبقاء الخوادم الجارية:
 
 ```powershell
-cd D:\voic_website\VOIC\backend
+Set-Location backend
 pnpm.cmd build --outDir .tmp/mailtrap-build
 node scripts/setup-mailtrap.mjs --configure
 ```

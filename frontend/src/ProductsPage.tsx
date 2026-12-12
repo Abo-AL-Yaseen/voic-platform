@@ -1,4 +1,4 @@
-import { sizeLabel, packageLabel, productUseLabel } from "./utils/productLabels";
+import { sizeLabel, productUseLabel } from "./utils/productLabels";
 import { useEffect, useState } from "react";
 import type { Product } from "./catalog";
 import type { FilterKey } from "./services/products";
@@ -23,6 +23,8 @@ import {
   type Lang,
 } from "./i18n";
 import Modal from "./Modal";
+import WhereToBuyLink from "./components/WhereToBuyLink";
+import ProductPackages from "./components/ProductPackages";
 
 export default function ProductsPage({
   search,
@@ -38,6 +40,7 @@ export default function ProductsPage({
   go: (href: string) => void;
 }) {
   const params = new URLSearchParams(search);
+  const businessCatalog = params.get("business") === "1";
   const listQuery = useProducts(scopeFromSearch(search, lang));
   const filtersQuery = useProductFilters(lang);
   const results = listQuery.data?.items ?? [];
@@ -185,12 +188,12 @@ export default function ProductsPage({
           )}
         </p>
         <div className="collection-note">
-          <strong>{pick(lang, "سمن وزيوت نباتية", "Vegetable ghee and oils")}</strong>
+          <strong>{businessCatalog ? t.business : pick(lang, "سمن وزيوت نباتية", "Vegetable ghee and oils")}</strong>
           <span>
             {pick(
               lang,
-              "تصفّح المنتجات والأحجام المعروضة، وتواصل معنا للاستفسارات التجارية.",
-              "Browse products and pack sizes, then contact us for commercial inquiries.",
+              businessCatalog ? "اختر المنتجات التي تريد الاستفسار عن توريدها." : "تصفّح المنتجات والأحجام واعثر على نقاط البيع.",
+              businessCatalog ? "Select products for a supply inquiry." : "Browse products and pack sizes and find points of sale.",
             )}
           </span>
         </div>
@@ -316,7 +319,8 @@ export default function ProductsPage({
                       >
                         {t.details}
                       </button>
-                      <button
+                      <WhereToBuyLink productId={product.id} lang={lang} go={go} />
+                      {businessCatalog && <button
                         className={`inquiry-select-button ${inquirySelected.includes(product.id) ? "is-selected" : ""}`}
                         aria-pressed={inquirySelected.includes(product.id)}
                         onClick={() => toggleInquiry(product)}
@@ -324,7 +328,7 @@ export default function ProductsPage({
                         {inquirySelected.includes(product.id)
                           ? pick(lang, "تمت الإضافة للاستفسار", "Added to inquiry")
                           : pick(lang, "أضف لاستفسار توريد", "Add to inquiry")}
-                      </button>
+                      </button>}
                       <label className="check-option compare-option">
                         <input
                           type="checkbox"
@@ -439,7 +443,7 @@ export default function ProductsPage({
           </p>
         </section>
       )}
-      {inquirySelected.length > 0 && (
+      {businessCatalog && inquirySelected.length > 0 && (
         <section className="inquiry-selection-bar" aria-live="polite">
           <div>
             <strong>
@@ -479,7 +483,7 @@ export default function ProductsPage({
             onClick={() =>
               go(
                 withLang(
-                  `/inquiries/new?products=${encodeURIComponent(inquirySelected.join(","))}`,
+                  `/business?products=${encodeURIComponent(inquirySelected.join(","))}`,
                   lang,
                 ),
               )
@@ -562,9 +566,7 @@ export default function ProductsPage({
                   {compared.map((product) => (
                     <td key={product.id}>
                       {(product.packaging || product.sizes).length
-                        ? (product.packaging || product.sizes)
-                            .map((value) => packageLabel(product, value, lang))
-                            .join(" • ")
+                        ? <ProductPackages product={product} lang={lang} />
                         : "—"}
                     </td>
                   ))}

@@ -24,9 +24,10 @@ export const useRecipes = (filters: Record<string, string | number>) =>
     queryKey: publishedKeys.recipes(filters),
     queryFn: ({ signal }) => readRecipes(filters, signal),
   });
-export const useRecipe = (id: string, lang: string) =>
+export const useRecipe = (id: string | undefined, lang: string) =>
   useQuery({
     ...policy,
-    queryKey: publishedKeys.recipe(id, lang),
-    queryFn: ({ signal }) => readRecipe(id, lang, signal),
+    queryKey: publishedKeys.recipe(id ?? "", lang),
+    queryFn: ({ signal }) => readRecipe(id ?? "", lang, signal),
+    enabled: id !== undefined,
   });

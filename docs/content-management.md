@@ -90,7 +90,7 @@ API في هذه الحالات، بما فيها الكتابة، مُعترضة
    والتقدم، مع بقاء إصلاحات ارتفاع النتائج والتمرير السابقة.
 
 
-Current operational commands, seven-migration state, shared production limits and separate runtime/migration grants are in [operations](operations.md). Older phase-specific migration/apply commands below are historical; do not rerun them against the current development database. Use [combined manual acceptance](manual-acceptance.md) for current role/MFA journeys.
+The current migration list and runtime/migration grants are in [backend setup](../backend/README.md#explicit-migrations). See [operations](operations.md) for shared production limits. The phase-specific migration helpers below are historical. Use [combined manual acceptance](manual-acceptance.md) for current role and MFA journeys.
 
 Current staff authentication/permissions are superseded by the implemented [staff security and administration guide](staff-security.md). Mandatory MFA now protects every staff endpoint; employee and audit workspaces are connected. Production business writes remain disabled pending explicit operational approval. Earlier phase verification below is historical.
 
@@ -126,6 +126,21 @@ LTR فقط. بقاء النص في المصدر أو استيراده محليً
 الأخرى `review|publish|unpublish|archive`. إعادة المفتاح مع المدخل نفسه لا تكرر الكتابة وتعيد السجل الحالي؛ تغييره
 لمدخل مختلف أو الكتابة على نسخة قديمة تعيد 409. تحتفظ الواجهة بالمدخلات عند التعارض، وتعرض
 المراجعة الجديدة للمقارنة والاستبدال الصريح. لا تحفظ المسودات أو رموز الجلسة في browser storage.
+
+## صور الوصفات المضمّنة
+
+ولّد OpenAI ImageGen الصور الجديدة للقدرة باللحم، وصينية السمك بالخضروات،
+والشيش برك باللبن، ومعمول السميد بالتمر. توجد ملفات WebP بعروض 480 و768 و1536
+بكسل في `frontend/public/assets/site/`، بأسماء `recipe-qidra-lamb-photo-*`،
+و`recipe-fish-photo-*`، و`recipe-shishbarak-photo-*`، و`recipe-maamoul-photo-*`.
+الأصول بصيغة JPG محفوظة في مساراتها الأصلية.
+
+تعرض الواجهة الصور الجديدة للمسارات الأربعة الأصلية تحديدًا في الموقع ومحرّر
+الوصفات. أُجري التغيير في العرض فقط، وتظل مراجع الصور في المراجعات محفوظة.
+تعرض الواجهة الصور التي يختارها المحرّر من مكتبة الوسائط بمساراتها الخاصة.
+إذا تقرر تحديث المرجع المخزّن نفسه، يمكن رفع نسخة 1536 من مكتبة الوسائط
+واختيارها من تبويب الصورة في الوصفة. راجع المسودة مقابل النسخة المنشورة قبل
+إرسالها للمراجعة والنشر، وأجّل النشر إذا كانت المسودة تتضمن تعديلات أخرى معلّقة.
 
 ## المخطط والحفاظ على البيانات
 
@@ -171,12 +186,24 @@ LTR فقط. بقاء النص في المصدر أو استيراده محليً
 | GET `/media/:file` | رفع مستخدم في مراجعة منشورة مسموحة فقط |
 
 القوائم الخاصة تقبل `q,status,page,pageSize` فقط؛ `page` من 1 إلى 10000، والحجم 1–50،
-والرد `{items,total,page,pageSize,totalPages}`. البحث الخاص عن المعرف/slug، وبحث المكتبة
+والرد `{items,total,page,pageSize,totalPages}`. تظهر أسماء المسودة وصورها في قوائم المنتجات
+والوصفات والفئات والاستخدامات. يطابق البحث الاسم العربي أو الإنجليزي والمعرّف والرابط. بحث المكتبة
 يشمل alt والمعرف. حالات المحتوى `draft,review,published,archived`؛ القيمة الفارغة لجميع الحالات. انظر التحقق الفعلي
 في `ContentService.filters/list` عند إضافة مستهلك. معرف وصفة التفاصيل هو slug المحفوظ.
 حد JSON للمحتوى 60,000 بايت. لا حقول عامة للفاعل أو المراجعات الخاصة أو البحث الداخلي.
 الأخطاء آمنة: 400 للحقول، 401 للجلسة، 403 للصلاحية/CSRF، 404 لغير المنشور، 409
 للتعارض/المراجع/المراجعة المطلوبة، و429 للحدود. لا تنشر الواجهة نص خطأ SQL.
+
+تفتح إجراءات الإضافة والتعديل محررات المنتجات والوصفات ذات التبويبات، ونموذج اسم قصير للفئة
+والاستخدام. ينشئ المحرر معرّفًا ورابطًا ثابتين قبل أول حفظ، وتبقى القيم الفنية في الإعدادات المتقدمة.
+حفظ التغييرات ينشئ مسودة. تحافظ معاينة التغييرات والمراجعة والنشر على صلاحياتها الحالية.
+تبقى خطوات الوصفة مستقلة عند التحرير، ويشير التحقق عند طلب المراجعة إلى أي لغة تحتاج إلى إكمال
+الخطوات لتلبية شرط النشر القائم. لا تتحول الكمية الفارغة إلى صفر.
+
+إزالة صورة من المسودة تفك ارتباطها بالعنصر. إزالة عبوة غير محفوظة ممكنة داخل المسودة، أما العبوة
+المحفوظة فيمكن إخفاؤها عند النشر مع حفظ معرّفها ومراجعها. تؤرشف الإدارة المحتوى المحفوظ لأن
+كل سجل له تاريخ مراجعات وتدقيق. تحتفظ الأرشفة بالسجل وتمنع تعديله وإعادة نشره. يرفض الخادم أرشفة
+فئة أو استخدام مرتبط بمنتج أو مراجعة محفوظة.
 
 تفاصيل الأجسام المرجعية في `backend/src/content/content.validation.ts` وأنواع الواجهة
 في `frontend/src/services/editorial.ts`. المنتج يحفظ الاسم والوصف العربي/الإنجليزي، المكونات

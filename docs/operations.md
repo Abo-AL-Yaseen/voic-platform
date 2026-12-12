@@ -3,8 +3,8 @@
 This is preparation, not deployment or production approval. Local development remains
 native MySQL Server 8.0.44/3306 with Workbench as a separate client; no Docker is involved.
 Runtime supports MySQL 8.0/InnoDB/utf8mb4; another version needs its own release verification.
-Current implementation baseline is `9b88686`; actual QA evidence is in [release readiness](release-readiness.md).
-Historical feature documents do not override the current seven-migration runtime requirements.
+The [release-readiness snapshot](release-readiness.md) records an earlier verification milestone.
+See [current runtime](current-state.md#current-runtime) for the implementation in this branch.
 
 ## Hosting and secrets
 
@@ -65,9 +65,10 @@ The loopback-only local production-mode rehearsal does not establish remote TLS 
   read access to the paired media directory. `--no-tablespaces --set-gtid-purged=OFF`
   avoids unrelated server-wide privileges for this schema's transactional dump.
 
-Seven explicit migrations are expected, ending in `OperationalLimits1795611600000`.
-The seventh only adds indexed operational counters. Synchronize/dropSchema/migrationsRun
-stay false. Test apply/idempotence and safe rollback only on new disposable databases.
+The [backend migration guide](../backend/README.md#explicit-migrations) lists the nine
+migrations through `StoreLocator1796983200000`. Schema synchronization, schema drops and
+startup migrations stay disabled. Test apply, repeat application and safe rollback only
+on new disposable databases.
 Production readiness checks connectivity, limiter-table access and pending migrations;
 no migration runs automatically at startup. Inspect partial MySQL DDL errors and use
 reviewed forward recovery, never reset an existing database.
@@ -180,7 +181,8 @@ child-process memory; its dump and copied media are removed after verification, 
 ## CI
 
 GitHub Actions uses locked dependencies, pinned action revisions, native MySQL on an
-ephemeral Ubuntu runner and installed Chrome. It uses the documented public credentials of
+ephemeral Ubuntu runner and installed Chrome. Verification runs for pushes to and pull
+requests targeting `mahmoud` and `main`. This workflow performs verification. It uses the documented public credentials of
 that disposable runner only, without changing its administrator password. It creates three
 random disposable schemas/users (journeys, empty restore target and standalone catalog),
 performs real journeys/production/load/restore checks, tests narrowed audit runtime grants,

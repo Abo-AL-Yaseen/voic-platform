@@ -8,6 +8,7 @@ import { catalogEntities } from "../catalog/catalog.entities.js";
 import { authEntities } from "../auth/auth.entities.js";
 import { inquiryEntities } from "../inquiries/inquiry.entities.js";
 import { workflowEntities } from "../inquiries/workflow.entities.js";
+import { LocatorStore, LocatorStoreProduct } from "../stores/store.entities.js";
 
 export function databaseOptions(env: Environment): DataSourceOptions {
   const ssl = env.dbTls
@@ -38,6 +39,8 @@ export function databaseOptions(env: Environment): DataSourceOptions {
       ...workflowEntities,
       ...contentEntities,
       ...securityEntities,
+      LocatorStore,
+      LocatorStoreProduct,
     ],
     migrations: [join(import.meta.dirname, "migrations", "*.js")],
     migrationsTableName: "voic_migrations",
