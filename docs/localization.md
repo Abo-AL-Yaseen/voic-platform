@@ -44,7 +44,7 @@ Remove-Item Env:CONFIRM_GERMAN_CONTENT
 
 The command checks source text and adds a revision for each eligible development document. It retains prior revisions and skips archived, unpublished, diverged or reviewed material. Exit code 2 reports conflicts. Eligible records can still update during that run. A repeat reports already imported documents as unchanged. On a fresh development installation, run this after the standard catalog and content imports. Production publication follows the staff approval workflow.
 
-The development import updated 33 documents. `products:aseel` was unpublished, and `recipes:fish-with-vegetables` had a pending review. Their German baseline translations remain available for editorial use. The import preserved the existing publication and review states.
+The development import updated 33 documents. `products:aseel` was unpublished, and `recipes:fish-with-vegetables` had a pending review. Their German baseline translations remain available for editorial use. The import preserved the existing publication and review states. A follow-up refined the German cooking instructions for the three eligible recipes after checking the ingredient names and steps against the source. It matched the prior German values before adding new revisions.
 
 ## Copy review
 

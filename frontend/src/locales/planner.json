@@ -12,12 +12,12 @@
   "lamb": {
     "ar": "لحم غنم",
     "en": "Lamb",
-    "de": "Lamm"
+    "de": "Lammfleisch"
   },
   "mincedMeat": {
     "ar": "لحم مفروم",
     "en": "Minced meat",
-    "de": "Hackfleisch/Faschiertes"
+    "de": "Hackfleisch"
   },
   "cookedChickpeas": {
     "ar": "حمص مسلوق",
@@ -57,17 +57,17 @@
   "chickenStockCubes": {
     "ar": "مكعب مرق دجاج",
     "en": "Chicken stock cubes",
-    "de": "Würfel aus Hühnerbeständen"
+    "de": "Hühnerbrühwürfel"
   },
   "bayLeaves": {
     "ar": "ورق غار",
     "en": "Bay leaves",
-    "de": "Lorbeeren"
+    "de": "Lorbeerblätter"
   },
   "cumin": {
     "ar": "كمون",
     "en": "Cumin",
-    "de": "Kümmel"
+    "de": "Kreuzkümmel"
   },
   "turmeric": {
     "ar": "كركم",
@@ -77,12 +77,12 @@
   "cardamomPods": {
     "ar": "حب هيل",
     "en": "Cardamom pods",
-    "de": "Kardamomhülsen"
+    "de": "Kardamomkapseln"
   },
   "groundCardamom": {
     "ar": "هيل مطحون",
     "en": "Ground cardamom",
-    "de": "Erdkardamom"
+    "de": "Gemahlener Kardamom"
   },
   "salt": {
     "ar": "ملح",
@@ -157,7 +157,7 @@
   "hotPeppers": {
     "ar": "فلفل حار",
     "en": "Hot peppers",
-    "de": "Paprika"
+    "de": "Chilischoten"
   },
   "carrots": {
     "ar": "جزر",
@@ -167,7 +167,7 @@
   "greenPeppers": {
     "ar": "فلفل أخضر حلو",
     "en": "Green peppers",
-    "de": "Grünpaprika"
+    "de": "Grüne Paprikaschoten"
   },
   "tomatoes": {
     "ar": "بندورة",
@@ -187,17 +187,17 @@
   "fineSemolina": {
     "ar": "سميد ناعم",
     "en": "Fine semolina",
-    "de": "Feines Grieß"
+    "de": "Feiner Grieß"
   },
   "groundMahlab": {
     "ar": "محلب مطحون",
     "en": "Ground mahlab",
-    "de": "Mahlabschliff"
+    "de": "Gemahlenes Mahlab"
   },
   "instantYeast": {
     "ar": "خميرة فورية",
     "en": "Instant yeast",
-    "de": "Instant-Hefe"
+    "de": "Instanthefe"
   },
   "wholeMilk": {
     "ar": "حليب كامل الدسم",
@@ -207,7 +207,7 @@
   "mashedDates": {
     "ar": "تمر مهروس",
     "en": "Mashed dates",
-    "de": "Verprügelte Daten"
+    "de": "Zerdrückte Datteln"
   },
   "cinnamon": {
     "ar": "قرفة",
@@ -217,12 +217,12 @@
   "icingSugarOptional": {
     "ar": "سكر بودرة (اختياري)",
     "en": "Icing sugar (optional)",
-    "de": "Eiszucker (fakultativ)"
+    "de": "Puderzucker (optional)"
   },
   "tahini": {
     "ar": "طحينية",
     "en": "Tahini",
-    "de": "Tahini"
+    "de": "Tahin"
   },
   "toastedSesame": {
     "ar": "سمسم محمّص",
@@ -232,12 +232,12 @@
   "kataifiDough": {
     "ar": "عجينة كنافة شعر",
     "en": "Kataifi dough",
-    "de": "Kataifikanter Teig"
+    "de": "Kataifi-Teigfäden"
   },
   "desaltedAkkawiCheese": {
     "ar": "جبنة عكاوي محلّاة",
     "en": "Desalted Akkawi cheese",
-    "de": "Desaltierter Akkawi-Käse"
+    "de": "Entsalzener Akkawi-Käse"
   },
   "sugarSyrup": {
     "ar": "قطر",
@@ -267,7 +267,7 @@
   "clove": {
     "ar": "فص",
     "en": "clove",
-    "de": "Nelken"
+    "de": "Zehe"
   },
   "cup": {
     "ar": "كوب",
@@ -307,7 +307,7 @@
   "cloves": {
     "ar": "فصوص",
     "en": "cloves",
-    "de": "Nelken"
+    "de": "Zehen"
   },
   "cups": {
     "ar": "أكواب",
@@ -377,12 +377,12 @@
   "dateFilledSemolinaMaamoul": {
     "ar": "معمول السميد بالتمر",
     "en": "Date-filled semolina maamoul",
-    "de": "Dattelgefülltes Grießmaamoul"
+    "de": "Grieß-Maamoul mit Dattelfüllung"
   },
   "nablusStyleCheeseKunafa": {
     "ar": "كنافة نابلسية بالجبنة",
     "en": "Nablus-style cheese kunafa",
-    "de": "Nablus-Käse-Kunafa"
+    "de": "Kunafa mit Käse nach Nabluser Art"
   },
   "rubTheKataifiWithGheePressHalfInto": {
     "ar": "فتّت عجينة الكنافة واخلطها بالسمن. افرد نصفها بالصينية، وزّع الجبنة، وغطّها بباقي العجينة. اخبزها على ١٨٠°م حتى تتحمّر، واسقِها بالقطر وزيّنها بالفستق.",
@@ -407,7 +407,7 @@
   "mixTheDatesWithCinnamonShapeIntoBites": {
     "ar": "اخلط التمر مع القرفة، شكّله لقيمات واضغط عليها بالجوز المفروم.",
     "en": "Mix the dates with cinnamon, shape into bites and press into chopped walnuts.",
-    "de": "Mischen Sie die Datteln mit Zimt, formen Sie sie zu Bissen und drücken Sie sie in gehackte Walnüsse."
+    "de": "Verkneten Sie die Datteln mit Zimt. Formen Sie kleine Häppchen und wälzen Sie diese in gehackten Walnüssen."
   },
   "mainDish": {
     "ar": "الطبق الرئيسي",

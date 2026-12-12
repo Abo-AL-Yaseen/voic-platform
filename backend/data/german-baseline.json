@@ -491,15 +491,15 @@
       "titleDe": "Grieß-Maamoul mit Dattelfüllung",
       "descriptionDe": "Grieß-Maamoul mit Dattelfüllung, Mahlab und pflanzlichem Ghee von Al-Nabatin.",
       "stepsDe": [
-        "Reiben Sie das Grieß mit dem Mahlab und Ghee, dann decken und lassen Sie für vier Stunden.",
-        "Fügen Sie die Hefe und die Milch nach und nach hinzu und kneten Sie, bis sich ein weicher Teig bildet.",
-        "Bereiten Sie die Dattelfüllung mit Zimt, Muskatnuss und etwas Öl vor.",
-        "Den Teig teilen, mit Datteln und Form füllen und 15 Minuten ruhen.",
-        "15-20 Minuten bei 175°C backen, Farbe beobachten, abkühlen und gegebenenfalls mit Zucker servieren."
+        "Verreiben Sie Grieß, Mahlab und Ghee miteinander. Decken Sie die Mischung ab und lassen Sie sie vier Stunden ruhen.",
+        "Geben Sie Hefe und Milch nach und nach hinzu. Kneten Sie die Mischung zu einem weichen Teig.",
+        "Bereiten Sie die Dattelfüllung mit Zimt, Muskatnuss und etwas Öl zu.",
+        "Teilen Sie den Teig in Portionen, füllen Sie diese mit der Dattelmasse und formen Sie sie in einer Maamoul-Form. Lassen Sie die Stücke 15 Minuten ruhen.",
+        "Backen Sie die Maamoul bei 175 °C für 15–20 Minuten und achten Sie auf die Bräunung. Lassen Sie sie abkühlen und servieren Sie sie nach Wunsch mit Puderzucker."
       ],
       "ingredients": [
         {
-          "nameDe": "Feingrieß",
+          "nameDe": "feiner Grieß",
           "unitDe": "kg"
         },
         {
@@ -507,11 +507,11 @@
           "unitDe": "EL"
         },
         {
-          "nameDe": "Al-Nabatin-Ghee",
+          "nameDe": "Ghee von Al-Nabatin",
           "unitDe": "Tassen"
         },
         {
-          "nameDe": "Instant-Hefe",
+          "nameDe": "Instanthefe",
           "unitDe": "EL"
         },
         {
@@ -519,7 +519,7 @@
           "unitDe": "Tasse"
         },
         {
-          "nameDe": "pürierte Daten",
+          "nameDe": "zerdrückte Datteln",
           "unitDe": "g"
         },
         {
@@ -531,15 +531,31 @@
           "unitDe": "EL"
         },
         {
-          "nameDe": "Olivenöl für die Abfüllung, je nach Bedarf",
+          "nameDe": "Olivenöl für die Füllung nach Bedarf",
           "unitDe": ""
         },
         {
-          "nameDe": "Glasurzucker, falls gewünscht",
+          "nameDe": "Puderzucker zum Servieren nach Wunsch",
           "unitDe": ""
         }
       ],
-      "knownTimeDe": "Teigruhe: 4 Stunden, dann 15 Minuten nach der Formgebung, Backen: 15-20 Minuten."
+      "knownTimeDe": "Teigruhe: 4 Stunden, nach dem Formen weitere 15 Minuten. Backzeit: 15–20 Minuten."
+    },
+    "previousGermanSteps": [
+      "Reiben Sie das Grieß mit dem Mahlab und Ghee, dann decken und lassen Sie für vier Stunden.",
+      "Fügen Sie die Hefe und die Milch nach und nach hinzu und kneten Sie, bis sich ein weicher Teig bildet.",
+      "Bereiten Sie die Dattelfüllung mit Zimt, Muskatnuss und etwas Öl vor.",
+      "Den Teig teilen, mit Datteln und Form füllen und 15 Minuten ruhen.",
+      "15-20 Minuten bei 175°C backen, Farbe beobachten, abkühlen und gegebenenfalls mit Zucker servieren."
+    ],
+    "previousGermanTime": "Teigruhe: 4 Stunden, dann 15 Minuten nach der Formgebung, Backen: 15-20 Minuten.",
+    "previousGermanIngredients": {
+      "0": "Feingrieß",
+      "2": "Al-Nabatin-Ghee",
+      "3": "Instant-Hefe",
+      "5": "pürierte Daten",
+      "8": "Olivenöl für die Abfüllung, je nach Bedarf",
+      "9": "Glasurzucker, falls gewünscht"
     }
   },
   "recipes:qidra-with-lamb": {
@@ -641,11 +657,11 @@
       "titleDe": "Qidra mit Lamm",
       "descriptionDe": "Reis, Lamm und Kichererbsen, zubereitet mit Pflanzenöl und Al-Nabatin-Ghee.",
       "stepsDe": [
-        "Sauté die gehackte Zwiebel in der Hälfte des Öls, das Lamm, Lorbeerblätter und Kardamomhülsen, das Wasser und Kochen bis zur Ausschreibung hinzufügen, wobei der Bestand reserviert wird.",
-        "Die in Scheiben geschnittenen Zwiebeln werden in dem verbleibenden Öl gebräunt und dann in Kichererbsen, Kreuzkümmel und Pfeffer umgerührt.",
-        "Den Reis mit Knoblauch, Kurkuma, gemahlenem Kardamom und Salz würzen, die Hälfte des Reis, die Kichererbsenmischung und dann den restlichen Reis aufschichten.",
-        "Fügen Sie den Lagerwürfel und vier Tassen Lammfleisch hinzu und kochen Sie, dann reduzieren Sie die Hitze, bis der Reis gekocht ist.",
-        "Verbreiten Sie das Ghee über den Reis und decken Sie es, bis es schmilzt, dann dienen Sie mit dem Lamm."
+        "Dünsten Sie die gehackten Zwiebeln in der Hälfte des Öls an. Geben Sie Lammfleisch, Lorbeerblätter und Kardamomkapseln hinzu. Gießen Sie das Wasser an und garen Sie das Fleisch, bis es zart ist. Heben Sie die Brühe auf.",
+        "Braten Sie die in Scheiben geschnittenen Zwiebeln im restlichen Öl goldbraun. Rühren Sie Kichererbsen, Kreuzkümmel und Pfeffer unter.",
+        "Würzen Sie den Reis mit Knoblauch, Kurkuma, gemahlenem Kardamom und Salz. Schichten Sie zuerst die Hälfte des Reises, dann die Kichererbsenmischung und schließlich den restlichen Reis ein.",
+        "Geben Sie den Brühwürfel und vier Tassen abgesiebte Lammbrühe dazu. Bringen Sie alles zum Kochen und garen Sie den Reis bei reduzierter Hitze fertig.",
+        "Verteilen Sie das Ghee auf dem Reis. Decken Sie den Reis ab, bis das Ghee geschmolzen ist, und servieren Sie ihn mit dem Lammfleisch."
       ],
       "ingredients": [
         {
@@ -653,7 +669,7 @@
           "unitDe": "Tassen"
         },
         {
-          "nameDe": "Lamm",
+          "nameDe": "Lammfleisch",
           "unitDe": "kg"
         },
         {
@@ -665,7 +681,7 @@
           "unitDe": "Tasse"
         },
         {
-          "nameDe": "Al-Nabatin-Ghee",
+          "nameDe": "Ghee von Al-Nabatin",
           "unitDe": "EL"
         },
         {
@@ -677,19 +693,19 @@
           "unitDe": ""
         },
         {
-          "nameDe": "Zwiebeln, geschnitten",
+          "nameDe": "Zwiebeln, in Scheiben geschnitten",
           "unitDe": ""
         },
         {
-          "nameDe": "zerkleinerter Knoblauch",
+          "nameDe": "zerdrückter Knoblauch",
           "unitDe": "EL"
         },
         {
-          "nameDe": "Hühnerstockwürfel",
+          "nameDe": "Hühnerbrühwürfel",
           "unitDe": ""
         },
         {
-          "nameDe": "Lorbeeren",
+          "nameDe": "Lorbeerblätter",
           "unitDe": ""
         },
         {
@@ -701,11 +717,11 @@
           "unitDe": "TL"
         },
         {
-          "nameDe": "Kardamomhülsen",
+          "nameDe": "Kardamomkapseln",
           "unitDe": "TL"
         },
         {
-          "nameDe": "Erdkardamom",
+          "nameDe": "gemahlener Kardamom",
           "unitDe": "EL"
         },
         {
@@ -716,8 +732,23 @@
       "knownTimeDe": null
     },
     "previousGermanIngredients": {
-      "3": "Reemöl oder Al-GhazalEIN"
-    }
+      "1": "Lamm",
+      "3": "Reemöl oder Al-GhazalEIN",
+      "4": "Al-Nabatin-Ghee",
+      "7": "Zwiebeln, geschnitten",
+      "8": "zerkleinerter Knoblauch",
+      "9": "Hühnerstockwürfel",
+      "10": "Lorbeeren",
+      "13": "Kardamomhülsen",
+      "14": "Erdkardamom"
+    },
+    "previousGermanSteps": [
+      "Sauté die gehackte Zwiebel in der Hälfte des Öls, das Lamm, Lorbeerblätter und Kardamomhülsen, das Wasser und Kochen bis zur Ausschreibung hinzufügen, wobei der Bestand reserviert wird.",
+      "Die in Scheiben geschnittenen Zwiebeln werden in dem verbleibenden Öl gebräunt und dann in Kichererbsen, Kreuzkümmel und Pfeffer umgerührt.",
+      "Den Reis mit Knoblauch, Kurkuma, gemahlenem Kardamom und Salz würzen, die Hälfte des Reis, die Kichererbsenmischung und dann den restlichen Reis aufschichten.",
+      "Fügen Sie den Lagerwürfel und vier Tassen Lammfleisch hinzu und kochen Sie, dann reduzieren Sie die Hitze, bis der Reis gekocht ist.",
+      "Verbreiten Sie das Ghee über den Reis und decken Sie es, bis es schmilzt, dann dienen Sie mit dem Lamm."
+    ]
   },
   "recipes:shishbarak-with-yogurt": {
     "expected": {
@@ -803,15 +834,15 @@
       "titleDe": "Shishbarak mit Joghurt",
       "descriptionDe": "Gefüllte Teigtaschen mit Fleisch, serviert mit Joghurt, Knoblauch und Koriander.",
       "stepsDe": [
-        "Mehl und Salz werden nach und nach mit Wasser geknetet; der Teig wird abgedeckt und 30 Minuten lang gekühlt.",
-        "Sauté die Zwiebel in Öl, fügen Sie das Fleisch, Gewürze und Muskatnuss hinzu und kochen Sie die Füllung durch.",
-        "Rollen Sie den Teig aus, schneiden Sie ihn in Kreise, füllen Sie ihn und schließen Sie ihn in Shisbarak-Formen.",
-        "Vereinbaren Sie sich auf einem leicht gefetteten Tablett und backen Sie etwa 10 Minuten bei 180°C und beobachten Sie die Bräunung.",
-        "Den Joghurt mit Stärke bei mittlerer Hitze bis dick rühren, den Knoblauch und den Koriander in Öl Sauté geben, dem Joghurt hinzufügen und mit dem Shishbarak dienen."
+        "Kneten Sie Mehl und Salz mit dem Wasser, das Sie nach und nach hinzugeben. Decken Sie den Teig ab und stellen Sie ihn 30 Minuten kalt.",
+        "Dünsten Sie die Zwiebel in Öl an. Geben Sie Hackfleisch, Gewürze und Muskatnuss hinzu und garen Sie die Füllung vollständig durch.",
+        "Rollen Sie den Teig aus, stechen Sie Kreise aus, füllen Sie sie und verschließen Sie sie zu Shishbarak-Teigtaschen.",
+        "Legen Sie die Teigtaschen auf ein leicht gefettetes Blech. Backen Sie sie bei 180 °C etwa 10 Minuten und achten Sie dabei auf die Bräunung.",
+        "Rühren Sie den Joghurt mit der Stärke bei mittlerer Hitze, bis die Sauce eindickt. Dünsten Sie Knoblauch und Koriander in Öl an, geben Sie beides zur Joghurtsauce und servieren Sie sie mit den Teigtaschen."
       ],
       "ingredients": [
         {
-          "nameDe": "Hackfleisch/Faschierte",
+          "nameDe": "Hackfleisch",
           "unitDe": "g"
         },
         {
@@ -819,11 +850,11 @@
           "unitDe": "Tassen"
         },
         {
-          "nameDe": "kleine Zwiebeln, gehackt",
+          "nameDe": "kleine Zwiebel, gehackt",
           "unitDe": ""
         },
         {
-          "nameDe": "Reemöl für die Befüllung",
+          "nameDe": "Öl von Reem für die Füllung",
           "unitDe": "EL"
         },
         {
@@ -843,7 +874,7 @@
           "unitDe": "kg"
         },
         {
-          "nameDe": "Gehackter Koriander",
+          "nameDe": "gehackter Koriander",
           "unitDe": "EL"
         },
         {
@@ -863,7 +894,21 @@
           "unitDe": ""
         }
       ],
-      "knownTimeDe": "Der Teig wird gekühlt: 30 Minuten. Die Knödel werden gebacken: etwa 10 Minuten."
+      "knownTimeDe": "Kühlzeit für den Teig: 30 Minuten. Backzeit für die Teigtaschen: etwa 10 Minuten."
+    },
+    "previousGermanSteps": [
+      "Mehl und Salz werden nach und nach mit Wasser geknetet; der Teig wird abgedeckt und 30 Minuten lang gekühlt.",
+      "Sauté die Zwiebel in Öl, fügen Sie das Fleisch, Gewürze und Muskatnuss hinzu und kochen Sie die Füllung durch.",
+      "Rollen Sie den Teig aus, schneiden Sie ihn in Kreise, füllen Sie ihn und schließen Sie ihn in Shisbarak-Formen.",
+      "Vereinbaren Sie sich auf einem leicht gefetteten Tablett und backen Sie etwa 10 Minuten bei 180°C und beobachten Sie die Bräunung.",
+      "Den Joghurt mit Stärke bei mittlerer Hitze bis dick rühren, den Knoblauch und den Koriander in Öl Sauté geben, dem Joghurt hinzufügen und mit dem Shishbarak dienen."
+    ],
+    "previousGermanTime": "Der Teig wird gekühlt: 30 Minuten. Die Knödel werden gebacken: etwa 10 Minuten.",
+    "previousGermanIngredients": {
+      "0": "Hackfleisch/Faschierte",
+      "2": "kleine Zwiebeln, gehackt",
+      "3": "Reemöl für die Befüllung",
+      "8": "Gehackter Koriander"
     }
   },
   "recipes:fish-with-vegetables": {
@@ -959,18 +1004,18 @@
       "titleDe": "Gebackener Fisch mit Gemüse",
       "descriptionDe": "Ofengebackener Fisch mit Gemüse, Zitrone, Knoblauch und Gewürzen.",
       "stepsDe": [
-        "Den Fisch zubereiten, reinigen und abtropfen lassen; Zitronensaft, Öl, Knoblauch, Petersilie und Gewürze mischen.",
-        "Würzen Sie den Fisch innen und außen und legen Sie ein Lorbeerblatt in jeden Fisch.",
-        "Verteilen Sie etwas Gemüse und Zitrone in das Tablett, fügen Sie dann den Fisch, das verbleibende Gemüse, Tomaten und Marinade hinzu.",
-        "Decken Sie mit Folie ab und backen Sie ca. 60 Minuten bei 190 °C bis zum Kochen, decken Sie dann braun auf und servieren Sie heiß."
+        "Bereiten Sie die Fische vor, säubern Sie sie und lassen Sie sie abtropfen. Verrühren Sie Zitronensaft, Öl, Knoblauch, Petersilie und Gewürze.",
+        "Würzen Sie die Fische innen und außen und geben Sie je ein Lorbeerblatt in jeden Fisch.",
+        "Verteilen Sie einen Teil des Gemüses und der Zitronenscheiben in der Form. Geben Sie die Fische, das restliche Gemüse, die Tomate und die Marinade darauf.",
+        "Decken Sie die Form mit Alufolie ab und backen Sie die Fische bei 190 °C etwa 60 Minuten, bis sie gar sind. Nehmen Sie die Abdeckung zum Bräunen ab und servieren Sie die Fische heiß."
       ],
       "ingredients": [
         {
-          "nameDe": "mittelgroßer Fisch",
+          "nameDe": "mittelgroße Fische",
           "unitDe": ""
         },
         {
-          "nameDe": "gehackte Petersilie, plus ein wenig zu garnieren",
+          "nameDe": "gehackte Petersilie, zusätzlich etwas zum Garnieren",
           "unitDe": "Tasse"
         },
         {
@@ -982,11 +1027,11 @@
           "unitDe": "EL"
         },
         {
-          "nameDe": "zerkleinerter Knoblauch",
+          "nameDe": "zerdrückter Knoblauch",
           "unitDe": "Zehen"
         },
         {
-          "nameDe": "Kurkuma, Kreuzkümmel, Paprika und Salz",
+          "nameDe": "Kurkuma, Kreuzkümmel, Paprikapulver und Salz",
           "unitDe": "je TL"
         },
         {
@@ -994,23 +1039,23 @@
           "unitDe": "TL"
         },
         {
-          "nameDe": "Schwarzer Pfeffer",
+          "nameDe": "schwarzer Pfeffer",
           "unitDe": "TL"
         },
         {
-          "nameDe": "heißer Pfeffer, in Scheiben geschnitten",
+          "nameDe": "Chilischote, in Scheiben geschnitten",
           "unitDe": ""
         },
         {
-          "nameDe": "große Karotten in Scheiben",
+          "nameDe": "große Karotten, in Scheiben geschnitten",
           "unitDe": ""
         },
         {
-          "nameDe": "Lorbeeren",
+          "nameDe": "Lorbeerblätter",
           "unitDe": ""
         },
         {
-          "nameDe": "Zitrone, geschnitten",
+          "nameDe": "Zitrone, in Scheiben geschnitten",
           "unitDe": ""
         },
         {
@@ -1018,15 +1063,35 @@
           "unitDe": ""
         },
         {
-          "nameDe": "grüner Gemüsepaprika, gewürfelt",
+          "nameDe": "grüne Paprikaschoten, gewürfelt",
           "unitDe": ""
         },
         {
-          "nameDe": "Tomaten, geschält und gehackt",
+          "nameDe": "Tomate, geschält und gehackt",
           "unitDe": ""
         }
       ],
-      "knownTimeDe": "Backen: ca. 60 Minuten, gefolgt von Bräunung."
+      "knownTimeDe": "Backzeit: etwa 60 Minuten, anschließend bräunen."
+    },
+    "previousGermanSteps": [
+      "Den Fisch zubereiten, reinigen und abtropfen lassen; Zitronensaft, Öl, Knoblauch, Petersilie und Gewürze mischen.",
+      "Würzen Sie den Fisch innen und außen und legen Sie ein Lorbeerblatt in jeden Fisch.",
+      "Verteilen Sie etwas Gemüse und Zitrone in das Tablett, fügen Sie dann den Fisch, das verbleibende Gemüse, Tomaten und Marinade hinzu.",
+      "Decken Sie mit Folie ab und backen Sie ca. 60 Minuten bei 190 °C bis zum Kochen, decken Sie dann braun auf und servieren Sie heiß."
+    ],
+    "previousGermanTime": "Backen: ca. 60 Minuten, gefolgt von Bräunung.",
+    "previousGermanIngredients": {
+      "0": "mittelgroßer Fisch",
+      "1": "gehackte Petersilie, plus ein wenig zu garnieren",
+      "4": "zerkleinerter Knoblauch",
+      "5": "Kurkuma, Kreuzkümmel, Paprika und Salz",
+      "7": "Schwarzer Pfeffer",
+      "8": "heißer Pfeffer, in Scheiben geschnitten",
+      "9": "große Karotten in Scheiben",
+      "10": "Lorbeeren",
+      "11": "Zitrone, geschnitten",
+      "13": "grüner Gemüsepaprika, gewürfelt",
+      "14": "Tomaten, geschält und gehackt"
     }
   },
   "products:ghazal-butter": {

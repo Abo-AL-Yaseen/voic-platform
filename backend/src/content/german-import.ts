@@ -12,6 +12,8 @@ type Patch = {
   expected?: Record<string, unknown>;
   de?: ContentBody;
   previousGermanIngredients?: Record<string, string>;
+  previousGermanSteps?: string[];
+  previousGermanTime?: string;
   texts?: Record<string, TextPatch>;
   rows?: { columns: number[]; expected: string[][]; de: string[][] };
 };
@@ -47,7 +49,8 @@ function translateRevision(body: ContentBody, patch: Patch, kind: string): boole
         }
       }
     } else {
-      if (body[key] && !equal(body[key], value)) return false;
+      const previous = key === "stepsDe" ? patch.previousGermanSteps : key === "knownTimeDe" ? patch.previousGermanTime : undefined;
+      if (body[key] && !equal(body[key], value) && !equal(body[key], previous)) return false;
       body[key] = value;
     }
   }
