@@ -200,9 +200,12 @@ on Unix. Graceful shutdown requires the process manager to deliver supported sig
 
 ## Explicit migrations
 
-The current application has nine explicit migrations. `EmailCodes1795942800000` adds keyed
+The current application has ten explicit migrations. `EmailCodes1795942800000` adds keyed
 customer verification and recovery codes. `StoreLocator1796983200000` adds store and
-store/product tables. See [email-code operation](../docs/email-codes.md) for private key
+store/product tables. `GermanEditorialLabels1797069600000` adds nullable German labels for
+catalog terms, packaging and media. The disposable auth and catalog suites check the same
+[ordered list of migration names](scripts/expected-migrations.mjs).
+See [email-code operation](../docs/email-codes.md) for private key
 initialization and the [store locator guide](../docs/store-locator.md) for seed commands and reruns.
 `synchronize`, `dropSchema` and `migrationsRun` are all false. Startup never applies migrations.
 `voic_migrations` records operator-run migrations. Inspect the target before applying changes;

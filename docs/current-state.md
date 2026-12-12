@@ -7,7 +7,7 @@ Repository: <https://github.com/Abo-AL-Yaseen/voic-platform>.
 ## Current runtime
 
 The application runs on native MySQL/InnoDB with explicit TypeORM migrations. The current
-schema ends with `StoreLocator1796983200000`. Public catalog, recipes, company pages and store
+schema ends with `GermanEditorialLabels1797069600000`. Public catalog, recipes, company pages and store
 search read published data. Customer accounts and supply inquiries are connected. Staff MFA
 protects the administration, sales and editorial workspaces. See the [documentation index](README.md)
 for current instructions. The dated records below report the implementation and tests at each milestone.

@@ -38,6 +38,7 @@ import {
 import { checkStaffWorkflow } from "./check-staff-workflow.mjs";
 import { runStaffUi } from "../../frontend/e2e/staff-workflow.mjs";
 import { checkInquiries } from "./check-inquiries.mjs";
+import { expectedMigrations } from "./expected-migrations.mjs";
 import { runInquiryUi } from "../../frontend/e2e/inquiries-flow.mjs";
 import { runAuthUi } from "../../frontend/e2e/auth-flow.mjs";
 
@@ -149,7 +150,7 @@ try {
   assert.ok(names.every((n) => owned.includes(n)));
   for (const name of owned) if (names.includes(name)) await source.query(`DROP TABLE \`${name}\``);
   phase("migrations and catalog preservation");
-  assert.equal((await source.runMigrations()).length, 9);
+  assert.deepEqual((await source.runMigrations()).map(({ name }) => name), expectedMigrations);
   assert.equal((await source.runMigrations()).length, 0);
   assert.deepEqual(await seedCatalog(source), { inserted: 11, skipped: 0 });
   phase("legacy inquiry preservation fixtures");
@@ -214,13 +215,19 @@ try {
     await source.getRepository(InquiryLine).findOneBy({ inquiryId: preserveId }),
   );
   phase("additive migration rollback and reapplication");
-  await source.undoLastMigration();
-  await source.undoLastMigration();
-  await source.undoLastMigration();
-  await source.undoLastMigration();
+  const firstAdditiveMigration = expectedMigrations.indexOf("StaffSecurity1795608000000");
+  assert.ok(firstAdditiveMigration > 0);
+  const additiveMigrations = expectedMigrations.slice(firstAdditiveMigration);
+  for (const _migration of additiveMigrations) await source.undoLastMigration();
+  const remainingMigrations = await source.query("SELECT name FROM voic_migrations ORDER BY id");
+  assert.deepEqual(
+    remainingMigrations.map(({ name }) => name),
+    expectedMigrations.slice(0, firstAdditiveMigration),
+  );
   assert.equal(Number((await source.query("SELECT COUNT(*) AS n FROM auth_users"))[0].n), 1);
   assert.equal(Number((await source.query("SELECT COUNT(*) AS n FROM catalog_products"))[0].n), 11);
-  assert.equal((await source.runMigrations()).length, 4);
+  assert.deepEqual((await source.runMigrations()).map(({ name }) => name), additiveMigrations);
+  assert.deepEqual(await source.runMigrations(), []);
   assert.equal(
     JSON.stringify(await source.getRepository(CustomerInquiry).findOneBy({ id: preserveId })),
     legacyBefore,

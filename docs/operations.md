@@ -65,8 +65,8 @@ The loopback-only local production-mode rehearsal does not establish remote TLS 
   read access to the paired media directory. `--no-tablespaces --set-gtid-purged=OFF`
   avoids unrelated server-wide privileges for this schema's transactional dump.
 
-The [backend migration guide](../backend/README.md#explicit-migrations) lists the nine
-migrations through `StoreLocator1796983200000`. Schema synchronization, schema drops and
+The [backend migration guide](../backend/README.md#explicit-migrations) links the full
+migration sequence through `GermanEditorialLabels1797069600000`. Schema synchronization, schema drops and
 startup migrations stay disabled. Test apply, repeat application and safe rollback only
 on new disposable databases.
 Production readiness checks connectivity, limiter-table access and pending migrations;
