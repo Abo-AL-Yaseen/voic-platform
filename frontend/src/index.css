@@ -1009,3 +1009,32 @@
 .security-panel h2,.security-grid h2,.employee-list+h2 {font-family:"Alexandria:SemiBold",sans-serif;font-size:1.2rem;margin-block:1.3rem .7rem;}
 .audit-list h2 {font-family:"Alexandria:SemiBold",sans-serif;font-size:1.05rem;}
 .audit-list .workspace-card {border:1px solid #d7d5c8;border-radius:16px;padding:1.25rem;}
+
+
+@media (min-width: 1280px) {
+  html[lang="de"] .site-header {
+    grid-template-columns: 210px minmax(0, 1fr) auto;
+    gap: clamp(12px, 1.4vw, 20px);
+    padding-inline: clamp(32px, 4vw, 64px);
+  }
+
+  html[lang="de"] .brand-button {
+    width: 210px;
+  }
+
+  html[lang="de"] .main-nav {
+    gap: 8px;
+  }
+
+  html[lang="de"] .main-nav a {
+    padding-inline: 3px;
+  }
+
+  html[lang="de"] .header-actions {
+    gap: clamp(8px, 1vw, 14px);
+  }
+
+  html[lang="de"] .header-contact {
+    min-inline-size: 100px;
+  }
+}

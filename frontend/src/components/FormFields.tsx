@@ -1,3 +1,4 @@
+import { localized } from "../translations";
 import { useId, useState, type InputHTMLAttributes, type SelectHTMLAttributes } from "react";
 import { msg, type Lang } from "../i18n";
 
@@ -53,7 +54,7 @@ export function PasswordField(
     <div className="password-field">
       <TextField {...fieldProps} type={visible ? "text" : "password"} />
       <button className="field-inline-action" type="button" onClick={() => setVisible(!visible)}>
-        {visible ? msg(lang, { ar: "إخفاء", en: "Hide" }) : msg(lang, { ar: "إظهار", en: "Show" })}
+        {visible ? msg(lang, localized("form-fields:hide")) : msg(lang, localized("form-fields:show"))}
       </button>
     </div>
   );

@@ -1,3 +1,5 @@
+import { localeSuffix, localeCodes } from "../locale";
+import { translate } from "../translations";
 import { useState, type ReactNode } from "react";
 import { TextField, TextAreaField, SelectField } from "./FormFields";
 import { useEditorialTaxonomy, editorialFailure } from "../hooks/editorial/queries";
@@ -12,10 +14,12 @@ type Package = {
   sizeKey: string;
   sizeAr: string;
   sizeEn: string;
+  sizeDe?: string | null;
   amount: string | null;
   unit: "g" | "kg" | "L" | null;
   packagingAr: string | null;
   packagingEn: string | null;
+  packagingDe?: string | null;
   packagingPublished: boolean;
   published: boolean;
 };
@@ -27,14 +31,14 @@ export function ProductPicture({ value, lang }: { value?: string | null; lang: L
       className="product-editor-picture"
       src={draftImagePreview(value)}
       crossOrigin="use-credentials"
-      alt={pick(lang, "الصورة المحددة", "Selected image")}
+      alt={translate(lang, "product-editor-fields:selectedImage")}
       onError={() => setFailed(value)}
     />
   ) : (
     <p className="product-image-empty">
       {value
-        ? pick(lang, "تعذّر عرض الصورة.", "Image unavailable.")
-        : pick(lang, "لم تُحدد صورة.", "No image selected.")}
+        ? translate(lang, "product-editor-fields:imageUnavailable")
+        : translate(lang, "product-editor-fields:noImageSelected")}
     </p>
   );
 }
@@ -48,7 +52,7 @@ type Props = {
   setLocale: (locale: Lang) => void;
   section: ProductSection;
   savedPackages: string[];
-  brands: { id: string; ar: string; en: string }[];
+  brands: { id: string; ar: string; en: string; de?: string | null }[];
   image: ReactNode;
   errors: Record<string, string>;
 };
@@ -65,7 +69,7 @@ export default function ProductEditorFields({
   image,
   errors,
 }: Props) {
-  const suffix = locale === "ar" ? "Ar" : "En";
+  const suffix = localeSuffix[locale];
   if (section === "image")
     return (
       <div className="cms-image-panel">
@@ -109,39 +113,39 @@ export default function ProductEditorFields({
         <div className="cms-fields">
           {field(
             "name",
-            pick(lang, "اسم المنتج — مطلوب للنشر", "Product name — required for publication"),
+            translate(lang, "product-editor-fields:productNameRequiredForPublication"),
             200,
           )}
           {field(
             "description",
-            pick(lang, "الوصف — مطلوب للنشر", "Description — required for publication"),
+            translate(lang, "product-editor-fields:descriptionRequiredForPublication"),
             6000,
             true,
           )}
           {field(
             "ingredients",
-            pick(lang, "المكونات — اختياري", "Ingredients — optional"),
+            translate(lang, "product-editor-fields:ingredientsOptional"),
             4000,
             true,
           )}
         </div>
       </LanguageTabs>
       <SelectField
-        label={pick(lang, "العلامة التجارية — مطلوب", "Brand — required")}
+        label={translate(lang, "product-editor-fields:brandRequired")}
         value={body.brandKey}
         data-cms-field="brandKey"
         error={errors.brandKey}
         onChange={(e) => set("brandKey", e.target.value)}
       >
-        <option value="">{pick(lang, "اختر العلامة", "Select brand")}</option>
+        <option value="">{translate(lang, "product-editor-fields:selectBrand")}</option>
         {body.brandKey && !brands.some((brand) => brand.id === body.brandKey) && (
           <option value={body.brandKey}>
-            {pick(lang, "العلامة الحالية غير متاحة", "Current brand unavailable")}
+            {translate(lang, "product-editor-fields:currentBrandUnavailable")}
           </option>
         )}
         {brands.map((brand) => (
           <option key={brand.id} value={brand.id}>
-            {brand[lang]}
+            {brand[lang === "ar" ? "ar" : "en"]}
           </option>
         ))}
       </SelectField>
@@ -168,21 +172,21 @@ function ProductClassification({
   return (
     <div className="cms-fields">
       <SelectField
-        label={pick(lang, "الفئة — مطلوب", "Category — required")}
+        label={translate(lang, "product-editor-fields:categoryRequired")}
         value={body.categoryKey}
         error={error}
         data-cms-field="categoryKey"
         onChange={(e) => set("categoryKey", e.target.value)}
       >
-        <option value="">{pick(lang, "اختر الفئة", "Select category")}</option>
+        <option value="">{translate(lang, "product-editor-fields:selectCategory")}</option>
         {body.categoryKey && !options.some((option) => option.id === body.categoryKey) && (
           <option value={body.categoryKey}>
-            {pick(lang, "الفئة الحالية غير متاحة", "Current category unavailable")}
+            {translate(lang, "product-editor-fields:currentCategoryUnavailable")}
           </option>
         )}
         {options.map((option) => (
           <option key={option.id} value={option.id}>
-            {option[lang] || option[lang === "ar" ? "en" : "ar"]}
+            {option[lang] || (lang === "de" ? translate(lang, "common:unavailable") : option[lang === "ar" ? "en" : "ar"])}
           </option>
         ))}
       </SelectField>
@@ -191,13 +195,13 @@ function ProductClassification({
           <div role="alert" key={i}>
             {editorialFailure(query.error, lang)}{" "}
             <button type="button" className="text-link" onClick={() => void query.refetch()}>
-              {pick(lang, "إعادة المحاولة", "Retry")}
+              {translate(lang, "product-editor-fields:retry")}
             </button>
           </div>
         ) : null,
       )}
       <RelatedPicker
-        title={pick(lang, "الاستخدامات", "Uses")}
+        title={translate(lang, "product-editor-fields:uses")}
         options={uses.data ?? []}
         busy={uses.isPending}
         value={body.useKeys}
@@ -208,22 +212,14 @@ function ProductClassification({
         lang={lang}
       />
       <details className="cms-advanced">
-        <summary>{pick(lang, "إعدادات عرض الاستخدامات", "Advanced display uses")}</summary>
+        <summary>{translate(lang, "product-editor-fields:advancedDisplayUses")}</summary>
         <p>
           {usesMatch
-            ? pick(
-                lang,
-                "تتطابق استخدامات العرض والتصفية حاليًا.",
-                "Display and filter uses currently match.",
-              )
-            : pick(
-                lang,
-                "يُحفظ اختيار العرض وترتيبه بشكل مستقل.",
-                "The display selection and its order are saved independently.",
-              )}
+            ? translate(lang, "product-editor-fields:displayAndFilterUsesCurrentlyMatch")
+            : translate(lang, "product-editor-fields:theDisplaySelectionAndItsOrderAreSaved")}
         </p>
         <RelatedPicker
-          title={pick(lang, "استخدامات العرض", "Display uses")}
+          title={translate(lang, "product-editor-fields:displayUses")}
           options={uses.data ?? []}
           busy={uses.isPending}
           value={body.displayUseKeys}
@@ -231,21 +227,17 @@ function ProductClassification({
           lang={lang}
         />
         <button type="button" className="text-link" onClick={() => setCopy(true)}>
-          {pick(lang, "نسخ الاستخدامات الحالية للعرض", "Copy filter uses to display")}
+          {translate(lang, "product-editor-fields:copyFilterUsesToDisplay")}
         </button>
       </details>
       {copy && (
         <Modal
-          title={pick(lang, "استبدال استخدامات العرض؟", "Replace display uses?")}
+          title={translate(lang, "product-editor-fields:replaceDisplayUses")}
           lang={lang}
           onClose={() => setCopy(false)}
         >
           <p>
-            {pick(
-              lang,
-              "سيحل اختيار الاستخدامات الحالي وترتيبه محل استخدامات العرض الحالية.",
-              "Your current uses and their order will replace the current display uses.",
-            )}
+            {translate(lang, "product-editor-fields:yourCurrentUsesAndTheirOrderWillReplace")}
           </p>
           <button
             type="button"
@@ -255,7 +247,7 @@ function ProductClassification({
               setCopy(false);
             }}
           >
-            {pick(lang, "استبدال استخدامات العرض", "Replace display uses")}
+            {translate(lang, "product-editor-fields:replaceDisplayUses2")}
           </button>
         </Modal>
       )}
@@ -265,8 +257,8 @@ function ProductClassification({
 
 function packageName(pack: Package, lang: Lang) {
   return (
-    (lang === "ar" ? pack.sizeAr : pack.sizeEn) ||
-    (pack.amount ? `${pack.amount} ${pack.unit}` : pick(lang, "حجم غير محدد", "Size not set"))
+    pack[`size${localeSuffix[lang]}`] ||
+    (pack.amount ? `${pack.amount} ${pack.unit}` : translate(lang, "product-editor-fields:sizeNotSet"))
   );
 }
 
@@ -319,11 +311,7 @@ function Packaging({
       (amount !== null && (!/^\d{1,7}(?:\.\d{1,3})?$/.test(amount) || +amount <= 0))
     ) {
       setError(
-        pick(
-          lang,
-          "أدخل مقدارًا موجبًا ووحدة، أو اترك الحقلين فارغين.",
-          "Enter a positive amount and its unit, or leave both fields empty.",
-        ),
+        translate(lang, "product-editor-fields:enterAPositiveAmountAndItsUnitOr"),
       );
       return;
     }
@@ -335,11 +323,7 @@ function Packaging({
       sizeKey.length > 64
     ) {
       setError(
-        pick(
-          lang,
-          "راجع الترتيب ومفتاح الحجم في الإعدادات المتقدمة.",
-          "Check the order and size key under Advanced settings.",
-        ),
+        translate(lang, "product-editor-fields:checkTheOrderAndSizeKeyUnderAdvanced"),
       );
       return;
     }
@@ -354,11 +338,7 @@ function Packaging({
     <>
       {!packages.length && (
         <p>
-          {pick(
-            lang,
-            "أضف عبوة إذا كان للمنتج حجم أو نوع تعبئة معروف.",
-            "Add a package when the product has a known size or container.",
-          )}
+          {translate(lang, "product-editor-fields:addAPackageWhenTheProductHasA")}
         </p>
       )}
       <ul className="cms-compact-rows">
@@ -367,14 +347,14 @@ function Packaging({
             <div>
               <strong>{packageName(pack, lang)}</strong>
               <small>
-                {(lang === "ar" ? pack.packagingAr : pack.packagingEn) ||
-                  pick(lang, "نوع التعبئة غير محدد", "Container not set")}
+                {pack[`packaging${localeSuffix[lang]}`] ||
+                  translate(lang, "product-editor-fields:containerNotSet")}
               </small>
             </div>
             <span>
               {pack.published
-                ? pick(lang, "ظاهر بعد النشر", "Visible after publication")
-                : pick(lang, "مخفي", "Hidden")}
+                ? translate(lang, "product-editor-fields:visibleAfterPublication")
+                : translate(lang, "product-editor-fields:hidden")}
             </span>
             <div className="cms-inline-actions">
               <button
@@ -383,7 +363,7 @@ function Packaging({
                 data-cms-field={`package-${pack.id}`}
                 onClick={() => open(pack)}
               >
-                {pick(lang, "تعديل", "Edit")}
+                {translate(lang, "product-editor-fields:edit")}
               </button>
               <button
                 type="button"
@@ -392,8 +372,8 @@ function Packaging({
                 disabled={saved.includes(pack.id) && !pack.published}
               >
                 {saved.includes(pack.id)
-                  ? pick(lang, "إخفاء", "Hide")
-                  : pick(lang, "إزالة", "Remove")}
+                  ? translate(lang, "product-editor-fields:hide")
+                  : translate(lang, "product-editor-fields:remove")}
               </button>
               {packages.length > 1 && (
                 <>
@@ -401,7 +381,7 @@ function Packaging({
                     type="button"
                     disabled={!index}
                     onClick={() => move(index, -1)}
-                    aria-label={pick(lang, "نقل لأعلى", "Move up")}
+                    aria-label={translate(lang, "product-editor-fields:moveUp")}
                   >
                     ↑
                   </button>
@@ -409,7 +389,7 @@ function Packaging({
                     type="button"
                     disabled={index === packages.length - 1}
                     onClick={() => move(index, 1)}
-                    aria-label={pick(lang, "نقل لأسفل", "Move down")}
+                    aria-label={translate(lang, "product-editor-fields:moveDown")}
                   >
                     ↓
                   </button>
@@ -430,14 +410,14 @@ function Packaging({
         disabled={packages.length >= 30}
         onClick={add}
       >
-        {pick(lang, "إضافة عبوة", "Add package")}
+        {translate(lang, "product-editor-fields:addPackage")}
       </button>
       {editing && (
         <Modal
           title={
             packages.some((p) => p.id === editing.id)
-              ? pick(lang, "تعديل العبوة", "Edit package")
-              : pick(lang, "إضافة عبوة", "Add package")
+              ? translate(lang, "product-editor-fields:editPackage")
+              : translate(lang, "product-editor-fields:addPackage")
           }
           lang={lang}
           onClose={() => setEditing(undefined)}
@@ -445,15 +425,17 @@ function Packaging({
           <div className="cms-compact-grid">
             {(
               [
-                ["sizeAr", "الحجم بالعربية", "Arabic size"],
-                ["sizeEn", "الحجم بالإنجليزية", "English size"],
-                ["packagingAr", "نوع العبوة بالعربية", "Arabic container"],
-                ["packagingEn", "نوع العبوة بالإنجليزية", "English container"],
+                ["sizeAr", "الحجم بالعربية", "Arabic size", "Größe auf Arabisch"],
+                ["sizeEn", "الحجم بالإنجليزية", "English size", "Größe auf Englisch"],
+                ["sizeDe", "الحجم بالألمانية", "German size", "Größe auf Deutsch"],
+                ["packagingAr", "نوع العبوة بالعربية", "Arabic container", "Verpackungsart auf Arabisch"],
+                ["packagingEn", "نوع العبوة بالإنجليزية", "English container", "Verpackungsart auf Englisch"],
+                ["packagingDe", "نوع العبوة بالألمانية", "German container", "Verpackungsart auf Deutsch"],
               ] as const
-            ).map(([key, ar, en]) => (
+            ).map(([key, ar, en, de]) => (
               <TextField
                 key={key}
-                label={pick(lang, ar, en)}
+                label={{ ar, en, de }[lang]}
                 dir={key.endsWith("Ar") ? "rtl" : "ltr"}
                 maxLength={key.startsWith("size") ? 100 : 150}
                 value={editing[key] ?? ""}
@@ -466,27 +448,27 @@ function Packaging({
               />
             ))}
             <TextField
-              label={pick(lang, "المقدار", "Amount")}
+              label={translate(lang, "product-editor-fields:amount")}
               inputMode="decimal"
               value={editing.amount ?? ""}
               error={error || undefined}
               onChange={(e) => {
                 setError("");
-                setEditing({ ...editing, amount: e.target.value || null });
+                setEditing({ ...editing, amount: (lang === "de" ? e.target.value.replace(",", ".") : e.target.value) || null });
               }}
             />
             <SelectField
-              label={pick(lang, "الوحدة", "Unit")}
+              label={translate(lang, "product-editor-fields:unit")}
               value={editing.unit ?? ""}
               onChange={(e) => {
                 setError("");
                 setEditing({ ...editing, unit: (e.target.value || null) as Package["unit"] });
               }}
             >
-              <option value="">{pick(lang, "غير محددة", "Not set")}</option>
-              <option value="g">{pick(lang, "غرام (g)", "Grams (g)")}</option>
-              <option value="kg">{pick(lang, "كيلوغرام (kg)", "Kilograms (kg)")}</option>
-              <option value="L">{pick(lang, "لتر (L)", "Liters (L)")}</option>
+              <option value="">{translate(lang, "product-editor-fields:notSet")}</option>
+              <option value="g">{translate(lang, "product-editor-fields:gramsG")}</option>
+              <option value="kg">{translate(lang, "product-editor-fields:kilogramsKg")}</option>
+              <option value="L">{translate(lang, "product-editor-fields:litersL")}</option>
             </SelectField>
           </div>
           <label className="check-option">
@@ -495,7 +477,7 @@ function Packaging({
               checked={editing.published}
               onChange={(e) => setEditing({ ...editing, published: e.target.checked })}
             />
-            {pick(lang, "إظهار الحجم عند النشر", "Show size after publication")}
+            {translate(lang, "product-editor-fields:showSizeAfterPublication")}
           </label>
           <label className="check-option">
             <input
@@ -503,24 +485,24 @@ function Packaging({
               checked={editing.packagingPublished}
               onChange={(e) => setEditing({ ...editing, packagingPublished: e.target.checked })}
             />
-            {pick(lang, "إظهار نوع التعبئة عند النشر", "Show container after publication")}
+            {translate(lang, "product-editor-fields:showContainerAfterPublication")}
           </label>
           <details className="cms-advanced">
-            <summary>{pick(lang, "إعدادات متقدمة", "Advanced settings")}</summary>
+            <summary>{translate(lang, "product-editor-fields:advancedSettings")}</summary>
             <div className="cms-compact-grid">
               <TextField
-                label={pick(lang, "معرّف العبوة", "Package ID")}
+                label={translate(lang, "product-editor-fields:packageId")}
                 value={editing.id}
                 readOnly
               />
               <TextField
-                label={pick(lang, "مفتاح الحجم", "Size key")}
+                label={translate(lang, "product-editor-fields:sizeKey")}
                 maxLength={64}
                 value={editing.sizeKey}
                 onChange={(e) => setEditing({ ...editing, sizeKey: e.target.value })}
               />
               <TextField
-                label={pick(lang, "ترتيب العرض", "Display order")}
+                label={translate(lang, "product-editor-fields:displayOrder")}
                 type="number"
                 min="0"
                 max="100"
@@ -531,36 +513,28 @@ function Packaging({
           </details>
           <div className="cms-inline-actions">
             <button type="button" className="button button-primary" onClick={apply}>
-              {pick(lang, "حفظ العبوة في المسودة", "Save package to draft")}
+              {translate(lang, "product-editor-fields:savePackageToDraft")}
             </button>
             <button
               type="button"
               className="button button-secondary"
               onClick={() => setEditing(undefined)}
             >
-              {pick(lang, "إلغاء", "Cancel")}
+              {translate(lang, "product-editor-fields:cancel")}
             </button>
           </div>
         </Modal>
       )}
       {removing && (
         <Modal
-          title={`${saved.includes(removing.id) ? pick(lang, "إخفاء", "Hide") : pick(lang, "إزالة", "Remove")} ${packageName(removing, lang)}?`}
+          title={`${saved.includes(removing.id) ? translate(lang, "product-editor-fields:hide") : translate(lang, "product-editor-fields:remove")} ${packageName(removing, lang)}?`}
           lang={lang}
           onClose={() => setRemoving(undefined)}
         >
           <p>
             {saved.includes(removing.id)
-              ? pick(
-                  lang,
-                  "تُحفظ بيانات العبوة ومراجعها. يتوقف عرضها بعد نشر المسودة.",
-                  "The package and its references are retained. The website hides it after the draft is published.",
-                )
-              : pick(
-                  lang,
-                  "ستُزال العبوة من هذه المسودة.",
-                  "This package will be removed from the draft.",
-                )}
+              ? translate(lang, "product-editor-fields:thePackageAndItsReferencesAreRetainedThe")
+              : translate(lang, "product-editor-fields:thisPackageWillBeRemovedFromTheDraft")}
           </p>
           <button
             type="button"
@@ -574,7 +548,7 @@ function Packaging({
               setRemoving(undefined);
             }}
           >
-            {pick(lang, "تأكيد", "Confirm")}
+            {translate(lang, "product-editor-fields:confirm")}
           </button>
         </Modal>
       )}

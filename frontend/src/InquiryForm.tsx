@@ -1,3 +1,4 @@
+import { localized, translate } from "./translations";
 import { usePublishedPage } from "./hooks/content/queries";
 import ContentStatus from "./components/ContentStatus";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
@@ -8,31 +9,9 @@ import { msg, productName, type Lang } from "./i18n";
 
 export function productInquiryHref(product: Product, lang: Lang, email: string) {
   const name = productName(product, lang);
-  const subject = lang === "ar" ? `استفسار تجاري عن ${name}` : `Commercial inquiry about ${name}`;
+  const subject = translate(lang, "inquiry-form:commercialInquiryAbout", { name: name });
   const body =
-    lang === "ar"
-      ? `مرحبًا فريق شركة مصانع الزيوت النباتية،
-
-أرغب بالاستفسار عن المنتج: ${name}
-
-اسم الشركة:
-بلد الوجهة:
-حجم العبوة المطلوب:
-الكمية التقديرية:
-
-تفاصيل إضافية:
-`
-      : `Hello Vegetable Oil Industries Co. team,
-
-I would like to inquire about: ${name}
-
-Company name:
-Destination country:
-Desired package size:
-Estimated quantity:
-
-Additional details:
-`;
+    translate(lang, "inquiry-form:helloVegetableOilIndustriesCoTeamIWould", { name: name });
   return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
@@ -115,7 +94,7 @@ export default function InquiryForm({
       (initialProductId ? [initialProductId] : ([] as string[])),
     sizeNeed: "",
     quantity: "",
-    quantityUnit: lang === "ar" ? "كغم" : "kg",
+    quantityUnit: translate(lang, "inquiry-form:kg"),
     notes: "",
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -155,33 +134,21 @@ export default function InquiryForm({
   const validate = () => {
     const next: Record<string, string> = {};
     if (!selectionReady) return false;
-    const required = msg(lang, {
-      ar: "هذا الحقل مطلوب",
-      en: "This field is required",
-    });
+    const required = msg(lang, localized("inquiry-form:thisFieldIsRequired"));
     if (!values.name.trim()) next.name = required;
     if (!values.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email))
-      next.email = msg(lang, {
-        ar: "أدخل بريدًا إلكترونيًا صحيحًا",
-        en: "Enter a valid email address",
-      });
+      next.email = msg(lang, localized("inquiry-form:enterAValidEmailAddress"));
     if (!values.destination.trim()) next.destination = required;
     if (mode === "business" && !values.company.trim()) next.company = required;
     if (!values.productIds.length && !values.topic.trim())
-      next.topic = msg(lang, {
-        ar: "اختر منتجًا أو موضوعًا",
-        en: "Choose a product or topic",
-      });
+      next.topic = msg(lang, localized("inquiry-form:chooseAProductOrTopic"));
     setErrors(next);
     return Object.keys(next).length === 0;
   };
   const sharedQuery = usePublishedPage("shared", lang);
   const email = sharedQuery.data && !sharedQuery.isError ? sharedQuery.data.links.email : "";
   const mailto = `mailto:${email}?subject=${encodeURIComponent(
-    msg(lang, {
-      ar: "استفسار من موقع VOIC",
-      en: "Inquiry from the VOIC website",
-    }),
+    msg(lang, localized("inquiry-form:inquiryFromTheVoicWebsite")),
   )}&body=${encodeURIComponent(message)}`;
   const prepareEmail = (event: React.FormEvent) => {
     event.preventDefault();
@@ -197,9 +164,7 @@ export default function InquiryForm({
       setErrors((current) => ({
         ...current,
         copy:
-          lang === "ar"
-            ? "تعذّر النسخ. يمكنك تحديد النص يدويًا."
-            : "Copy failed. Select the text manually.",
+          translate(lang, "inquiry-form:copyFailedSelectTheTextManually"),
       }));
     }
   };
@@ -244,61 +209,52 @@ export default function InquiryForm({
         {field("destination", "بلد الوجهة", "Destination country", true)}
         {mode === "business" ? (
           <label className="form-field">
-            <span>{msg(lang, { ar: "نوع النشاط", en: "Business type" })}</span>
+            <span>{msg(lang, localized("inquiry-form:businessType"))}</span>
             <select
               value={values.businessType}
               onChange={(event) => set("businessType", event.target.value)}
             >
-              <option value="">{msg(lang, { ar: "اختر", en: "Select" })}</option>
+              <option value="">{msg(lang, localized("inquiry-form:select"))}</option>
               <option
-                value={lang === "ar" ? "مطعم أو مطبخ مهني" : "Restaurant / professional kitchen"}
+                value={translate(lang, "inquiry-form:restaurantProfessionalKitchen")}
               >
-                {msg(lang, {
-                  ar: "مطعم أو مطبخ مهني",
-                  en: "Restaurant / professional kitchen",
-                })}
+                {msg(lang, localized("inquiry-form:restaurantProfessionalKitchen"))}
               </option>
-              <option value={lang === "ar" ? "محل حلويات" : "Sweet shop"}>
-                {msg(lang, { ar: "محل حلويات", en: "Sweet shop" })}
+              <option value={translate(lang, "inquiry-form:sweetShop")}>
+                {msg(lang, localized("inquiry-form:sweetShop"))}
               </option>
-              <option value={lang === "ar" ? "مخبز" : "Bakery"}>
-                {msg(lang, { ar: "مخبز", en: "Bakery" })}
+              <option value={translate(lang, "inquiry-form:bakery")}>
+                {msg(lang, localized("inquiry-form:bakery"))}
               </option>
-              <option value={lang === "ar" ? "موزع أو مستورد" : "Distributor / importer"}>
-                {msg(lang, {
-                  ar: "موزع أو مستورد",
-                  en: "Distributor / importer",
-                })}
+              <option value={translate(lang, "inquiry-form:distributorImporter")}>
+                {msg(lang, localized("inquiry-form:distributorImporter"))}
               </option>
             </select>
           </label>
         ) : (
           <label className="form-field">
-            <span>{msg(lang, { ar: "موضوع الاستفسار", en: "Inquiry topic" })} *</span>
+            <span>{msg(lang, localized("inquiry-form:inquiryTopic"))} *</span>
             <select
               value={values.topic}
               onChange={(event) => set("topic", event.target.value)}
               aria-invalid={!!errors.topic}
             >
-              <option value="">{msg(lang, { ar: "اختر الموضوع", en: "Choose a topic" })}</option>
-              <option value={lang === "ar" ? "سؤال عن منتج" : "Product question"}>
-                {msg(lang, { ar: "سؤال عن منتج", en: "Product question" })}
+              <option value="">{msg(lang, localized("inquiry-form:chooseATopic"))}</option>
+              <option value={translate(lang, "inquiry-form:productQuestion")}>
+                {msg(lang, localized("inquiry-form:productQuestion"))}
               </option>
-              <option value={lang === "ar" ? "استفسار توريد" : "Supply inquiry"}>
-                {msg(lang, { ar: "استفسار توريد", en: "Supply inquiry" })}
+              <option value={translate(lang, "inquiry-form:supplyInquiry")}>
+                {msg(lang, localized("inquiry-form:supplyInquiry"))}
               </option>
               <option
                 value={
-                  lang === "ar" ? "وثائق الجودة والمواصفات" : "Quality and specification documents"
+                  translate(lang, "inquiry-form:qualityAndSpecificationDocuments")
                 }
               >
-                {msg(lang, {
-                  ar: "وثائق الجودة والمواصفات",
-                  en: "Quality and specification documents",
-                })}
+                {msg(lang, localized("inquiry-form:qualityAndSpecificationDocuments"))}
               </option>
-              <option value={lang === "ar" ? "استفسار عام" : "General inquiry"}>
-                {msg(lang, { ar: "استفسار عام", en: "General inquiry" })}
+              <option value={translate(lang, "inquiry-form:generalInquiry")}>
+                {msg(lang, localized("inquiry-form:generalInquiry"))}
               </option>
             </select>
             {errors.topic && <small className="field-error">{errors.topic}</small>}
@@ -306,13 +262,13 @@ export default function InquiryForm({
         )}
       </div>
       <fieldset className="product-picks">
-        <legend>{msg(lang, { ar: "المنتجات", en: "Products" })}</legend>
+        <legend>{msg(lang, localized("inquiry-form:products"))}</legend>
         <CatalogStatus query={catalogQuery} lang={lang} empty={catalogQuery.data?.length === 0} />
         {values.productIds.map((id, index) => (
           <div key={id}>
             <CatalogStatus query={selectedQueries[index]} lang={lang} />
             <button type="button" className="text-link" onClick={() => toggleProduct(id)}>
-              {msg(lang, { ar: "إزالة", en: "Remove" })}{" "}
+              {msg(lang, localized("inquiry-form:remove"))}{" "}
               {visibleData(selectedQueries[index])
                 ? productName(visibleData(selectedQueries[index])!, lang) || id
                 : id}
@@ -341,7 +297,7 @@ export default function InquiryForm({
         {field("sizeNeed", "حجم العبوة أو الاحتياج", "Desired package size or need")}
         {field("quantity", "الكمية التقديرية", "Estimated quantity")}
         <label className="form-field form-unit">
-          <span>{msg(lang, { ar: "الوحدة", en: "Unit" })}</span>
+          <span>{msg(lang, localized("inquiry-form:unit"))}</span>
           <input
             value={values.quantityUnit}
             onChange={(event) => set("quantityUnit", event.target.value)}
@@ -349,7 +305,7 @@ export default function InquiryForm({
         </label>
       </div>
       <label className="form-field">
-        <span>{msg(lang, { ar: "ملاحظات", en: "Notes" })}</span>
+        <span>{msg(lang, localized("inquiry-form:notes"))}</span>
         <textarea
           value={values.notes}
           onChange={(event) => set("notes", event.target.value)}
@@ -358,10 +314,7 @@ export default function InquiryForm({
       </label>
       <div className="inquiry-form-actions">
         <button className="button button-primary" type="submit" disabled={!selectionReady}>
-          {msg(lang, {
-            ar: "جهّز رسالة الاستفسار",
-            en: "Prepare inquiry email",
-          })}
+          {msg(lang, localized("inquiry-form:prepareInquiryEmail"))}
         </button>
         <button
           className="button button-secondary"
@@ -369,23 +322,20 @@ export default function InquiryForm({
           onClick={copyMessage}
           disabled={!selectionReady}
         >
-          {msg(lang, { ar: "انسخ نص الرسالة", en: "Copy message" })}
+          {msg(lang, localized("inquiry-form:copyMessage"))}
         </button>
       </div>
       <p className="form-hint">
-        {msg(lang, {
-          ar: "يفتح تطبيق البريد لإرسال استفسارك. يمكنك مراجعة الرسالة وتعديلها قبل الإرسال.",
-          en: "Opens your email app. You can review and edit the message before sending.",
-        })}
+        {msg(lang, localized("inquiry-form:opensYourEmailAppYouCanReviewAnd"))}
       </p>
       {copied && (
         <p className="copy-status" role="status">
-          {msg(lang, { ar: "تم نسخ نص الرسالة.", en: "Message copied." })}
+          {msg(lang, localized("inquiry-form:messageCopied"))}
         </p>
       )}
       {errors.copy && (
         <label className="form-field">
-          <span id={`${formId}-copy-label`}>{msg(lang, { ar: "نص الرسالة للنسخ", en: "Message text to copy" })}</span>
+          <span id={`${formId}-copy-label`}>{msg(lang, localized("inquiry-form:messageTextToCopy"))}</span>
           <textarea
             ref={manualMessage}
             value={message}

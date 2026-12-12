@@ -1,3 +1,5 @@
+import { localeSuffix } from "../locale";
+import { translate } from "../translations";
 import { useEffect, useRef, useState } from "react";
 import { useEditorialDetail, editorialFailure } from "../hooks/editorial/queries";
 import { draftImagePreview } from "../services/editorial";
@@ -33,7 +35,7 @@ export default function StaffProductIdentity({
   const [failedImage, setFailedImage] = useState<string | null>(null);
   useEffect(() => setFailedImage(null), [refresh, query.data?.draft.id]);
   const draft = query.data?.draft;
-  const name = draft?.body[lang === "ar" ? "nameAr" : "nameEn"]?.trim();
+  const name = draft?.body[`name${localeSuffix[lang]}`]?.trim();
   const image = typeof draft?.body.image === "string" ? draft.body.image : "";
   const src = image ? draftImagePreview(image) : "";
   const loading = query.isPending;
@@ -52,10 +54,10 @@ export default function StaffProductIdentity({
         ) : (
           <span>
             {loading
-              ? pick(lang, "تحميل…", "Loading…")
+              ? translate(lang, "staff-product-identity:loading")
               : src || query.error
-                ? pick(lang, "الصورة غير متاحة", "Image unavailable")
-                : pick(lang, "لا توجد صورة", "No image")}
+                ? translate(lang, "staff-product-identity:imageUnavailable")
+                : translate(lang, "staff-product-identity:noImage")}
           </span>
         )}
       </div>
@@ -67,16 +69,16 @@ export default function StaffProductIdentity({
         >
           <span>
             {loading
-              ? pick(lang, "جارٍ تحميل الاسم…", "Loading name…")
+              ? translate(lang, "staff-product-identity:loadingName")
               : query.error
-                ? pick(lang, "تفاصيل المنتج غير متاحة", "Product details unavailable")
-                : name || pick(lang, "الاسم العربي غير متاح", "English name unavailable")}
+                ? translate(lang, "staff-product-identity:productDetailsUnavailable")
+                : name || translate(lang, "staff-product-identity:englishNameUnavailable")}
           </span>
           <bdi dir="ltr">{id}</bdi>
         </AppLink>
         {!loading && !query.error && draft && (
           <small>
-            {pick(lang, "الاسم والصورة: مراجعة المسودة", "Name/image: draft revision")}{" "}
+            {translate(lang, "staff-product-identity:nameImageDraftRevision")}{" "}
             <bdi>{draft.number}</bdi>
           </small>
         )}
@@ -84,7 +86,7 @@ export default function StaffProductIdentity({
           <div role="alert">
             <small>{editorialFailure(query.error, lang)}</small>
             <button type="button" className="text-link" onClick={() => query.refetch()}>
-              {pick(lang, "إعادة المحاولة", "Retry")}
+              {translate(lang, "staff-product-identity:retry")}
             </button>
           </div>
         )}

@@ -1,3 +1,5 @@
+import { translate } from "../translations";
+import { localized } from "../translations";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import AppLink from "../components/AppLink";
 import { ErrorSummary, PasswordField, TextField } from "../components/FormFields";
@@ -24,15 +26,9 @@ type AuthPageProps = {
 };
 
 const required = (lang: Lang) =>
-  msg(lang, {
-    ar: "هذا الحقل مطلوب.",
-    en: "This field is required.",
-  });
+  msg(lang, localized("auth-pages:thisFieldIsRequired"));
 const invalidEmail = (lang: Lang) =>
-  msg(lang, {
-    ar: "أدخل بريدًا إلكترونيًا صحيحًا.",
-    en: "Enter a valid email address.",
-  });
+  msg(lang, localized("auth-pages:enterAValidEmailAddress"));
 function AuthShell({
   title,
   description,
@@ -56,9 +52,8 @@ function AuthShell({
   );
 }
 
-const text = (lang: Lang, ar: string, en: string) => msg(lang, { ar, en });
 const passHint = (lang: Lang) =>
-  text(lang, "استخدم 15 محرفًا على الأقل، وبحد أقصى 128.", "Use 15 to 128 characters.");
+  translate(lang, "auth-pages-forms:use15To128Characters");
 const contextPath = (path: string, returnTo: string) =>
   `${path}?returnTo=${encodeURIComponent(returnTo)}`;
 const returnPath = (search: string) =>
@@ -114,22 +109,18 @@ export function LoginPage({ lang, go, search = "", previewState }: AuthPageProps
     }
   }
   return (
-    <AuthShell title={text(lang, "تسجيل الدخول", "Sign in")}>
+    <AuthShell title={translate(lang, "auth-pages-forms:signIn")}>
       {(previewState === "session-expired" ||
         new URLSearchParams(search).get("expired") === "1") && (
         <p role="alert">
-          {text(
-            lang,
-            "انتهت الجلسة. سجّل الدخول للمتابعة.",
-            "Your session expired. Sign in to continue.",
-          )}
+          {translate(lang, "auth-pages-forms:yourSessionExpiredSignInToContinue")}
         </p>
       )}
-      <ErrorSummary title={text(lang, "راجع البيانات", "Check your details")} errors={errors} />
+      <ErrorSummary title={translate(lang, "auth-pages-forms:checkYourDetails")} errors={errors} />
       <TokenFeedback error={login.error} lang={lang} />
       <form className="stack-form" onSubmit={submit}>
         <TextField
-          label={text(lang, "البريد الإلكتروني", "Email")}
+          label={translate(lang, "auth-pages-forms:email")}
           type="email"
           autoComplete="email"
           value={email}
@@ -139,7 +130,7 @@ export function LoginPage({ lang, go, search = "", previewState }: AuthPageProps
         />
         <PasswordField
           lang={lang}
-          label={text(lang, "كلمة المرور", "Password")}
+          label={translate(lang, "auth-pages-forms:password")}
           autoComplete="current-password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
@@ -148,8 +139,8 @@ export function LoginPage({ lang, go, search = "", previewState }: AuthPageProps
         />
         <button className="button button-primary" disabled={login.isPending}>
           {login.isPending
-            ? text(lang, "جارٍ الدخول…", "Signing in…")
-            : text(lang, "تسجيل الدخول", "Sign in")}
+            ? translate(lang, "auth-pages-forms:signingIn")
+            : translate(lang, "auth-pages-forms:signIn")}
         </button>
       </form>
       <AppLink
@@ -157,7 +148,7 @@ export function LoginPage({ lang, go, search = "", previewState }: AuthPageProps
         go={go}
         href={withLang(contextPath("/forgot-password", returnTo), lang)}
       >
-        {text(lang, "نسيت كلمة المرور؟", "Forgot password?")}
+        {translate(lang, "auth-pages-forms:forgotPassword")}
       </AppLink>
       <p>
         <AppLink
@@ -165,7 +156,7 @@ export function LoginPage({ lang, go, search = "", previewState }: AuthPageProps
           go={go}
           href={withLang(contextPath("/register", returnTo), lang)}
         >
-          {text(lang, "أنشئ حسابًا", "Create an account")}
+          {translate(lang, "auth-pages-forms:createAnAccount")}
         </AppLink>
       </p>
     </AuthShell>
@@ -190,7 +181,7 @@ export function RegisterPage({ lang, go, search = "" }: AuthPageProps) {
     e.preventDefault();
     if (mutation.isPending) return;
     if (values.password !== values.confirm) {
-      setErrors([text(lang, "كلمتا المرور غير متطابقتين.", "Passwords do not match.")]);
+      setErrors([translate(lang, "auth-pages-forms:passwordsDoNotMatch")]);
       return;
     }
     setErrors([]);
@@ -212,25 +203,21 @@ export function RegisterPage({ lang, go, search = "" }: AuthPageProps) {
   }
   return (
     <AuthShell
-      title={text(lang, "إنشاء حساب عميل", "Create a customer account")}
-      description={text(
-        lang,
-        "أنشئ حسابك لحفظ استفسارات التوريد ومتابعتها.",
-        "Create an account to save and track your supply inquiries.",
-      )}
+      title={translate(lang, "auth-pages-forms:createACustomerAccount")}
+      description={translate(lang, "auth-pages-forms:createAnAccountToSaveAndTrackYour")}
     >
-      <ErrorSummary title={text(lang, "راجع البيانات", "Check your details")} errors={errors} />
+      <ErrorSummary title={translate(lang, "auth-pages-forms:checkYourDetails")} errors={errors} />
       <TokenFeedback error={mutation.error} lang={lang} />
       <form className="stack-form" onSubmit={submit}>
         <fieldset className="segmented-control">
-          <legend>{text(lang, "نوع الحساب", "Account type")}</legend>
+          <legend>{translate(lang, "auth-pages-forms:accountType")}</legend>
           {(["individual", "company"] as const).map((k) => (
             <label key={k}>
               <input type="radio" checked={kind === k} onChange={() => setKind(k)} />
               <span>
                 {k === "individual"
-                  ? text(lang, "فرد", "Individual")
-                  : text(lang, "شركة", "Company")}
+                  ? translate(lang, "auth-pages-forms:individual")
+                  : translate(lang, "auth-pages-forms:company")}
               </span>
             </label>
           ))}
@@ -247,10 +234,10 @@ export function RegisterPage({ lang, go, search = "" }: AuthPageProps) {
             key={k}
             label={
               {
-                name: text(lang, "الاسم الكامل", "Full name"),
-                company: text(lang, "اسم الشركة", "Company name"),
-                country: text(lang, "الدولة", "Country"),
-                phone: text(lang, "الهاتف (اختياري)", "Phone (optional)"),
+                name: translate(lang, "auth-pages-forms:fullName"),
+                company: translate(lang, "auth-pages-forms:companyName"),
+                country: translate(lang, "auth-pages-forms:country"),
+                phone: translate(lang, "auth-pages-forms:phoneOptional"),
               }[k]
             }
             value={values[k]}
@@ -260,7 +247,7 @@ export function RegisterPage({ lang, go, search = "" }: AuthPageProps) {
           />
         ))}
         <TextField
-          label={text(lang, "البريد الإلكتروني", "Email")}
+          label={translate(lang, "auth-pages-forms:email")}
           type="email"
           autoComplete="email"
           value={values.email}
@@ -270,7 +257,7 @@ export function RegisterPage({ lang, go, search = "" }: AuthPageProps) {
         />
         <PasswordField
           lang={lang}
-          label={text(lang, "كلمة المرور", "Password")}
+          label={translate(lang, "auth-pages-forms:password")}
           autoComplete="new-password"
           value={values.password}
           onChange={(e) => set("password", e.target.value)}
@@ -281,7 +268,7 @@ export function RegisterPage({ lang, go, search = "" }: AuthPageProps) {
         />
         <PasswordField
           lang={lang}
-          label={text(lang, "تأكيد كلمة المرور", "Confirm password")}
+          label={translate(lang, "auth-pages-forms:confirmPassword")}
           autoComplete="new-password"
           value={values.confirm}
           onChange={(e) => set("confirm", e.target.value)}
@@ -290,23 +277,19 @@ export function RegisterPage({ lang, go, search = "" }: AuthPageProps) {
           maxLength={128}
         />
         <p className="form-hint">
-          {text(
-            lang,
-            "يجب تأكيد بريدك الإلكتروني قبل إرسال استفسار توريد.",
-            "Verify your email before submitting a supply inquiry.",
-          )}
+          {translate(lang, "auth-pages-forms:verifyYourEmailBeforeSubmittingASupplyInquiry")}
         </p>
         <AppLink className="text-link" href={withLang("/privacy", lang)} go={go}>
-          {text(lang, "سياسة الخصوصية", "Privacy Policy")}
+          {translate(lang, "auth-pages-forms:privacyPolicy")}
         </AppLink>
         <button className="button button-primary" disabled={mutation.isPending}>
           {mutation.isPending
-            ? text(lang, "جارٍ الإرسال…", "Sending…")
-            : text(lang, "إنشاء الحساب", "Create account")}
+            ? translate(lang, "auth-pages-forms:sending")
+            : translate(lang, "auth-pages-forms:createAccount")}
         </button>
       </form>
       <AppLink className="text-link" go={go} href={withLang(contextPath("/login", returnTo), lang)}>
-        {text(lang, "عندي حساب", "I already have an account")}
+        {translate(lang, "auth-pages-forms:iAlreadyHaveAnAccount")}
       </AppLink>
     </AuthShell>
   );
@@ -339,32 +322,24 @@ export function VerifyEmailPage({ lang, go, search = "" }: AuthPageProps) {
       centered
       title={
         verified
-          ? text(lang, "تم تأكيد البريد الإلكتروني", "Email verified")
-          : text(lang, "تأكيد البريد الإلكتروني", "Verify your email")
+          ? translate(lang, "auth-pages-forms:emailVerified")
+          : translate(lang, "auth-pages-forms:verifyYourEmail")
       }
       description={
         verified
           ? undefined
-          : text(
-              lang,
-              "أدخل الرمز الذي يصلك بالبريد لتتمكن من إرسال استفسارات التوريد.",
-              "Enter your emailed code to submit supply inquiries.",
-            )
+          : translate(lang, "auth-pages-forms:enterYourEmailedCodeToSubmitSupplyInquiries")
       }
     >
       {verified ? (
         <p role="status">
-          {text(
-            lang,
-            "تم تأكيد بريدك. يمكنك المتابعة.",
-            "Your email is verified. You can continue.",
-          )}
+          {translate(lang, "auth-pages-forms:yourEmailIsVerifiedYouCanContinue")}
         </p>
       ) : (
         <>
           <TokenFeedback error={request.error || challenge.error} lang={lang} />
           {id && challenge.isFetching && (
-            <p role="status">{text(lang, "جارٍ التحميل…", "Loading…")}</p>
+            <p role="status">{translate(lang, "auth-pages-forms:loading")}</p>
           )}
           {challenge.data?.purpose === "verify" ? (
             <EmailCodeEntry
@@ -396,7 +371,7 @@ export function VerifyEmailPage({ lang, go, search = "" }: AuthPageProps) {
             >
               {!auth.session?.user && (
                 <TextField
-                  label={text(lang, "البريد الإلكتروني", "Email")}
+                  label={translate(lang, "auth-pages-forms:email")}
                   type="email"
                   autoComplete="email"
                   required
@@ -407,8 +382,8 @@ export function VerifyEmailPage({ lang, go, search = "" }: AuthPageProps) {
               )}
               <button className="button button-primary" disabled={request.isPending}>
                 {request.isPending
-                  ? text(lang, "جارٍ الطلب…", "Requesting…")
-                  : text(lang, "طلب رمز التأكيد", "Request verification code")}
+                  ? translate(lang, "auth-pages-forms:requesting")
+                  : translate(lang, "auth-pages-forms:requestVerificationCode")}
               </button>
             </form>
           )}
@@ -420,8 +395,8 @@ export function VerifyEmailPage({ lang, go, search = "" }: AuthPageProps) {
         href={withLang(auth.session?.user ? returnTo : contextPath("/login", returnTo), lang)}
       >
         {verified
-          ? text(lang, "متابعة", "Continue")
-          : text(lang, "العودة إلى الحساب", "Back to account")}
+          ? translate(lang, "auth-pages-forms:continue")
+          : translate(lang, "auth-pages-forms:backToAccount")}
       </AppLink>
     </AuthShell>
   );
@@ -433,12 +408,8 @@ export function ForgotPasswordPage({ lang, go, search = "" }: AuthPageProps) {
   return (
     <AuthShell
       centered
-      title={text(lang, "استعادة كلمة المرور", "Recover your password")}
-      description={text(
-        lang,
-        "أدخل بريد حسابك لطلب رمز استعادة. إن كان مرتبطًا بحساب مؤهل، فستصلك رسالة بالرمز.",
-        "Enter your account email to request a recovery code. If it belongs to an eligible account, a code will be emailed to you.",
-      )}
+      title={translate(lang, "auth-pages-forms:recoverYourPassword")}
+      description={translate(lang, "auth-pages-forms:enterYourAccountEmailToRequestARecovery")}
     >
       <TokenFeedback error={recovery.error} lang={lang} />
       <form
@@ -453,7 +424,7 @@ export function ForgotPasswordPage({ lang, go, search = "" }: AuthPageProps) {
         }}
       >
         <TextField
-          label={text(lang, "البريد الإلكتروني", "Email")}
+          label={translate(lang, "auth-pages-forms:email")}
           type="email"
           autoComplete="email"
           required
@@ -463,12 +434,12 @@ export function ForgotPasswordPage({ lang, go, search = "" }: AuthPageProps) {
         />
         <button className="button button-primary" disabled={recovery.isPending}>
           {recovery.isPending
-            ? text(lang, "جارٍ الطلب…", "Requesting…")
-            : text(lang, "طلب رمز الاستعادة", "Request recovery code")}
+            ? translate(lang, "auth-pages-forms:requesting")
+            : translate(lang, "auth-pages-forms:requestRecoveryCode")}
         </button>
       </form>
       <AppLink className="text-link" go={go} href={withLang(contextPath("/login", returnTo), lang)}>
-        {text(lang, "العودة لتسجيل الدخول", "Back to sign in")}
+        {translate(lang, "auth-pages-forms:backToSignIn")}
       </AppLink>
     </AuthShell>
   );
@@ -494,26 +465,18 @@ export function ResetPasswordPage({ lang, go, search = "" }: AuthPageProps) {
   return (
     <AuthShell
       centered
-      title={text(lang, "إعادة تعيين كلمة المرور", "Reset password")}
+      title={translate(lang, "auth-pages-forms:resetPassword")}
       description={
         authorized
           ? passHint(lang)
-          : text(
-              lang,
-              "أدخل رمز الاستعادة، ثم اختر كلمة مرور جديدة.",
-              "Enter your recovery code, then choose a new password.",
-            )
+          : translate(lang, "auth-pages-forms:enterYourRecoveryCodeThenChooseANew")
       }
     >
-      <ErrorSummary title={text(lang, "راجع البيانات", "Check your details")} errors={errors} />
+      <ErrorSummary title={translate(lang, "auth-pages-forms:checkYourDetails")} errors={errors} />
       <TokenFeedback error={reset.error || challenge.error} lang={lang} />
       {reset.isSuccess ? (
         <p role="status">
-          {text(
-            lang,
-            "تم تغيير كلمة المرور وإبطال الجلسات السابقة. سجّل الدخول مجددًا.",
-            "Password reset. Previous sessions were revoked. Sign in again.",
-          )}
+          {translate(lang, "auth-pages-forms:passwordResetPreviousSessionsWereRevokedSignIn")}
         </p>
       ) : authorized ? (
         <form
@@ -522,7 +485,7 @@ export function ResetPasswordPage({ lang, go, search = "" }: AuthPageProps) {
             e.preventDefault();
             if (reset.isPending) return;
             if (password !== confirm) {
-              setErrors([text(lang, "كلمتا المرور غير متطابقتين.", "Passwords do not match.")]);
+              setErrors([translate(lang, "auth-pages-forms:passwordsDoNotMatch")]);
               return;
             }
             setErrors([]);
@@ -535,15 +498,11 @@ export function ResetPasswordPage({ lang, go, search = "" }: AuthPageProps) {
           }}
         >
           <p className="form-hint">
-            {text(
-              lang,
-              "احفظ كلمة المرور خلال 5 دقائق من تأكيد الرمز.",
-              "Save your password within 5 minutes of confirming the code.",
-            )}
+            {translate(lang, "auth-pages-forms:saveYourPasswordWithin5MinutesOfConfirming")}
           </p>
           <PasswordField
             lang={lang}
-            label={text(lang, "كلمة المرور الجديدة", "New password")}
+            label={translate(lang, "auth-pages-forms:newPassword")}
             autoComplete="new-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
@@ -553,7 +512,7 @@ export function ResetPasswordPage({ lang, go, search = "" }: AuthPageProps) {
           />
           <PasswordField
             lang={lang}
-            label={text(lang, "تأكيد كلمة المرور", "Confirm password")}
+            label={translate(lang, "auth-pages-forms:confirmPassword")}
             autoComplete="new-password"
             value={confirm}
             onChange={(e) => setConfirm(e.target.value)}
@@ -563,8 +522,8 @@ export function ResetPasswordPage({ lang, go, search = "" }: AuthPageProps) {
           />
           <button className="button button-primary" disabled={reset.isPending}>
             {reset.isPending
-              ? text(lang, "جارٍ الحفظ…", "Saving…")
-              : text(lang, "حفظ كلمة المرور", "Save password")}
+              ? translate(lang, "auth-pages-forms:saving")
+              : translate(lang, "auth-pages-forms:savePassword")}
           </button>
         </form>
       ) : challenge.data?.purpose === "reset" ? (
@@ -584,12 +543,8 @@ export function ResetPasswordPage({ lang, go, search = "" }: AuthPageProps) {
       ) : (
         <p>
           {id && challenge.isFetching
-            ? text(lang, "جارٍ التحميل…", "Loading…")
-            : text(
-                lang,
-                "اطلب رمز استعادة جديدًا للمتابعة.",
-                "Request a new recovery code to continue.",
-              )}
+            ? translate(lang, "auth-pages-forms:loading")
+            : translate(lang, "auth-pages-forms:requestANewRecoveryCodeToContinue")}
         </p>
       )}
       <AppLink
@@ -601,8 +556,8 @@ export function ResetPasswordPage({ lang, go, search = "" }: AuthPageProps) {
         )}
       >
         {reset.isSuccess
-          ? text(lang, "تسجيل الدخول", "Sign in")
-          : text(lang, "طلب رمز استعادة جديد", "Request a new recovery code")}
+          ? translate(lang, "auth-pages-forms:signIn")
+          : translate(lang, "auth-pages-forms:requestANewRecoveryCode")}
       </AppLink>
     </AuthShell>
   );
@@ -615,17 +570,14 @@ export function MfaChallenge({ lang }: { lang: Lang }) {
   const label = useMemo(
     () =>
       method === "code"
-        ? msg(lang, { ar: "رمز المصادقة", en: "Authentication code" })
-        : msg(lang, { ar: "رمز الاسترداد", en: "Recovery code" }),
+        ? msg(lang, localized("auth-pages:authenticationCode"))
+        : msg(lang, localized("auth-pages:recoveryCode")),
     [lang, method],
   );
   return (
     <section className="preview-panel">
       <h2>
-        {msg(lang, {
-          ar: "تحقق إضافي للموظف",
-          en: "Staff verification",
-        })}
+        {msg(lang, localized("auth-pages:staffVerification"))}
       </h2>
       <TextField
         label={label}
@@ -637,15 +589,11 @@ export function MfaChallenge({ lang }: { lang: Lang }) {
         className="button button-primary"
         onClick={() =>
           setNotice(
-            text(
-              lang,
-              "المصادقة الإضافية غير متصلة بعد.",
-              "Additional authentication is not connected yet.",
-            ),
+            translate(lang, "auth-pages-forms:additionalAuthenticationIsNotConnectedYet"),
           )
         }
       >
-        {msg(lang, { ar: "تحقق", en: "Verify" })}
+        {msg(lang, localized("auth-pages:verify"))}
       </button>
       <button
         className="text-link"
@@ -655,14 +603,8 @@ export function MfaChallenge({ lang }: { lang: Lang }) {
         }}
       >
         {method === "code"
-          ? msg(lang, {
-              ar: "استخدم رمز استرداد",
-              en: "Use a recovery code",
-            })
-          : msg(lang, {
-              ar: "استخدم رمز المصادقة",
-              en: "Use an authentication code",
-            })}
+          ? msg(lang, localized("auth-pages:useARecoveryCode"))
+          : msg(lang, localized("auth-pages:useAnAuthenticationCode"))}
       </button>
       {notice && (
         <p className="field-error" role="alert">

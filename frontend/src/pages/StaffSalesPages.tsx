@@ -1,3 +1,5 @@
+import { dateLocale } from "../locale";
+import { translate } from "../translations";
 import { ContentDashboard } from "./EditorialPages";
 import { useState } from "react";
 import { useStableListHeight } from "../hooks/useStableListHeight";
@@ -23,9 +25,8 @@ import { submittedStatuses } from "../services/inquiries";
 import { inquiryResultCount, inquiryStatus } from "../utils/inquiryLabels";
 import { staffInquiryFilters, staffInquiryLocation } from "../utils/staffInquiryLocation";
 import { msg, withLang, type Lang } from "../i18n";
-const t = (lang: Lang, ar: string, en: string) => msg(lang, { ar, en });
 const date = (v: string, lang: Lang) =>
-  new Date(v).toLocaleString(lang === "ar" ? "ar-PS" : "en-GB", {
+  new Date(v).toLocaleString(dateLocale[lang], {
     year: "numeric",
     month: "2-digit",
     day: "2-digit",
@@ -53,16 +54,16 @@ export function StaffWorkspace({ lang, go, path, search }: Props) {
             } catch {}
           }}
         >
-          {t(lang, "تسجيل الخروج", "Log out")}
+          {translate(lang, "staff-sales-pages-forms:logOut")}
         </button>
       </div>
       {logout.error && <p role="alert">{authFailure(logout.error, lang)}</p>}
       {access.isPending ? (
-        <p role="status">{t(lang, "جارٍ تحميل الصلاحيات…", "Loading permissions…")}</p>
+        <p role="status">{translate(lang, "staff-sales-pages-forms:loadingPermissions")}</p>
       ) : access.error ? (
         <div role="alert">
           <p>{authFailure(access.error, lang)}</p>
-          <button onClick={() => access.refetch()}>{t(lang, "إعادة المحاولة", "Retry")}</button>
+          <button onClick={() => access.refetch()}>{translate(lang, "staff-sales-pages-forms:retry")}</button>
         </div>
       ) : !sales ? (
         path === "/staff" ? (
@@ -78,11 +79,7 @@ export function StaffWorkspace({ lang, go, path, search }: Props) {
               go={go}
               href={withLang(`/verify-email?returnTo=${encodeURIComponent(path)}`, lang)}
             >
-              {t(
-                lang,
-                "أكد البريد لتفعيل إجراءات حسابك",
-                "Verify email before using account actions",
-              )}
+              {translate(lang, "staff-sales-pages-forms:verifyEmailBeforeUsingAccountActions")}
             </AppLink>
           )}
           {path === "/staff" ? (
@@ -102,17 +99,13 @@ export function StaffWorkspace({ lang, go, path, search }: Props) {
 function UnsupportedStaffSection({ lang, path }: { lang: Lang; path: string }) {
   const title =
     path === "/staff/customers"
-      ? t(lang, "دليل العملاء للموظفين", "Staff customer directory")
+      ? translate(lang, "staff-sales-pages-forms:staffCustomerDirectory")
       : path === "/staff/employees"
-        ? t(lang, "إدارة الموظفين", "Employee management")
-        : t(lang, "واجهة التدقيق العامة", "General audit workspace");
+        ? translate(lang, "staff-sales-pages-forms:employeeManagement")
+        : translate(lang, "staff-sales-pages-forms:generalAuditWorkspace");
   return (
     <IntegrationNotice lang={lang} title={title}>
-      {t(
-        lang,
-        "هذا القسم وحده غير متصل بعد. إدارة المحتوى والاستفسارات تعملان عبر الخدمات الفعلية.",
-        "This section is not connected yet. Content management and inquiry workflows use the real APIs.",
-      )}
+      {translate(lang, "staff-sales-pages-forms:thisSectionIsNotConnectedYetContentManagement")}
     </IntegrationNotice>
   );
 }
@@ -122,30 +115,26 @@ function StaffDashboard({ lang, go }: { lang: Lang; go: Props["go"] }) {
   return (
     <>
       <AccountHeading
-        title={t(lang, "لوحة المبيعات", "Sales dashboard")}
-        description={t(
-          lang,
-          "إحصاءات جميع الاستفسارات المرسلة فقط؛ لا تشمل مسودات العملاء أو فلاتر القائمة.",
-          "Statistics for all submitted inquiries only; customer drafts and list filters are excluded.",
-        )}
+        title={translate(lang, "staff-sales-pages-forms:salesDashboard")}
+        description={translate(lang, "staff-sales-pages-forms:statisticsForAllSubmittedInquiriesOnlyCustomerDrafts")}
       />
       {canManageStores && <div className="page-actions">
         <AppLink className="button button-secondary" href={withLang("/staff/stores", lang)} go={go}>
-          {t(lang, "إدارة نقاط البيع", "Manage points of sale")}
+          {translate(lang, "staff-sales-pages-forms:managePointsOfSale")}
         </AppLink>
       </div>}
       {query.isPending ? (
-        <p role="status">{t(lang, "جارٍ تحميل الإحصاءات…", "Loading statistics…")}</p>
+        <p role="status">{translate(lang, "staff-sales-pages-forms:loadingStatistics")}</p>
       ) : query.error ? (
         <div role="alert">
           <p>{inquiryFailure(query.error, lang)}</p>
-          <button onClick={() => query.refetch()}>{t(lang, "إعادة المحاولة", "Retry")}</button>
+          <button onClick={() => query.refetch()}>{translate(lang, "staff-sales-pages-forms:retry")}</button>
         </div>
       ) : (
         query.data && (
           <>
             <p role="status">
-              {t(lang, "إجمالي الاستفسارات المرسلة", "Total submitted inquiries")}:{" "}
+              {translate(lang, "staff-sales-pages-forms:totalSubmittedInquiries")}:{" "}
               {query.data.total}
             </p>
             <div className="staff-overview-grid">
@@ -173,25 +162,17 @@ function StaffDashboard({ lang, go }: { lang: Lang; go: Props["go"] }) {
             </div>
             {!query.data.writesEnabled && (
               <p>
-                {t(
-                  lang,
-                  "هذه البيئة تتيح القراءة فقط لإجراءات الموظفين.",
-                  "Staff business actions are read-only in this environment.",
-                )}
+                {translate(lang, "staff-sales-pages-forms:staffBusinessActionsAreReadOnlyInThisEnvironment")}
               </p>
             )}
           </>
         )
       )}
       <button className="button button-secondary" onClick={() => query.refetch()}>
-        {t(lang, "تحديث الإحصاءات", "Refresh statistics")}
+        {translate(lang, "staff-sales-pages-forms:refreshStatistics")}
       </button>
-      <IntegrationNotice lang={lang} title={t(lang, "حدود الإحصاءات", "Statistics scope")}>
-        {t(
-          lang,
-          "الإحصاءات تخص الاستفسارات الفعلية فقط. لا توجد أرقام مبيعات أو مخزون.",
-          "These statistics describe actual inquiries only. Revenue and stock figures are not available.",
-        )}
+      <IntegrationNotice lang={lang} title={translate(lang, "staff-sales-pages-forms:statisticsScope")}>
+        {translate(lang, "staff-sales-pages-forms:theseStatisticsDescribeActualInquiriesOnlyRevenueAnd")}
       </IntegrationNotice>
     </>
   );
@@ -224,12 +205,8 @@ function StaffInquiryList({ lang, go, search }: { lang: Lang; go: Props["go"]; s
   return (
     <>
       <AccountHeading
-        title={t(lang, "إدارة الاستفسارات", "Inquiry management")}
-        description={t(
-          lang,
-          "الاستفسارات المرسلة وبيانات التواصل اللازمة للمراجعة. مسودات العملاء خاصة بأصحابها.",
-          "Submitted inquiries and contact information needed for review. Customer drafts remain private to their owners.",
-        )}
+        title={translate(lang, "staff-sales-pages-forms:inquiryManagement")}
+        description={translate(lang, "staff-sales-pages-forms:submittedInquiriesAndContactInformationNeededForReview")}
       />
       <form
         className="list-toolbar staff-inquiry-toolbar"
@@ -240,23 +217,23 @@ function StaffInquiryList({ lang, go, search }: { lang: Lang; go: Props["go"]; s
         }}
       >
         <TextField
-          label={t(lang, "بحث بالمرجع أو العميل", "Search reference or customer")}
+          label={translate(lang, "staff-sales-pages-forms:searchReferenceOrCustomer")}
           value={values.q}
           maxLength={100}
           onChange={(e) => setValues({ ...values, q: e.target.value })}
         />
         <TextField
-          label={t(lang, "الوجهة (مطابقة كاملة)", "Destination (exact match)")}
+          label={translate(lang, "staff-sales-pages-forms:destinationExactMatch")}
           value={values.destination}
           maxLength={200}
           onChange={(e) => setValues({ ...values, destination: e.target.value })}
         />
         <SelectField
-          label={t(lang, "الحالة", "Status")}
+          label={translate(lang, "staff-sales-pages-forms:status")}
           value={values.status}
           onChange={(e) => setValues({ ...values, status: e.target.value })}
         >
-          <option value="">{t(lang, "كل الحالات", "All statuses")}</option>
+          <option value="">{translate(lang, "staff-sales-pages-forms:allStatuses")}</option>
           {submittedStatuses.map((s) => (
             <option key={s} value={s}>
               {inquiryStatus(s, lang)}
@@ -264,16 +241,16 @@ function StaffInquiryList({ lang, go, search }: { lang: Lang; go: Props["go"]; s
           ))}
         </SelectField>
         <SelectField
-          label={t(lang, "ترتيب تاريخ الإرسال", "Submission date order")}
+          label={translate(lang, "staff-sales-pages-forms:submissionDateOrder")}
           value={values.sort}
           onChange={(e) => setValues({ ...values, sort: e.target.value })}
         >
-          <option value="desc">{t(lang, "الأحدث أولًا", "Newest first")}</option>
-          <option value="asc">{t(lang, "الأقدم أولًا", "Oldest first")}</option>
+          <option value="desc">{translate(lang, "staff-sales-pages-forms:newestFirst")}</option>
+          <option value="asc">{translate(lang, "staff-sales-pages-forms:oldestFirst")}</option>
         </SelectField>
         <div className="staff-inquiry-actions">
           <button type="submit" className="button button-primary">
-            {t(lang, "تطبيق البحث", "Apply search")}
+            {translate(lang, "staff-sales-pages-forms:applySearch")}
           </button>
           <AppLink
             className="text-link"
@@ -283,7 +260,7 @@ function StaffInquiryList({ lang, go, search }: { lang: Lang; go: Props["go"]; s
             }}
             href={withLang(staffInquiryLocation(staffInquiryFilters(""), search), lang)}
           >
-            {t(lang, "مسح الفلاتر", "Clear filters")}
+            {translate(lang, "staff-sales-pages-forms:clearFilters")}
           </AppLink>
         </div>
       </form>
@@ -294,10 +271,10 @@ function StaffInquiryList({ lang, go, search }: { lang: Lang; go: Props["go"]; s
           query.refetch();
         }}
       >
-        {t(lang, "تحديث القائمة", "Refresh list")}
+        {translate(lang, "staff-sales-pages-forms:refreshList")}
       </button>
       <p className="staff-inquiry-progress" role="status">
-        {query.isFetching ? t(lang, "جارٍ تحميل الاستفسارات…", "Loading inquiries…") : ""}
+        {query.isFetching ? translate(lang, "staff-sales-pages-forms:loadingInquiries") : ""}
       </p>
       <div
         className="staff-inquiry-results"
@@ -314,7 +291,7 @@ function StaffInquiryList({ lang, go, search }: { lang: Lang; go: Props["go"]; s
                   query.refetch();
                 }}
               >
-                {t(lang, "إعادة المحاولة", "Retry")}
+                {translate(lang, "staff-sales-pages-forms:retry")}
               </button>
             </div>
           ) : (
@@ -325,24 +302,24 @@ function StaffInquiryList({ lang, go, search }: { lang: Lang; go: Props["go"]; s
                 </p>
                 {!query.data.items.length ? (
                   <p className="shared-state">
-                    {t(lang, "لا توجد استفسارات تطابق البحث.", "No inquiries match this search.")}
+                    {translate(lang, "staff-sales-pages-forms:noInquiriesMatchThisSearch")}
                   </p>
                 ) : (
                   <div
                     className="responsive-table"
                     role="region"
-                    aria-label={t(lang, "استفسارات المبيعات", "Sales inquiries")}
+                    aria-label={translate(lang, "staff-sales-pages-forms:salesInquiries")}
                     tabIndex={0}
                   >
                     <table className="data-table">
                       <thead>
                         <tr>
                           {[
-                            t(lang, "المرجع", "Reference"),
-                            t(lang, "العميل", "Customer"),
-                            t(lang, "الوجهة", "Destination"),
-                            t(lang, "الحالة", "Status"),
-                            t(lang, "تاريخ الإرسال", "Submitted at"),
+                            translate(lang, "staff-sales-pages-forms:reference"),
+                            translate(lang, "staff-sales-pages-forms:customer"),
+                            translate(lang, "staff-sales-pages-forms:destination"),
+                            translate(lang, "staff-sales-pages-forms:status"),
+                            translate(lang, "staff-sales-pages-forms:submittedAt"),
                           ].map((x) => (
                             <th scope="col" key={x}>
                               {x}
@@ -407,15 +384,15 @@ function StaffInquiryDetail({ lang, id }: { lang: Lang; id: string }) {
   return (
     <>
       <AccountHeading
-        title={t(lang, "تفاصيل الاستفسار", "Inquiry details")}
+        title={translate(lang, "staff-sales-pages-forms:inquiryDetails")}
         description={i?.reference || ""}
       />
       {query.isPending ? (
-        <p role="status">{t(lang, "جارٍ التحميل…", "Loading…")}</p>
+        <p role="status">{translate(lang, "staff-sales-pages-forms:loading")}</p>
       ) : query.error ? (
         <div role="alert">
           <p>{inquiryFailure(query.error, lang)}</p>
-          <button onClick={() => query.refetch()}>{t(lang, "إعادة المحاولة", "Retry")}</button>
+          <button onClick={() => query.refetch()}>{translate(lang, "staff-sales-pages-forms:retry")}</button>
         </div>
       ) : (
         i && (
@@ -424,23 +401,19 @@ function StaffInquiryDetail({ lang, id }: { lang: Lang; id: string }) {
               {inquiryStatus(i.status, lang)} · {i.submittedAt && date(i.submittedAt, lang)}
             </p>
             <p className="commercial-note">
-              {t(
-                lang,
-                "الاستفسار ليس طلب شراء مقبولًا؛ الرد والإغلاق لا يعنيان دفعًا أو تنفيذًا.",
-                "An inquiry is not an accepted order; responding or closing does not mean payment or fulfillment.",
-              )}
+              {translate(lang, "staff-sales-pages-forms:anInquiryIsNotAnAcceptedOrderResponding")}
             </p>
             <div className="detail-placeholder-grid inquiry-record-grid">
               <section>
-                <h2>{t(lang, "العميل والتواصل", "Customer and contact")}</h2>
+                <h2>{translate(lang, "staff-sales-pages-forms:customerAndContact")}</h2>
                 <dl className="inquiry-detail-fields">
                   {[
-                    [t(lang, "الاسم", "Name"), i.fields.name],
-                    [t(lang, "الشركة", "Company"), i.fields.company],
-                    [t(lang, "البريد الإلكتروني", "Email"), i.contactEmail],
-                    [t(lang, "الهاتف", "Phone"), i.fields.phone],
-                    [t(lang, "الوجهة", "Destination"), i.fields.destination],
-                    [t(lang, "ملاحظات العميل", "Customer notes"), i.fields.notes],
+                    [translate(lang, "staff-sales-pages-forms:name"), i.fields.name],
+                    [translate(lang, "staff-sales-pages-forms:company"), i.fields.company],
+                    [translate(lang, "staff-sales-pages-forms:email"), i.contactEmail],
+                    [translate(lang, "staff-sales-pages-forms:phone"), i.fields.phone],
+                    [translate(lang, "staff-sales-pages-forms:destination"), i.fields.destination],
+                    [translate(lang, "staff-sales-pages-forms:customerNotes"), i.fields.notes],
                   ].map(([label, value]) => (
                     <div key={label}>
                       <dt>{label}</dt>
@@ -451,7 +424,7 @@ function StaffInquiryDetail({ lang, id }: { lang: Lang; id: string }) {
               </section>
               <section>
                 <h2>
-                  {t(lang, "المنتجات والكميات عند الإرسال", "Products and quantities at submission")}
+                  {translate(lang, "staff-sales-pages-forms:productsAndQuantitiesAtSubmission")}
                 </h2>
                 {i.items.map((item, index) => (
                   <article className="inquiry-detail-line" key={index}>
@@ -459,16 +432,16 @@ function StaffInquiryDetail({ lang, id }: { lang: Lang; id: string }) {
                     <p>{item.snapshot?.description}</p>
                     <p>
                       {item.snapshot?.package ||
-                        t(lang, "مناقشة التعبئة مع المبيعات", "Discuss packaging with sales")}
+                        translate(lang, "staff-sales-pages-forms:discussPackagingWithSales")}
                     </p>
                     <p>
                       {item.quantity}{" "}
                       {item.unit === "packages"
-                        ? t(lang, "عبوة", "packages")
+                        ? translate(lang, "staff-sales-pages-forms:packages")
                         : item.unit === "kg"
-                          ? t(lang, "كيلوغرام", "kg")
+                          ? translate(lang, "staff-sales-pages-forms:kg")
                           : item.unit === "L"
-                            ? t(lang, "لتر", "L")
+                            ? translate(lang, "staff-sales-pages-forms:l")
                             : ""}
                     </p>
                     <p>{item.requirements}</p>
@@ -477,7 +450,7 @@ function StaffInquiryDetail({ lang, id }: { lang: Lang; id: string }) {
               </section>
             </div>
             <section className="workspace-section">
-              <h2>{t(lang, "سجل الحالة المرئي للعميل", "Customer-visible status history")}</h2>
+              <h2>{translate(lang, "staff-sales-pages-forms:customerVisibleStatusHistory")}</h2>
               <ol>
                 {i.history.map((h, index) => (
                   <li key={index}>
@@ -505,9 +478,9 @@ function StaffInquiryDetail({ lang, id }: { lang: Lang; id: string }) {
               onApplied={() => setPages({ messagePage: 1, historyPage: 1, notePage: 1 })}
             />
             <section className="workspace-section internal-note">
-              <h2>{t(lang, "الملاحظات الداخلية — للموظفين فقط", "Internal notes — staff only")}</h2>
+              <h2>{translate(lang, "staff-sales-pages-forms:internalNotesStaffOnly")}</h2>
               {!i.internalNotes.length ? (
-                <p>{t(lang, "لا توجد ملاحظات في هذه الصفحة.", "No notes on this page.")}</p>
+                <p>{translate(lang, "staff-sales-pages-forms:noNotesOnThisPage")}</p>
               ) : (
                 i.internalNotes.map((n) => (
                   <article className="inquiry-message" key={n.id}>

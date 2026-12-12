@@ -1,11 +1,13 @@
+import { localized, translate } from "./translations";
+import { localeCodes, localeSuffix, readLanguagePreference, rememberLanguage } from "./locale";
 import { queryClient } from "./services/queryClient";
-import { usePublishedPage } from "./hooks/content/queries";
+import { usePublishedPage, useRecipe } from "./hooks/content/queries";
 import ContentStatus from "./components/ContentStatus";
 import { updatePageMetadata } from "./utils/pageMetadata";
 import { focusBusinessProducts } from "./utils/businessInquiry";
 import { isSameStaffList, isStaffList, staffListRestore } from "./utils/staffListNavigation";
 import { sizeLabel } from "./utils/productLabels";
-import { lazy, Suspense, useEffect, useRef, useState, type ComponentType } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type ComponentType } from "react";
 import { assets } from "./catalog";
 import {
   arrow,
@@ -31,7 +33,7 @@ import {
   RecipesPage,
 } from "./Pages";
 import ProductsPage from "./ProductsPage";
-import { useFeaturedProducts } from "./hooks/products/queries";
+import { useFeaturedProducts, useProduct } from "./hooks/products/queries";
 import { WeeklyTable } from "./features/heritageKitchen/KitchenEntries";
 import { kitchenPath, kitchenTitle } from "./features/heritageKitchen/planner";
 import CatalogStatus, { ProductTranslation } from "./components/CatalogStatus";
@@ -189,7 +191,7 @@ export default function App() {
     return () => c.close();
   }, []);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [location, setLocation] = useState(() => window.location.pathname + window.location.search);
+  const [location, setLocation] = useState(() => window.location.pathname + window.location.search + window.location.hash);
   const homeScroll = useRef(0);
   const routeFocus = useRef(false);
   const historyPosition = useRef<number>(window.history.state?.voicPosition ?? 0);
@@ -207,8 +209,19 @@ export default function App() {
   const url = new URL(location, window.location.origin);
   const path = url.pathname.replace(/\/+$/, "") || "/";
   const requestedLang = url.searchParams.get("lang");
-  const lang = resolveLang(requestedLang);
+  const lang = resolveLang(requestedLang, readLanguagePreference());
   const t = ui[lang];
+  const pageId = ({ "/": "home", "/about": "about", "/business": "business",
+    "/contact": "contact", "/privacy": "privacy" } as Record<string, string>)[path];
+  const recipeId = path === kitchenPath ? undefined : /^\/recipes\/([^/]+)$/.exec(path)?.[1];
+  const productId = /^\/products\/([^/]+)$/.exec(path)?.[1];
+  const editorialPage = usePublishedPage(pageId, lang);
+  const recipeMetadata = useRecipe(recipeId, lang);
+  const productMetadata = useProduct(productId ?? "", lang);
+  const available = editorialPage.data?.availableLocales ??
+    recipeMetadata.data?.availableLocales ??
+    productMetadata.data?.availableLocales ??
+    (!pageId && !recipeId && !productId ? localeCodes : undefined);
 
   useEffect(() => {
     const handlePop = () => {
@@ -252,16 +265,16 @@ export default function App() {
     return () => window.removeEventListener("popstate", handlePop);
   }, [path]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = direction(lang);
-    updatePageMetadata(path, lang);
+
     document.querySelector("main")?.setAttribute("id", "main-content");
     const routeTitle =
       path === "/store-locator" || path === "/staff/stores"
         ? t.stores
         : path === "/"
-        ? pick(lang, "الرئيسية", "Home")
+        ? translate(lang, "app:home")
         : path.startsWith("/products")
           ? t.products
           : path.startsWith("/recipes")
@@ -275,47 +288,35 @@ export default function App() {
                   : path === "/contact"
                     ? t.contact
                     : path === "/login"
-                      ? msg(lang, { ar: "تسجيل الدخول", en: "Sign in" })
+                      ? msg(lang, localized("app:signIn"))
                       : path === "/register"
-                        ? msg(lang, {
-                            ar: "إنشاء حساب",
-                            en: "Create account",
-                          })
+                        ? msg(lang, localized("app:createAccount"))
                         : path === "/verify-email"
-                          ? msg(lang, {
-                              ar: "التحقق من البريد",
-                              en: "Verify email",
-                            })
+                          ? msg(lang, localized("app:verifyEmail"))
                           : path === "/forgot-password"
-                            ? msg(lang, {
-                                ar: "استعادة كلمة المرور",
-                                en: "Recover password",
-                              })
+                            ? msg(lang, localized("app:recoverPassword"))
                             : path === "/reset-password"
-                              ? msg(lang, {
-                                  ar: "تعيين كلمة المرور",
-                                  en: "Reset password",
-                                })
+                              ? msg(lang, localized("app:resetPassword"))
                               : path.startsWith("/account")
-                                ? msg(lang, { ar: "حسابي", en: "My account" })
+                                ? msg(lang, localized("app:myAccount"))
                                 : path.startsWith("/inquiries")
-                                  ? msg(lang, {
-                                      ar: "استفسار توريد",
-                                      en: "Supply inquiry",
-                                    })
+                                  ? msg(lang, localized("app:supplyInquiry"))
                                   : path.startsWith("/staff")
-                                    ? msg(lang, {
-                                        ar: "مساحة الموظفين",
-                                        en: "Staff workspace",
-                                      })
+                                    ? msg(lang, localized("app:staffWorkspace"))
                                     : path === "/privacy"
-                                      ? msg(lang, {
-                                          ar: "سياسة الخصوصية",
-                                          en: "Privacy Policy",
-                                        })
-                                      : pick(lang, "صفحة غير موجودة", "Page not found");
+                                      ? msg(lang, localized("app:privacyPolicy"))
+                                      : translate(lang, "app:pageNotFound");
     document.title = `${path === kitchenPath ? msg(lang, kitchenTitle) : routeTitle} | VOIC`;
   }, [lang, path, t]);
+
+  useEffect(() => {
+    const recipe = recipeMetadata.data;
+    const product = productMetadata.data;
+    const title = recipe?.[`title${localeSuffix[lang]}`] || (product?.translationAvailable ? productName(product, lang) : "");
+    if (title) document.title = title + " | VOIC";
+    const description = recipe?.[`description${localeSuffix[lang]}`] || (product?.translationAvailable ? productDescription(product, lang) : undefined);
+    updatePageMetadata(path, lang, available, description);
+  }, [lang, path, available, recipeMetadata.data, productMetadata.data]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -373,7 +374,7 @@ export default function App() {
   }
 
   function updateSearch(params: URLSearchParams) {
-    if (lang !== "ar") params.set("lang", lang);
+    if (lang !== "ar" || (readLanguagePreference() ?? "ar") !== "ar") params.set("lang", lang);
     else params.delete("lang");
     const href = `/products${params.size ? `?${params}` : ""}`;
     pushLocation(href);
@@ -388,9 +389,14 @@ export default function App() {
 
   function setLanguage(nextLang: Lang) {
     const next = new URL(window.location.href);
-    if (nextLang === "ar") next.searchParams.delete("lang");
-    else next.searchParams.set("lang", nextLang);
-    if (path === "/products") next.searchParams.delete("page");
+    if (nextLang === lang) return;
+    if (!next.searchParams.has("lang")) {
+      const prior = new URL(next);
+      prior.searchParams.set("lang", lang);
+      window.history.replaceState(window.history.state, "", prior);
+    }
+    rememberLanguage(nextLang);
+    next.searchParams.set("lang", nextLang);
     const href = `${next.pathname}${next.search}${next.hash}`;
     pushLocation(href);
     setLocation(href);
@@ -531,7 +537,7 @@ export default function App() {
         </p>
       )}
       <a className="skip-link" href="#main-content">
-        {msg(lang, { ar: "انتقل إلى المحتوى", en: "Skip to content" })}
+        {msg(lang, localized("app:skipToContent"))}
       </a>
       <div className="identity-strip">
         <PublishedIdentity lang={lang} />
@@ -541,13 +547,13 @@ export default function App() {
           <img
             crossOrigin="anonymous"
             src={assets.logo}
-            alt={pick(lang, "شركة مصانع الزيوت النباتية", "Vegetable Oil Industries Co.")}
+            alt={translate(lang, "app:vegetableOilIndustriesCo")}
           />
         </AppLink>
         <nav
           ref={navRef}
           className={`main-nav ${menuOpen ? "is-open" : ""}`}
-          aria-label={pick(lang, "التنقل الرئيسي", "Main navigation")}
+          aria-label={translate(lang, "app:mainNavigation")}
         >
           {navItems.map(([href, label]) => (
             <AppLink
@@ -562,7 +568,7 @@ export default function App() {
         </nav>
         <div className="header-actions">
           <label className="language-select">
-            <span className="visually-hidden">{msg(lang, { ar: "اللغة", en: "Language" })}</span>
+            <span className="visually-hidden">{msg(lang, localized("app:language"))}</span>
             <select value={lang} onChange={(event) => setLanguage(event.target.value as Lang)}>
               {(Object.keys(localeName) as Lang[]).map((code) => (
                 <option key={code} value={code}>
@@ -584,8 +590,8 @@ export default function App() {
             go={go}
           >
             {auth.session?.user
-              ? msg(lang, { ar: "حسابي", en: "My account" })
-              : msg(lang, { ar: "دخول", en: "Sign in" })}
+              ? msg(lang, localized("app:myAccount"))
+              : msg(lang, localized("app:signIn2"))}
           </AppLink>
           <AppLink
             className="button button-primary header-contact"
@@ -597,11 +603,7 @@ export default function App() {
           <button
             ref={menuButtonRef}
             className="menu-button"
-            aria-label={pick(
-              lang,
-              menuOpen ? "إغلاق القائمة" : "فتح القائمة",
-              menuOpen ? "Close menu" : "Open menu",
-            )}
+            aria-label={translate(lang, menuOpen ? "common:closeMenu" : "common:openMenu")}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((open) => !open)}
           >
@@ -614,7 +616,7 @@ export default function App() {
       <Suspense
         fallback={
           <main className="section-pad" role="status">
-            {pick(lang, "جارٍ التحميل…", "Loading…")}
+            {translate(lang, "app:loading")}
           </main>
         }
       >
@@ -646,7 +648,7 @@ function HomePage({ lang, go }: { lang: Lang; go: (href: string) => void }) {
           <p className="hero-description">{content.texts["text-3"][lang]}</p>
           <div className="hero-actions">
             <AppLink className="button button-primary" href={withLang("/products", lang)} go={go}>
-              {pick(lang, "اكتشف منتجاتنا", "Explore our products")}
+              {translate(lang, "app:exploreOurProducts")}
             </AppLink>
             <AppLink
               className="button button-secondary"
@@ -687,7 +689,9 @@ function HomePage({ lang, go }: { lang: Lang; go: (href: string) => void }) {
         </div>
         <div className="usage-grid">
           {content.rows
-            .map(([title, titleEn, text, textEn, image, filter]) => ({
+            .map(([title, titleEn, text, textEn, image, filter], index) => ({
+              titleDe: content.rowsDe?.[index]?.[0],
+              textDe: content.rowsDe?.[index]?.[1],
               title,
               titleEn,
               text,
@@ -704,9 +708,9 @@ function HomePage({ lang, go }: { lang: Lang; go: (href: string) => void }) {
               >
                 <img crossOrigin="anonymous" src={card.image} alt="" />
                 <strong>
-                  {lang === "ar" ? card.title : card.titleEn} {arrow(lang)}
+                  {lang === "de" ? card.titleDe : lang === "ar" ? card.title : card.titleEn} {arrow(lang)}
                 </strong>
-                <span>{lang === "ar" ? card.text : card.textEn}</span>
+                <span>{lang === "de" ? card.textDe : lang === "ar" ? card.text : card.textEn}</span>
               </AppLink>
             ))}
         </div>
@@ -718,7 +722,7 @@ function HomePage({ lang, go }: { lang: Lang; go: (href: string) => void }) {
             <p>{content.texts["text-17"][lang]}</p>
           </div>
           <AppLink className="text-link" href={withLang("/products", lang)} go={go}>
-            {pick(lang, "تصفّح كل المنتجات", "Browse all products")} {arrow(lang)}
+            {translate(lang, "app:browseAllProducts")} {arrow(lang)}
           </AppLink>
         </div>
         <CatalogStatus
@@ -737,7 +741,7 @@ function HomePage({ lang, go }: { lang: Lang; go: (href: string) => void }) {
                   {product.sizes.map((size) => sizeLabel(product, size, lang)).join(" • ")}
                 </strong>
                 <AppLink href={withLang(`/products?product=${product.id}`, lang)} go={go}>
-                  {pick(lang, "اكتشف المنتج", "Explore product")} {arrow(lang)}
+                  {translate(lang, "app:exploreProduct")} {arrow(lang)}
                 </AppLink>
               </article>
             </ProductTranslation>
@@ -751,7 +755,7 @@ function HomePage({ lang, go }: { lang: Lang; go: (href: string) => void }) {
           <h2>{content.texts["text-21"][lang]}</h2>
           <p>{content.texts["text-22"][lang]}</p>
           <AppLink className="button button-primary" href={withLang("/about", lang)} go={go}>
-            {pick(lang, "اكتشف حكايتنا", "Discover our story")}
+            {translate(lang, "app:discoverOurStory")}
           </AppLink>
         </div>
         <figure className="story-image">
@@ -769,7 +773,7 @@ function HomePage({ lang, go }: { lang: Lang; go: (href: string) => void }) {
           <h2>{content.texts["text-27"][lang]}</h2>
           <p>{content.texts["text-28"][lang]}</p>
           <AppLink className="button button-light" href={withLang("/business", lang)} go={go}>
-            {pick(lang, "اكتشف حلول الأعمال", "Explore business options")}
+            {translate(lang, "app:exploreBusinessOptions")}
           </AppLink>
         </div>
         <img
@@ -794,7 +798,7 @@ function SiteFooter({ lang, go }: { lang: Lang; go: (href: string) => void }) {
           <p>{content.texts["text-32"][lang]}</p>
         </div>
         <div>
-          <h3>{pick(lang, "استكشف", "Explore")}</h3>
+          <h3>{translate(lang, "app:explore")}</h3>
           <div className="footer-link-list">
             {[
               ["/products", ui[lang].products],
@@ -811,7 +815,7 @@ function SiteFooter({ lang, go }: { lang: Lang; go: (href: string) => void }) {
           </div>
         </div>
         <div>
-          <h3>{pick(lang, "تواصل معنا", "Contact")}</h3>
+          <h3>{translate(lang, "app:contact")}</h3>
           <a href={`mailto:${content.links.email}`} dir="ltr">
             {content.links.email}
           </a>
@@ -821,7 +825,7 @@ function SiteFooter({ lang, go }: { lang: Lang; go: (href: string) => void }) {
           <p>{content.texts["address-short"][lang]}</p>
         </div>
         <div>
-          <h3>{pick(lang, "تابع حكايتنا", "Follow our story")}</h3>
+          <h3>{translate(lang, "app:followOurStory")}</h3>
           <p className="social-links">
             <a href={content.links.instagram} target="_blank" rel="noreferrer">
               Instagram
@@ -852,7 +856,7 @@ function SiteFooter({ lang, go }: { lang: Lang; go: (href: string) => void }) {
           </AppLink>
           <span>|</span>
           <AppLink href={withLang("/privacy", lang)} go={go}>
-            {msg(lang, { ar: "سياسة الخصوصية", en: "Privacy Policy" })}
+            {msg(lang, localized("app:privacyPolicy"))}
           </AppLink>
         </div>
         <p>© {content.texts["text-38"][lang]}</p>

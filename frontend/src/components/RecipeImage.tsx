@@ -1,3 +1,4 @@
+import { translate } from "../translations";
 import { useState } from "react";
 import { pick, type Lang } from "../i18n";
 import { draftImagePreview } from "../services/editorial";
@@ -7,21 +8,25 @@ const photos = new Map([
   ["/assets/site/recipe-qidra-lamb.jpg", {
     name: "qidra-lamb",
     altAr: "طبق قدْرة فلسطينية بالأرز الذهبي ولحم الضأن والحمص",
+    altDe: "Palästinensische Qidra mit goldenem Reis, Lammfleisch und Kichererbsen",
     altEn: "Palestinian qidra with golden rice, lamb and chickpeas",
   }],
   ["/assets/site/recipe-fish.jpg", {
     name: "fish",
     altAr: "صينية سمك مشوي بالفرن مع الخضروات وشرائح الليمون",
+    altDe: "Ganzer Ofenfisch mit Gemüse und Zitronenscheiben",
     altEn: "Whole oven-baked fish with vegetables and lemon slices",
   }],
   ["/assets/site/recipe-shishbarak.jpg", {
     name: "shishbarak",
     altAr: "حبات شيش برك محشوة في صلصة اللبن مع الكزبرة",
+    altDe: "Gefüllte Shishbarak-Teigtaschen in Joghurtsauce mit Koriander",
     altEn: "Stuffed shish barak dumplings in yogurt sauce with coriander",
   }],
   ["/assets/site/recipe-maamoul.jpg", {
     name: "maamoul",
     altAr: "معمول السميد مع حبة مقطوعة تُظهر حشوة التمر",
+    altDe: "Grieß-Maamoul, aufgeschnitten mit sichtbarer Dattelfüllung",
     altEn: "Semolina maamoul pastries with a cut pastry showing the date filling",
   }],
 ]);
@@ -56,7 +61,7 @@ export default function RecipeImage({
       src={src}
       srcSet={prefix && `${prefix}-480.webp 480w, ${prefix}-768.webp 768w, ${prefix}-1536.webp 1536w`}
       sizes={prefix && sizesByPlacement[placement]}
-      alt={alt && photo ? pick(lang, photo.altAr, photo.altEn) : alt}
+      alt={alt && photo ? lang === "de" ? photo.altDe : pick(lang, photo.altAr, photo.altEn) : alt}
       width={768}
       height={512}
       loading={lazy ? "lazy" : undefined}
@@ -76,8 +81,8 @@ export function RecipeImagePreview({
     return (
       <p className="product-image-empty">
         {image
-          ? pick(lang, "تعذّر عرض الصورة.", "Image unavailable.")
-          : pick(lang, "لم تُحدد صورة.", "No image selected.")}
+          ? translate(lang, "recipe-image:imageUnavailable")
+          : translate(lang, "recipe-image:noImageSelected")}
       </p>
     );
   }
@@ -85,7 +90,7 @@ export function RecipeImagePreview({
   return (
     <RecipeImage
       image={image}
-      alt={thumbnail ? "" : title || pick(lang, "صورة الوصفة", "Recipe image")}
+      alt={thumbnail ? "" : title || translate(lang, "recipe-image:recipeImage")}
       lang={lang}
       placement={thumbnail ? "thumbnail" : "preview"}
       lazy={thumbnail}

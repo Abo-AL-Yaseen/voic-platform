@@ -1,3 +1,4 @@
+import { translate } from "../translations";
 import { useState } from "react";
 import type { Product } from "../catalog";
 import { pick, productName, type Lang } from "../i18n";
@@ -10,7 +11,7 @@ function ChoiceImage({ image, lang }: { image?: string; lang: Lang }) {
       {image && failed !== image ? (
         <img src={image} alt="" loading="lazy" width={46} height={46} onError={() => setFailed(image)} />
       ) : (
-        <span role="img" aria-label={pick(lang, "الصورة غير متاحة", "Image unavailable")}>
+        <span role="img" aria-label={translate(lang, "inquiry-product-selector:imageUnavailable")}>
           <LocatorIcon name="products" size={22} />
         </span>
       )}
@@ -32,28 +33,28 @@ export default function InquiryProductSelector({ products, ids, change, lang, di
   const localizedName = (id: string) => {
     const product = available?.find((option) => option.id === id);
     return product ? productName(product, lang) : products
-      ? pick(lang, "منتج غير متاح", "Unavailable product") : pick(lang, "منتج مختار", "Selected product");
+      ? translate(lang, "inquiry-product-selector:unavailableProduct") : translate(lang, "inquiry-product-selector:selectedProduct");
   };
   const toggle = (id: string) => change(ids.includes(id) ? ids.filter((value) => value !== id) : [...ids, id]);
   return (
     <div className="inquiry-selector">
       <label className="inquiry-product-search">
-        <span>{pick(lang, "ابحث عن منتج", "Search products")}</span>
+        <span>{translate(lang, "inquiry-product-selector:searchProducts")}</span>
         <span><LocatorIcon name="search" size={17} />
           <input type="search" value={search} disabled={disabled} onChange={(event) => setSearch(event.target.value)}
-            placeholder={pick(lang, "اسم المنتج أو العلامة", "Product or brand name")}
+            placeholder={translate(lang, "inquiry-product-selector:productOrBrandName")}
             onKeyDown={(event) => { if (event.key === "Enter") event.preventDefault(); }} />
         </span>
       </label>
       <div className="inquiry-product-selection">
-        <strong role="status">{pick(lang, "المنتجات المختارة", "Selected products")} · {ids.length}/30</strong>
+        <strong role="status">{translate(lang, "inquiry-product-selector:selectedProducts")} · {ids.length}/30</strong>
         {ids.length > 0 && (
           <ul>
             {ids.map((id) => {
               const name = localizedName(id);
               return <li key={id}>
                 <button type="button" disabled={disabled} onClick={() => toggle(id)}
-                  aria-label={pick(lang, "إزالة " + name, "Remove " + name)}>
+                  aria-label={translate(lang, "common:removeItem", { name })}>
                   <bdi>{name}</bdi><span aria-hidden="true">×</span>
                 </button>
               </li>;
@@ -73,7 +74,7 @@ export default function InquiryProductSelector({ products, ids, change, lang, di
             </label>
           ))}
         </div>
-      ) : <p role="status">{pick(lang, "لا توجد منتجات تطابق البحث.", "No products match your search.")}</p>)}
+      ) : <p role="status">{translate(lang, "inquiry-product-selector:noProductsMatchYourSearch")}</p>)}
     </div>
   );
 }

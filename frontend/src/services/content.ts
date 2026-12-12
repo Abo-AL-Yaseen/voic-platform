@@ -1,10 +1,13 @@
+import type { Lang } from "../locale";
 import { resolvePublicMedia } from "../utils/publicMedia";
 import { apiRequest } from "./api";
 import type { Recipe } from "../recipes";
 export type PageContent = {
   id: string;
   slug: string;
-  texts: Record<string, { ar: string; en: string }>;
+  texts: Record<string, Record<Lang, string>>;
+  availableLocales?: Lang[];
+  rowsDe?: string[][];
   images: Record<string, string>;
   links: Record<string, string>;
   rows: string[][];

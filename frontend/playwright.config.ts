@@ -8,7 +8,8 @@ export default defineConfig({
   reporter: "list",
   use: {
     baseURL: process.env.VOIC_E2E_FRONTEND_URL || "http://127.0.0.1:8443",
-    channel: "chrome",
+    channel: process.env.VOIC_CHROME_PATH ? undefined : "chrome",
+    launchOptions: process.env.VOIC_CHROME_PATH ? { executablePath: process.env.VOIC_CHROME_PATH } : undefined,
     screenshot: "only-on-failure",
   },
   webServer:

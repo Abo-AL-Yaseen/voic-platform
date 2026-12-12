@@ -1,0 +1,652 @@
+{
+  "contentManagement": {
+    "ar": "إدارة المحتوى",
+    "en": "Content management",
+    "de": "Content Management"
+  },
+  "draftsReviewAndAdministratorPublicationTheGeneralStaff": {
+    "ar": "مسودات ومراجعة ونشر بإذن المسؤول. دليل العملاء العام للموظفين غير متصل.",
+    "en": "Drafts, review and administrator publication. The general staff customer directory remains disconnected.",
+    "de": "Entwürfe, Überprüfung und Veröffentlichung des Administrators: Das Kundenverzeichnis des Generalstabs bleibt getrennt."
+  },
+  "logOut": {
+    "ar": "تسجيل الخروج",
+    "en": "Log out",
+    "de": "Abmelden"
+  },
+  "staffDashboard": {
+    "ar": "لوحة الموظفين",
+    "en": "Staff dashboard",
+    "de": "Personal-Dashboard"
+  },
+  "pageNotFound": {
+    "ar": "الصفحة غير موجودة",
+    "en": "Page not found",
+    "de": "Seite nicht gefunden"
+  },
+  "backToList": {
+    "ar": "العودة إلى القائمة",
+    "en": "Back to list",
+    "de": "Zurück zur Liste"
+  },
+  "refresh": {
+    "ar": "تحديث",
+    "en": "Refresh",
+    "de": "Erfrischend"
+  },
+  "retry": {
+    "ar": "إعادة المحاولة",
+    "en": "Retry",
+    "de": "Erneut versuchen"
+  },
+  "searchByName": {
+    "ar": "بحث بالاسم",
+    "en": "Search by name",
+    "de": "Suche nach Namen"
+  },
+  "editorialState": {
+    "ar": "حالة التحرير",
+    "en": "Editorial state",
+    "de": "Redaktioneller Status"
+  },
+  "apply": {
+    "ar": "تطبيق",
+    "en": "Apply",
+    "de": "Beantragen"
+  },
+  "loadingProducts": {
+    "ar": "جارٍ تحميل المنتجات…",
+    "en": "Loading products…",
+    "de": "Beladeprodukte..."
+  },
+  "loading": {
+    "ar": "جارٍ التحميل…",
+    "en": "Loading…",
+    "de": "Wird geladen …"
+  },
+  "results": {
+    "ar": "عدد النتائج",
+    "en": "Results",
+    "de": "Ergebnisse"
+  },
+  "noMatchesTryAnotherNameOrClearThe": {
+    "ar": "لم نجد نتائج. جرّب اسمًا آخر أو امسح عوامل التصفية.",
+    "en": "No matches. Try another name or clear the filters.",
+    "de": "Keine Übereinstimmungen. Versuchen Sie einen anderen Namen oder löschen Sie die Filter."
+  },
+  "thereAreNoItemsYet": {
+    "ar": "لا توجد عناصر بعد.",
+    "en": "There are no items yet.",
+    "de": "Es gibt noch keine Punkte."
+  },
+  "clearFilters": {
+    "ar": "مسح عوامل التصفية",
+    "en": "Clear filters",
+    "de": "Filter zurücksetzen"
+  },
+  "productList": {
+    "ar": "قائمة المنتجات",
+    "en": "Product list",
+    "de": "Produktliste"
+  },
+  "name": {
+    "ar": "الاسم",
+    "en": "Name",
+    "de": "Name"
+  },
+  "state": {
+    "ar": "الحالة",
+    "en": "State",
+    "de": "Staat"
+  },
+  "actions": {
+    "ar": "الإجراءات",
+    "en": "Actions",
+    "de": "Aktionen"
+  },
+  "untitledDraft": {
+    "ar": "مسودة دون اسم",
+    "en": "Untitled draft",
+    "de": "Unbetitelter Entwurf"
+  },
+  "archived": {
+    "ar": "مؤرشف",
+    "en": "Archived",
+    "de": "Archiviert"
+  },
+  "inReview": {
+    "ar": "بانتظار المراجعة",
+    "en": "In review",
+    "de": "In der Überprüfung"
+  },
+  "publishedDraftChanges": {
+    "ar": "منشور · مسودة جديدة",
+    "en": "Published · draft changes",
+    "de": "Veröffentlicht · Änderungsentwürfe"
+  },
+  "published": {
+    "ar": "منشور",
+    "en": "Published",
+    "de": "Veröffentlicht"
+  },
+  "draft": {
+    "ar": "مسودة",
+    "en": "Draft",
+    "de": "Entwurf"
+  },
+  "edit": {
+    "ar": "تعديل",
+    "en": "Edit",
+    "de": "Bearbeiten"
+  },
+  "view": {
+    "ar": "عرض",
+    "en": "View",
+    "de": "Blickrichtung"
+  },
+  "archive": {
+    "ar": "أرشفة",
+    "en": "Archive",
+    "de": "Archiv"
+  },
+  "itemArchivedItsRevisionHistoryIsRetained": {
+    "ar": "أُرشف السجل. تبقى مراجعاته في السجل.",
+    "en": "Item archived. Its revision history is retained.",
+    "de": "Item archiviert, seine Revisionsgeschichte wird beibehalten."
+  },
+  "yourInputIsRetainedEditorDataCouldNot": {
+    "ar": "بقيت مدخلاتك؛ تعذر تحديث بيانات المحرر.",
+    "en": "Your input is retained; editor data could not be refreshed.",
+    "de": "Ihre Eingabe wird beibehalten; Editordaten konnten nicht aktualisiert werden."
+  },
+  "thisItemChangedCloseTheDialogRefreshAnd": {
+    "ar": "تغيّر السجل. أغلق النافذة وافتح الأرشفة مجددًا بعد التحديث.",
+    "en": "This item changed. Close the dialog, refresh, and open Archive again.",
+    "de": "Dieses Element wurde geändert. Schließen Sie den Dialog, aktualisieren und öffnen Sie das Archiv erneut."
+  },
+  "archive2": {
+    "ar": "أرشفة «{{name}}»؟",
+    "en": "Archive “{{name}}”?",
+    "de": "Archiv „{{name}} ?"
+  },
+  "archivingHidesThisItemFromTheWebsiteImmediately": {
+    "ar": "سيختفي العنصر من الموقع فور الأرشفة. تبقى بياناته ومراجعاته وسجل التدقيق محفوظة.",
+    "en": "Archiving hides this item from the website immediately and keeps its data, revisions, and audit history.",
+    "de": "Die archivierung verbirgt diesen artikel sofort von der website und behält seine daten, revisionen und audit-historie."
+  },
+  "theDraftMovesToArchivedItsDataRevisions": {
+    "ar": "ستُنقل المسودة إلى المؤرشفات. تبقى بياناتها ومراجعاتها وسجل التدقيق محفوظة.",
+    "en": "The draft moves to Archived. Its data, revisions, and audit history are kept.",
+    "de": "Der Entwurf wechselt zu Archiviert. Seine Daten, Revisionen und Audit-Historie werden beibehalten."
+  },
+  "archiving": {
+    "ar": "جارٍ الأرشفة…",
+    "en": "Archiving…",
+    "de": "Archivierung..."
+  },
+  "confirmArchive": {
+    "ar": "تأكيد الأرشفة",
+    "en": "Confirm archive",
+    "de": "Archiv bestätigen"
+  },
+  "cancel": {
+    "ar": "إلغاء",
+    "en": "Cancel",
+    "de": "Abbrechen"
+  },
+  "published2": {
+    "ar": "تم النشر.",
+    "en": "Published.",
+    "de": "veröffentlicht."
+  },
+  "draftSubmittedForReview": {
+    "ar": "أُرسلت المسودة للمراجعة.",
+    "en": "Draft submitted for review.",
+    "de": "Entwurf zur Überprüfung vorgelegt."
+  },
+  "unpublished": {
+    "ar": "أُلغي النشر.",
+    "en": "Unpublished.",
+    "de": "unveröffentlicht."
+  },
+  "draftSaved": {
+    "ar": "حُفظت المسودة.",
+    "en": "Draft saved.",
+    "de": "Entwurf gespeichert."
+  },
+  "thatLinkWasInUseANewLink": {
+    "ar": "كان الرابط مستخدمًا. أُنشئ رابط آخر. احفظ مرة أخرى.",
+    "en": "That link was in use. A new link was generated. Save again.",
+    "de": "Dieser Link war in Gebrauch. Ein neuer Link wurde erzeugt."
+  },
+  "updatePublishedVersion": {
+    "ar": "تحديث النسخة المنشورة",
+    "en": "Update published version",
+    "de": "Veröffentlichte Fassung aktualisieren"
+  },
+  "publish": {
+    "ar": "نشر",
+    "en": "Publish",
+    "de": "Veröffentlichen"
+  },
+  "saveChangesBeforeSubmittingTheNewRevisionFor": {
+    "ar": "احفظ التعديلات قبل مراجعة النسخة الجديدة.",
+    "en": "Save changes before submitting the new revision for review.",
+    "de": "Speichern Sie Änderungen, bevor Sie die neue Revision zur Überprüfung einreichen."
+  },
+  "submitThisDraftForReviewToEnablePublishing": {
+    "ar": "أرسل المسودة للمراجعة لإظهار زر النشر.",
+    "en": "Submit this draft for review to enable publishing.",
+    "de": "Reichen Sie diesen Entwurf zur Überprüfung ein, um die Veröffentlichung zu ermöglichen."
+  },
+  "sendTheDraftForAnAdministratorToPublish": {
+    "ar": "أرسل المسودة للمراجعة كي ينشرها مسؤول.",
+    "en": "Send the draft for an administrator to publish.",
+    "de": "Senden Sie den Entwurf für einen Administrator zur Veröffentlichung."
+  },
+  "anAdministratorCanNowPublishThisDraft": {
+    "ar": "بانتظار أن ينشر مسؤول هذه المسودة.",
+    "en": "An administrator can now publish this draft.",
+    "de": "Ein Administrator kann diesen Entwurf nun veröffentlichen."
+  },
+  "information": {
+    "ar": "المعلومات",
+    "en": "Information",
+    "de": "Information"
+  },
+  "image": {
+    "ar": "الصورة",
+    "en": "Image",
+    "de": "Bild"
+  },
+  "packaging": {
+    "ar": "العبوات",
+    "en": "Packaging",
+    "de": "Verpackungen"
+  },
+  "classification": {
+    "ar": "التصنيف",
+    "en": "Classification",
+    "de": "Klassifizierung"
+  },
+  "ingredients": {
+    "ar": "المكونات",
+    "en": "Ingredients",
+    "de": "Zutaten"
+  },
+  "preparation": {
+    "ar": "التحضير",
+    "en": "Preparation",
+    "de": "Zubereitung"
+  },
+  "imageAndRelatedProducts": {
+    "ar": "الصورة والمنتجات المرتبطة",
+    "en": "Image and related products",
+    "de": "Bild und verwandte Produkte"
+  },
+  "youCanViewThisItemEditingIsCurrently": {
+    "ar": "يمكنك مشاهدة السجل. الكتابة غير متاحة لحسابك حاليًا.",
+    "en": "You can view this item. Editing is currently unavailable for your account.",
+    "de": "Sie können diesen Artikel ansehen. Die Bearbeitung ist derzeit für Ihr Konto nicht verfügbar."
+  },
+  "aNewerVersionWasSavedCompareItWith": {
+    "ar": "حُفظت نسخة أحدث. قارنها بمدخلاتك قبل الحفظ.",
+    "en": "A newer version was saved. Compare it with your changes before saving.",
+    "de": "Eine neuere Version wurde gespeichert. Vergleichen Sie sie mit Ihren Änderungen vor dem Speichern."
+  },
+  "compareRevisions": {
+    "ar": "مقارنة النسخ",
+    "en": "Compare revisions",
+    "de": "Revisionen vergleichen"
+  },
+  "checkTheHighlightedFields": {
+    "ar": "راجع الحقول المحددة.",
+    "en": "Check the highlighted fields.",
+    "de": "Überprüfen Sie die hervorgehobenen Felder."
+  },
+  "editorSections": {
+    "ar": "أقسام التحرير",
+    "en": "Editor sections",
+    "de": "Redaktionsabschnitte"
+  },
+  "arabicNameRequiredForPublication": {
+    "ar": "الاسم بالعربية — مطلوب للنشر",
+    "en": "Arabic name — required for publication",
+    "de": "Arabischer Name — Veröffentlichung erforderlich"
+  },
+  "englishNameRequiredForPublication": {
+    "ar": "الاسم بالإنجليزية — مطلوب للنشر",
+    "en": "English name — required for publication",
+    "de": "Englischer Name — erforderlich für die Veröffentlichung"
+  },
+  "advancedSettings": {
+    "ar": "إعدادات متقدمة",
+    "en": "Advanced settings",
+    "de": "Erweiterte Einstellungen"
+  },
+  "id": {
+    "ar": "المعرّف",
+    "en": "ID",
+    "de": "ID"
+  },
+  "urlSlug": {
+    "ar": "الرابط",
+    "en": "URL slug",
+    "de": "URL Slug"
+  },
+  "displayOrder": {
+    "ar": "ترتيب العرض",
+    "en": "Display order",
+    "de": "Anzeigeauftrag"
+  },
+  "featuredPosition": {
+    "ar": "موضع المنتج المميز",
+    "en": "Featured position",
+    "de": "Ausgeprägte Position"
+  },
+  "ingredientsConfirmedInBothLanguages": {
+    "ar": "المكونات مؤكدة باللغتين",
+    "en": "Ingredients confirmed in both languages",
+    "de": "In beiden Sprachen bestätigte Zutaten"
+  },
+  "draftRevision": {
+    "ar": "نسخة المسودة",
+    "en": "Draft revision",
+    "de": "Entwurf der Überarbeitung"
+  },
+  "publishedRevision": {
+    "ar": "النسخة المنشورة",
+    "en": "Published revision",
+    "de": "Veröffentlichte Revision"
+  },
+  "saving": {
+    "ar": "جارٍ الحفظ…",
+    "en": "Saving…",
+    "de": "Rettung..."
+  },
+  "saveChanges": {
+    "ar": "حفظ التغييرات",
+    "en": "Save changes",
+    "de": "Änderungen speichern"
+  },
+  "preview": {
+    "ar": "معاينة",
+    "en": "Preview",
+    "de": "Vorschau"
+  },
+  "submitForReview": {
+    "ar": "إرسال للمراجعة",
+    "en": "Submit for review",
+    "de": "Zur Prüfung einreichen"
+  },
+  "unsavedChanges": {
+    "ar": "تغييرات غير محفوظة",
+    "en": "Unsaved changes",
+    "de": "Nicht gespeicherte Änderungen"
+  },
+  "savesToDraft": {
+    "ar": "الحفظ للمسودة فقط.",
+    "en": "Saves to draft.",
+    "de": "Spart zum Entwurf."
+  },
+  "unpublish": {
+    "ar": "إلغاء النشر",
+    "en": "Unpublish",
+    "de": "Unveröffentlicht"
+  },
+  "currentDraftPreview": {
+    "ar": "معاينة المسودة الحالية",
+    "en": "Current draft preview",
+    "de": "Vorschau des aktuellen Entwurfs"
+  },
+  "myChanges": {
+    "ar": "مدخلاتي",
+    "en": "My changes",
+    "de": "Meine Veränderungen"
+  },
+  "serverVersion": {
+    "ar": "نسخة الخادم",
+    "en": "Server version",
+    "de": "Serverversion"
+  },
+  "keepMyChanges": {
+    "ar": "الاحتفاظ بمدخلاتي",
+    "en": "Keep my changes",
+    "de": "Behalte meine Änderungen"
+  },
+  "useServerVersion": {
+    "ar": "استخدام نسخة الخادم",
+    "en": "Use server version",
+    "de": "Serverversion verwenden"
+  },
+  "confirmUnpublish": {
+    "ar": "تأكيد إلغاء النشر",
+    "en": "Confirm unpublish",
+    "de": "Bestätigen Sie Unpublish"
+  },
+  "publishTheSavedDraftOfToThe": {
+    "ar": "ستنشر المسودة المحفوظة لـ«{{nameBody}}» على الموقع.",
+    "en": "Publish the saved draft of “{{nameBody}}” to the website.",
+    "de": "Veröffentlichen Sie den gespeicherten Entwurf von \"{{nameBody}}\" auf der Website."
+  },
+  "hideFromTheWebsiteAndKeepIts": {
+    "ar": "سيختفي «{{nameBody}}» من الموقع مع حفظ المسودة.",
+    "en": "Hide “{{nameBody}}” from the website and keep its draft.",
+    "de": "Verstecken Sie \"{{nameBody}}\" von der Website und behalten Sie ihren Entwurf."
+  },
+  "companyApprovalForProductionInBothLanguagesOptional": {
+    "ar": "اعتماد الشركة للنشر الإنتاجي باللغتين (اختياري)",
+    "en": "Company approval for production in both languages (optional)",
+    "de": "Firmenzulassung für die Produktion in beiden Sprachen (optional)"
+  },
+  "legalReviewIsComplete": {
+    "ar": "اكتملت المراجعة القانونية.",
+    "en": "Legal review is complete.",
+    "de": "Die rechtliche Überprüfung ist abgeschlossen."
+  },
+  "confirmPublication": {
+    "ar": "تأكيد النشر",
+    "en": "Confirm publication",
+    "de": "Veröffentlichung bestätigen"
+  },
+  "arabicText": {
+    "ar": "نص عربي",
+    "en": "Arabic text",
+    "de": "Arabischer Text"
+  },
+  "english": {
+    "ar": "العربية",
+    "en": "English",
+    "de": "Englisch"
+  },
+  "linkOrContactChannel": {
+    "ar": "رابط أو قناة تواصل",
+    "en": "Link or contact channel",
+    "de": "Verbindung oder Kontaktkanal"
+  },
+  "orderedSectionField": {
+    "ar": "حقل القسم المرتب",
+    "en": "Ordered section field",
+    "de": "Feld bestellter Abschnitte"
+  },
+  "fourHomepageProductsInOrder": {
+    "ar": "المنتجات الأربعة في الرئيسية بالترتيب",
+    "en": "Four homepage products, in order",
+    "de": "Vier Homepage-Produkte, in Ordnung"
+  },
+  "remove": {
+    "ar": "إزالة",
+    "en": "Remove",
+    "de": "Entfernen"
+  },
+  "moveUp": {
+    "ar": "نقل لأعلى",
+    "en": "Move up",
+    "de": "Steigen Sie nach oben"
+  },
+  "addItem": {
+    "ar": "إضافة بند",
+    "en": "Add item",
+    "de": "Artikel hinzufügen"
+  },
+  "nameUnavailable": {
+    "ar": "الاسم غير متاح",
+    "en": "Name unavailable",
+    "de": "Name nicht verfügbar"
+  },
+  "packagingAndSizes": {
+    "ar": "العبوات والأحجام",
+    "en": "Packaging and sizes",
+    "de": "Verpackungen und Größen"
+  },
+  "sizeUnavailable": {
+    "ar": "الحجم غير متاح",
+    "en": "Size unavailable",
+    "de": "Größe nicht verfügbar"
+  },
+  "notEnabledForDisplay": {
+    "ar": "غير مفعّل للعرض",
+    "en": "Not enabled for display",
+    "de": "Nicht aktiviert für Display"
+  },
+  "titleUnavailable": {
+    "ar": "عنوان غير متاح",
+    "en": "Title unavailable",
+    "de": "Titel nicht verfügbar"
+  },
+  "draftImagePreview": {
+    "ar": "معاينة صورة المسودة",
+    "en": "Draft image preview",
+    "de": "Entwurfsbildvorschau"
+  },
+  "noImage": {
+    "ar": "لا توجد صورة",
+    "en": "No image",
+    "de": "Kein Bild"
+  },
+  "replaceImage": {
+    "ar": "استبدال الصورة",
+    "en": "Replace image",
+    "de": "Bild ersetzen"
+  },
+  "uploadOrChooseImage": {
+    "ar": "رفع أو اختيار صورة",
+    "en": "Upload or choose image",
+    "de": "Bild hochladen oder auswählen"
+  },
+  "removeDraftImage": {
+    "ar": "إزالة الصورة من المسودة",
+    "en": "Remove draft image",
+    "de": "Entwurfsbild entfernen"
+  },
+  "selectRegisteredImage": {
+    "ar": "اختيار صورة مسجلة",
+    "en": "Select registered image",
+    "de": "Registriertes Bild auswählen"
+  },
+  "imageSavedInPersistentLocalStorage": {
+    "ar": "حُفظت الصورة في التخزين المحلي الدائم.",
+    "en": "Image saved in persistent local storage.",
+    "de": "Bild gespeichert in persistenter lokaler Speicherung."
+  },
+  "uploadImage": {
+    "ar": "رفع صورة",
+    "en": "Upload image",
+    "de": "Hochladendes Bild"
+  },
+  "uploadImage2": {
+    "ar": "رفع صورة فعلية",
+    "en": "Upload image",
+    "de": "Hochladendes Bild"
+  },
+  "pngJpegOrWebpUpTo5Mib": {
+    "ar": "PNG أو JPEG أو WebP، حتى 5 ميغابايت و6000 بكسل لكل بُعد و24 مليون بكسل؛ لا SVG أو صور متحركة.",
+    "en": "PNG, JPEG or WebP, up to 5 MiB, 6000 pixels per side and 24 megapixels; no SVG or animation.",
+    "de": "PNG, JPEG oder WebP, bis zu 5 MiB, 6000 Pixel pro Seite und 24 Megapixel; kein SVG oder Animation."
+  },
+  "imageFile": {
+    "ar": "ملف الصورة",
+    "en": "Image file",
+    "de": "Bilddatei"
+  },
+  "arabicAltText": {
+    "ar": "النص البديل بالعربية",
+    "en": "Arabic alt text",
+    "de": "Arabischer Alttext"
+  },
+  "englishAltText": {
+    "ar": "النص البديل بالإنجليزية",
+    "en": "English alt text",
+    "de": "Englischer Alttext"
+  },
+  "uploadImage3": {
+    "ar": "رفع الصورة",
+    "en": "Upload image",
+    "de": "Hochladendes Bild"
+  },
+  "searchMedia": {
+    "ar": "بحث الوسائط",
+    "en": "Search media",
+    "de": "Suchmedien"
+  },
+  "altTextMissing": {
+    "ar": "النص البديل ناقص",
+    "en": "Alt text missing",
+    "de": "Alttext fehlt"
+  },
+  "selectImage": {
+    "ar": "اختيار الصورة",
+    "en": "Select image",
+    "de": "Auswählbild"
+  },
+  "propertiesAndUsage": {
+    "ar": "الخصائص والاستخدام",
+    "en": "Properties and usage",
+    "de": "Eigenschaften und Nutzung"
+  },
+  "noMediaMatchThisSearch": {
+    "ar": "لا توجد وسائط تطابق البحث.",
+    "en": "No media match this search.",
+    "de": "Keine Medien passen zu dieser Suche."
+  },
+  "mediaPropertiesAndUsage": {
+    "ar": "خصائص الوسيط واستخدامه",
+    "en": "Media properties and usage",
+    "de": "Medieneigenschaften und -nutzung"
+  },
+  "referencesInRetainedRevisions": {
+    "ar": "عدد المراجع في النسخ المحتفظ بها",
+    "en": "References in retained revisions",
+    "de": "Verweise in beibehaltenen Revisionen"
+  },
+  "saveAltText": {
+    "ar": "حفظ النص البديل",
+    "en": "Save alt text",
+    "de": "Alttext speichern"
+  },
+  "deleteUnusedFile": {
+    "ar": "حذف الملف غير المستخدم",
+    "en": "Delete unused file",
+    "de": "Nicht verwendete Datei löschen"
+  },
+  "confirmThisActionOnThisUnusedFile": {
+    "ar": "تأكيد الإجراء على هذا الملف غير المستخدم؟",
+    "en": "Confirm this action on this unused file?",
+    "de": "Bestätigen Sie diese Aktion in dieser unbenutzten Datei?"
+  },
+  "confirmAction": {
+    "ar": "تأكيد الإجراء",
+    "en": "Confirm action",
+    "de": "Bestätigung der Maßnahme"
+  },
+  "germanName": {
+    "ar": "الاسم بالألمانية",
+    "en": "German name",
+    "de": "Deutscher Name"
+  },
+  "germanTranslationOptional": {
+    "ar": "الترجمة الألمانية اختيارية إلى أن تكتمل.",
+    "en": "The German translation becomes available when complete.",
+    "de": "Die deutsche Fassung wird verfügbar, sobald die Übersetzung vollständig ist."
+  }
+}

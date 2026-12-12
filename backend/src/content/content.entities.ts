@@ -34,6 +34,7 @@ export class ContentMedia {
   @Column({ type: "varchar", length: 12 }) source!: "original" | "upload";
   @Column({ type: "varchar", length: 300 }) altAr!: string;
   @Column({ type: "varchar", length: 300 }) altEn!: string;
+  @Column({ type: "varchar", length: 300, nullable: true }) altDe?: string | null;
   @Column({ type: "int" }) version!: number;
   @Column({ type: "boolean" }) archived!: boolean;
   @Column({ type: "datetime", precision: 3 }) createdAt!: Date;

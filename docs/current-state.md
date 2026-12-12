@@ -19,6 +19,10 @@ The [historical rehearsal guide](https://github.com/Abo-AL-Yaseen/voic-platform/
 documents the test-only work. The [MySQL baseline restoration](https://github.com/Abo-AL-Yaseen/voic-platform/commit/88d7f32)
 removed that path from the operating application. Its commands remain historical.
 
+## German localization — 2026-12-12
+
+German joins Arabic and English in the existing React and native MySQL application. See [localization and the development import](localization.md) for the current behavior.
+
 ## Sufra from Nablus — 2026-12-12
 
 The frontend port of GM25 commit `62b5936f577cc392f7528e2ca4c08112066ad068` adds the

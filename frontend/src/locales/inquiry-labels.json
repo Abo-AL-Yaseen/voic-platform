@@ -1,0 +1,42 @@
+{
+  "draft": {
+    "ar": "مسودة",
+    "en": "Draft",
+    "de": "Entwurf"
+  },
+  "submittedForReview": {
+    "ar": "مرسل للمراجعة",
+    "en": "Submitted for review",
+    "de": "Zur Überprüfung vorgelegt"
+  },
+  "underReview": {
+    "ar": "قيد المراجعة",
+    "en": "Under review",
+    "de": "Zur Überprüfung"
+  },
+  "needsCustomerInformation": {
+    "ar": "بانتظار معلومات العميل",
+    "en": "Needs customer information",
+    "de": "Benötigt Kundeninformationen"
+  },
+  "responded": {
+    "ar": "تم الرد",
+    "en": "Responded",
+    "de": "Antwortet"
+  },
+  "closed": {
+    "ar": "مغلق",
+    "en": "Closed",
+    "de": "Geschlossen"
+  },
+  "cancelled": {
+    "ar": "ملغى",
+    "en": "Cancelled",
+    "de": "Storniert"
+  },
+  "statusUnavailable": {
+    "ar": "حالة غير متاحة",
+    "en": "Status unavailable",
+    "de": "Status nicht verfügbar"
+  }
+}

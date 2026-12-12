@@ -1,3 +1,4 @@
+import { translate } from "../translations";
 import { useProduct, visibleData } from "../hooks/products/queries";
 import CatalogStatus, { ProductTranslation } from "./CatalogStatus";
 import ProductQuickView from "../ProductQuickView";
@@ -27,7 +28,7 @@ export default function RemoteQuickView({
       />
     );
   return (
-    <Modal title={pick(lang, "تفاصيل المنتج", "Product details")} onClose={onClose} lang={lang}>
+    <Modal title={translate(lang, "remote-quick-view:productDetails")} onClose={onClose} lang={lang}>
       <CatalogStatus query={query} lang={lang} />
       {product && (
         <ProductTranslation product={product} lang={lang}>
@@ -35,7 +36,7 @@ export default function RemoteQuickView({
         </ProductTranslation>
       )}
       <a href={lang === "en" ? "/products?lang=en" : "/products"}>
-        {pick(lang, "كل المنتجات", "All products")}
+        {translate(lang, "remote-quick-view:allProducts")}
       </a>
     </Modal>
   );

@@ -1,0 +1,127 @@
+{
+  "home": {
+    "ar": "الرئيسية",
+    "en": "Home",
+    "de": "Startseite"
+  },
+  "signIn": {
+    "ar": "تسجيل الدخول",
+    "en": "Sign in",
+    "de": "Anmelden"
+  },
+  "createAccount": {
+    "ar": "إنشاء حساب",
+    "en": "Create account",
+    "de": "Konto erstellen"
+  },
+  "verifyEmail": {
+    "ar": "التحقق من البريد",
+    "en": "Verify email",
+    "de": "E-Mail-Adresse bestätigen"
+  },
+  "recoverPassword": {
+    "ar": "استعادة كلمة المرور",
+    "en": "Recover password",
+    "de": "Passwort wiederherstellen"
+  },
+  "resetPassword": {
+    "ar": "تعيين كلمة المرور",
+    "en": "Reset password",
+    "de": "Passwort zurücksetzen"
+  },
+  "myAccount": {
+    "ar": "حسابي",
+    "en": "My account",
+    "de": "Mein Konto"
+  },
+  "supplyInquiry": {
+    "ar": "استفسار توريد",
+    "en": "Supply inquiry",
+    "de": "Lieferanfrage"
+  },
+  "staffWorkspace": {
+    "ar": "مساحة الموظفين",
+    "en": "Staff workspace",
+    "de": "Mitarbeiterbereich"
+  },
+  "privacyPolicy": {
+    "ar": "سياسة الخصوصية",
+    "en": "Privacy Policy",
+    "de": "Datenschutzerklärung"
+  },
+  "pageNotFound": {
+    "ar": "صفحة غير موجودة",
+    "en": "Page not found",
+    "de": "Seite nicht gefunden"
+  },
+  "skipToContent": {
+    "ar": "انتقل إلى المحتوى",
+    "en": "Skip to content",
+    "de": "Zum Inhalt springen"
+  },
+  "vegetableOilIndustriesCo": {
+    "ar": "شركة مصانع الزيوت النباتية",
+    "en": "Vegetable Oil Industries Co.",
+    "de": "Vegetable Oil Industries Co."
+  },
+  "mainNavigation": {
+    "ar": "التنقل الرئيسي",
+    "en": "Main navigation",
+    "de": "Hauptnavigation"
+  },
+  "language": {
+    "ar": "اللغة",
+    "en": "Language",
+    "de": "Sprache"
+  },
+  "signIn2": {
+    "ar": "دخول",
+    "en": "Sign in",
+    "de": "Anmelden"
+  },
+  "loading": {
+    "ar": "جارٍ التحميل…",
+    "en": "Loading…",
+    "de": "Wird geladen …"
+  },
+  "exploreOurProducts": {
+    "ar": "اكتشف منتجاتنا",
+    "en": "Explore our products",
+    "de": "Unsere Produkte entdecken"
+  },
+  "browseAllProducts": {
+    "ar": "تصفّح كل المنتجات",
+    "en": "Browse all products",
+    "de": "Alle Produkte ansehen"
+  },
+  "exploreProduct": {
+    "ar": "اكتشف المنتج",
+    "en": "Explore product",
+    "de": "Produkt entdecken"
+  },
+  "discoverOurStory": {
+    "ar": "اكتشف حكايتنا",
+    "en": "Discover our story",
+    "de": "Unsere Geschichte entdecken"
+  },
+  "exploreBusinessOptions": {
+    "ar": "اكتشف حلول الأعمال",
+    "en": "Explore business options",
+    "de": "Angebot für Unternehmen ansehen"
+  },
+  "explore": {
+    "ar": "استكشف",
+    "en": "Explore",
+    "de": "Erkunden"
+  },
+  "contact": {
+    "ar": "تواصل معنا",
+    "en": "Contact",
+    "de": "Kontakt"
+  },
+  "followOurStory": {
+    "ar": "تابع حكايتنا",
+    "en": "Follow our story",
+    "de": "Folgen Sie unserer Geschichte"
+  }
+}

@@ -31,7 +31,7 @@ test("inquiry DTOs bound nested items and reject privilege, history and snapshot
     { items: [{ ...item, quantity: 1000001 }] },
     { items: Array(31).fill(item) },
     { revision: 1.5 },
-    { lang: "de" },
+    { lang: "fr" },
     { fields: { ...fields, notes: "x".repeat(3001) } },
   ])
     assert.ok((await check({ ...dto, ...patch })).length > 0);

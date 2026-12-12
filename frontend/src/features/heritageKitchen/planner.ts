@@ -1,85 +1,87 @@
+import { regionalLocale } from "../../locale";
+import { localized } from "../../translations";
 import type { Lang } from "../../i18n";
 
 export type Translation = Record<Lang, string>;
 export const kitchenPath = "/recipes/heritage-kitchen";
-export const kitchenTitle = { ar: "سفرة من نابلس", en: "A Table from Nablus" };
+export const kitchenTitle = localized("planner:aTableFromNablus");
 export const timeOptions = [45, 90, 150, 360] as const;
 type Time = (typeof timeOptions)[number];
-const words = (ar: string, en: string): Translation => ({ ar, en });
+
 
 const ingredients = {
-  rice: words("أرز بسمتي", "Basmati rice"),
-  lamb: words("لحم غنم", "Lamb"),
-  meat: words("لحم مفروم", "Minced meat"),
-  chickpeas: words("حمص مسلوق", "Cooked chickpeas"),
-  lentils: words("عدس بني", "Brown lentils"),
-  oil: words("زيت نباتي", "Vegetable oil"),
-  olive: words("زيت زيتون", "Olive oil"),
-  ghee: words("سمن النباتين", "Al-Nabatin ghee"),
-  onion: words("بصل", "Onions"),
-  garlic: words("ثوم", "Garlic"),
-  stock: words("مكعب مرق دجاج", "Chicken stock cubes"),
-  bay: words("ورق غار", "Bay leaves"),
-  cumin: words("كمون", "Cumin"),
-  turmeric: words("كركم", "Turmeric"),
-  pods: words("حب هيل", "Cardamom pods"),
-  cardamom: words("هيل مطحون", "Ground cardamom"),
-  salt: words("ملح", "Salt"),
-  pepper: words("فلفل أسود", "Black pepper"),
-  yogurt: words("لبن زبادي", "Yogurt"),
-  coriander: words("كزبرة مفرومة", "Chopped coriander"),
-  flour: words("دقيق", "Flour"),
-  starch: words("نشا", "Starch"),
-  nutmeg: words("جوزة الطيب", "Nutmeg"),
-  water: words("ماء", "Water"),
-  fish: words("سمك متوسط الحجم", "Medium whole fish"),
-  parsley: words("بقدونس مفروم", "Chopped parsley"),
-  lemonJuice: words("عصير ليمون", "Lemon juice"),
-  lemon: words("ليمون", "Lemons"),
-  paprika: words("بابريكا", "Paprika"),
-  saffron: words("زعفران", "Saffron"),
-  hotPepper: words("فلفل حار", "Hot peppers"),
-  carrots: words("جزر", "Carrots"),
-  greenPepper: words("فلفل أخضر حلو", "Green peppers"),
-  tomato: words("بندورة", "Tomatoes"),
-  cucumber: words("خيار", "Cucumbers"),
-  mint: words("نعناع مجفف", "Dried mint"),
-  semolina: words("سميد ناعم", "Fine semolina"),
-  mahlab: words("محلب مطحون", "Ground mahlab"),
-  yeast: words("خميرة فورية", "Instant yeast"),
-  milk: words("حليب كامل الدسم", "Whole milk"),
-  dates: words("تمر مهروس", "Mashed dates"),
-  cinnamon: words("قرفة", "Cinnamon"),
-  sugar: words("سكر بودرة (اختياري)", "Icing sugar (optional)"),
-  tahini: words("طحينية", "Tahini"),
-  sesame: words("سمسم محمّص", "Toasted sesame"),
-  kataifi: words("عجينة كنافة شعر", "Kataifi dough"),
-  cheese: words("جبنة عكاوي محلّاة", "Desalted Akkawi cheese"),
-  syrup: words("قطر", "Sugar syrup"),
-  pistachio: words("فستق حلبي مجروش", "Crushed pistachios"),
-  walnuts: words("جوز مفروم", "Chopped walnuts"),
+  rice: localized("planner:basmatiRice"),
+  lamb: localized("planner:lamb"),
+  meat: localized("planner:mincedMeat"),
+  chickpeas: localized("planner:cookedChickpeas"),
+  lentils: localized("planner:brownLentils"),
+  oil: localized("planner:vegetableOil"),
+  olive: localized("planner:oliveOil"),
+  ghee: localized("planner:alNabatinGhee"),
+  onion: localized("planner:onions"),
+  garlic: localized("planner:garlic"),
+  stock: localized("planner:chickenStockCubes"),
+  bay: localized("planner:bayLeaves"),
+  cumin: localized("planner:cumin"),
+  turmeric: localized("planner:turmeric"),
+  pods: localized("planner:cardamomPods"),
+  cardamom: localized("planner:groundCardamom"),
+  salt: localized("planner:salt"),
+  pepper: localized("planner:blackPepper"),
+  yogurt: localized("planner:yogurt"),
+  coriander: localized("planner:choppedCoriander"),
+  flour: localized("planner:flour"),
+  starch: localized("planner:starch"),
+  nutmeg: localized("planner:nutmeg"),
+  water: localized("planner:water"),
+  fish: localized("planner:mediumWholeFish"),
+  parsley: localized("planner:choppedParsley"),
+  lemonJuice: localized("planner:lemonJuice"),
+  lemon: localized("planner:lemons"),
+  paprika: localized("planner:paprika"),
+  saffron: localized("planner:saffron"),
+  hotPepper: localized("planner:hotPeppers"),
+  carrots: localized("planner:carrots"),
+  greenPepper: localized("planner:greenPeppers"),
+  tomato: localized("planner:tomatoes"),
+  cucumber: localized("planner:cucumbers"),
+  mint: localized("planner:driedMint"),
+  semolina: localized("planner:fineSemolina"),
+  mahlab: localized("planner:groundMahlab"),
+  yeast: localized("planner:instantYeast"),
+  milk: localized("planner:wholeMilk"),
+  dates: localized("planner:mashedDates"),
+  cinnamon: localized("planner:cinnamon"),
+  sugar: localized("planner:icingSugarOptional"),
+  tahini: localized("planner:tahini"),
+  sesame: localized("planner:toastedSesame"),
+  kataifi: localized("planner:kataifiDough"),
+  cheese: localized("planner:desaltedAkkawiCheese"),
+  syrup: localized("planner:sugarSyrup"),
+  pistachio: localized("planner:crushedPistachios"),
+  walnuts: localized("planner:choppedWalnuts"),
 } satisfies Record<string, Translation>;
 
 const units = {
-  item: words("حبة", "ea"),
-  leaf: words("ورقة", "leaf"),
-  clove: words("فص", "clove"),
-  cup: words("كوب", "cup"),
-  g: words("غم", "g"),
-  L: words("لتر", "L"),
-  tbsp: words("ملعقة كبيرة", "tbsp"),
-  tsp: words("ملعقة صغيرة", "tsp"),
+  item: localized("planner:ea"),
+  leaf: localized("planner:leaf"),
+  clove: localized("planner:clove"),
+  cup: localized("planner:cup"),
+  g: localized("planner:g"),
+  L: localized("planner:l"),
+  tbsp: localized("planner:tbsp"),
+  tsp: localized("planner:tsp"),
 } satisfies Record<string, Translation>;
 
 const pluralUnits = {
-  item: words("حبات", "ea"),
-  leaf: words("أوراق", "leaves"),
-  clove: words("فصوص", "cloves"),
-  cup: words("أكواب", "cups"),
+  item: localized("planner:ea2"),
+  leaf: localized("planner:leaves"),
+  clove: localized("planner:cloves"),
+  cup: localized("planner:cups"),
   g: units.g,
-  L: words("لترات", "L"),
-  tbsp: words("ملاعق كبيرة", "tbsp"),
-  tsp: words("ملاعق صغيرة", "tsp"),
+  L: localized("planner:l2"),
+  tbsp: localized("planner:tbsp2"),
+  tsp: localized("planner:tsp2"),
 } satisfies Record<keyof typeof units, Translation>;
 
 const arabicDualUnits: Partial<Record<keyof typeof units, string>> = {
@@ -109,7 +111,7 @@ type Dish = {
 };
 const dishes = {
   qidra: {
-    name: words("قدرة نابلسية باللحم", "Nablus-style lamb qidra"),
+    name: localized("planner:nablusStyleLambQidra"),
     minutes: 120,
     portions: 4,
     slug: "qidra-with-lamb",
@@ -134,7 +136,7 @@ const dishes = {
     ],
   },
   fish: {
-    name: words("صينية سمك بالخضروات", "Baked fish with vegetables"),
+    name: localized("planner:bakedFishWithVegetables"),
     minutes: 85,
     portions: 4,
     slug: "fish-with-vegetables",
@@ -160,7 +162,7 @@ const dishes = {
     ],
   },
   shishbarak: {
-    name: words("شيشبرك باللبن", "Shishbarak with yogurt"),
+    name: localized("planner:shishbarakWithYogurt"),
     minutes: 90,
     portions: 4,
     slug: "shishbarak-with-yogurt",
@@ -182,14 +184,11 @@ const dishes = {
     ],
   },
   mujadara: {
-    name: words("مجدّرة بالأرز والبصل", "Mujadara with rice and onions"),
+    name: localized("planner:mujadaraWithRiceAndOnions"),
     minutes: 40,
     portions: 4,
     products: ["reem-sunflower-oil"],
-    prep: words(
-      "اسلق العدس حتى يطرى جزئياً، ثم أضف الأرز والكمون وكمّل الطبخ. حمّر البصل بالزيت وقدّمه فوق المجدّرة.",
-      "Simmer the lentils until partly tender, then add the rice and cumin and cook through. Fry the onions in oil and serve them over the mujadara.",
-    ),
+    prep: localized("planner:simmerTheLentilsUntilPartlyTenderThenAdd"),
     ingredients: [
       ["lentils", 1, "cup"],
       ["rice", 1, "cup"],
@@ -201,13 +200,10 @@ const dishes = {
     ],
   },
   salad: {
-    name: words("سلطة عربية", "Chopped Arabic salad"),
+    name: localized("planner:choppedArabicSalad"),
     minutes: 15,
     portions: 4,
-    prep: words(
-      "قطّع الخيار والبندورة، ثم قلّبهما مع البقدونس وعصير الليمون والزيت.",
-      "Chop the cucumbers and tomatoes, then toss with parsley, lemon juice and oil.",
-    ),
+    prep: localized("planner:chopTheCucumbersAndTomatoesThenTossWith"),
     ingredients: [
       ["tomato", 2, "item"],
       ["cucumber", 2, "item"],
@@ -218,13 +214,10 @@ const dishes = {
     ],
   },
   yogurt: {
-    name: words("خيار بلبن ونعناع", "Cucumber and mint yogurt"),
+    name: localized("planner:cucumberAndMintYogurt"),
     minutes: 10,
     portions: 4,
-    prep: words(
-      "اخلط الخيار المقطّع مع اللبن والثوم والنعناع وقدّمه بارداً.",
-      "Stir chopped cucumber, garlic and mint into the yogurt and serve chilled.",
-    ),
+    prep: localized("planner:stirChoppedCucumberGarlicAndMintIntoThe"),
     ingredients: [
       ["yogurt", 400, "g"],
       ["cucumber", 2, "item"],
@@ -234,7 +227,7 @@ const dishes = {
     ],
   },
   maamoul: {
-    name: words("معمول السميد بالتمر", "Date-filled semolina maamoul"),
+    name: localized("planner:dateFilledSemolinaMaamoul"),
     minutes: 300,
     portions: 12,
     slug: "semolina-maamoul",
@@ -253,14 +246,11 @@ const dishes = {
     ],
   },
   kunafa: {
-    name: words("كنافة نابلسية بالجبنة", "Nablus-style cheese kunafa"),
+    name: localized("planner:nablusStyleCheeseKunafa"),
     minutes: 40,
     portions: 4,
     products: ["nabateen"],
-    prep: words(
-      "فتّت عجينة الكنافة واخلطها بالسمن. افرد نصفها بالصينية، وزّع الجبنة، وغطّها بباقي العجينة. اخبزها على ١٨٠°م حتى تتحمّر، واسقِها بالقطر وزيّنها بالفستق.",
-      "Rub the kataifi with ghee. Press half into a pan, spread the cheese over it and cover with the rest. Bake at 180°C until golden, then pour over the syrup and add pistachios.",
-    ),
+    prep: localized("planner:rubTheKataifiWithGheePressHalfInto"),
     ingredients: [
       ["kataifi", 250, "g"],
       ["cheese", 250, "g"],
@@ -270,13 +260,10 @@ const dishes = {
     ],
   },
   dateBites: {
-    name: words("كرات التمر والسمسم", "Date and sesame bites"),
+    name: localized("planner:dateAndSesameBites"),
     minutes: 20,
     portions: 4,
-    prep: words(
-      "اعجن التمر مع الطحينية، شكّله كرات صغيرة وغلّفها بالسمسم.",
-      "Knead the dates with the tahini, roll into small balls and coat with sesame.",
-    ),
+    prep: localized("planner:kneadTheDatesWithTheTahiniRollInto"),
     ingredients: [
       ["dates", 160, "g"],
       ["tahini", 2, "tbsp"],
@@ -284,13 +271,10 @@ const dishes = {
     ],
   },
   datesWalnuts: {
-    name: words("لقيمات التمر بالجوز", "Date and walnut bites"),
+    name: localized("planner:dateAndWalnutBites"),
     minutes: 15,
     portions: 4,
-    prep: words(
-      "اخلط التمر مع القرفة، شكّله لقيمات واضغط عليها بالجوز المفروم.",
-      "Mix the dates with cinnamon, shape into bites and press into chopped walnuts.",
-    ),
+    prep: localized("planner:mixTheDatesWithCinnamonShapeIntoBites"),
     ingredients: [
       ["dates", 140, "g"],
       ["walnuts", 60, "g"],
@@ -301,12 +285,12 @@ const dishes = {
 
 export type DishId = keyof typeof dishes;
 export type Course = { label: Translation; options: readonly DishId[] };
-const main = words("الطبق الرئيسي", "Main dish");
-const side = words("طبق جانبي", "Side dish");
-const sweets = words("الحلو", "Dessert");
+const main = localized("planner:mainDish");
+const side = localized("planner:sideDish");
+const sweets = localized("planner:dessert");
 const occasions = {
   family: {
-    label: words("عزومة عائلية", "Family gathering"),
+    label: localized("planner:familyGathering"),
     time: 150,
     courses: [
       { label: main, options: ["qidra", "shishbarak", "mujadara"] },
@@ -314,7 +298,7 @@ const occasions = {
     ],
   },
   everyday: {
-    label: words("طبخ يومي", "Everyday cooking"),
+    label: localized("planner:everydayCooking"),
     time: 90,
     courses: [
       { label: main, options: ["fish", "mujadara", "shishbarak"] },
@@ -322,7 +306,7 @@ const occasions = {
     ],
   },
   ramadan: {
-    label: words("سفرة رمضان", "Ramadan table"),
+    label: localized("planner:ramadanTable"),
     time: 150,
     courses: [
       { label: main, options: ["shishbarak", "mujadara", "qidra"] },
@@ -331,19 +315,19 @@ const occasions = {
     ],
   },
   eid: {
-    label: words("حلويات العيد", "Eid sweets"),
+    label: localized("planner:eidSweets"),
     time: 360,
     courses: [
       { label: sweets, options: ["maamoul", "datesWalnuts"] },
-      { label: words("ضيافة", "For serving"), options: ["dateBites"] },
+      { label: localized("planner:forServing"), options: ["dateBites"] },
     ],
   },
   nablus: {
-    label: words("حلويات نابلسية", "Nablus desserts"),
+    label: localized("planner:nablusDesserts"),
     time: 45,
     courses: [
       { label: sweets, options: ["kunafa"] },
-      { label: words("ضيافة", "For serving"), options: ["datesWalnuts", "dateBites"] },
+      { label: localized("planner:forServing"), options: ["datesWalnuts", "dateBites"] },
     ],
   },
 } satisfies Record<string, { label: Translation; time: Time; courses: Course[] }>;
@@ -440,14 +424,14 @@ export function shoppingList(plan: Plan) {
 }
 
 export function formatAmount(row: ReturnType<typeof shoppingList>[number], lang: Lang) {
-  if (row.amount === undefined || !row.unit) return words("حسب الحاجة", "As needed")[lang];
+  if (row.amount === undefined || !row.unit) return localized("planner:asNeeded")[lang];
 
   const options = { maximumFractionDigits: 2 };
-  const plural = new Intl.PluralRules(lang, options).select(row.amount);
+  const plural = new Intl.PluralRules(regionalLocale[lang], options).select(row.amount);
   const dual = arabicDualUnits[row.unit];
   if (lang === "ar" && plural === "two" && dual) return dual;
 
   const usePlural = lang === "ar" ? plural === "few" : plural !== "one";
   const label = usePlural ? pluralUnits : units;
-  return `${new Intl.NumberFormat(lang, options).format(row.amount)} ${label[row.unit][lang]}`;
+  return `${new Intl.NumberFormat(regionalLocale[lang], options).format(row.amount)} ${label[row.unit][lang]}`;
 }

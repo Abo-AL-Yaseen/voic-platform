@@ -1,3 +1,4 @@
+import { locales, type Locale } from "../locales.js";
 import { Type } from "class-transformer";
 import {
   IsDefined,
@@ -19,7 +20,7 @@ import {
 } from "class-validator";
 export class CreateInquiryDto {
   @IsUUID("4") creationKey!: string;
-  @IsIn(["ar", "en"]) lang!: "ar" | "en";
+  @IsIn(locales) lang!: Locale;
 }
 export class InquiryFieldsDto {
   @IsIn(["individual", "company"]) kind!: "individual" | "company";
@@ -42,7 +43,7 @@ export class InquiryLineDto {
 }
 export class SaveInquiryDto {
   @IsInt() @Min(1) @Max(1000000) revision!: number;
-  @IsIn(["ar", "en"]) lang!: "ar" | "en";
+  @IsIn(locales) lang!: Locale;
   @IsDefined() @ValidateNested() @Type(() => InquiryFieldsDto) fields!: InquiryFieldsDto;
   @IsArray()
   @ArrayMinSize(0)

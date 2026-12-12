@@ -1,3 +1,4 @@
+import { localized, translate } from "../translations";
 import { useState } from "react";
 import AppLink from "../components/AppLink";
 import { EmptyState, IntegrationNotice, StatusBadge } from "../components/Feedback";
@@ -16,27 +17,18 @@ export function StaffAccessPage({ lang, go }: Omit<Props, "path">) {
       <div>
         <StatusBadge
           status="warning"
-          label={msg(lang, {
-            ar: "وصول مقيّد",
-            en: "Restricted access",
-          })}
+          label={msg(lang, localized("staff-pages:restrictedAccess"))}
         />
-        <h1>{msg(lang, { ar: "مساحة الموظفين", en: "Staff workspace" })}</h1>
+        <h1>{msg(lang, localized("staff-pages:staffWorkspace"))}</h1>
         <p>
-          {msg(lang, {
-            ar: "يلزم تسجيل دخول موظف وصلاحيات يمنحها المسؤول ويطبقها الخادم. إخفاء الروابط في الواجهة ليس حماية.",
-            en: "An employee session and server-enforced permissions are required. Hiding frontend links is not authorization.",
-          })}
+          {msg(lang, localized("staff-pages:anEmployeeSessionAndServerEnforcedPermissionsAreRequired"))}
         </p>
         <AppLink
           href={withLang(`/login?returnTo=${encodeURIComponent("/staff")}`, lang)}
           go={go}
           className="button button-primary"
         >
-          {msg(lang, {
-            ar: "تسجيل الدخول المشترك",
-            en: "Shared sign in",
-          })}
+          {msg(lang, localized("staff-pages:sharedSignIn"))}
         </AppLink>
       </div>
     </main>
@@ -74,12 +66,12 @@ function Toolbar({
   return (
     <div className="list-toolbar">
       <TextField
-        label={msg(lang, { ar: "بحث", en: "Search" })}
+        label={msg(lang, localized("staff-pages:search"))}
         type="search"
-        placeholder={msg(lang, { ar: "ابحث…", en: "Search…" })}
+        placeholder={msg(lang, localized("staff-pages:search2"))}
       />
-      <SelectField label={msg(lang, { ar: "الحالة", en: "Status" })}>
-        <option>{msg(lang, { ar: "كل الحالات", en: "All statuses" })}</option>
+      <SelectField label={msg(lang, localized("staff-pages:status"))}>
+        <option>{msg(lang, localized("staff-pages:allStatuses"))}</option>
         {type === "inquiries" ? (
           <>
             <option>submitted</option>
@@ -100,11 +92,11 @@ function Toolbar({
       <SelectField
         label={
           type === "people"
-            ? msg(lang, { ar: "نوع الحساب", en: "Account type" })
-            : msg(lang, { ar: "الفئة", en: "Category" })
+            ? msg(lang, localized("staff-pages:accountType"))
+            : msg(lang, localized("staff-pages:category"))
         }
       >
-        <option>{msg(lang, { ar: "الكل", en: "All" })}</option>
+        <option>{msg(lang, localized("staff-pages:all"))}</option>
       </SelectField>
     </div>
   );
@@ -126,10 +118,7 @@ function UnavailableTable({ lang, columns }: { lang: Lang; columns: string[] }) 
           <tbody>
             <tr>
               <td colSpan={columns.length}>
-                {msg(lang, {
-                  ar: "لا توجد بيانات متصلة. لم تُنشأ سجلات تجريبية.",
-                  en: "No data source is connected. No demo records were created.",
-                })}
+                {msg(lang, localized("staff-pages:noDataSourceIsConnectedNoDemoRecords"))}
               </td>
             </tr>
           </tbody>
@@ -144,14 +133,8 @@ function Dashboard({ lang, go }: Omit<Props, "path">) {
   return (
     <>
       <PageHeading
-        title={msg(lang, {
-          ar: "لوحة الموظفين",
-          en: "Staff dashboard",
-        })}
-        description={msg(lang, {
-          ar: "نقطة بداية حسب الصلاحيات الفعلية.",
-          en: "A starting point shaped by real permissions.",
-        })}
+        title={msg(lang, localized("staff-pages:staffDashboard"))}
+        description={msg(lang, localized("staff-pages:aStartingPointShapedByRealPermissions"))}
       />
       <div className="staff-overview-grid">
         {[
@@ -169,15 +152,9 @@ function Dashboard({ lang, go }: Omit<Props, "path">) {
       </div>
       <IntegrationNotice
         lang={lang}
-        title={msg(lang, {
-          ar: "لا توجد إحصاءات متاحة",
-          en: "Statistics unavailable",
-        })}
+        title={msg(lang, localized("staff-pages:statisticsUnavailable"))}
       >
-        {msg(lang, {
-          ar: "لن تُعرض أرقام صفرية أو رسوم قبل وصول بيانات حقيقية.",
-          en: "No zero totals or charts are shown before real data is available.",
-        })}
+        {msg(lang, localized("staff-pages:noZeroTotalsOrChartsAreShownBefore"))}
       </IntegrationNotice>
     </>
   );
@@ -187,21 +164,15 @@ function ProductsList({ lang, go }: Omit<Props, "path">) {
   return (
     <>
       <PageHeading
-        title={msg(lang, {
-          ar: "إدارة المنتجات",
-          en: "Product management",
-        })}
-        description={msg(lang, {
-          ar: "تحرير الموظفين معاينة غير متصلة؛ المنتجات العامة تُقرأ من API.",
-          en: "Staff editing is a disconnected preview; public products use the API.",
-        })}
+        title={msg(lang, localized("staff-pages:productManagement"))}
+        description={msg(lang, localized("staff-pages:staffEditingIsADisconnectedPreviewPublicProducts"))}
         action={
           <AppLink
             href={withLang("/staff/products/new", lang)}
             go={go}
             className="button button-primary"
           >
-            {msg(lang, { ar: "منتج جديد", en: "New product" })}
+            {msg(lang, localized("staff-pages:newProduct"))}
           </AppLink>
         }
       />
@@ -210,10 +181,10 @@ function ProductsList({ lang, go }: Omit<Props, "path">) {
         <table className="data-table product-admin-table">
           <thead>
             <tr>
-              <th>{msg(lang, { ar: "المنتج", en: "Product" })}</th>
+              <th>{msg(lang, localized("staff-pages:product"))}</th>
               <th>ID</th>
-              <th>{msg(lang, { ar: "الفئة", en: "Category" })}</th>
-              <th>{msg(lang, { ar: "الحالة", en: "Status" })}</th>
+              <th>{msg(lang, localized("staff-pages:category"))}</th>
+              <th>{msg(lang, localized("staff-pages:status"))}</th>
               <th />
             </tr>
           </thead>
@@ -231,7 +202,7 @@ function ProductsList({ lang, go }: Omit<Props, "path">) {
                 <td>
                   <StatusBadge
                     status="info"
-                    label={msg(lang, { ar: "بيانات محلية", en: "Local data" })}
+                    label={msg(lang, localized("staff-pages:localData"))}
                   />
                 </td>
                 <td>
@@ -240,7 +211,7 @@ function ProductsList({ lang, go }: Omit<Props, "path">) {
                     go={go}
                     className="text-link"
                   >
-                    {msg(lang, { ar: "تحرير", en: "Edit" })}
+                    {msg(lang, localized("staff-pages:edit"))}
                   </AppLink>
                 </td>
               </tr>
@@ -260,16 +231,13 @@ function ProductEditor({ lang, isNew = false }: { lang: Lang; isNew?: boolean })
       <PageHeading
         title={
           isNew
-            ? msg(lang, { ar: "منتج جديد", en: "New product" })
-            : msg(lang, { ar: "تحرير المنتج", en: "Edit product" })
+            ? msg(lang, localized("staff-pages:newProduct"))
+            : msg(lang, localized("staff-pages:editProduct"))
         }
-        description={msg(lang, {
-          ar: "محرر منظم للمحتوى والتعبئة والصور.",
-          en: "Structured editor for content, packaging and imagery.",
-        })}
+        description={msg(lang, localized("staff-pages:structuredEditorForContentPackagingAndImagery"))}
         action={
           <button className="button button-secondary" type="button">
-            {msg(lang, { ar: "معاينة", en: "Preview" })}
+            {msg(lang, localized("staff-pages:preview"))}
           </button>
         }
       />
@@ -279,10 +247,7 @@ function ProductEditor({ lang, isNew = false }: { lang: Lang; isNew?: boolean })
           onSubmit={(e) => {
             e.preventDefault();
             setNotice(
-              msg(lang, {
-                ar: "لم تُحفظ التغييرات؛ CMS غير متصل.",
-                en: "Changes were not saved; the CMS is disconnected.",
-              }),
+              msg(lang, localized("staff-pages:changesWereNotSavedTheCmsIsDisconnected")),
             );
           }}
         >
@@ -296,37 +261,34 @@ function ProductEditor({ lang, isNew = false }: { lang: Lang; isNew?: boolean })
                 className={tab === code ? "active" : ""}
                 onClick={() => setTab(code)}
               >
-                {code === "ar" ? "العربية" : "English"}
+                {translate(code, "staff-pages:english")}
               </button>
             ))}
           </div>
           <TextField
-            label={msg(lang, { ar: "اسم المنتج", en: "Product name" })}
+            label={msg(lang, localized("staff-pages:productName"))}
             placeholder="—"
             required
           />
           <TextAreaField
-            label={msg(lang, { ar: "الوصف", en: "Description" })}
+            label={msg(lang, localized("staff-pages:description"))}
             rows={5}
             placeholder="—"
             required
           />
           <TextAreaField
-            label={msg(lang, {
-              ar: "المكونات المعتمدة (اختياري)",
-              en: "Approved ingredients (optional)",
-            })}
+            label={msg(lang, localized("staff-pages:approvedIngredientsOptional"))}
             rows={3}
             placeholder="—"
           />
           <div className="form-grid">
-            <TextField label={msg(lang, { ar: "العلامة", en: "Brand" })} />
-            <SelectField label={msg(lang, { ar: "الفئة", en: "Category" })}>
+            <TextField label={msg(lang, localized("staff-pages:brand"))} />
+            <SelectField label={msg(lang, localized("staff-pages:category"))}>
               <option>—</option>
             </SelectField>
           </div>
           <fieldset className="editor-fieldset">
-            <legend>{msg(lang, { ar: "الاستخدامات", en: "Uses" })}</legend>
+            <legend>{msg(lang, localized("staff-pages:uses"))}</legend>
             <div className="checkbox-grid">
               {["Cooking", "Frying", "Traditional sweets", "Baking", "Food industry"].map((use) => (
                 <label key={use}>
@@ -338,26 +300,23 @@ function ProductEditor({ lang, isNew = false }: { lang: Lang; isNew?: boolean })
           <section className="repeatable-editor">
             <div>
               <h2>
-                {msg(lang, {
-                  ar: "خيارات التعبئة",
-                  en: "Package variants",
-                })}
+                {msg(lang, localized("staff-pages:packageVariants"))}
               </h2>
               <button type="button" className="text-link">
-                + {msg(lang, { ar: "إضافة خيار", en: "Add variant" })}
+                + {msg(lang, localized("staff-pages:addVariant"))}
               </button>
             </div>
             <div className="form-grid">
               <TextField
-                label={msg(lang, { ar: "القيمة الرقمية", en: "Numeric value" })}
+                label={msg(lang, localized("staff-pages:numericValue"))}
                 type="number"
               />
-              <SelectField label={msg(lang, { ar: "الوحدة", en: "Unit" })}>
+              <SelectField label={msg(lang, localized("staff-pages:unit"))}>
                 <option>g</option>
                 <option>kg</option>
                 <option>L</option>
               </SelectField>
-              <SelectField label={msg(lang, { ar: "نوع التغليف", en: "Packaging type" })}>
+              <SelectField label={msg(lang, localized("staff-pages:packagingType"))}>
                 <option>tin</option>
                 <option>drum</option>
                 <option>carton</option>
@@ -367,20 +326,17 @@ function ProductEditor({ lang, isNew = false }: { lang: Lang; isNew?: boolean })
           </section>
           <section className="repeatable-editor">
             <h2>
-              {msg(lang, {
-                ar: "الصور والنص البديل",
-                en: "Images and alt text",
-              })}
+              {msg(lang, localized("staff-pages:imagesAndAltText"))}
             </h2>
             <input type="file" accept="image/*" />
-            <TextField label={msg(lang, { ar: "النص البديل", en: "Alt text" })} />
+            <TextField label={msg(lang, localized("staff-pages:altText"))} />
           </section>
           <div className="page-actions">
             <button className="button button-primary" type="submit">
-              {msg(lang, { ar: "حفظ المسودة", en: "Save draft" })}
+              {msg(lang, localized("staff-pages:saveDraft"))}
             </button>
             <button className="button button-secondary" type="button">
-              {msg(lang, { ar: "نشر", en: "Publish" })}
+              {msg(lang, localized("staff-pages:publish"))}
             </button>
           </div>
           {notice && (
@@ -391,10 +347,7 @@ function ProductEditor({ lang, isNew = false }: { lang: Lang; isNew?: boolean })
         </form>
         <aside className="editor-sidebar">
           <SelectField
-            label={msg(lang, {
-              ar: "حالة النشر",
-              en: "Publication status",
-            })}
+            label={msg(lang, localized("staff-pages:publicationStatus"))}
           >
             <option>draft</option>
             <option>published</option>
@@ -402,16 +355,10 @@ function ProductEditor({ lang, isNew = false }: { lang: Lang; isNew?: boolean })
           </SelectField>
           <IntegrationNotice lang={lang} />
           <button className="text-link danger-link" type="button">
-            {msg(lang, {
-              ar: "أرشفة المنتج…",
-              en: "Archive product…",
-            })}
+            {msg(lang, localized("staff-pages:archiveProduct"))}
           </button>
           <p>
-            {msg(lang, {
-              ar: "الحذف المباشر غير متاح للمنتجات المرتبطة بالاستفسارات.",
-              en: "Direct deletion is unavailable for products referenced by inquiries.",
-            })}
+            {msg(lang, localized("staff-pages:directDeletionIsUnavailableForProductsReferencedBy"))}
           </p>
         </aside>
       </div>
@@ -422,19 +369,16 @@ function ProductEditor({ lang, isNew = false }: { lang: Lang; isNew?: boolean })
 function TaxonomyPage({ lang, kind }: { lang: Lang; kind: "categories" | "uses" }) {
   const title =
     kind === "categories"
-      ? msg(lang, { ar: "الفئات", en: "Categories" })
-      : msg(lang, { ar: "الاستخدامات", en: "Uses" });
+      ? msg(lang, localized("staff-pages:categories"))
+      : msg(lang, localized("staff-pages:uses"));
   return (
     <>
       <PageHeading
         title={title}
-        description={msg(lang, {
-          ar: "أسماء مترجمة وعلاقات مع المنتجات.",
-          en: "Localized names and product relationships.",
-        })}
+        description={msg(lang, localized("staff-pages:localizedNamesAndProductRelationships"))}
         action={
           <button className="button button-primary">
-            + {msg(lang, { ar: "إضافة", en: "Add" })}
+            + {msg(lang, localized("staff-pages:add"))}
           </button>
         }
       />
@@ -446,13 +390,10 @@ function TaxonomyPage({ lang, kind }: { lang: Lang; kind: "categories" | "uses" 
           <TextField label={`${title} — English`} />
           <IntegrationNotice
             lang={lang}
-            title={msg(lang, {
-              ar: "تحذير العلاقات",
-              en: "Relationship warning",
-            })}
+            title={msg(lang, localized("staff-pages:relationshipWarning"))}
           />
           <button className="button button-primary" disabled>
-            {msg(lang, { ar: "حفظ", en: "Save" })}
+            {msg(lang, localized("staff-pages:save"))}
           </button>
         </form>
       </div>
@@ -464,18 +405,15 @@ function RecipesList({ lang, go }: Omit<Props, "path">) {
   return (
     <>
       <PageHeading
-        title={msg(lang, { ar: "إدارة الوصفات", en: "Recipe management" })}
-        description={msg(lang, {
-          ar: "الوصفات الأربع الحالية ومحرر النشر.",
-          en: "The four current recipes and publication editor.",
-        })}
+        title={msg(lang, localized("staff-pages:recipeManagement"))}
+        description={msg(lang, localized("staff-pages:theFourCurrentRecipesAndPublicationEditor"))}
         action={
           <AppLink
             href={withLang("/staff/recipes/new", lang)}
             go={go}
             className="button button-primary"
           >
-            {msg(lang, { ar: "وصفة جديدة", en: "New recipe" })}
+            {msg(lang, localized("staff-pages:newRecipe"))}
           </AppLink>
         }
       />
@@ -492,7 +430,7 @@ function RecipesList({ lang, go }: Omit<Props, "path">) {
                 go={go}
                 className="text-link"
               >
-                {msg(lang, { ar: "تحرير", en: "Edit" })}
+                {msg(lang, localized("staff-pages:edit"))}
               </AppLink>
             </div>
           </article>
@@ -508,21 +446,18 @@ function RecipeEditor({ lang, isNew = false }: { lang: Lang; isNew?: boolean }) 
       <PageHeading
         title={
           isNew
-            ? msg(lang, { ar: "وصفة جديدة", en: "New recipe" })
-            : msg(lang, { ar: "تحرير الوصفة", en: "Edit recipe" })
+            ? msg(lang, localized("staff-pages:newRecipe"))
+            : msg(lang, localized("staff-pages:editRecipe"))
         }
-        description={msg(lang, {
-          ar: "مكونات وخطوات منظمة دون اختلاق تغذية أو حصص.",
-          en: "Structured ingredients and steps without invented nutrition or servings.",
-        })}
+        description={msg(lang, localized("staff-pages:structuredIngredientsAndStepsWithoutInventedNutritionOr"))}
       />
       <form className="workspace-form">
         <TranslationTabs lang={lang} />
-        <TextField label={msg(lang, { ar: "العنوان", en: "Title" })} />
-        <TextAreaField label={msg(lang, { ar: "الوصف", en: "Description" })} rows={3} />
+        <TextField label={msg(lang, localized("staff-pages:title"))} />
+        <TextAreaField label={msg(lang, localized("staff-pages:description"))} rows={3} />
         <section className="repeatable-editor">
           <div>
-            <h2>{msg(lang, { ar: "المكونات", en: "Ingredients" })}</h2>
+            <h2>{msg(lang, localized("staff-pages:ingredients"))}</h2>
             <button className="text-link" type="button">
               + Add ingredient
             </button>
@@ -535,7 +470,7 @@ function RecipeEditor({ lang, isNew = false }: { lang: Lang; isNew?: boolean }) 
         </section>
         <section className="repeatable-editor">
           <div>
-            <h2>{msg(lang, { ar: "الخطوات المرتبة", en: "Ordered steps" })}</h2>
+            <h2>{msg(lang, localized("staff-pages:orderedSteps"))}</h2>
             <button className="text-link" type="button">
               + Add step
             </button>
@@ -543,14 +478,11 @@ function RecipeEditor({ lang, isNew = false }: { lang: Lang; isNew?: boolean }) 
           <TextAreaField label="1" rows={3} />
         </section>
         <div className="form-grid">
-          <TextField label={msg(lang, { ar: "الوقت المعروف", en: "Known time" })} />
+          <TextField label={msg(lang, localized("staff-pages:knownTime"))} />
           <TextField label="Temperature °C" type="number" />
         </div>
         <SelectField
-          label={msg(lang, {
-            ar: "المنتجات المرتبطة",
-            en: "Related products",
-          })}
+          label={msg(lang, localized("staff-pages:relatedProducts"))}
           multiple
         >
           {products.map((product) => (
@@ -586,11 +518,8 @@ function ContentPage({ lang }: { lang: Lang }) {
   return (
     <>
       <PageHeading
-        title={msg(lang, { ar: "محتوى الصفحات", en: "Page content" })}
-        description={msg(lang, {
-          ar: "حقول منظمة للأقسام المعتمدة، دون HTML أو JavaScript قابل للتنفيذ.",
-          en: "Structured fields for approved sections, without executable HTML or JavaScript.",
-        })}
+        title={msg(lang, localized("staff-pages:pageContent"))}
+        description={msg(lang, localized("staff-pages:structuredFieldsForApprovedSectionsWithoutExecutableHtml"))}
       />
       <div className="split-admin-view">
         <nav className="content-page-list">
@@ -630,34 +559,25 @@ function MediaPage({ lang }: { lang: Lang }) {
   return (
     <>
       <PageHeading
-        title={msg(lang, { ar: "مكتبة الوسائط", en: "Media library" })}
-        description={msg(lang, {
-          ar: "عرض الأصول العامة الحالية ومعاينة ملفات محلية مؤقتة.",
-          en: "Review current public assets and preview transient local files.",
-        })}
+        title={msg(lang, localized("staff-pages:mediaLibrary"))}
+        description={msg(lang, localized("staff-pages:reviewCurrentPublicAssetsAndPreviewTransientLocal"))}
         action={
           <label className="button button-primary">
-            {msg(lang, {
-              ar: "اختر ملفًا محليًا",
-              en: "Choose local file",
-            })}
+            {msg(lang, localized("staff-pages:chooseLocalFile"))}
             <input type="file" accept="image/*" hidden />
           </label>
         }
       />
       <IntegrationNotice
         lang={lang}
-        title={msg(lang, {
-          ar: "الاختيار لا يعني الرفع",
-          en: "Selection is not an upload",
-        })}
+        title={msg(lang, localized("staff-pages:selectionIsNotAnUpload"))}
       />
       <div className="media-grid">
         {media.map((src) => (
           <article key={src}>
             <img src={src} alt="" />
             <code>{src}</code>
-            <TextField label={msg(lang, { ar: "النص البديل", en: "Alt text" })} placeholder="—" />
+            <TextField label={msg(lang, localized("staff-pages:altText"))} placeholder="—" />
           </article>
         ))}
       </div>
@@ -670,14 +590,8 @@ function InquiryAdmin({ lang, detail = false }: { lang: Lang; detail?: boolean }
     return (
       <>
         <PageHeading
-          title={msg(lang, {
-            ar: "إدارة الاستفسارات",
-            en: "Inquiry management",
-          })}
-          description={msg(lang, {
-            ar: "للمبيعات المصرّح لهم.",
-            en: "For authorized sales staff.",
-          })}
+          title={msg(lang, localized("staff-pages:inquiryManagement"))}
+          description={msg(lang, localized("staff-pages:forAuthorizedSalesStaff"))}
         />
         <Toolbar lang={lang} type="inquiries" />
         <div className="form-grid">
@@ -695,11 +609,8 @@ function InquiryAdmin({ lang, detail = false }: { lang: Lang; detail?: boolean }
   return (
     <>
       <PageHeading
-        title={msg(lang, { ar: "تفاصيل الاستفسار", en: "Inquiry details" })}
-        description={msg(lang, {
-          ar: "تفاصيل العملاء محمية وتحتاج تحقق صلاحية الخادم.",
-          en: "Customer details are private and require server authorization.",
-        })}
+        title={msg(lang, localized("staff-pages:inquiryDetails"))}
+        description={msg(lang, localized("staff-pages:customerDetailsArePrivateAndRequireServerAuthorization"))}
       />
       <IntegrationNotice lang={lang} />
       <div className="detail-placeholder-grid">
@@ -749,22 +660,13 @@ function PeoplePage({ lang, employees = false }: { lang: Lang; employees?: boole
       <PageHeading
         title={
           employees
-            ? msg(lang, {
-                ar: "الموظفون والصلاحيات",
-                en: "Employees and permissions",
-              })
-            : msg(lang, { ar: "العملاء", en: "Customers" })
+            ? msg(lang, localized("staff-pages:employeesAndPermissions"))
+            : msg(lang, localized("staff-pages:customers"))
         }
         description={
           employees
-            ? msg(lang, {
-                ar: "واجهة للمسؤول فقط؛ لا يوجد تسجيل موظفين عام.",
-                en: "Administrator-only interface; there is no public staff registration.",
-              })
-            : msg(lang, {
-                ar: "سياق الفرد أو الشركة وحالة التحقق والاستفسارات.",
-                en: "Individual/company context, verification and related inquiries.",
-              })
+            ? msg(lang, localized("staff-pages:administratorOnlyInterfaceThereIsNoPublicStaffRegistration"))
+            : msg(lang, localized("staff-pages:individualCompanyContextVerificationAndRelatedInquiries"))
         }
         action={
           employees ? <button className="button button-primary">Invite employee</button> : undefined
@@ -810,11 +712,8 @@ function AuditLog({ lang }: { lang: Lang }) {
   return (
     <>
       <PageHeading
-        title={msg(lang, { ar: "سجل التدقيق", en: "Audit log" })}
-        description={msg(lang, {
-          ar: "سجل خادمي غير قابل للتعديل للمسؤولين.",
-          en: "Server-generated, immutable history for administrators.",
-        })}
+        title={msg(lang, localized("staff-pages:auditLog"))}
+        description={msg(lang, localized("staff-pages:serverGeneratedImmutableHistoryForAdministrators"))}
       />
       <div className="list-toolbar">
         <TextField label="Actor" />

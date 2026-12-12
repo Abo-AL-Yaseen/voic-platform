@@ -1,0 +1,22 @@
+{
+  "imageUnavailable": {
+    "ar": "الصورة غير متوفرة",
+    "en": "Image unavailable",
+    "de": "Bild nicht verfügbar"
+  },
+  "aboutTheProduct": {
+    "ar": "عن المنتج",
+    "en": "About the product",
+    "de": "Über das Produkt"
+  },
+  "uses": {
+    "ar": "الاستخدامات",
+    "en": "Uses",
+    "de": "Verwendung"
+  },
+  "sizesAndPackaging": {
+    "ar": "الأحجام وخيارات التعبئة",
+    "en": "Sizes and packaging",
+    "de": "Größen und Verpackungen"
+  }
+}

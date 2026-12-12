@@ -1,3 +1,5 @@
+import { localeCodes, locales } from "../locale";
+import { translate } from "../translations";
 import { useId, useState, type ReactNode } from "react";
 import { pick, type Lang } from "../i18n";
 import { draftImagePreview } from "../services/editorial";
@@ -81,13 +83,10 @@ export function LanguageTabs({
 }) {
   return (
     <EditorTabs
-      tabs={[
-        { key: "ar", label: "العربية" },
-        { key: "en", label: "English" },
-      ]}
+      tabs={localeCodes.map((key) => ({ key, label: locales[key].name }))}
       value={value}
       select={select}
-      label={pick(lang, "لغة المحتوى", "Content language")}
+      label={translate(lang, "editorial-controls:contentLanguage")}
       lang={lang}
     >
       {children}
@@ -109,7 +108,7 @@ export function EditorialImage({ value, className }: { value?: string | null; cl
   );
 }
 
-export type PickerOption = { id: string; ar: string; en: string; image?: string | null };
+export type PickerOption = { id: string; ar: string; en: string; de?: string | null; image?: string | null };
 
 export function RelatedPicker({
   title,
@@ -136,10 +135,10 @@ export function RelatedPicker({
   const optionsById = new Map([...fallback, ...options].map((option) => [option.id, option]));
   const name = (option?: PickerOption) =>
     option?.[lang]?.trim() ||
-    option?.[lang === "ar" ? "en" : "ar"]?.trim() ||
-    pick(lang, "مرجع غير متاح", "Unavailable reference");
+    (lang === "de" ? undefined : option?.[lang === "ar" ? "en" : "ar"]?.trim()) ||
+    translate(lang, "editorial-controls:unavailableReference");
   const results = options.filter(
-    (o) => onSearch || `${o.ar} ${o.en}`.toLowerCase().includes(search.trim().toLowerCase()),
+    (o) => onSearch || `${o.ar} ${o.en} ${o.de ?? ""}`.toLowerCase().includes(search.trim().toLowerCase()),
   );
   const move = (index: number, step: number) => {
     const next = [...value];
@@ -160,7 +159,7 @@ export function RelatedPicker({
                 <span>{text}</span>
                 <button
                   type="button"
-                  aria-label={`${pick(lang, "إزالة", "Remove")} ${text}`}
+                  aria-label={`${translate(lang, "editorial-controls:remove")} ${text}`}
                   onClick={() => {
                     set(value.filter((v) => v !== key));
                     requestAnimationFrame(() => document.getElementById(id)?.focus());
@@ -174,7 +173,7 @@ export function RelatedPicker({
                       type="button"
                       disabled={index === 0}
                       onClick={() => move(index, -1)}
-                      aria-label={`${pick(lang, "نقل لأعلى", "Move up")} ${text}`}
+                      aria-label={`${translate(lang, "editorial-controls:moveUp")} ${text}`}
                     >
                       ↑
                     </button>
@@ -182,7 +181,7 @@ export function RelatedPicker({
                       type="button"
                       disabled={index === value.length - 1}
                       onClick={() => move(index, 1)}
-                      aria-label={`${pick(lang, "نقل لأسفل", "Move down")} ${text}`}
+                      aria-label={`${translate(lang, "editorial-controls:moveDown")} ${text}`}
                     >
                       ↓
                     </button>
@@ -202,14 +201,14 @@ export function RelatedPicker({
         onClick={() => setOpen(!open)}
       >
         {open
-          ? pick(lang, "إغلاق الخيارات", "Close options")
-          : pick(lang, "اختيار", "Choose") + " " + title}
+          ? translate(lang, "editorial-controls:closeOptions")
+          : translate(lang, "editorial-controls:choose") + " " + title}
       </button>
       <div id={`${id}-options`} hidden={!open}>
         {open && (
           <>
             <TextField
-              label={pick(lang, "بحث في الخيارات", "Search options")}
+              label={translate(lang, "editorial-controls:searchOptions")}
               value={search}
               onChange={(event) => {
                 setSearch(event.target.value);
@@ -238,8 +237,8 @@ export function RelatedPicker({
               {!results.length && (
                 <p role="status">
                   {busy
-                    ? pick(lang, "جارٍ التحميل…", "Loading…")
-                    : pick(lang, "لا توجد خيارات مطابقة.", "No matching options.")}
+                    ? translate(lang, "editorial-controls:loading")
+                    : translate(lang, "editorial-controls:noMatchingOptions")}
                 </p>
               )}
             </div>

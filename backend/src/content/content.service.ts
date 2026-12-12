@@ -1,3 +1,5 @@
+import { locales, localeSuffix, resolveLocale, regionalLocale } from "../locales.js";
+import { germanContentAvailable } from "./content.validation.js";
 import { hasPermission } from "../security/permissions.js";
 import {
   Inject,
@@ -193,6 +195,7 @@ export class ContentService {
         ...(fields ? {
           nameAr: bodies.get(d.draftId)?.[fields[0]] ?? "",
           nameEn: bodies.get(d.draftId)?.[fields[1]] ?? "",
+          nameDe: bodies.get(d.draftId)?.[fields[1].replace(/En$/, "De")] ?? "",
           image: bodies.get(d.draftId)?.image ?? null,
         } : {}),
       })),
@@ -490,31 +493,33 @@ export class ContentService {
       };
       if (old) await m.update(CatalogProduct, { id: d.id }, p);
       else await m.insert(CatalogProduct, { ...p, privateNotes: null });
-      for (const locale of ["ar", "en"] as const) {
-        const ar = locale === "ar";
+      for (const locale of locales) {
+        const suffix = localeSuffix[locale];
         const f = (value: string | null, enabled = true) => ({
           value: value || null,
           published: !!value && enabled,
         });
         const prior = await m.findOneBy(CatalogTranslation, { productId: d.id, locale });
         const fields = {
-          name: f(ar ? b.nameAr : b.nameEn),
-          description: f(ar ? b.descriptionAr : b.descriptionEn),
-          ingredients: f(ar ? b.ingredientsAr : b.ingredientsEn, b.ingredientsApproved),
+          name: f(b[`name${suffix}`]),
+          description: f(b[`description${suffix}`]),
+          ingredients: f(b[`ingredients${suffix}`], b.ingredientsApproved),
           aliases: prior?.fields.aliases || { value: [], published: false },
         };
-        const tr = { productId: d.id, locale, published: true, fields };
+        if (locale === "de" && !prior && !fields.name.value && !fields.description.value) continue;
+        const tr = { productId: d.id, locale, published: locale !== "de" || germanContentAvailable(d.kind, b), fields };
         if (prior) await m.update(CatalogTranslation, { productId: d.id, locale }, tr);
         else await m.insert(CatalogTranslation, tr);
       }
-      for (const pack of b.packages) {
+      for (const value of b.packages) {
+        const pack = { ...value, sizeDe: value.sizeDe || null, packagingDe: value.packagingDe || null };
         const exists = await m.existsBy(CatalogPackage, { id: pack.id });
         if (exists) await m.update(CatalogPackage, { id: pack.id }, { ...pack, productId: d.id });
         else await m.insert(CatalogPackage, { ...pack, productId: d.id });
       }
     } else if (d.kind === "categories" || d.kind === "uses") {
       const kind = d.kind === "categories" ? "category" : "usage";
-      const r = { kind, id: d.id, ar: b.ar, en: b.en, published } as CatalogTerm;
+      const r = { kind, id: d.id, ar: b.ar, en: b.en, de: b.de || null, published } as CatalogTerm;
       if (await m.existsBy(CatalogTerm, { kind, id: d.id }))
         await m.update(CatalogTerm, { kind, id: d.id }, r);
       else await m.insert(CatalogTerm, r);
@@ -528,7 +533,8 @@ export class ContentService {
     await this.ready();
     if (id && Object.keys(query).some((k) => k !== "lang")) bad();
     const f = this.filters(query);
-    const lang = query.lang === "en" ? "en" : "ar";
+    const lang = resolveLocale(query.lang);
+    const suffix = localeSuffix[lang];
     if (query.category && !["sweets-baking", "main-dishes"].includes(query.category)) bad();
     if (query.productId && !identifier(query.productId)) bad();
     if (query.status) bad();
@@ -548,10 +554,12 @@ export class ContentService {
         const r = revisions.find((r) => r.id === d.publishedId);
         if (!r) return [];
         const body = structuredClone(r.body);
+        const availableLocales = locales.filter((l) => l !== "de" || germanContentAvailable(kind, body));
+        if (!availableLocales.includes(lang)) return [];
         if (kind === "recipes") {
           if (
-            !body[lang === "ar" ? "titleAr" : "titleEn"]?.trim() ||
-            !body[lang === "ar" ? "descriptionAr" : "descriptionEn"]?.trim()
+            !body[`title${suffix}`]?.trim() ||
+            !body[`description${suffix}`]?.trim()
           )
             return [];
           delete body.id;
@@ -561,18 +569,18 @@ export class ContentService {
           for (const k of ["temperatureC", "knownTimeAr", "knownTimeEn"])
             if (body[k] === null) delete body[k];
         }
-        return [{ ...body, publishedRevision: r.id }];
+        return [{ ...body, availableLocales, publishedRevision: r.id }];
       });
       if (id) {
         const r = records.find((r) => r.id === id || r.slug === id);
         if (!r) throw new NotFoundException();
         return r;
       }
-      const q = f.q.toLocaleLowerCase();
+      const q = f.q.toLocaleLowerCase(regionalLocale[lang]);
       const matching = records.filter(
         (r) =>
           (!q ||
-            [r.titleAr, r.titleEn, r.descriptionAr, r.descriptionEn]
+            [r.titleAr, r.titleEn, r.descriptionAr, r.descriptionEn, ...(lang === "de" ? [r.titleDe, r.descriptionDe] : [])]
               .join(" ")
               .toLocaleLowerCase()
               .includes(q)) &&

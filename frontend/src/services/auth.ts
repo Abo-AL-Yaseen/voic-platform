@@ -1,3 +1,4 @@
+import type { Lang as Locale } from "../locale";
 import { apiRequest } from "./api";
 export type User = {
   id: string;
@@ -21,7 +22,7 @@ export type ProfileInput = Pick<User, "name" | "kind" | "country"> & {
   company?: string;
   phone?: string;
 };
-export type MailInput = { email: string; lang: "ar" | "en"; returnTo: string };
+export type MailInput = { email: string; lang: Locale; returnTo: string };
 export type EmailChallenge = {
   accepted: true;
   challengeId: string;
@@ -29,7 +30,7 @@ export type EmailChallenge = {
   purpose: "verify" | "reset";
   expiresAt: string;
   resendAt: string;
-  lang: "ar" | "en";
+  lang: Locale;
   returnTo: string;
 };
 const base = () => import.meta.env.VITE_API_BASE_URL || window.location.origin;

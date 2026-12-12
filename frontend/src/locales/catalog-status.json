@@ -1,0 +1,52 @@
+{
+  "loadingProducts": {
+    "ar": "جارٍ تحميل المنتجات…",
+    "en": "Loading products…",
+    "de": "Beladeprodukte..."
+  },
+  "productNotFoundOrUnavailable": {
+    "ar": "المنتج غير موجود أو غير متاح.",
+    "en": "Product not found or unavailable.",
+    "de": "Produkt nicht gefunden oder nicht verfügbar."
+  },
+  "invalidLinkOrFiltersChangeTheSelectionOr": {
+    "ar": "الرابط أو الفلاتر غير صالحة. عدّل الاختيارات أو امسح الفلاتر.",
+    "en": "Invalid link or filters. Change the selection or clear filters.",
+    "de": "Ungültiger Link oder Filter. Ändern Sie die Auswahl oder löschen Sie Filter."
+  },
+  "couldNotRefreshPreviouslyLoadedInformationIsShown": {
+    "ar": "تعذّر تحديث البيانات. نعرض المعلومات المحمّلة سابقًا؛ حاول التحديث مجددًا.",
+    "en": "Could not refresh. Previously loaded information is shown; please try again.",
+    "de": "Kann nicht aktualisiert werden. Zuvor geladene Informationen werden angezeigt; bitte versuchen Sie es erneut."
+  },
+  "couldNotLoadProductsPleaseTryAgain": {
+    "ar": "تعذر تحميل المنتجات. حاول مرة أخرى.",
+    "en": "Could not load products. Please try again.",
+    "de": "Konnte keine Produkte laden. Bitte versuchen Sie es erneut."
+  },
+  "retry": {
+    "ar": "إعادة المحاولة",
+    "en": "Retry",
+    "de": "Erneut versuchen"
+  },
+  "refreshingProducts": {
+    "ar": "جارٍ تحديث المنتجات…",
+    "en": "Refreshing products…",
+    "de": "Erfrischende Produkte..."
+  },
+  "noProductsAvailableHere": {
+    "ar": "لا توجد منتجات متاحة هنا.",
+    "en": "No products available here.",
+    "de": "Keine Produkte hier erhältlich."
+  },
+  "productInformationIsUnavailableInThisLanguage": {
+    "ar": "معلومات المنتج غير متاحة بهذه اللغة.",
+    "en": "Product information is unavailable in this language.",
+    "de": "Produktinformationen sind in dieser Sprache nicht verfügbar."
+  },
+  "english": {
+    "ar": "العربية",
+    "en": "English",
+    "de": "Englisch"
+  }
+}

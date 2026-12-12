@@ -1,3 +1,4 @@
+import type { Lang as Locale } from "../locale";
 ﻿import { apiRequest } from "./api";
 export type ContentKind = "products" | "categories" | "uses" | "recipes" | "pages";
 export type Body = Record<string, any>;
@@ -30,6 +31,7 @@ export type EditorialList = {
     updatedAt: string;
     nameAr?: string;
     nameEn?: string;
+    nameDe?: string;
     image?: string | null;
   }[];
   total: number;
@@ -38,8 +40,8 @@ export type EditorialList = {
   totalPages: number;
 };
 export type EditorialListItem = EditorialList["items"][number];
-export function savedName(item: EditorialListItem, locale: "ar" | "en") {
-  return (locale === "ar" ? item.nameAr : item.nameEn)?.trim();
+export function savedName(item: EditorialListItem, locale: Locale) {
+  return (locale === "ar" ? item.nameAr : locale === "de" ? item.nameDe : item.nameEn)?.trim();
 }
 export type Media = {
   id: string;
@@ -48,6 +50,7 @@ export type Media = {
   source: "original" | "upload";
   altAr: string;
   altEn: string;
+  altDe?: string | null;
   version: number;
   archived: boolean;
   createdAt: string;

@@ -1,3 +1,4 @@
+import { translate } from "../../translations";
 import AppLink from "../../components/AppLink";
 import ContentStatus from "../../components/ContentStatus";
 import { useRecipe } from "../../hooks/content/queries";
@@ -17,18 +18,14 @@ export function WeeklyTable({ lang, go }: KitchenNavigation) {
     <section className="hk-feature section-pad" aria-labelledby="weekly-table-title">
       <div className="hk-feature-card">
         <div className="hk-feature-copy">
-          <p className="eyebrow">{pick(lang, "من مطبخنا", "From our kitchen")}</p>
-          <h2 id="weekly-table-title">{pick(lang, "سفرة هالأسبوع", "This week’s table")}</h2>
+          <p className="eyebrow">{translate(lang, "kitchen-entries:fromOurKitchen")}</p>
+          <h2 id="weekly-table-title">{translate(lang, "kitchen-entries:thisWeekSTable")}</h2>
           <p className="hk-weekly-dish">{dish.name[lang]}</p>
           <p>
-            {pick(
-              lang,
-              "اختار أطباقك وحدّد عدد الأشخاص، وخذ معك قائمة المقادير.",
-              "Pick your dishes and guest count, then take the shopping list with you.",
-            )}
+            {translate(lang, "kitchen-entries:pickYourDishesAndGuestCountThenTake")}
           </p>
           <AppLink className="button button-primary" href={withLang(planPath(plan), lang)} go={go}>
-            {pick(lang, "خطّط سفرة هالأسبوع", "Plan this week’s table")} {arrow(lang)}
+            {translate(lang, "kitchen-entries:planThisWeekSTable")} {arrow(lang)}
           </AppLink>
           {dish.slug && recipe.isError && <ContentStatus query={recipe} lang={lang} />}
         </div>
@@ -48,15 +45,11 @@ export function KitchenEntry({ lang, go }: KitchenNavigation) {
       <div>
         <h2>{msg(lang, kitchenTitle)}</h2>
         <p>
-          {pick(
-            lang,
-            "اختار المناسبة، رتّب الأطباق، واحسب المقادير على قدّ ضيوفك.",
-            "Choose an occasion, build a menu and scale the ingredients for your guests.",
-          )}
+          {translate(lang, "kitchen-entries:chooseAnOccasionBuildAMenuAndScale")}
         </p>
       </div>
       <AppLink href={withLang(kitchenPath, lang)} go={go} className="button button-primary">
-        {pick(lang, "خطّط سفرتك", "Plan your table")} {arrow(lang)}
+        {translate(lang, "kitchen-entries:planYourTable")} {arrow(lang)}
       </AppLink>
     </aside>
   );

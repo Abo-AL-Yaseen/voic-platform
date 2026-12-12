@@ -70,6 +70,7 @@ export class InquiryNotifications implements OnModuleInit, BeforeApplicationShut
           .getRepository(CustomerInquiry)
           .findOneByOrFail({ id: job.inquiryId });
         const ar = i.lang === "ar";
+        const de = i.lang === "de";
         const link = new URL(
           `${job.audience === "customer" ? "/account" : "/staff"}/inquiries/${i.id}`,
           this.config.appUrl,
@@ -79,10 +80,10 @@ export class InquiryNotifications implements OnModuleInit, BeforeApplicationShut
         const text = [
           subject,
           job.kind === "submission"
-            ? ar
+            ? de ? "Ihre Lieferanfrage wurde zur Prüfung gespeichert. Eine Auftragsbestätigung steht noch aus." : ar
               ? "حُفظ استفسار التوريد للمراجعة. ليس طلب شراء مقبولًا."
               : "A supply inquiry was saved for review. This is not an accepted order."
-            : ar
+            : de ? "Ihre Lieferanfrage wurde aktualisiert. Melden Sie sich an, um die Aktualisierung anzusehen." : ar
               ? "يوجد تحديث على استفسار التوريد. سجّل الدخول للاطلاع عليه."
               : "There is an update to the supply inquiry. Sign in to review it.",
           link.href,

@@ -1,0 +1,242 @@
+{
+  "use15To128Characters": {
+    "ar": "استخدم 15 محرفًا على الأقل، وبحد أقصى 128.",
+    "en": "Use 15 to 128 characters.",
+    "de": "Verwenden Sie 15 bis 128 Zeichen."
+  },
+  "signIn": {
+    "ar": "تسجيل الدخول",
+    "en": "Sign in",
+    "de": "Anmelden"
+  },
+  "yourSessionExpiredSignInToContinue": {
+    "ar": "انتهت الجلسة. سجّل الدخول للمتابعة.",
+    "en": "Your session expired. Sign in to continue.",
+    "de": "Ihre Sitzung ist abgelaufen. Melden Sie sich an, um fortzufahren."
+  },
+  "checkYourDetails": {
+    "ar": "راجع البيانات",
+    "en": "Check your details",
+    "de": "Prüfen Sie Ihre Angaben"
+  },
+  "email": {
+    "ar": "البريد الإلكتروني",
+    "en": "Email",
+    "de": "E-Mail"
+  },
+  "password": {
+    "ar": "كلمة المرور",
+    "en": "Password",
+    "de": "Passwort"
+  },
+  "signingIn": {
+    "ar": "جارٍ الدخول…",
+    "en": "Signing in…",
+    "de": "Anmeldung läuft …"
+  },
+  "forgotPassword": {
+    "ar": "نسيت كلمة المرور؟",
+    "en": "Forgot password?",
+    "de": "Passwort vergessen?"
+  },
+  "createAnAccount": {
+    "ar": "أنشئ حسابًا",
+    "en": "Create an account",
+    "de": "Konto erstellen"
+  },
+  "passwordsDoNotMatch": {
+    "ar": "كلمتا المرور غير متطابقتين.",
+    "en": "Passwords do not match.",
+    "de": "Passwörter stimmen nicht überein."
+  },
+  "createACustomerAccount": {
+    "ar": "إنشاء حساب عميل",
+    "en": "Create a customer account",
+    "de": "Erstellen Sie ein Kundenkonto"
+  },
+  "createAnAccountToSaveAndTrackYour": {
+    "ar": "أنشئ حسابك لحفظ استفسارات التوريد ومتابعتها.",
+    "en": "Create an account to save and track your supply inquiries.",
+    "de": "Erstellen Sie ein Konto, um Ihre Lieferanfragen zu speichern und zu verfolgen."
+  },
+  "accountType": {
+    "ar": "نوع الحساب",
+    "en": "Account type",
+    "de": "Kontotyp"
+  },
+  "individual": {
+    "ar": "فرد",
+    "en": "Individual",
+    "de": "Einzelperson"
+  },
+  "company": {
+    "ar": "شركة",
+    "en": "Company",
+    "de": "Unternehmen"
+  },
+  "fullName": {
+    "ar": "الاسم الكامل",
+    "en": "Full name",
+    "de": "Vollständiger Name"
+  },
+  "companyName": {
+    "ar": "اسم الشركة",
+    "en": "Company name",
+    "de": "Unternehmensname"
+  },
+  "country": {
+    "ar": "الدولة",
+    "en": "Country",
+    "de": "Land"
+  },
+  "phoneOptional": {
+    "ar": "الهاتف (اختياري)",
+    "en": "Phone (optional)",
+    "de": "Telefon (optional)"
+  },
+  "confirmPassword": {
+    "ar": "تأكيد كلمة المرور",
+    "en": "Confirm password",
+    "de": "Passwort bestätigen"
+  },
+  "verifyYourEmailBeforeSubmittingASupplyInquiry": {
+    "ar": "يجب تأكيد بريدك الإلكتروني قبل إرسال استفسار توريد.",
+    "en": "Verify your email before submitting a supply inquiry.",
+    "de": "Überprüfen Sie Ihre E-Mail, bevor Sie eine Lieferanfrage einreichen."
+  },
+  "privacyPolicy": {
+    "ar": "سياسة الخصوصية",
+    "en": "Privacy Policy",
+    "de": "Datenschutzerklärung"
+  },
+  "sending": {
+    "ar": "جارٍ الإرسال…",
+    "en": "Sending…",
+    "de": "Versenden..."
+  },
+  "createAccount": {
+    "ar": "إنشاء الحساب",
+    "en": "Create account",
+    "de": "Konto erstellen"
+  },
+  "iAlreadyHaveAnAccount": {
+    "ar": "عندي حساب",
+    "en": "I already have an account",
+    "de": "Ich habe bereits ein Konto"
+  },
+  "emailVerified": {
+    "ar": "تم تأكيد البريد الإلكتروني",
+    "en": "Email verified",
+    "de": "E-Mail-Adresse bestätigt"
+  },
+  "verifyYourEmail": {
+    "ar": "تأكيد البريد الإلكتروني",
+    "en": "Verify your email",
+    "de": "Überprüfen Sie Ihre E-Mail"
+  },
+  "enterYourEmailedCodeToSubmitSupplyInquiries": {
+    "ar": "أدخل الرمز الذي يصلك بالبريد لتتمكن من إرسال استفسارات التوريد.",
+    "en": "Enter your emailed code to submit supply inquiries.",
+    "de": "Geben Sie Ihren E-Mail-Code ein, um Lieferanfragen einzureichen."
+  },
+  "yourEmailIsVerifiedYouCanContinue": {
+    "ar": "تم تأكيد بريدك. يمكنك المتابعة.",
+    "en": "Your email is verified. You can continue.",
+    "de": "Ihre E-Mail ist verifiziert. Sie können fortfahren."
+  },
+  "loading": {
+    "ar": "جارٍ التحميل…",
+    "en": "Loading…",
+    "de": "Wird geladen …"
+  },
+  "requesting": {
+    "ar": "جارٍ الطلب…",
+    "en": "Requesting…",
+    "de": "Beantragen..."
+  },
+  "requestVerificationCode": {
+    "ar": "طلب رمز التأكيد",
+    "en": "Request verification code",
+    "de": "Prüfcode des Antrags"
+  },
+  "continue": {
+    "ar": "متابعة",
+    "en": "Continue",
+    "de": "Weiter"
+  },
+  "backToAccount": {
+    "ar": "العودة إلى الحساب",
+    "en": "Back to account",
+    "de": "Zurück zu Konto"
+  },
+  "recoverYourPassword": {
+    "ar": "استعادة كلمة المرور",
+    "en": "Recover your password",
+    "de": "Wiederherstellen Sie Ihr Passwort"
+  },
+  "enterYourAccountEmailToRequestARecovery": {
+    "ar": "أدخل بريد حسابك لطلب رمز استعادة. إن كان مرتبطًا بحساب مؤهل، فستصلك رسالة بالرمز.",
+    "en": "Enter your account email to request a recovery code. If it belongs to an eligible account, a code will be emailed to you.",
+    "de": "Geben sie ihre konto-e-mail ein, um einen wiederherstellungscode anzufordern wenn es zu einem berechtigten konto gehört, wird ihnen ein code per e-mail zugesandt."
+  },
+  "requestRecoveryCode": {
+    "ar": "طلب رمز الاستعادة",
+    "en": "Request recovery code",
+    "de": "Anforderungsrückforderungscode"
+  },
+  "backToSignIn": {
+    "ar": "العودة لتسجيل الدخول",
+    "en": "Back to sign in",
+    "de": "Zurück zum Anmelden"
+  },
+  "resetPassword": {
+    "ar": "إعادة تعيين كلمة المرور",
+    "en": "Reset password",
+    "de": "Passwort zurücksetzen"
+  },
+  "enterYourRecoveryCodeThenChooseANew": {
+    "ar": "أدخل رمز الاستعادة، ثم اختر كلمة مرور جديدة.",
+    "en": "Enter your recovery code, then choose a new password.",
+    "de": "Geben Sie Ihren Wiederherstellungscode ein und wählen Sie dann ein neues Passwort."
+  },
+  "passwordResetPreviousSessionsWereRevokedSignIn": {
+    "ar": "تم تغيير كلمة المرور وإبطال الجلسات السابقة. سجّل الدخول مجددًا.",
+    "en": "Password reset. Previous sessions were revoked. Sign in again.",
+    "de": "Zurücksetzen des Passworts. Frühere Sitzungen wurden widerrufen. Wiedereinloggen."
+  },
+  "saveYourPasswordWithin5MinutesOfConfirming": {
+    "ar": "احفظ كلمة المرور خلال 5 دقائق من تأكيد الرمز.",
+    "en": "Save your password within 5 minutes of confirming the code.",
+    "de": "Speichern Sie Ihr Passwort innerhalb von 5 Minuten nach Bestätigung des Codes."
+  },
+  "newPassword": {
+    "ar": "كلمة المرور الجديدة",
+    "en": "New password",
+    "de": "Neues Passwort"
+  },
+  "saving": {
+    "ar": "جارٍ الحفظ…",
+    "en": "Saving…",
+    "de": "Rettung..."
+  },
+  "savePassword": {
+    "ar": "حفظ كلمة المرور",
+    "en": "Save password",
+    "de": "Passwort speichern"
+  },
+  "requestANewRecoveryCodeToContinue": {
+    "ar": "اطلب رمز استعادة جديدًا للمتابعة.",
+    "en": "Request a new recovery code to continue.",
+    "de": "Fordern Sie einen neuen Wiederherstellungscode zum Weiterfahren an."
+  },
+  "requestANewRecoveryCode": {
+    "ar": "طلب رمز استعادة جديد",
+    "en": "Request a new recovery code",
+    "de": "Anfordern eines neuen Wiederherstellungscodes"
+  },
+  "additionalAuthenticationIsNotConnectedYet": {
+    "ar": "المصادقة الإضافية غير متصلة بعد.",
+    "en": "Additional authentication is not connected yet.",
+    "de": "Zusätzliche Authentifizierung ist noch nicht verbunden."
+  }
+}

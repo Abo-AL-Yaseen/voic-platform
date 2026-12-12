@@ -1,0 +1,42 @@
+{
+  "thisFieldIsRequired": {
+    "ar": "هذا الحقل مطلوب.",
+    "en": "This field is required.",
+    "de": "Dieses Feld ist erforderlich."
+  },
+  "enterAValidEmailAddress": {
+    "ar": "أدخل بريدًا إلكترونيًا صحيحًا.",
+    "en": "Enter a valid email address.",
+    "de": "Geben Sie eine gültige E-Mail-Adresse ein."
+  },
+  "authenticationCode": {
+    "ar": "رمز المصادقة",
+    "en": "Authentication code",
+    "de": "Authentifizierungscode"
+  },
+  "recoveryCode": {
+    "ar": "رمز الاسترداد",
+    "en": "Recovery code",
+    "de": "Wiederherstellungscode"
+  },
+  "staffVerification": {
+    "ar": "تحقق إضافي للموظف",
+    "en": "Staff verification",
+    "de": "Bestätigung für Mitarbeitende"
+  },
+  "verify": {
+    "ar": "تحقق",
+    "en": "Verify",
+    "de": "Bestätigen"
+  },
+  "useARecoveryCode": {
+    "ar": "استخدم رمز استرداد",
+    "en": "Use a recovery code",
+    "de": "Verwenden Sie einen Wiederherstellungscode"
+  },
+  "useAnAuthenticationCode": {
+    "ar": "استخدم رمز المصادقة",
+    "en": "Use an authentication code",
+    "de": "Verwenden Sie einen Authentifizierungscode"
+  }
+}

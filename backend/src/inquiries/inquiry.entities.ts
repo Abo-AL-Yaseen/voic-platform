@@ -1,3 +1,4 @@
+import { type Locale } from "../locales.js";
 import { Column, Entity, PrimaryColumn } from "typeorm";
 import type { InquiryStatus, SubmittedStatus } from "./workflow.entities.js";
 
@@ -25,7 +26,7 @@ export class CustomerInquiry {
   @Column({ type: "varchar", length: 32, unique: true }) reference!: string;
   @Column({ type: "varchar", length: 24 }) status!: InquiryStatus;
   @Column({ type: "int" }) revision!: number;
-  @Column({ type: "varchar", length: 2 }) lang!: "ar" | "en";
+  @Column({ type: "varchar", length: 2 }) lang!: Locale;
   @Column({ type: "json" }) fields!: InquiryFields;
   @Column({ type: "varchar", length: 254 }) contactEmail!: string;
   @Column({ type: "varchar", length: 36, nullable: true }) submissionKey!: string | null;

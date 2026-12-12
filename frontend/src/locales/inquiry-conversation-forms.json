@@ -1,0 +1,207 @@
+{
+  "previous": {
+    "ar": "السابق",
+    "en": "Previous",
+    "de": "Zurück"
+  },
+  "next": {
+    "ar": "التالي",
+    "en": "Next",
+    "de": "Weiter"
+  },
+  "conversationWithTheCompany": {
+    "ar": "المحادثة مع الشركة",
+    "en": "Conversation with the company",
+    "de": "Gespräch mit dem Unternehmen"
+  },
+  "noMessagesOnThisPage": {
+    "ar": "لا توجد رسائل في هذه الصفحة.",
+    "en": "No messages on this page.",
+    "de": "Keine Nachrichten auf dieser Seite."
+  },
+  "companyStaff": {
+    "ar": "فريق الشركة",
+    "en": "Company staff",
+    "de": "Mitarbeiter des Unternehmens"
+  },
+  "customer": {
+    "ar": "العميل",
+    "en": "Customer",
+    "de": "Kunde"
+  },
+  "savedSuccessfully": {
+    "ar": "تم الحفظ بنجاح.",
+    "en": "Saved successfully.",
+    "de": "Erfolgreich gerettet."
+  },
+  "enterExplanatoryTextInTheCorrespondingField": {
+    "ar": "اكتب رسالة توضيحية في الحقل المخصص.",
+    "en": "Enter explanatory text in the corresponding field.",
+    "de": "Geben Sie den erläuternden Text in das entsprechende Feld ein."
+  },
+  "recordRefreshedReviewStateAndMessagesYourUnsent": {
+    "ar": "تم تحديث السجل. راجع الحالة والرسائل؛ بقي نصك غير المرسل محفوظًا في الصفحة.",
+    "en": "Record refreshed. Review state and messages; your unsent text remains on this page.",
+    "de": "Aktualisiert aufzeichnen. Status und Nachrichten überprüfen; Ihr nicht gesendeter Text bleibt auf dieser Seite."
+  },
+  "refreshAndReviewKeepingText": {
+    "ar": "تحديث ومراجعة مع الاحتفاظ بالنص",
+    "en": "Refresh and review, keeping text",
+    "de": "Aktualisieren und prüfen (Text behalten)"
+  },
+  "aNewUpdateArrivedReviewTheRecordBefore": {
+    "ar": "وصل تحديث جديد. راجع السجل قبل إرسال نصك؛ لم يتغير النص غير المرسل.",
+    "en": "A new update arrived. Review the record before sending; your unsent text is unchanged.",
+    "de": "Es gibt eine Aktualisierung. Prüfen Sie den Eintrag vor dem Senden. Ihr Entwurf bleibt erhalten."
+  },
+  "saving": {
+    "ar": "جارٍ الحفظ…",
+    "en": "Saving…",
+    "de": "Rettung..."
+  },
+  "thisInquiryIsReadOnly": {
+    "ar": "هذا الاستفسار للقراءة فقط.",
+    "en": "This inquiry is read-only.",
+    "de": "Diese Anfrage ist read-only."
+  },
+  "unsentTextRetainedOnThisPage": {
+    "ar": "نص غير مرسل محفوظ في هذه الصفحة",
+    "en": "Unsent text retained on this page",
+    "de": "Nicht gesendeter Text bleibt auf dieser Seite erhalten"
+  },
+  "unsentCustomerMessage": {
+    "ar": "نص الرسالة غير المرسلة",
+    "en": "Unsent customer message",
+    "de": "Nicht gesendete Kundennachricht"
+  },
+  "unsavedInternalNote": {
+    "ar": "الملاحظة الداخلية غير المحفوظة",
+    "en": "Unsaved internal note",
+    "de": "Nicht gespeicherte interne Notiz"
+  },
+  "unsentTextCopied": {
+    "ar": "نُسخ النص غير المرسل.",
+    "en": "Unsent text copied.",
+    "de": "Nicht gesendeter Text kopiert."
+  },
+  "copyFailedSelectTheDisplayedTextAndCopy": {
+    "ar": "تعذر النسخ؛ حدّد النص الظاهر وانسخه يدويًا.",
+    "en": "Copy failed; select the displayed text and copy it manually.",
+    "de": "Kopieren Sie fehlgeschlagen; wählen Sie den angezeigten Text aus und kopieren Sie ihn manuell."
+  },
+  "copyUnsentText": {
+    "ar": "نسخ النص غير المرسل",
+    "en": "Copy unsent text",
+    "de": "Kopieren Sie nicht gesendeten Text"
+  },
+  "staffActionsAreUnavailableInThisEnvironment": {
+    "ar": "إجراءات الموظفين غير متاحة في هذه البيئة.",
+    "en": "Staff actions are unavailable in this environment.",
+    "de": "Personalaktionen sind in diesem Umfeld nicht verfügbar."
+  },
+  "customerVisibleMessage": {
+    "ar": "رسالة مرئية للعميل",
+    "en": "Customer-visible message",
+    "de": "Kundensichtbare Nachricht"
+  },
+  "sendAdditionalInformation": {
+    "ar": "إرسال معلومات إضافية",
+    "en": "Send additional information",
+    "de": "Übermittlung zusätzlicher Informationen"
+  },
+  "messageToCustomer": {
+    "ar": "نص الرسالة للعميل",
+    "en": "Message to customer",
+    "de": "Nachricht an den Kunden"
+  },
+  "yourReplyToTheCompany": {
+    "ar": "ردك للشركة",
+    "en": "Your reply to the company",
+    "de": "Ihre Antwort an das Unternehmen"
+  },
+  "plainTextUpTo4000CharactersTheOriginal": {
+    "ar": "نص عادي حتى 4000 محرف؛ لا يغيّر بيانات الطلب الأصلية.",
+    "en": "Plain text up to 4000 characters; the original request stays unchanged.",
+    "de": "Klartext bis zu 4000 Zeichen; die ursprüngliche Anforderung bleibt unverändert."
+  },
+  "nextStatus": {
+    "ar": "الحالة التالية",
+    "en": "Next status",
+    "de": "Nächster Stand"
+  },
+  "messageOnlyKeepStatus": {
+    "ar": "رسالة فقط دون تغيير الحالة",
+    "en": "Message only, keep status",
+    "de": "Nur Meldung, Status beibehalten"
+  },
+  "unavailable": {
+    "ar": "غير متاح",
+    "en": "unavailable",
+    "de": "nicht verfügbar"
+  },
+  "sendToCustomer": {
+    "ar": "إرسال للعميل",
+    "en": "Send to customer",
+    "de": "Senden an den Kunden"
+  },
+  "sendReply": {
+    "ar": "إرسال الرد",
+    "en": "Send reply",
+    "de": "Antwort senden"
+  },
+  "privateInternalNote": {
+    "ar": "ملاحظة داخلية خاصة",
+    "en": "Private internal note",
+    "de": "Private interne Anmerkung"
+  },
+  "visibleOnlyToAuthorizedStaffNeverSentTo": {
+    "ar": "يراها الموظفون المصرّح لهم فقط. لا تُرسل إلى العميل أو بريده.",
+    "en": "Visible only to authorized staff. Never sent to the customer or their email.",
+    "de": "Sichtbar nur für autorisierte Mitarbeiter. Niemals an den Kunden oder seine E-Mail gesendet."
+  },
+  "internalNoteText": {
+    "ar": "نص الملاحظة الداخلية",
+    "en": "Internal note text",
+    "de": "Interne Anmerkung"
+  },
+  "saveInternalNote": {
+    "ar": "حفظ ملاحظة داخلية",
+    "en": "Save internal note",
+    "de": "Speichern Sie interne Notiz"
+  },
+  "theResultIsUncertainCheckItBeforeRetrying": {
+    "ar": "نتيجة العملية غير مؤكدة. تحقق منها قبل إعادة المحاولة.",
+    "en": "The result is uncertain. Check it before retrying.",
+    "de": "Das Ergebnis ist unsicher. Überprüfen Sie es, bevor Sie es erneut versuchen."
+  },
+  "noAcknowledgmentFoundYouCanRetryTheSame": {
+    "ar": "لم يُعثر على تأكيد. يمكنك إعادة المحاولة بنفس الطلب.",
+    "en": "No acknowledgment found. You can retry the same request.",
+    "de": "Keine Bestätigung gefunden. Sie können die gleiche Anfrage wiederholen."
+  },
+  "checkActionResult": {
+    "ar": "تحقق من نتيجة العملية",
+    "en": "Check action result",
+    "de": "Ergebnis der Überprüfung"
+  },
+  "confirmClosingInquiry": {
+    "ar": "تأكيد إغلاق الاستفسار",
+    "en": "Confirm closing inquiry",
+    "de": "Abschlussanfrage bestätigen"
+  },
+  "theInquiryBecomesReadOnlyClosingDoesNotMean": {
+    "ar": "سيصبح الاستفسار للقراءة فقط. الإغلاق لا يعني قبول طلب شراء أو دفعه أو تنفيذه.",
+    "en": "The inquiry becomes read-only. Closing does not mean an accepted, paid or fulfilled order.",
+    "de": "Der Abschluss bedeutet nicht, dass es sich um eine angenommene, bezahlte oder erfüllte Bestellung handelt."
+  },
+  "cancel": {
+    "ar": "رجوع",
+    "en": "Cancel",
+    "de": "Abbrechen"
+  },
+  "confirmClose": {
+    "ar": "تأكيد الإغلاق",
+    "en": "Confirm close",
+    "de": "Schließen bestätigen"
+  }
+}

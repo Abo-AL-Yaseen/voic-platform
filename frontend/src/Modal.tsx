@@ -1,3 +1,4 @@
+import { localized } from "./translations";
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { direction, msg, type Lang } from "./i18n";
@@ -69,10 +70,7 @@ export default function Modal({
             type="button"
             autoFocus
             onClick={onClose}
-            aria-label={msg(lang, {
-              ar: "إغلاق النافذة",
-              en: "Close dialog",
-            })}
+            aria-label={msg(lang, localized("modal:closeDialog"))}
           >
             ×
           </button>

@@ -1,3 +1,4 @@
+import { translate } from "../translations";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useAuth, useLogout, authFailure } from "../hooks/auth/queries";
 import { useSecurityQuery, useSecurityAction } from "../hooks/staff-security/queries";
@@ -11,45 +12,44 @@ import { TextField, PasswordField, SelectField } from "../components/FormFields"
 import AppLink from "../components/AppLink";
 import { msg, withLang, type Lang } from "../i18n";
 import { ApiError } from "../services/api";
-const t = (lang: Lang, ar: string, en: string) => msg(lang, { ar, en });
 export function securityFailure(error: unknown, lang: Lang) {
   const code = error instanceof ApiError ? (error.details as any)?.code : "";
-  const messages: Record<string, [string, string]> = {
-    MFA_REQUIRED: ["أكمل التحقق بخطوتين أولًا.", "Complete MFA first."],
+  const messages: Record<string, [string, string, string]> = {
+    MFA_REQUIRED: ["أكمل التحقق بخطوتين أولًا.", "Complete MFA first.", "Schließen Sie zuerst die Zwei-Faktor-Authentifizierung ab."],
     MFA_INVALID: [
       "الرمز غير صحيح أو استُخدم. انتظر الرمز التالي أو استخدم رمز استرداد آخر.",
-      "The code is invalid or already used. Wait for the next code or use another recovery code.",
+      "The code is invalid or already used. Wait for the next code or use another recovery code.", "Der Code ist ungültig oder wurde bereits verwendet. Warten Sie auf den nächsten Code oder nutzen Sie einen anderen Wiederherstellungscode.",
     ],
     MFA_EXPIRED: [
       "انتهت مهلة الإعداد. ابدأ من جديد أو سجل الدخول مجددًا.",
-      "Setup expired. Start again or sign in again.",
+      "Setup expired. Start again or sign in again.", "Die Einrichtung ist abgelaufen. Starten Sie erneut oder melden Sie sich erneut an.",
     ],
     REAUTH_REQUIRED: [
       "أكد كلمة المرور والتحقق الثاني من أمان الموظف ثم أعد المحاولة.",
-      "Confirm your password and MFA in Staff security, then retry.",
+      "Confirm your password and MFA in Staff security, then retry.", "Bestätigen Sie Passwort und zweiten Faktor im Sicherheitsbereich für Mitarbeitende und versuchen Sie es erneut.",
     ],
     STAFF_SUSPENDED: [
       "الحساب موقوف. راجع مسؤول VOIC.",
-      "This account is suspended. Contact a VOIC administrator.",
+      "This account is suspended. Contact a VOIC administrator.", "Dieses Konto ist gesperrt. Wenden Sie sich an die VOIC-Administration.",
     ],
     LAST_ADMINISTRATOR: [
       "يجب الإبقاء على مسؤول نشط واحد على الأقل.",
-      "At least one active administrator must remain.",
+      "At least one active administrator must remain.", "Mindestens ein aktives Administratorkonto muss bestehen bleiben.",
     ],
     EMPLOYEE_CONFLICT: [
       "تغير الحساب. حدّث التفاصيل وراجع الإجراء.",
-      "The account changed. Refresh its details and review the action.",
+      "The account changed. Refresh its details and review the action.", "Das Konto wurde geändert. Aktualisieren Sie seine Angaben und prüfen Sie die Aktion erneut.",
     ],
     INVITATION_EXISTS: [
       "الحساب أو الدعوة موجودان. راجع الحساب أو الدعوة الحالية.",
-      "This account or invitation already exists. Review the existing record.",
+      "This account or invitation already exists. Review the existing record.", "Das Konto oder die Einladung besteht bereits. Prüfen Sie den bestehenden Eintrag.",
     ],
     MFA_SELF_RESET: [
       "استبدل عامل حسابك من أمان الموظف مع إثبات العامل الحالي.",
-      "Replace your own factor in Staff security using existing-factor proof.",
+      "Replace your own factor in Staff security using existing-factor proof.", "Wechseln Sie Ihren zweiten Faktor im Sicherheitsbereich und bestätigen Sie den Wechsel mit dem bisherigen Faktor.",
     ],
   };
-  return messages[code] ? t(lang, ...messages[code]!) : authFailure(error, lang);
+  return messages[code] ? messages[code]![lang === "ar" ? 0 : lang === "de" ? 2 : 1] : authFailure(error, lang);
 }
 type Props = { lang: Lang; go: (href: string) => void };
 export function StaffSecurityPage({ lang, go }: Props) {
@@ -137,27 +137,27 @@ export function StaffSecurityPage({ lang, go }: Props) {
   if (!auth.pending && (!user || user.role === "customer"))
     return (
       <main className="section-pad access-page">
-        <h1>{t(lang, "أمان الموظف", "Staff security")}</h1>
+        <h1>{translate(lang, "staff-security-pages-forms:staffSecurity")}</h1>
         <AppLink
           go={go}
           href={withLang(user ? "/account" : "/login?returnTo=%2Fstaff%2Fsecurity", lang)}
         >
-          {t(lang, "تسجيل الدخول إلى حساب الموظف", "Sign in to your staff account")}
+          {translate(lang, "staff-security-pages-forms:signInToYourStaffAccount")}
         </AppLink>
       </main>
     );
   if (auth.session?.staffAuth === "suspended")
     return (
       <main className="section-pad">
-        <h1>{t(lang, "الحساب موقوف", "Account suspended")}</h1>
-        <p>{t(lang, "راجع مسؤول VOIC.", "Contact a VOIC administrator.")}</p>
+        <h1>{translate(lang, "staff-security-pages-forms:accountSuspended")}</h1>
+        <p>{translate(lang, "staff-security-pages-forms:contactAVoicAdministrator")}</p>
         <button
           onClick={async () => {
             await logout.mutateAsync();
             go(withLang("/login", lang));
           }}
         >
-          {t(lang, "تسجيل الخروج", "Log out")}
+          {translate(lang, "staff-security-pages-forms:logOut")}
         </button>
       </main>
     );
@@ -165,8 +165,8 @@ export function StaffSecurityPage({ lang, go }: Props) {
     <main className="section-pad">
       <section className="security-panel auth-card">
         <p className="eyebrow">VOIC</p>
-        <h1>{t(lang, "أمان الموظف والتحقق بخطوتين", "Staff security and MFA")}</h1>
-        {auth.pending && <p role="status">{t(lang, "جارٍ التحقق…", "Checking…")}</p>}
+        <h1>{translate(lang, "staff-security-pages-forms:staffSecurityAndMfa")}</h1>
+        {auth.pending && <p role="status">{translate(lang, "staff-security-pages-forms:checking")}</p>}
         {user && (
           <p>
             <bdi>{user.email}</bdi>
@@ -174,17 +174,13 @@ export function StaffSecurityPage({ lang, go }: Props) {
         )}
         {user && auth.session?.staffAuth === "verify_email" ? (
           <AppLink go={go} href={withLang("/verify-email?returnTo=%2Fstaff%2Fsecurity", lang)}>
-            {t(lang, "أكد بريدك الإلكتروني أولًا", "Verify your email first")}
+            {translate(lang, "staff-security-pages-forms:verifyYourEmailFirst")}
           </AppLink>
         ) : (
           <>
             {restricted && !codes && (
               <p>
-                {t(
-                  lang,
-                  "الجلسة مقيدة لخمس دقائق. لا تتاح بيانات الموظفين قبل إكمال التحقق. عند انتهائها سجّل الدخول مجددًا.",
-                  "This session is restricted for five minutes. Staff data is unavailable until verification succeeds. Sign in again if it expires.",
-                )}
+                {translate(lang, "staff-security-pages-forms:thisSessionIsRestrictedForFiveMinutesStaff")}
               </p>
             )}
             {!!error && <p role="alert">{securityFailure(error, lang)}</p>}
@@ -192,19 +188,15 @@ export function StaffSecurityPage({ lang, go }: Props) {
               <div role="alert">
                 {securityFailure(query.error, lang)}{" "}
                 <button onClick={() => query.refetch()}>
-                  {t(lang, "إعادة المحاولة", "Retry")}
+                  {translate(lang, "staff-security-pages-forms:retry")}
                 </button>
               </div>
             )}
             {codes ? (
-              <section aria-label={t(lang, "رموز الاسترداد", "Recovery codes")}>
-                <h2>{t(lang, "احفظ الرموز بشكل خاص", "Store these codes privately")}</h2>
+              <section aria-label={translate(lang, "staff-security-pages-forms:recoveryCodes")}>
+                <h2>{translate(lang, "staff-security-pages-forms:storeTheseCodesPrivately")}</h2>
                 <p>
-                  {t(
-                    lang,
-                    "تظهر مرة واحدة فقط. كل رمز صالح لاستخدام واحد. لا تشاركها في المحادثات أو البريد.",
-                    "These appear only once. Each code works once. Keep them private and out of chats or email.",
-                  )}
+                  {translate(lang, "staff-security-pages-forms:theseAppearOnlyOnceEachCodeWorksOnce")}
                 </p>
                 <ul className="recovery-codes" dir="ltr">
                   {codes.map((c) => (
@@ -220,7 +212,7 @@ export function StaffSecurityPage({ lang, go }: Props) {
                     go(withLang("/staff", lang));
                   }}
                 >
-                  {t(lang, "حفظت الرموز بشكل آمن", "I stored the codes securely")}
+                  {translate(lang, "staff-security-pages-forms:iStoredTheCodesSecurely")}
                 </button>
               </section>
             ) : (
@@ -228,25 +220,21 @@ export function StaffSecurityPage({ lang, go }: Props) {
                 <form className="stack-form" onSubmit={submit}>
                   {enrollment ? (
                     <>
-                      <h2>{t(lang, "اربط تطبيق المصادقة", "Connect your authenticator")}</h2>
+                      <h2>{translate(lang, "staff-security-pages-forms:connectYourAuthenticator")}</h2>
                       <img
                         width="260"
                         height="260"
                         src={enrollment.qr}
-                        alt={t(lang, "رمز إعداد تطبيق المصادقة", "Authenticator setup QR code")}
+                        alt={translate(lang, "staff-security-pages-forms:authenticatorSetupQrCode")}
                       />
                       <p>
-                        {t(lang, "المفتاح اليدوي الخاص:", "Private manual setup key:")}{" "}
+                        {translate(lang, "staff-security-pages-forms:privateManualSetupKey")}{" "}
                         <code className="private-secret" dir="ltr">
                           {enrollment.secret}
                         </code>
                       </p>
                       <p>
-                        {t(
-                          lang,
-                          "أدخل الرمز لتفعيل العامل. تنتهي هذه الخطوة خلال خمس دقائق.",
-                          "Enter the code to activate MFA. This step expires in five minutes.",
-                        )}
+                        {translate(lang, "staff-security-pages-forms:enterTheCodeToActivateMfaThisStep")}
                       </p>
                     </>
                   ) : (
@@ -254,11 +242,11 @@ export function StaffSecurityPage({ lang, go }: Props) {
                       {!restricted && query.data.enrolled && (
                         <>
                           <p>
-                            {t(lang, "رموز الاسترداد المتبقية:", "Remaining recovery codes:")}{" "}
+                            {translate(lang, "staff-security-pages-forms:remainingRecoveryCodes")}{" "}
                             {query.data.recoveryRemaining}
                           </p>
                           <SelectField
-                            label={t(lang, "الإجراء الأمني", "Security action")}
+                            label={translate(lang, "staff-security-pages-forms:securityAction")}
                             value={mode}
                             onChange={(e) => {
                               setMode(e.target.value);
@@ -267,35 +255,27 @@ export function StaffSecurityPage({ lang, go }: Props) {
                             }}
                           >
                             <option value="reauthenticate">
-                              {t(
-                                lang,
-                                "تأكيد حديث للإجراءات الحساسة",
-                                "Reauthenticate for sensitive actions",
-                              )}
+                              {translate(lang, "staff-security-pages-forms:reauthenticateForSensitiveActions")}
                             </option>
                             <option value="replace">
-                              {t(lang, "استبدال تطبيق المصادقة", "Replace authenticator")}
+                              {translate(lang, "staff-security-pages-forms:replaceAuthenticator")}
                             </option>
                             <option value="recovery">
-                              {t(lang, "إنشاء رموز استرداد جديدة", "Regenerate recovery codes")}
+                              {translate(lang, "staff-security-pages-forms:regenerateRecoveryCodes")}
                             </option>
                             <option value="password">
-                              {t(lang, "تغيير كلمة المرور", "Change password")}
+                              {translate(lang, "staff-security-pages-forms:changePassword")}
                             </option>
                           </SelectField>
                           <p>
-                            {t(
-                              lang,
-                              "الاستبدال أو تغيير كلمة المرور أو الرموز يلغي الجلسات الأخرى. الرموز القديمة تُلغى عند التجديد.",
-                              "Replacement, password changes and code regeneration revoke other sessions. Regeneration invalidates old recovery codes.",
-                            )}
+                            {translate(lang, "staff-security-pages-forms:replacementPasswordChangesAndCodeRegenerationRevokeOther")}
                           </p>
                         </>
                       )}
                       {(!restricted || !query.data.enrolled) && (
                         <PasswordField
                           lang={lang}
-                          label={t(lang, "كلمة المرور الحالية", "Current password")}
+                          label={translate(lang, "staff-security-pages-forms:currentPassword")}
                           required
                           maxLength={128}
                           autoComplete="current-password"
@@ -306,7 +286,7 @@ export function StaffSecurityPage({ lang, go }: Props) {
                       {!restricted && mode === "password" && (
                         <PasswordField
                           lang={lang}
-                          label={t(lang, "كلمة المرور الجديدة", "New password")}
+                          label={translate(lang, "staff-security-pages-forms:newPassword")}
                           required
                           minLength={15}
                           maxLength={128}
@@ -325,11 +305,7 @@ export function StaffSecurityPage({ lang, go }: Props) {
                               setCode("");
                             }}
                           />{" "}
-                          {t(
-                            lang,
-                            "استخدام رمز استرداد بدل رمز التطبيق",
-                            "Use a recovery code instead",
-                          )}
+                          {translate(lang, "staff-security-pages-forms:useARecoveryCodeInstead")}
                         </label>
                       )}
                     </>
@@ -338,8 +314,8 @@ export function StaffSecurityPage({ lang, go }: Props) {
                     <TextField
                       label={
                         recovery && !enrollment
-                          ? t(lang, "رمز الاسترداد", "Recovery code")
-                          : t(lang, "رمز تطبيق المصادقة", "Authenticator code")
+                          ? translate(lang, "staff-security-pages-forms:recoveryCode")
+                          : translate(lang, "staff-security-pages-forms:authenticatorCode")
                       }
                       dir="ltr"
                       autoComplete="one-time-code"
@@ -355,12 +331,12 @@ export function StaffSecurityPage({ lang, go }: Props) {
                   )}
                   <button className="button button-primary" disabled={busy || auth.pending}>
                     {busy
-                      ? t(lang, "جارٍ التحقق…", "Verifying…")
+                      ? translate(lang, "staff-security-pages-forms:verifying")
                       : enrollment
-                        ? t(lang, "تأكيد التفعيل", "Confirm enrollment")
+                        ? translate(lang, "staff-security-pages-forms:confirmEnrollment")
                         : !query.data.enrolled
-                          ? t(lang, "بدء إعداد التحقق", "Start MFA setup")
-                          : t(lang, "تأكيد", "Confirm")}
+                          ? translate(lang, "staff-security-pages-forms:startMfaSetup")
+                          : translate(lang, "staff-security-pages-forms:confirm")}
                   </button>
                   {enrollment && (
                     <button
@@ -371,18 +347,18 @@ export function StaffSecurityPage({ lang, go }: Props) {
                         setCode("");
                       }}
                     >
-                      {t(lang, "إلغاء الإعداد", "Cancel setup")}
+                      {translate(lang, "staff-security-pages-forms:cancelSetup")}
                     </button>
                   )}
                 </form>
               )
             )}
             {success && !codes && (
-              <p role="status">{t(lang, "اكتمل التحقق بنجاح.", "Verification completed.")}</p>
+              <p role="status">{translate(lang, "staff-security-pages-forms:verificationCompleted")}</p>
             )}
             {!restricted && !codes && (
               <AppLink className="button button-secondary" go={go} href={withLang("/staff", lang)}>
-                {t(lang, "مساحة الموظفين", "Staff workspace")}
+                {translate(lang, "staff-security-pages-forms:staffWorkspace")}
               </AppLink>
             )}
           </>
@@ -399,7 +375,7 @@ export function StaffSecurityPage({ lang, go }: Props) {
             }
           }}
         >
-          {t(lang, "تسجيل الخروج", "Log out")}
+          {translate(lang, "staff-security-pages-forms:logOut")}
         </button>
       </section>
     </main>
@@ -457,47 +433,35 @@ export function StaffInvitationPage({ lang, go }: Props) {
   return (
     <main className="section-pad">
       <section className="security-panel auth-card">
-        <h1>{t(lang, "قبول دعوة الموظف", "Accept staff invitation")}</h1>
+        <h1>{translate(lang, "staff-security-pages-forms:acceptStaffInvitation")}</h1>
         <p>
-          {t(
-            lang,
-            "اختر كلمة مرورك الخاصة. بعد الدخول يلزم إعداد التحقق بخطوتين.",
-            "Set your own password. MFA enrollment is required after sign-in.",
-          )}
+          {translate(lang, "staff-security-pages-forms:setYourOwnPasswordMfaEnrollmentIsRequired")}
         </p>
         {!!error && <p role="alert">{securityFailure(error, lang)}</p>}
         {done ? (
           <>
             <p role="status">
-              {t(
-                lang,
-                "تم إنشاء حسابك. سجّل الدخول وأكمل التحقق.",
-                "Your account is ready. Sign in and complete MFA.",
-              )}
+              {translate(lang, "staff-security-pages-forms:yourAccountIsReadySignInAndComplete")}
             </p>
             <AppLink go={go} href={withLang("/login", lang)}>
-              {t(lang, "تسجيل الدخول", "Sign in")}
+              {translate(lang, "staff-security-pages-forms:signIn")}
             </AppLink>
           </>
         ) : !token ? (
           <p role="alert">
-            {t(
-              lang,
-              "افتح رابط دعوة صالح من رسالة الدعوة. إذا أعدت تحميل الصفحة، افتح الرابط من جديد.",
-              "Open a valid invitation link from its message. If you reloaded, reopen the original link.",
-            )}
+            {translate(lang, "staff-security-pages-forms:openAValidInvitationLinkFromItsMessage")}
           </p>
         ) : (
           <form className="stack-form" onSubmit={submit}>
             <TextField
-              label={t(lang, "الاسم", "Name")}
+              label={translate(lang, "staff-security-pages-forms:name")}
               required
               maxLength={100}
               value={name}
               onChange={(e) => setName(e.target.value)}
             />
             <TextField
-              label={t(lang, "الدولة", "Country")}
+              label={translate(lang, "staff-security-pages-forms:country")}
               required
               maxLength={100}
               value={country}
@@ -505,7 +469,7 @@ export function StaffInvitationPage({ lang, go }: Props) {
             />
             <PasswordField
               lang={lang}
-              label={t(lang, "كلمة المرور", "Password")}
+              label={translate(lang, "staff-security-pages-forms:password")}
               required
               minLength={15}
               maxLength={128}
@@ -514,7 +478,7 @@ export function StaffInvitationPage({ lang, go }: Props) {
               onChange={(e) => setPassword(e.target.value)}
             />
             <button className="button button-primary" disabled={busy || auth.pending}>
-              {t(lang, "قبول الدعوة", "Accept invitation")}
+              {translate(lang, "staff-security-pages-forms:acceptInvitation")}
             </button>
           </form>
         )}

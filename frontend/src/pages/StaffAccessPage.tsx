@@ -1,3 +1,4 @@
+import { localized } from "../translations";
 import AppLink from "../components/AppLink";
 import { StatusBadge } from "../components/Feedback";
 import { msg, withLang, type Lang } from "../i18n";
@@ -8,27 +9,18 @@ export default function StaffAccessPage({ lang, go }: { lang: Lang; go: (href: s
       <div>
         <StatusBadge
           status="warning"
-          label={msg(lang, {
-            ar: "وصول مقيّد",
-            en: "Restricted access",
-          })}
+          label={msg(lang, localized("staff-access-page:restrictedAccess"))}
         />
-        <h1>{msg(lang, { ar: "مساحة الموظفين", en: "Staff workspace" })}</h1>
+        <h1>{msg(lang, localized("staff-access-page:staffWorkspace"))}</h1>
         <p>
-          {msg(lang, {
-            ar: "يلزم تسجيل دخول موظف وصلاحيات يمنحها المسؤول ويطبقها الخادم. إخفاء الروابط في الواجهة ليس حماية.",
-            en: "An employee session and server-enforced permissions are required. Hiding frontend links is not authorization.",
-          })}
+          {msg(lang, localized("staff-access-page:anEmployeeSessionAndServerEnforcedPermissionsAreRequired"))}
         </p>
         <AppLink
           href={withLang(`/login?returnTo=${encodeURIComponent("/staff")}`, lang)}
           go={go}
           className="button button-primary"
         >
-          {msg(lang, {
-            ar: "تسجيل الدخول المشترك",
-            en: "Shared sign in",
-          })}
+          {msg(lang, localized("staff-access-page:sharedSignIn"))}
         </AppLink>
       </div>
     </main>

@@ -1,0 +1,32 @@
+{
+  "fromOurKitchen": {
+    "ar": "من مطبخنا",
+    "en": "From our kitchen",
+    "de": "Aus unserer Küche"
+  },
+  "thisWeekSTable": {
+    "ar": "سفرة هالأسبوع",
+    "en": "This week’s table",
+    "de": "Der Tisch dieser Woche"
+  },
+  "pickYourDishesAndGuestCountThenTake": {
+    "ar": "اختار أطباقك وحدّد عدد الأشخاص، وخذ معك قائمة المقادير.",
+    "en": "Pick your dishes and guest count, then take the shopping list with you.",
+    "de": "Wählen Sie Ihre Gerichte und Gäste zählen, dann nehmen Sie die Einkaufsliste mit Ihnen."
+  },
+  "planThisWeekSTable": {
+    "ar": "خطّط سفرة هالأسبوع",
+    "en": "Plan this week’s table",
+    "de": "Planen Sie den Tisch dieser Woche"
+  },
+  "chooseAnOccasionBuildAMenuAndScale": {
+    "ar": "اختار المناسبة، رتّب الأطباق، واحسب المقادير على قدّ ضيوفك.",
+    "en": "Choose an occasion, build a menu and scale the ingredients for your guests.",
+    "de": "Wählen Sie einen Anlass, erstellen Sie ein Menü und skalieren Sie die Zutaten für Ihre Gäste."
+  },
+  "planYourTable": {
+    "ar": "خطّط سفرتك",
+    "en": "Plan your table",
+    "de": "Planen Sie Ihren Tisch"
+  }
+}

@@ -1,3 +1,4 @@
+import { localized } from "../translations";
 import type { ReactNode } from "react";
 import { msg, type Lang } from "../i18n";
 import Modal from "../Modal";
@@ -15,17 +16,11 @@ export function IntegrationNotice({
     <aside className="integration-notice" role="status">
       <strong>
         {title ||
-          msg(lang, {
-            ar: "التكامل غير متصل بعد",
-            en: "Integration is not connected yet",
-          })}
+          msg(lang, localized("feedback:integrationIsNotConnectedYet"))}
       </strong>
       <p>
         {children ||
-          msg(lang, {
-            ar: "هذه الواجهة جاهزة للربط، لكنها لا ترسل أو تحفظ بيانات دون خدمة خلفية حقيقية.",
-            en: "This interface is ready for integration, but it does not send or save data without a real backend.",
-          })}
+          msg(lang, localized("feedback:thisInterfaceIsReadyForIntegrationButIt"))}
       </p>
     </aside>
   );
@@ -97,14 +92,8 @@ export function StatusBadge({
 export function AccessDenied({ lang }: { lang: Lang }) {
   return (
     <ErrorState
-      title={msg(lang, {
-        ar: "لا تملك صلاحية الوصول",
-        en: "You do not have access",
-      })}
-      description={msg(lang, {
-        ar: "يجب أن يقرر الخادم الصلاحيات الفعلية لكل موظف. تواصل مع مسؤول النظام إذا كنت تتوقع هذه الصلاحية.",
-        en: "The server must determine each employee's permissions. Contact an administrator if you expect this access.",
-      })}
+      title={msg(lang, localized("feedback:youDoNotHaveAccess"))}
+      description={msg(lang, localized("feedback:theServerMustDetermineEachEmployeeSPermissionsContact"))}
     />
   );
 }
@@ -138,7 +127,7 @@ export function ConfirmationDialog({
             {confirmLabel}
           </button>
           <button className="button button-secondary" onClick={onClose}>
-            {msg(lang, { ar: "إلغاء", en: "Cancel" })}
+            {msg(lang, localized("feedback:cancel"))}
           </button>
         </div>
       </div>

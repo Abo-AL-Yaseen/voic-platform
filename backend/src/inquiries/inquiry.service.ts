@@ -1,3 +1,5 @@
+import { packageSummary } from "../catalog/catalog.service.js";
+import { type Locale } from "../locales.js";
 import {
   BadRequestException,
   ConflictException,
@@ -124,7 +126,7 @@ export class InquiryService {
   private async validateLines(
     m: EntityManager,
     items: InquiryLineInput[],
-    lang: "ar" | "en",
+    lang: Locale,
     freeze: boolean,
   ) {
     const snapshots = [];
@@ -158,7 +160,7 @@ export class InquiryService {
           pack.productId !== p.id ||
           !pack.amount ||
           !pack.unit ||
-          !(lang === "ar" ? pack.sizeAr : pack.sizeEn)
+          !packageSummary(pack, lang).size
         )
           throw new BadRequestException({ code: "INQUIRY_UNAVAILABLE" });
         if (
@@ -169,8 +171,9 @@ export class InquiryService {
         )
           throw new BadRequestException({ code: "INQUIRY_FIELDS" });
         packageLabel = [
-          lang === "ar" ? pack.sizeAr : pack.sizeEn,
-          pack.packagingPublished ? (lang === "ar" ? pack.packagingAr : pack.packagingEn) : null,
+          lang === "de" ? packageSummary(pack, lang).size : lang === "ar" ? pack.sizeAr : pack.sizeEn,
+          lang === "de" ? packageSummary(pack, lang).detail
+            : pack.packagingPublished ? (lang === "ar" ? pack.packagingAr : pack.packagingEn) : null,
         ]
           .filter(Boolean)
           .join(" · ");

@@ -1,0 +1,37 @@
+{
+  "imageUnavailable": {
+    "ar": "الصورة غير متاحة",
+    "en": "Image unavailable",
+    "de": "Bild nicht verfügbar"
+  },
+  "unavailableProduct": {
+    "ar": "منتج غير متاح",
+    "en": "Unavailable product",
+    "de": "Nicht verfügbares Produkt"
+  },
+  "selectedProduct": {
+    "ar": "منتج مختار",
+    "en": "Selected product",
+    "de": "Ausgewähltes Produkt"
+  },
+  "searchProducts": {
+    "ar": "ابحث عن منتج",
+    "en": "Search products",
+    "de": "Produkte suchen"
+  },
+  "productOrBrandName": {
+    "ar": "اسم المنتج أو العلامة",
+    "en": "Product or brand name",
+    "de": "Produkt- oder Markenname"
+  },
+  "selectedProducts": {
+    "ar": "المنتجات المختارة",
+    "en": "Selected products",
+    "de": "Ausgewählte Produkte"
+  },
+  "noProductsMatchYourSearch": {
+    "ar": "لا توجد منتجات تطابق البحث.",
+    "en": "No products match your search.",
+    "de": "Keine Produkte passen zu Ihrer Suche."
+  }
+}

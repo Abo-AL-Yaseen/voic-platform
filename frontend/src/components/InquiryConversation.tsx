@@ -1,3 +1,5 @@
+import { dateLocale } from "../locale";
+import { translate } from "../translations";
 import { useEffect, useRef, useState } from "react";
 import { TextAreaField, SelectField } from "./FormFields";
 import { useWorkflowAction } from "../hooks/staff-inquiries/queries";
@@ -7,7 +9,6 @@ import type { Inquiry, InquiryStatus, PageInfo } from "../services/inquiries";
 import type { StaffInquiry, StaffAction, Reply } from "../services/staffInquiries";
 import { inquiryStatus } from "../utils/inquiryLabels";
 import { msg, type Lang } from "../i18n";
-const t = (lang: Lang, ar: string, en: string) => msg(lang, { ar, en });
 export function RecordPager({
   info,
   lang,
@@ -26,7 +27,7 @@ export function RecordPager({
         disabled={info.page <= 1}
         onClick={() => onPage(info.page - 1)}
       >
-        {t(lang, "السابق", "Previous")}
+        {translate(lang, "inquiry-conversation-forms:previous")}
       </button>
       <bdi>
         {info.page} / {info.totalPages}
@@ -37,7 +38,7 @@ export function RecordPager({
         disabled={info.page >= info.totalPages}
         onClick={() => onPage(info.page + 1)}
       >
-        {t(lang, "التالي", "Next")}
+        {translate(lang, "inquiry-conversation-forms:next")}
       </button>
     </div>
   );
@@ -53,20 +54,20 @@ export function InquiryConversation({
 }) {
   return (
     <section className="workspace-section inquiry-conversation">
-      <h2>{t(lang, "المحادثة مع الشركة", "Conversation with the company")}</h2>
+      <h2>{translate(lang, "inquiry-conversation-forms:conversationWithTheCompany")}</h2>
       {!record.messages.length ? (
-        <p>{t(lang, "لا توجد رسائل في هذه الصفحة.", "No messages on this page.")}</p>
+        <p>{translate(lang, "inquiry-conversation-forms:noMessagesOnThisPage")}</p>
       ) : (
         <ol>
           {record.messages.map((m) => (
             <li key={m.id} className={`inquiry-message ${m.sender}`}>
               <strong>
                 {m.sender === "staff"
-                  ? t(lang, "فريق الشركة", "Company staff")
-                  : t(lang, "العميل", "Customer")}
+                  ? translate(lang, "inquiry-conversation-forms:companyStaff")
+                  : translate(lang, "inquiry-conversation-forms:customer")}
               </strong>
               <time dateTime={m.createdAt} dir="ltr">
-                <bdi>{new Date(m.createdAt).toLocaleString(lang === "ar" ? "ar-PS" : "en-GB")}</bdi>
+                <bdi>{new Date(m.createdAt).toLocaleString(dateLocale[lang])}</bdi>
               </time>
               <p>{m.text}</p>
             </li>
@@ -117,7 +118,7 @@ export function WorkflowComposer({
     attempt.current = null;
     setUncertain(false);
     setError("");
-    setNotice(t(lang, "تم الحفظ بنجاح.", "Saved successfully."));
+    setNotice(translate(lang, "inquiry-conversation-forms:savedSuccessfully"));
     onApplied();
   };
   const send = async (body: StaffAction | Reply) => {
@@ -144,11 +145,7 @@ export function WorkflowComposer({
       !value.trim()
     ) {
       setError(
-        t(
-          lang,
-          "اكتب رسالة توضيحية في الحقل المخصص.",
-          "Enter explanatory text in the corresponding field.",
-        ),
+        translate(lang, "inquiry-conversation-forms:enterExplanatoryTextInTheCorrespondingField"),
       );
       return;
     }
@@ -175,11 +172,7 @@ export function WorkflowComposer({
       setRevision(result.data.revision);
       setError("");
       setNotice(
-        t(
-          lang,
-          "تم تحديث السجل. راجع الحالة والرسائل؛ بقي نصك غير المرسل محفوظًا في الصفحة.",
-          "Record refreshed. Review state and messages; your unsent text remains on this page.",
-        ),
+        translate(lang, "inquiry-conversation-forms:recordRefreshedReviewStateAndMessagesYourUnsent"),
       );
     } else setError(inquiryFailure(result.error, lang));
   };
@@ -193,40 +186,36 @@ export function WorkflowComposer({
             disabled={mutation.isPending || uncertain}
             onClick={() => void review()}
           >
-            {t(lang, "تحديث ومراجعة مع الاحتفاظ بالنص", "Refresh and review, keeping text")}
+            {translate(lang, "inquiry-conversation-forms:refreshAndReviewKeepingText")}
           </button>
         </div>
       )}
       {open && stale && (
         <p role="alert">
-          {t(
-            lang,
-            "وصل تحديث جديد. راجع السجل قبل إرسال نصك؛ لم يتغير النص غير المرسل.",
-            "A new update arrived. Review the record before sending; your unsent text is unchanged.",
-          )}
+          {translate(lang, "inquiry-conversation-forms:aNewUpdateArrivedReviewTheRecordBefore")}
         </p>
       )}
       <p role="status" aria-live="polite">
-        {mutation.isPending ? t(lang, "جارٍ الحفظ…", "Saving…") : notice}
+        {mutation.isPending ? translate(lang, "inquiry-conversation-forms:saving") : notice}
       </p>
       {error && <p role="alert">{error}</p>}
       {!open ? (
         <div>
-          <p>{t(lang, "هذا الاستفسار للقراءة فقط.", "This inquiry is read-only.")}</p>
+          <p>{translate(lang, "inquiry-conversation-forms:thisInquiryIsReadOnly")}</p>
           {(text || note) && (
             <section className="retained-composer">
               <h2>
-                {t(lang, "نص غير مرسل محفوظ في هذه الصفحة", "Unsent text retained on this page")}
+                {translate(lang, "inquiry-conversation-forms:unsentTextRetainedOnThisPage")}
               </h2>
               {text && (
                 <>
-                  <h3>{t(lang, "نص الرسالة غير المرسلة", "Unsent customer message")}</h3>
+                  <h3>{translate(lang, "inquiry-conversation-forms:unsentCustomerMessage")}</h3>
                   <pre>{text}</pre>
                 </>
               )}
               {note && (
                 <>
-                  <h3>{t(lang, "الملاحظة الداخلية غير المحفوظة", "Unsaved internal note")}</h3>
+                  <h3>{translate(lang, "inquiry-conversation-forms:unsavedInternalNote")}</h3>
                   <pre>{note}</pre>
                 </>
               )}
@@ -235,30 +224,22 @@ export function WorkflowComposer({
                 onClick={async () => {
                   try {
                     await navigator.clipboard.writeText([text, note].filter(Boolean).join("\n\n"));
-                    setNotice(t(lang, "نُسخ النص غير المرسل.", "Unsent text copied."));
+                    setNotice(translate(lang, "inquiry-conversation-forms:unsentTextCopied"));
                   } catch {
                     setError(
-                      t(
-                        lang,
-                        "تعذر النسخ؛ حدّد النص الظاهر وانسخه يدويًا.",
-                        "Copy failed; select the displayed text and copy it manually.",
-                      ),
+                      translate(lang, "inquiry-conversation-forms:copyFailedSelectTheDisplayedTextAndCopy"),
                     );
                   }
                 }}
               >
-                {t(lang, "نسخ النص غير المرسل", "Copy unsent text")}
+                {translate(lang, "inquiry-conversation-forms:copyUnsentText")}
               </button>
             </section>
           )}
         </div>
       ) : !allowed ? (
         <p>
-          {t(
-            lang,
-            "إجراءات الموظفين غير متاحة في هذه البيئة.",
-            "Staff actions are unavailable in this environment.",
-          )}
+          {translate(lang, "inquiry-conversation-forms:staffActionsAreUnavailableInThisEnvironment")}
         </p>
       ) : (
         <div className={staff ? "staff-message-grid" : ""}>
@@ -271,39 +252,35 @@ export function WorkflowComposer({
           >
             <h2>
               {staff
-                ? t(lang, "رسالة مرئية للعميل", "Customer-visible message")
-                : t(lang, "إرسال معلومات إضافية", "Send additional information")}
+                ? translate(lang, "inquiry-conversation-forms:customerVisibleMessage")
+                : translate(lang, "inquiry-conversation-forms:sendAdditionalInformation")}
             </h2>
             <TextAreaField
               label={
                 staff
-                  ? t(lang, "نص الرسالة للعميل", "Message to customer")
-                  : t(lang, "ردك للشركة", "Your reply to the company")
+                  ? translate(lang, "inquiry-conversation-forms:messageToCustomer")
+                  : translate(lang, "inquiry-conversation-forms:yourReplyToTheCompany")
               }
               rows={5}
               maxLength={4000}
               value={text}
               onChange={(e) => setText(e.target.value)}
               disabled={busy}
-              hint={t(
-                lang,
-                "نص عادي حتى 4000 محرف؛ لا يغيّر بيانات الطلب الأصلية.",
-                "Plain text up to 4000 characters; the original request stays unchanged.",
-              )}
+              hint={translate(lang, "inquiry-conversation-forms:plainTextUpTo4000CharactersTheOriginal")}
             />
             {staff && (
               <SelectField
-                label={t(lang, "الحالة التالية", "Next status")}
+                label={translate(lang, "inquiry-conversation-forms:nextStatus")}
                 value={status}
                 disabled={busy}
                 onChange={(e) => setStatus(e.target.value)}
               >
                 <option value="">
-                  {t(lang, "رسالة فقط دون تغيير الحالة", "Message only, keep status")}
+                  {translate(lang, "inquiry-conversation-forms:messageOnlyKeepStatus")}
                 </option>
                 {status && !permissions.transitions.includes(status as InquiryStatus) && (
                   <option value={status} disabled>
-                    {inquiryStatus(status, lang)} — {t(lang, "غير متاح", "unavailable")}
+                    {inquiryStatus(status, lang)} — {translate(lang, "inquiry-conversation-forms:unavailable")}
                   </option>
                 )}
                 {permissions.transitions.map((s) => (
@@ -324,8 +301,8 @@ export function WorkflowComposer({
               }
             >
               {staff
-                ? t(lang, "إرسال للعميل", "Send to customer")
-                : t(lang, "إرسال الرد", "Send reply")}
+                ? translate(lang, "inquiry-conversation-forms:sendToCustomer")
+                : translate(lang, "inquiry-conversation-forms:sendReply")}
             </button>
           </form>
           {staff && (
@@ -336,16 +313,12 @@ export function WorkflowComposer({
                 prepare(true);
               }}
             >
-              <h2>{t(lang, "ملاحظة داخلية خاصة", "Private internal note")}</h2>
+              <h2>{translate(lang, "inquiry-conversation-forms:privateInternalNote")}</h2>
               <p>
-                {t(
-                  lang,
-                  "يراها الموظفون المصرّح لهم فقط. لا تُرسل إلى العميل أو بريده.",
-                  "Visible only to authorized staff. Never sent to the customer or their email.",
-                )}
+                {translate(lang, "inquiry-conversation-forms:visibleOnlyToAuthorizedStaffNeverSentTo")}
               </p>
               <TextAreaField
-                label={t(lang, "نص الملاحظة الداخلية", "Internal note text")}
+                label={translate(lang, "inquiry-conversation-forms:internalNoteText")}
                 rows={5}
                 required
                 maxLength={4000}
@@ -357,7 +330,7 @@ export function WorkflowComposer({
                 className="button button-secondary"
                 disabled={busy || stale || !permissions.canNote}
               >
-                {t(lang, "حفظ ملاحظة داخلية", "Save internal note")}
+                {translate(lang, "inquiry-conversation-forms:saveInternalNote")}
               </button>
             </form>
           )}
@@ -366,11 +339,7 @@ export function WorkflowComposer({
       {uncertain && (
         <div role="alert">
           <p>
-            {t(
-              lang,
-              "نتيجة العملية غير مؤكدة. تحقق منها قبل إعادة المحاولة.",
-              "The result is uncertain. Check it before retrying.",
-            )}
+            {translate(lang, "inquiry-conversation-forms:theResultIsUncertainCheckItBeforeRetrying")}
           </p>
           <button
             className="button button-secondary"
@@ -389,17 +358,13 @@ export function WorkflowComposer({
                 if (e instanceof ApiError && e.status === 404) {
                   setUncertain(false);
                   setNotice(
-                    t(
-                      lang,
-                      "لم يُعثر على تأكيد. يمكنك إعادة المحاولة بنفس الطلب.",
-                      "No acknowledgment found. You can retry the same request.",
-                    ),
+                    translate(lang, "inquiry-conversation-forms:noAcknowledgmentFoundYouCanRetryTheSame"),
                   );
                 } else setError(inquiryFailure(e, lang));
               }
             }}
           >
-            {t(lang, "تحقق من نتيجة العملية", "Check action result")}
+            {translate(lang, "inquiry-conversation-forms:checkActionResult")}
           </button>
         </div>
       )}
@@ -412,14 +377,10 @@ export function WorkflowComposer({
         onClose={() => setConfirm(null)}
       >
         <h2 id="close-inquiry-title">
-          {t(lang, "تأكيد إغلاق الاستفسار", "Confirm closing inquiry")}
+          {translate(lang, "inquiry-conversation-forms:confirmClosingInquiry")}
         </h2>
         <p id="close-inquiry-description">
-          {t(
-            lang,
-            "سيصبح الاستفسار للقراءة فقط. الإغلاق لا يعني قبول طلب شراء أو دفعه أو تنفيذه.",
-            "The inquiry becomes read-only. Closing does not mean an accepted, paid or fulfilled order.",
-          )}
+          {translate(lang, "inquiry-conversation-forms:theInquiryBecomesReadOnlyClosingDoesNotMean")}
         </p>
         <div className="page-actions">
           <button
@@ -427,7 +388,7 @@ export function WorkflowComposer({
             type="button"
             onClick={() => dialog.current?.close()}
           >
-            {t(lang, "رجوع", "Cancel")}
+            {translate(lang, "inquiry-conversation-forms:cancel")}
           </button>
           <button
             className="button button-primary"
@@ -438,7 +399,7 @@ export function WorkflowComposer({
               if (body) void send(body);
             }}
           >
-            {t(lang, "تأكيد الإغلاق", "Confirm close")}
+            {translate(lang, "inquiry-conversation-forms:confirmClose")}
           </button>
         </div>
       </dialog>

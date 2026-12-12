@@ -1,3 +1,4 @@
+import { translate } from "./translations";
 import { sizeLabel, productUseLabel } from "./utils/productLabels";
 import { useEffect, useState } from "react";
 import type { Product } from "./catalog";
@@ -84,11 +85,7 @@ export default function ProductsPage({
     setInitialized(true);
     if (initialLookup.data.unavailableIds.length || initialLookup.data.items.length > 3)
       setNotice(
-        pick(
-          lang,
-          "بعض معرّفات المقارنة غير متاحة أو تتجاوز حد ثلاثة منتجات.",
-          "Some comparison IDs are unavailable or exceed the three-product limit.",
-        ),
+        translate(lang, "products-page:someComparisonIdsAreUnavailableOrExceedThe"),
       );
   }, [initialized, initialLookup.data, lang]);
   const chips = (["category", "brand", "usage", "size"] as FilterKey[]).flatMap((key) =>
@@ -130,11 +127,7 @@ export default function ProductsPage({
       setNotice("");
     } else if (selected.length === 3) {
       setNotice(
-        pick(
-          lang,
-          "يمكنك مقارنة 3 منتجات كحد أقصى. أزل منتجًا من المقارنة لإضافة منتج آخر.",
-          "You can compare up to three products. Remove one before adding another.",
-        ),
+        translate(lang, "products-page:youCanCompareUpToThreeProductsRemove"),
       );
     } else {
       setSelected([...selected, product.id]);
@@ -150,10 +143,10 @@ export default function ProductsPage({
   }
   const groupTitle = (key: FilterKey, _fallback: string) =>
     ({
-      category: pick(lang, "الفئة", "Category"),
-      brand: pick(lang, "العلامة التجارية", "Brand"),
-      usage: pick(lang, "الاستخدام", "Use"),
-      size: pick(lang, "حجم العبوة", "Pack size"),
+      category: translate(lang, "products-page:category"),
+      brand: translate(lang, "products-page:brand"),
+      usage: translate(lang, "products-page:use"),
+      size: translate(lang, "products-page:packSize"),
     })[key];
   const choiceLabel = (key: FilterKey, value: string) =>
     filtersQuery.data?.groups
@@ -168,78 +161,66 @@ export default function ProductsPage({
 
   return (
     <main className={`catalog-page section-pad ${selected.length ? "has-comparison" : ""}`}>
-      <nav className="breadcrumb" aria-label={pick(lang, "مسار التنقل", "Breadcrumb")}>
+      <nav className="breadcrumb" aria-label={translate(lang, "products-page:breadcrumb")}>
         <button onClick={goHome}>{t.home}</button>
         <span aria-hidden="true">/</span>
         <span aria-current="page">{t.products}</span>
       </nav>
       <section className="catalog-intro" aria-labelledby="catalog-title">
         <p className="eyebrow">
-          {pick(lang, "من مصانع نابلس… إلى مطبخك.", "From our Nablus factory to your kitchen.")}
+          {translate(lang, "products-page:fromOurNablusFactoryToYourKitchen")}
         </p>
         <h1 id="catalog-title">
-          {pick(lang, "منتج مناسب لكل وصفة", "A product for every recipe")}
+          {translate(lang, "products-page:aProductForEveryRecipe")}
         </h1>
         <p>
-          {pick(
-            lang,
-            "اكتشف منتجاتنا واختار الأنسب لاستخدامك.",
-            "Explore our products and choose what suits your use.",
-          )}
+          {translate(lang, "products-page:exploreOurProductsAndChooseWhatSuitsYour")}
         </p>
         <div className="collection-note">
-          <strong>{businessCatalog ? t.business : pick(lang, "سمن وزيوت نباتية", "Vegetable ghee and oils")}</strong>
+          <strong>{businessCatalog ? t.business : translate(lang, "products-page:vegetableGheeAndOils")}</strong>
           <span>
-            {pick(
-              lang,
-              businessCatalog ? "اختر المنتجات التي تريد الاستفسار عن توريدها." : "تصفّح المنتجات والأحجام واعثر على نقاط البيع.",
-              businessCatalog ? "Select products for a supply inquiry." : "Browse products and pack sizes and find points of sale.",
-            )}
+            {translate(lang, businessCatalog ? "catalog:businessIntro" : "catalog:intro")}
           </span>
         </div>
       </section>
       <div className="catalog-toolbar">
         <div className="catalog-search">
-          <label htmlFor="product-search">{pick(lang, "ابحث عن منتج", "Search products")}</label>
+          <label htmlFor="product-search">{translate(lang, "products-page:searchProducts")}</label>
           <input
             id="product-search"
             type="search"
-            placeholder={pick(lang, "ابحث عن منتج...", "Search products...")}
+            placeholder={translate(lang, "products-page:searchProducts2")}
             value={params.get("q") || ""}
             onChange={(event) => setParam("q", event.target.value)}
           />
         </div>
         <div className="catalog-sort">
-          <label htmlFor="product-sort">{pick(lang, "ترتيب المنتجات", "Sort products")}</label>
+          <label htmlFor="product-sort">{translate(lang, "products-page:sortProducts")}</label>
           <select
             id="product-sort"
             value={params.get("sort") === "desc" ? "desc" : "asc"}
             onChange={(event) => setParam("sort", event.target.value)}
           >
-            <option value="asc">{pick(lang, "أبجديًا: أ — ي", "Alphabetical: A–Z")}</option>
-            <option value="desc">{pick(lang, "أبجديًا: ي — أ", "Alphabetical: Z–A")}</option>
+            <option value="asc">{translate(lang, "products-page:alphabeticalAZ")}</option>
+            <option value="desc">{translate(lang, "products-page:alphabeticalZA")}</option>
           </select>
         </div>
       </div>
       <div className="catalog-results-heading">
         <p role="status" aria-live="polite">
-          {pick(
-            lang,
-            `${listQuery.data?.total ?? "—"} من ${listQuery.data?.totalPublished ?? "—"} منتجات`,
-            `${listQuery.data?.total ?? "—"} of ${listQuery.data?.totalPublished ?? "—"} products`,
-          )}
+          {translate(lang, "products-page:ofProducts", { total: listQuery.data?.total ?? "—", totalpublished: listQuery.data?.totalPublished ?? "—" })}
         </p>
         <button className="text-link" onClick={clearFilters} disabled={!hasFilters}>
-          {pick(lang, "مسح الفلاتر", "Clear filters")}
+          {translate(lang, "products-page:clearFilters")}
         </button>
       </div>
       {!initialized && <CatalogStatus query={initialLookup} lang={lang} />}
       {notice && !selected.length && <p role="alert">{notice}</p>}
       {hasFilters && (
-        <div className="filter-chips" aria-label={pick(lang, "الفلاتر النشطة", "Active filters")}>
+        <div className="filter-chips" aria-label={translate(lang, "products-page:activeFilters")}>
           {params.get("q") && (
             <button onClick={() => setParam("q", "")}>
-              {pick(lang, "البحث:", "Search:")} {params.get("q")} <span aria-hidden="true">×</span>
+              {translate(lang, "products-page:search")} {params.get("q")} <span aria-hidden="true">×</span>
             </button>
           )}
           {chips.map(({ key, value }) => (
@@ -252,9 +233,9 @@ export default function ProductsPage({
       <div className="catalog-layout">
         <aside
           className="catalog-sidebar"
-          aria-label={pick(lang, "تصفية المنتجات", "Filter products")}
+          aria-label={translate(lang, "products-page:filterProducts")}
         >
-          <h2>{pick(lang, "اختار الأنسب إلك", "Choose what suits you")}</h2>
+          <h2>{translate(lang, "products-page:chooseWhatSuitsYou")}</h2>
           <CatalogStatus query={filtersQuery} lang={lang} />
           {filterGroups.map(({ key, title, choices, sections }) => (
             <fieldset key={key}>
@@ -263,7 +244,7 @@ export default function ProductsPage({
                 <div className="filter-choice-group" key={section.title || key}>
                   {section.title && (
                     <p className="filter-subheading">
-                      {pick(lang, section.title, section.title === "الوزن" ? "Weight" : "Volume")}
+                      {translate(lang, section.title === "الوزن" ? "catalog:weight" : "catalog:volume")}
                     </p>
                   )}
                   {section.choices.map((choice) => (
@@ -296,9 +277,9 @@ export default function ProductsPage({
                         <div
                           className="missing-product-image"
                           role="img"
-                          aria-label={pick(lang, "الصورة غير متوفرة", "Image unavailable")}
+                          aria-label={translate(lang, "products-page:imageUnavailable")}
                         >
-                          <span>{pick(lang, "الصورة غير متوفرة", "Image unavailable")}</span>
+                          <span>{translate(lang, "products-page:imageUnavailable")}</span>
                         </div>
                       )}
                       <h3>{productName(product, lang)}</h3>
@@ -326,8 +307,8 @@ export default function ProductsPage({
                         onClick={() => toggleInquiry(product)}
                       >
                         {inquirySelected.includes(product.id)
-                          ? pick(lang, "تمت الإضافة للاستفسار", "Added to inquiry")
-                          : pick(lang, "أضف لاستفسار توريد", "Add to inquiry")}
+                          ? translate(lang, "products-page:addedToInquiry")
+                          : translate(lang, "products-page:addToInquiry")}
                       </button>}
                       <label className="check-option compare-option">
                         <input
@@ -345,37 +326,29 @@ export default function ProductsPage({
               <div className="catalog-empty">
                 <h2>
                   {listQuery.data.totalPublished === 0
-                    ? pick(lang, "لا توجد منتجات منشورة حاليًا", "No published products yet")
-                    : pick(lang, "ما لقينا منتجات بتطابق بحثك", "No products match your search")}
+                    ? translate(lang, "products-page:noPublishedProductsYet")
+                    : translate(lang, "products-page:noProductsMatchYourSearch")}
                 </h2>
                 <p>
-                  {pick(
-                    lang,
-                    "جرّب تغيّر كلمة البحث أو اختيارات الفلاتر.",
-                    "Try changing the search term or filters.",
-                  )}
+                  {translate(lang, "products-page:tryChangingTheSearchTermOrFilters")}
                 </p>
                 <button className="button button-primary" onClick={clearFilters}>
-                  {pick(lang, "مسح الفلاتر", "Clear filters")}
+                  {translate(lang, "products-page:clearFilters")}
                 </button>
               </div>
             ))}
           {listQuery.data?.invalidPage && (
             <p role="alert">
-              {pick(
-                lang,
-                "هذا الجزء غير صالح. ارجع لأول نتيجة.",
-                "This page is no longer valid. Return to the first page.",
-              )}{" "}
+              {translate(lang, "products-page:thisPageIsNoLongerValidReturnTo")}{" "}
               <button onClick={() => setParam("page", "1")}>
-                {pick(lang, "أول جزء", "First page")}
+                {translate(lang, "products-page:firstPage")}
               </button>
             </p>
           )}
           {listQuery.data && listQuery.data.totalPages > 1 && (
             <nav
               className="catalog-pagination"
-              aria-label={pick(lang, "أجزاء النتائج", "Result pages")}
+              aria-label={translate(lang, "products-page:resultPages")}
             >
               <button
                 className="button button-secondary"
@@ -401,11 +374,11 @@ export default function ProductsPage({
       {selected.length > 0 && (
         <section
           className="comparison-bar"
-          aria-label={pick(lang, "المنتجات المحددة للمقارنة", "Products selected for comparison")}
+          aria-label={translate(lang, "products-page:productsSelectedForComparison")}
         >
           <div className="comparison-selected">
             <strong>
-              {pick(lang, `للمقارنة (${selected.length}/3)`, `Compare (${selected.length}/3)`)}
+              {translate(lang, "products-page:compare3", { length: selected.length })}
             </strong>
             {selected.map((id, index) => (
               <div key={id}>
@@ -432,10 +405,10 @@ export default function ProductsPage({
                 setNotice("");
               }}
             >
-              {pick(lang, "مسح الاختيار", "Clear selection")}
+              {translate(lang, "products-page:clearSelection")}
             </button>
             <button className="button button-primary" onClick={() => setComparing(true)}>
-              {pick(lang, "قارن المنتجات", "Compare products")}
+              {translate(lang, "products-page:compareProducts")}
             </button>
           </div>
           <p className="comparison-notice" role="alert">
@@ -447,18 +420,10 @@ export default function ProductsPage({
         <section className="inquiry-selection-bar" aria-live="polite">
           <div>
             <strong>
-              {pick(
-                lang,
-                `${inquirySelected.length} منتجات في استفسارك`,
-                `${inquirySelected.length} products selected for inquiry`,
-              )}
+              {translate(lang, "products-page:productsSelectedForInquiry", { length: inquirySelected.length })}
             </strong>
             <span>
-              {pick(
-                lang,
-                "يمكنك اختيار أكثر من ثلاثة منتجات.",
-                "Inquiry selection is not limited to three products.",
-              )}
+              {translate(lang, "products-page:inquirySelectionIsNotLimitedToThreeProducts")}
             </span>
           </div>
           <div>
@@ -489,7 +454,7 @@ export default function ProductsPage({
               )
             }
           >
-            {pick(lang, "تابع الاستفسار", "Continue inquiry")}
+            {translate(lang, "products-page:continueInquiry")}
           </button>
         </section>
       )}
@@ -498,7 +463,7 @@ export default function ProductsPage({
       )}
       {comparing && (
         <Modal
-          title={pick(lang, "مقارنة المنتجات", "Product comparison")}
+          title={translate(lang, "products-page:productComparison")}
           onClose={() => setComparing(false)}
           lang={lang}
         >
@@ -513,22 +478,18 @@ export default function ProductsPage({
             </div>
           ))}
           <p className="comparison-intro">
-            {pick(
-              lang,
-              "قارن بين نوع المنتج، استخداماته، وأحجام التعبئة لاختيار الأنسب لاحتياجك.",
-              "Compare product type, uses and pack formats to choose what suits your needs.",
-            )}
+            {translate(lang, "products-page:compareProductTypeUsesAndPackFormatsTo")}
           </p>
           <div
             className="comparison-table-wrap"
             tabIndex={0}
             role="region"
-            aria-label={pick(lang, "جدول مقارنة المنتجات", "Product comparison table")}
+            aria-label={translate(lang, "products-page:productComparisonTable")}
           >
             <table className="comparison-table">
               <thead>
                 <tr>
-                  <th scope="col">{pick(lang, "المنتج", "Product")}</th>
+                  <th scope="col">{translate(lang, "products-page:product")}</th>
                   {compared.map((product) => (
                     <th scope="col" key={product.id}>
                       {productName(product, lang)}
@@ -538,19 +499,19 @@ export default function ProductsPage({
               </thead>
               <tbody>
                 <tr>
-                  <th scope="row">{pick(lang, "الاسم الآخر", "Other name")}</th>
+                  <th scope="row">{translate(lang, "products-page:otherName")}</th>
                   {compared.map((product) => (
                     <td key={product.id}>{secondaryProductName(product, lang)}</td>
                   ))}
                 </tr>
                 <tr>
-                  <th scope="row">{pick(lang, "نوع المنتج", "Product type")}</th>
+                  <th scope="row">{translate(lang, "products-page:productType")}</th>
                   {compared.map((product) => (
                     <td key={product.id}>{categoryLabel(product, lang)}</td>
                   ))}
                 </tr>
                 <tr>
-                  <th scope="row">{pick(lang, "الاستخدامات", "Uses")}</th>
+                  <th scope="row">{translate(lang, "products-page:uses")}</th>
                   {compared.map((product) => (
                     <td key={product.id}>
                       {product.useKeys.length
@@ -562,7 +523,7 @@ export default function ProductsPage({
                   ))}
                 </tr>
                 <tr>
-                  <th scope="row">{pick(lang, "الأحجام وخيارات التعبئة", "Sizes and packaging")}</th>
+                  <th scope="row">{translate(lang, "products-page:sizesAndPackaging")}</th>
                   {compared.map((product) => (
                     <td key={product.id}>
                       {(product.packaging || product.sizes).length

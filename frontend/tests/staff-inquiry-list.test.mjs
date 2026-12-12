@@ -1,27 +1,9 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
 import test from "node:test";
-import ts from "typescript";
+import { loadSource } from "./load-source.mjs";
 
-async function load(file, dependencies = {}) {
-  const source = await readFile(new URL(`../src/${file}`, import.meta.url), "utf8");
-  const js = ts.transpileModule(source, {
-    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
-  }).outputText;
-  const module = { exports: {} };
-  new Function("require", "module", "exports", js)(
-    (name) => {
-      assert.ok(name in dependencies, `Unexpected dependency: ${name}`);
-      return dependencies[name];
-    },
-    module,
-    module.exports,
-  );
-  return module.exports;
-}
-const i18n = await load("i18n.ts");
-const { inquiryResultCount } = await load("utils/inquiryLabels.ts", { "../i18n": i18n });
-const { staffInquiryFilters, staffInquiryLocation } = await load("utils/staffInquiryLocation.ts");
+const { inquiryResultCount } = await loadSource("utils/inquiryLabels.ts");
+const { staffInquiryFilters, staffInquiryLocation } = await loadSource("utils/staffInquiryLocation.ts");
 
 test("inquiry counts use English singular/plural and all Arabic cardinal forms", () => {
   for (const [count, english, arabic] of [

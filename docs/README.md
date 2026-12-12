@@ -4,6 +4,7 @@
 | --- | --- |
 | Local setup, scripts and troubleshooting | [Repository README](../README.md) · [Backend setup and verification](../backend/README.md) |
 | Scope and implementation history | [Project plan](project-plan.md) · [Current runtime and history](current-state.md) · [Route and action inventory](route-action-inventory.md) |
+| Localization | [Locale behavior, publication, and the German development import](localization.md) |
 | Public catalog | [Requirements](product-catalog.md) · [Contracts, data and verification](catalog-implementation.md) |
 | Store locator | [Map, store administration, data and seed reruns](store-locator.md) |
 | Content and media | [Roles, editorial workflow, import and media](content-management.md) |

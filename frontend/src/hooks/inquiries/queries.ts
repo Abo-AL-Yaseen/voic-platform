@@ -1,3 +1,5 @@
+import { translate } from "../../translations";
+import type { Lang as Locale } from "../../locale";
 import { useEffect, useRef } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useAuth } from "../auth/queries";
@@ -64,7 +66,7 @@ export function useInquiryCounts() {
   });
 }
 type Write =
-  | { type: "create"; creationKey: string; lang: "ar" | "en" }
+  | { type: "create"; creationKey: string; lang: Locale }
   | { type: "save"; id: string; body: api.SaveInquiry }
   | { type: "submit"; id: string; key: string; revision: number };
 export function useInquiryWrite() {
@@ -123,50 +125,34 @@ export function useInquiryWrite() {
     },
   });
 }
-export function inquiryFailure(error: unknown, lang: "ar" | "en") {
+export function inquiryFailure(error: unknown, lang: Locale) {
   const ar = lang === "ar",
     code = error instanceof ApiError ? (error.details as { code?: string })?.code : "";
   if (code === "INQUIRY_UNAVAILABLE")
-    return ar
-      ? "منتج أو عبوة لم يعد متاحًا. أعد تحميل الخيارات، ثم أزل المنتج أو اختر عبوة متاحة واحفظ مجددًا."
-      : "A product or package is unavailable. Reload options, then remove the product or choose an available package and save again.";
+    return translate(lang, "operations:aProductOrPackageIsUnavailable");
   if (code === "EMAIL_UNVERIFIED")
-    return ar ? "أكد بريد حسابك قبل الإرسال." : "Verify your account email before submission.";
+    return translate(lang, "operations:verifyYourAccountEmailBeforeSubmission");
   if (code === "WORKFLOW_FIELDS")
-    return ar
-      ? "أدخل نصًا توضيحيًا حتى 4000 محرف في الحقل المناسب."
-      : "Enter explanatory text up to 4000 characters in the appropriate field.";
+    return translate(lang, "operations:enterExplanatoryTextUpTo4000");
   if (code === "WORKFLOW_TRANSITION")
-    return ar
-      ? "هذا الانتقال غير متاح من الحالة الحالية. حدّث السجل وراجعه."
-      : "This transition is unavailable from the current state. Refresh and review.";
+    return translate(lang, "operations:thisTransitionIsUnavailableFromThe");
   if (code === "WORKFLOW_CLOSED")
-    return ar ? "الاستفسار مغلق وللقراءة فقط." : "This inquiry is closed and read-only.";
+    return translate(lang, "operations:thisInquiryIsClosedAndReadOnly");
   if (code === "STAFF_WRITES_DISABLED")
-    return ar
-      ? "إجراءات الموظفين غير مفعلة في هذه البيئة."
-      : "Staff business actions are disabled in this environment.";
+    return translate(lang, "operations:staffBusinessActionsAreDisabledIn");
   if (code === "STAFF_FORBIDDEN")
-    return ar ? "لا تملك صلاحية إدارة الاستفسارات." : "You do not have inquiry management permission.";
+    return translate(lang, "operations:youDoNotHaveInquiryManagement");
   if (code === "INQUIRY_FIELDS")
-    return ar
-      ? "راجع الاسم والوجهة والشركة والمنتجات والكميات أو متطلبات التعبئة."
-      : "Check name, destination, company, products, quantities or packaging requirements.";
+    return translate(lang, "operations:checkNameDestinationCompanyProductsQuantities");
   if (error instanceof ApiError && error.status === 409)
-    return ar
-      ? "تغير الاستفسار أو جرت معالجته بالفعل. أعد تحميله وتحقق من حالته قبل المتابعة."
-      : "The inquiry changed or was already processed. Reload it and check its status before continuing.";
+    return translate(lang, "operations:theInquiryChangedOrWasAlready");
   if (error instanceof ApiError && error.status === 404)
-    return ar ? "الاستفسار غير موجود في حسابك." : "This inquiry was not found in your account.";
+    return translate(lang, "operations:thisInquiryWasNotFoundIn");
   if (error instanceof ApiError && error.status === 401)
-    return ar ? "انتهت الجلسة. سجّل الدخول مجددًا." : "Your session expired. Sign in again.";
+    return translate(lang, "operations:yourSessionExpiredSignInAgain");
   if (error instanceof ApiError && error.status === 403)
-    return ar
-      ? "لا تملك صلاحية هذا الطلب. أعد تحميل الصفحة للتحقق من الجلسة."
-      : "This request is forbidden. Reload to check your session.";
+    return translate(lang, "operations:thisRequestIsForbiddenReloadTo");
   if (error instanceof ApiError && error.status === 429)
-    return ar ? "طلبات كثيرة. انتظر 15 دقيقة." : "Too many requests. Wait 15 minutes.";
-  return ar
-    ? "تعذّر تأكيد النتيجة. أعد تحميل حالة الاستفسار قبل إعادة المحاولة."
-    : "The result could not be confirmed. Reload the inquiry state before retrying.";
+    return translate(lang, "operations:tooManyRequestsWait15Minutes");
+  return translate(lang, "operations:theResultCouldNotBeConfirmed");
 }

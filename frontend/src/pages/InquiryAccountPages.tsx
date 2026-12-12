@@ -1,3 +1,5 @@
+import { dateLocale } from "../locale";
+import { translate } from "../translations";
 import { useState } from "react";
 import AppLink from "../components/AppLink";
 import { AccountLayout } from "../components/WorkspaceLayouts";
@@ -19,7 +21,6 @@ import { useAuth } from "../hooks/auth/queries";
 import { msg, productName, withLang, type Lang } from "../i18n";
 import { useSelectedProducts, visibleData } from "../hooks/products/queries";
 import CatalogStatus from "../components/CatalogStatus";
-const t = (lang: Lang, ar: string, en: string) => msg(lang, { ar, en });
 type Props = {
   lang: Lang;
   go: (href: string) => void;
@@ -29,7 +30,7 @@ type Props = {
 };
 export { inquiryStatus } from "../utils/inquiryLabels";
 const date = (value: string, lang: Lang) =>
-  new Date(value).toLocaleString(lang === "ar" ? "ar-PS" : "en-GB", {
+  new Date(value).toLocaleString(dateLocale[lang], {
     year: "numeric",
     month: "2-digit",
     day: "2-digit",
@@ -52,27 +53,27 @@ export function InquiryCounts({ lang, go }: Props) {
   const query = useInquiryCounts();
   return (
     <section>
-      <span>{t(lang, "استفسارات التوريد", "Supply inquiries")}</span>
+      <span>{translate(lang, "inquiry-account-pages-forms:supplyInquiries")}</span>
       {query.isPending ? (
-        <p role="status">{t(lang, "جارٍ التحميل…", "Loading…")}</p>
+        <p role="status">{translate(lang, "inquiry-account-pages-forms:loading")}</p>
       ) : query.error ? (
         <div role="alert">
           <p>{inquiryFailure(query.error, lang)}</p>
-          <button onClick={() => query.refetch()}>{t(lang, "إعادة المحاولة", "Retry")}</button>
+          <button onClick={() => query.refetch()}>{translate(lang, "inquiry-account-pages-forms:retry")}</button>
         </div>
       ) : (
         query.data && (
           <>
             <strong>{query.data.total}</strong>
             <p>
-              {query.data.draft} {t(lang, "مسودة", "drafts")} · {query.data.submitted}{" "}
-              {t(lang, "مرسل", "submitted")}
+              {query.data.draft} {translate(lang, "inquiry-account-pages-forms:drafts")} · {query.data.submitted}{" "}
+              {translate(lang, "inquiry-account-pages-forms:submitted")}
             </p>
           </>
         )
       )}
       <AppLink className="text-link" go={go} href={withLang("/account/inquiries", lang)}>
-        {t(lang, "عرض استفساراتي", "View my inquiries")}
+        {translate(lang, "inquiry-account-pages-forms:viewMyInquiries")}
       </AppLink>
     </section>
   );
@@ -96,15 +97,11 @@ export function InquiryListPage({ lang, go, search = "" }: Props) {
   return (
     <AccountLayout lang={lang} go={go} active="/account/inquiries">
       <AccountHeading
-        title={t(lang, "استفساراتي", "My inquiries")}
-        description={t(
-          lang,
-          "مسوداتك واستفسارات التوريد المرسلة من حسابك.",
-          "Your drafts and supply inquiries submitted from this account.",
-        )}
+        title={translate(lang, "inquiry-account-pages-forms:myInquiries")}
+        description={translate(lang, "inquiry-account-pages-forms:yourDraftsAndSupplyInquiriesSubmittedFromThis")}
       />
       <AppLink className="button button-primary" go={go} href={withLang("/inquiries/new", lang)}>
-        {t(lang, "استفسار جديد", "New inquiry")}
+        {translate(lang, "inquiry-account-pages-forms:newInquiry")}
       </AppLink>
       <form
         className="list-toolbar"
@@ -114,20 +111,20 @@ export function InquiryListPage({ lang, go, search = "" }: Props) {
         }}
       >
         <TextField
-          label={t(lang, "ابحث بالمرجع", "Search reference")}
+          label={translate(lang, "inquiry-account-pages-forms:searchReference")}
           type="search"
           value={q}
           maxLength={32}
           pattern="[A-Za-z0-9-]*"
           onChange={(e) => setQ(e.target.value)}
         />
-        <button className="button button-secondary">{t(lang, "بحث", "Search")}</button>
+        <button className="button button-secondary">{translate(lang, "inquiry-account-pages-forms:search")}</button>
         <SelectField
-          label={t(lang, "الحالة", "Status")}
+          label={translate(lang, "inquiry-account-pages-forms:status")}
           value={filters.status}
           onChange={(e) => set({ status: e.target.value as InquiryFilters["status"] })}
         >
-          <option value="">{t(lang, "كل الحالات", "All statuses")}</option>
+          <option value="">{translate(lang, "inquiry-account-pages-forms:allStatuses")}</option>
           {["draft", ...submittedStatuses].map((s) => (
             <option value={s} key={s}>
               {inquiryStatus(s, lang)}
@@ -135,48 +132,48 @@ export function InquiryListPage({ lang, go, search = "" }: Props) {
           ))}
         </SelectField>
         <SelectField
-          label={t(lang, "ترتيب التاريخ", "Date order")}
+          label={translate(lang, "inquiry-account-pages-forms:dateOrder")}
           value={filters.sort}
           onChange={(e) => set({ sort: e.target.value as "asc" | "desc" })}
         >
-          <option value="desc">{t(lang, "الأحدث أولًا", "Newest first")}</option>
-          <option value="asc">{t(lang, "الأقدم أولًا", "Oldest first")}</option>
+          <option value="desc">{translate(lang, "inquiry-account-pages-forms:newestFirst")}</option>
+          <option value="asc">{translate(lang, "inquiry-account-pages-forms:oldestFirst")}</option>
         </SelectField>
       </form>
       {query.isPending ? (
-        <p role="status">{t(lang, "جارٍ تحميل الاستفسارات…", "Loading inquiries…")}</p>
+        <p role="status">{translate(lang, "inquiry-account-pages-forms:loadingInquiries")}</p>
       ) : query.error ? (
         <div role="alert">
           <p>{inquiryFailure(query.error, lang)}</p>
           <button className="button button-secondary" onClick={() => query.refetch()}>
-            {t(lang, "إعادة المحاولة", "Retry")}
+            {translate(lang, "inquiry-account-pages-forms:retry")}
           </button>
         </div>
       ) : (
         query.data && (
           <>
             <p role="status">
-              {query.data.total} {t(lang, "نتيجة", "results")}
+              {query.data.total} {translate(lang, "inquiry-account-pages-forms:results")}
             </p>
             {!query.data.items.length ? (
               <p className="shared-state">
-                {t(lang, "لا توجد استفسارات تطابق البحث.", "No inquiries match this search.")}
+                {translate(lang, "inquiry-account-pages-forms:noInquiriesMatchThisSearch")}
               </p>
             ) : (
               <div
                 className="responsive-table"
                 role="region"
-                aria-label={t(lang, "قائمة الاستفسارات", "Inquiry list")}
+                aria-label={translate(lang, "inquiry-account-pages-forms:inquiryList")}
                 tabIndex={0}
               >
                 <table className="data-table">
                   <thead>
                     <tr>
                       {[
-                        t(lang, "المرجع", "Reference"),
-                        t(lang, "الوجهة", "Destination"),
-                        t(lang, "الحالة", "Status"),
-                        t(lang, "التاريخ", "Date"),
+                        translate(lang, "inquiry-account-pages-forms:reference"),
+                        translate(lang, "inquiry-account-pages-forms:destination"),
+                        translate(lang, "inquiry-account-pages-forms:status"),
+                        translate(lang, "inquiry-account-pages-forms:date"),
                       ].map((label) => (
                         <th key={label} scope="col">
                           {label}
@@ -207,13 +204,13 @@ export function InquiryListPage({ lang, go, search = "" }: Props) {
                 </table>
               </div>
             )}
-            <nav className="page-actions" aria-label={t(lang, "صفحات الاستفسارات", "Inquiry pages")}>
+            <nav className="page-actions" aria-label={translate(lang, "inquiry-account-pages-forms:inquiryPages")}>
               <button
                 className="button button-secondary"
                 disabled={filters.page <= 1}
                 onClick={() => setFilters({ ...filters, page: filters.page - 1 })}
               >
-                {t(lang, "السابق", "Previous")}
+                {translate(lang, "inquiry-account-pages-forms:previous")}
               </button>
               <span>
                 {filters.page} / {query.data.totalPages}
@@ -223,7 +220,7 @@ export function InquiryListPage({ lang, go, search = "" }: Props) {
                 disabled={filters.page >= query.data.totalPages}
                 onClick={() => setFilters({ ...filters, page: filters.page + 1 })}
               >
-                {t(lang, "التالي", "Next")}
+                {translate(lang, "inquiry-account-pages-forms:next")}
               </button>
             </nav>
           </>
@@ -244,18 +241,18 @@ export function InquiryDetailPage({ lang, go, inquiryId = "" }: Props) {
   return (
     <AccountLayout lang={lang} go={go} active="/account/inquiries">
       <AccountHeading
-        title={t(lang, "تفاصيل الاستفسار", "Inquiry details")}
+        title={translate(lang, "inquiry-account-pages-forms:inquiryDetails")}
         description={
-          i?.reference || t(lang, "سجل خاص بحسابك.", "A record private to your account.")
+          i?.reference || translate(lang, "inquiry-account-pages-forms:aRecordPrivateToYourAccount")
         }
       />
       {query.isPending ? (
-        <p role="status">{t(lang, "جارٍ التحميل…", "Loading…")}</p>
+        <p role="status">{translate(lang, "inquiry-account-pages-forms:loading")}</p>
       ) : query.error ? (
         <div role="alert">
           <p>{inquiryFailure(query.error, lang)}</p>
           <button className="button button-secondary" onClick={() => query.refetch()}>
-            {t(lang, "إعادة المحاولة", "Retry")}
+            {translate(lang, "inquiry-account-pages-forms:retry")}
           </button>
         </div>
       ) : (
@@ -270,26 +267,18 @@ export function InquiryDetailPage({ lang, go, inquiryId = "" }: Props) {
                 go={go}
                 href={withLang(`/inquiries/new?draft=${i.id}`, lang)}
               >
-                {t(lang, "متابعة المسودة", "Continue draft")}
+                {translate(lang, "inquiry-account-pages-forms:continueDraft")}
               </AppLink>
             ) : (
               <p className="commercial-note">
-                {t(
-                  lang,
-                  "أُرسل استفسارك إلى الشركة ولا يُعد طلب شراء مقبولًا. لا يمكن تعديل تفاصيله بعد الإرسال.",
-                  "Your inquiry has been sent to the company and is not an accepted purchase order. Submitted details cannot be edited.",
-                )}
+                {translate(lang, "inquiry-account-pages-forms:yourInquiryHasBeenSentToTheCompany")}
               </p>
             )}
             <section className="workspace-section">
-              <h2>{t(lang, "المنتجات والكميات", "Products and quantities")}</h2>
+              <h2>{translate(lang, "inquiry-account-pages-forms:productsAndQuantities")}</h2>
               {!i.items.length && (
                 <p>
-                  {t(
-                    lang,
-                    "لم تُحفظ منتجات في هذه المسودة بعد.",
-                    "No products have been saved to this draft yet.",
-                  )}
+                  {translate(lang, "inquiry-account-pages-forms:noProductsHaveBeenSavedToThisDraft")}
                 </p>
               )}
               {i.items.map((item, index) => (
@@ -311,21 +300,17 @@ export function InquiryDetailPage({ lang, go, inquiryId = "" }: Props) {
                             visibleData(currentProducts[index])?.packageOptions?.find(
                               (p) => p.id === item.packageId,
                             )?.label) ||
-                          t(
-                            lang,
-                            "خيار العبوة غير متاح حاليًا. تابع المسودة للمراجعة.",
-                            "Package option currently unavailable. Continue the draft to review it.",
-                          )
-                        : t(lang, "مناقشة التعبئة مع المبيعات", "Discuss packaging with sales"))}
+                          translate(lang, "inquiry-account-pages-forms:packageOptionCurrentlyUnavailableContinueTheDraftTo")
+                        : translate(lang, "inquiry-account-pages-forms:discussPackagingWithSales"))}
                   </p>
                   <p>
                     {item.quantity ?? ""}{" "}
                     {item.unit === "packages"
-                      ? t(lang, "عبوة", "packages")
+                      ? translate(lang, "inquiry-account-pages-forms:packages")
                       : item.unit === "kg"
-                        ? t(lang, "كيلوغرام", "kg")
+                        ? translate(lang, "inquiry-account-pages-forms:kg")
                         : item.unit === "L"
-                          ? t(lang, "لتر", "L")
+                          ? translate(lang, "inquiry-account-pages-forms:l")
                           : ""}
                   </p>
                   <p>{item.requirements}</p>
@@ -333,18 +318,18 @@ export function InquiryDetailPage({ lang, go, inquiryId = "" }: Props) {
               ))}
             </section>
             <section className="workspace-section">
-              <h2>{t(lang, "التواصل والوجهة", "Contact and destination")}</h2>
+              <h2>{translate(lang, "inquiry-account-pages-forms:contactAndDestination")}</h2>
               <dl className="inquiry-detail-fields">
                 {[
-                  [t(lang, "الاسم", "Name"), i.fields.name],
-                  [t(lang, "الشركة", "Company"), i.fields.company],
-                  [t(lang, "الوجهة", "Destination"), i.fields.destination],
-                  [t(lang, "البريد الإلكتروني", "Email"), i.contactEmail],
-                  [t(lang, "الهاتف", "Phone"), i.fields.phone],
-                  [t(lang, "ملاحظات", "Notes"), i.fields.notes],
-                  [t(lang, "آخر حفظ", "Last saved"), date(i.updatedAt, lang)],
+                  [translate(lang, "inquiry-account-pages-forms:name"), i.fields.name],
+                  [translate(lang, "inquiry-account-pages-forms:company"), i.fields.company],
+                  [translate(lang, "inquiry-account-pages-forms:destination"), i.fields.destination],
+                  [translate(lang, "inquiry-account-pages-forms:email"), i.contactEmail],
+                  [translate(lang, "inquiry-account-pages-forms:phone"), i.fields.phone],
+                  [translate(lang, "inquiry-account-pages-forms:notes"), i.fields.notes],
+                  [translate(lang, "inquiry-account-pages-forms:lastSaved"), date(i.updatedAt, lang)],
                   [
-                    t(lang, "وقت الإرسال", "Submitted at"),
+                    translate(lang, "inquiry-account-pages-forms:submittedAt"),
                     i.submittedAt ? date(i.submittedAt, lang) : "—",
                   ],
                 ].map(([label, value]) => (
@@ -356,9 +341,9 @@ export function InquiryDetailPage({ lang, go, inquiryId = "" }: Props) {
               </dl>
             </section>
             <section className="workspace-section">
-              <h2>{t(lang, "سجل الحالة", "Status history")}</h2>
+              <h2>{translate(lang, "inquiry-account-pages-forms:statusHistory")}</h2>
               {!i.history.length ? (
-                <p>{t(lang, "لم تُرسل هذه المسودة بعد.", "This draft has not been submitted.")}</p>
+                <p>{translate(lang, "inquiry-account-pages-forms:thisDraftHasNotBeenSubmitted")}</p>
               ) : (
                 <ol>
                   {i.history.map((h, index) => (
@@ -398,43 +383,31 @@ export function InquiryDetailPage({ lang, go, inquiryId = "" }: Props) {
                       lang,
                     )}
                   >
-                    {t(lang, "أكد البريد للرد", "Verify email to reply")}
+                    {translate(lang, "inquiry-account-pages-forms:verifyEmailToReply")}
                   </AppLink>
                 )}
               </>
             )}
             {!!i.notifications.length && (
               <section className="workspace-section">
-                <h2>{t(lang, "الإشعارات", "Notifications")}</h2>
+                <h2>{translate(lang, "inquiry-account-pages-forms:notifications")}</h2>
                 {i.notifications.map((n) => (
                   <p key={n.audience}>
                     {n.audience === "customer"
-                      ? t(lang, "إشعار العميل", "Customer acknowledgment")
-                      : t(lang, "إشعار الشركة", "Company notification")}
+                      ? translate(lang, "inquiry-account-pages-forms:customerAcknowledgment")
+                      : translate(lang, "inquiry-account-pages-forms:companyNotification")}
                     :{" "}
                     {n.state === "captured"
-                      ? t(
-                          lang,
-                          "لم يُرسل بالبريد الإلكتروني. يمكنك متابعة التحديثات من حسابك.",
-                          "Not sent by email. You can follow updates from your account.",
-                        )
+                      ? translate(lang, "inquiry-account-pages-forms:notSentByEmailYouCanFollowUpdates")
                       : n.state === "sent"
-                        ? t(lang, "أُرسل الإشعار بالبريد الإلكتروني", "Notification sent by email")
+                        ? translate(lang, "inquiry-account-pages-forms:notificationSentByEmail")
                         : n.state === "failed"
-                          ? t(
-                              lang,
-                              "تعذّر إرسال الإشعار؛ الاستفسار محفوظ",
-                              "Notification failed; inquiry remains saved",
-                            )
-                          : t(
-                              lang,
-                              "بانتظار الإرسال أو إعادة المحاولة",
-                              "Pending delivery or retry",
-                            )}
+                          ? translate(lang, "inquiry-account-pages-forms:notificationFailedInquiryRemainsSaved")
+                          : translate(lang, "inquiry-account-pages-forms:pendingDeliveryOrRetry")}
                   </p>
                 ))}
                 <button className="text-link" onClick={() => query.refetch()}>
-                  {t(lang, "تحديث الحالة", "Refresh state")}
+                  {translate(lang, "inquiry-account-pages-forms:refreshState")}
                 </button>
               </section>
             )}
@@ -444,14 +417,14 @@ export function InquiryDetailPage({ lang, go, inquiryId = "" }: Props) {
                 go={go}
                 href={withLang("/account/inquiries", lang)}
               >
-                {t(lang, "كل استفساراتي", "All my inquiries")}
+                {translate(lang, "inquiry-account-pages-forms:allMyInquiries")}
               </AppLink>
               <AppLink
                 className="button button-primary"
                 go={go}
                 href={withLang("/inquiries/new", lang)}
               >
-                {t(lang, "استفسار جديد", "New inquiry")}
+                {translate(lang, "inquiry-account-pages-forms:newInquiry")}
               </AppLink>
             </div>
           </>

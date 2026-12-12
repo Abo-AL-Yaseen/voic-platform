@@ -1,0 +1,52 @@
+{
+  "contentLanguage": {
+    "ar": "لغة المحتوى",
+    "en": "Content language",
+    "de": "Inhaltssprache"
+  },
+  "unavailableReference": {
+    "ar": "مرجع غير متاح",
+    "en": "Unavailable reference",
+    "de": "Nicht verfügbare Referenz"
+  },
+  "remove": {
+    "ar": "إزالة",
+    "en": "Remove",
+    "de": "Entfernen"
+  },
+  "moveUp": {
+    "ar": "نقل لأعلى",
+    "en": "Move up",
+    "de": "Steigen Sie nach oben"
+  },
+  "moveDown": {
+    "ar": "نقل لأسفل",
+    "en": "Move down",
+    "de": "Bewegen Sie sich nach unten"
+  },
+  "closeOptions": {
+    "ar": "إغلاق الخيارات",
+    "en": "Close options",
+    "de": "Schließen Sie Optionen"
+  },
+  "choose": {
+    "ar": "اختيار",
+    "en": "Choose",
+    "de": "Wählen Sie"
+  },
+  "searchOptions": {
+    "ar": "بحث في الخيارات",
+    "en": "Search options",
+    "de": "Suchoptionen"
+  },
+  "loading": {
+    "ar": "جارٍ التحميل…",
+    "en": "Loading…",
+    "de": "Wird geladen …"
+  },
+  "noMatchingOptions": {
+    "ar": "لا توجد خيارات مطابقة.",
+    "en": "No matching options.",
+    "de": "Keine passenden Optionen."
+  }
+}

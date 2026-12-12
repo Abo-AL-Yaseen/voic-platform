@@ -1,0 +1,1268 @@
+{
+  "pages:home": {
+    "texts": {
+      "text-0": {
+        "expected": "From Nablus, since 1953",
+        "de": "Seit 1953 aus Nablus"
+      },
+      "text-1": {
+        "expected": "From Nablus,",
+        "de": "Aus Nablus,"
+      },
+      "text-2": {
+        "expected": "flavours that bring us together",
+        "de": "Geschmack, der uns verbindet"
+      },
+      "text-3": {
+        "expected": "For the dishes we love and the sweets that bring us together. Explore products for cooking, sweets and baking.",
+        "de": "Für unsere Lieblingsgerichte und die Süßspeisen, die uns zusammenbringen. Entdecken Sie unsere Produkte zum Kochen und Backen sowie für Desserts."
+      },
+      "text-5": {
+        "expected": "Familiar products and flavours generations grew up with",
+        "de": "Bekannte Produkte und Aromen, mit denen Generationen aufgewachsen sind"
+      },
+      "text-6": {
+        "expected": "Kunafa and Al-Ghazal pack",
+        "de": "Kunafa und Al-Ghazal Pack"
+      },
+      "text-7": {
+        "expected": "Nabulsi kunafa with pistachios",
+        "de": "Nabulsi kunafa mit Pistazien"
+      },
+      "text-8": {
+        "expected": "Al-Ghazal vegetable ghee pack",
+        "de": "Al-Ghazal Gemüse-Ghee-Packung"
+      },
+      "text-9": {
+        "expected": "Al-Ghazal",
+        "de": "Al-Ghazal"
+      },
+      "text-10": {
+        "expected": "A flavour for your recipes",
+        "de": "Ein Geschmack für Ihre Rezepte"
+      },
+      "text-11": {
+        "expected": "What are you making?",
+        "de": "Was möchten Sie zubereiten?"
+      },
+      "text-12": {
+        "expected": "Start with your favourite recipe",
+        "de": "Beginnen Sie mit Ihrem Lieblingsrezept"
+      },
+      "text-16": {
+        "expected": "Familiar names, varied options",
+        "de": "Bekannte Namen, vielfältige Optionen"
+      },
+      "text-17": {
+        "expected": "Explore our range and choose the pack size that suits you.",
+        "de": "Entdecken Sie unser Sortiment und wählen Sie die Packungsgröße, die zu Ihnen passt."
+      },
+      "text-20": {
+        "expected": "Palestinian roots. An ongoing story.",
+        "de": "Palästinensische Wurzeln. Eine fortlaufende Geschichte."
+      },
+      "text-21": {
+        "expected": "A story that began in Nablus",
+        "de": "Eine Geschichte, die in Nablus begann"
+      },
+      "text-22": {
+        "expected": "Since the company was founded in 1953, we have continued developing vegetable oil and ghee products for home and professional kitchens.",
+        "de": "Seit der Gründung des Unternehmens im Jahr 1953 entwickeln wir weiterhin Pflanzenöl und Ghee-Produkte für Heim- und Profiküchen."
+      },
+      "text-24": {
+        "expected": "VOIC factory in Nablus",
+        "de": "VOIC Fabrik in Nablus"
+      },
+      "text-25": {
+        "expected": "Since 1953 / Vegetable Oil Industries Co.",
+        "de": "Seit 1953 / Vegetable Oil Industries Co."
+      },
+      "text-26": {
+        "expected": "For restaurants • sweet shops • bakeries • distributors",
+        "de": "Für Restaurants • Süßwarengeschäfte • Bäckereien • Händler"
+      },
+      "text-27": {
+        "expected": "Products sized for your business",
+        "de": "Produkte in der Größe für Ihr Unternehmen"
+      },
+      "text-28": {
+        "expected": "Explore business pack formats and contact us to discuss your needs.",
+        "de": "Entdecken Sie Business Pack Formate und kontaktieren Sie uns, um Ihre Bedürfnisse zu besprechen."
+      },
+      "text-30": {
+        "expected": "Al-Kawakib professional packs",
+        "de": "Al-Kawakib Profi-Packungen"
+      }
+    },
+    "rows": {
+      "columns": [
+        1,
+        3
+      ],
+      "expected": [
+        [
+          "Cooking",
+          "For everyday dishes"
+        ],
+        [
+          "Traditional sweets",
+          "From kunafa to festive sweets"
+        ],
+        [
+          "Baking",
+          "Recipes worth trying"
+        ]
+      ],
+      "de": [
+        [
+          "Kochen",
+          "für Alltagsgerichte"
+        ],
+        [
+          "Traditionelle Süßigkeiten",
+          "Von Kunafa bis zu festlichen Süßigkeiten"
+        ],
+        [
+          "Backen",
+          "Rezepte, die einen Versuch wert sind"
+        ]
+      ]
+    }
+  },
+  "pages:shared": {
+    "texts": {
+      "text-31": {
+        "expected": "Vegetable Oil Industries Co.",
+        "de": "Vegetable Oil Industries Co."
+      },
+      "text-32": {
+        "expected": "From our Nablus factory to your kitchen.",
+        "de": "Von unserer Nablus-Fabrik bis zu Ihrer Küche."
+      },
+      "text-38": {
+        "expected": "Vegetable Oil Industries Co.",
+        "de": "Vegetable Oil Industries Co."
+      },
+      "address": {
+        "expected": "Eastern Industrial Area, Nablus, Palestine",
+        "de": "Eastern Industrial Area, Nablus, Palestine"
+      },
+      "address-short": {
+        "expected": "Nablus, Palestine",
+        "de": "Nablus, Palästina"
+      }
+    }
+  },
+  "pages:business": {
+    "texts": {
+      "text-39": {
+        "expected": "For kitchens, bakeries and distributors",
+        "de": "für Küchen, Bäckereien und Händler"
+      },
+      "text-40": {
+        "expected": "Products sized for your business",
+        "de": "Produkte in der Größe für Ihr Unternehmen"
+      },
+      "text-41": {
+        "expected": "Vegetable ghee and oil options for restaurants, sweet shops, bakeries and distributors. Explore products and pack sizes, then contact us to discuss supply needs.",
+        "de": "Pflanzliche Ghee- und Öloptionen für Restaurants, Süßwarenläden, Bäckereien und Händler. Entdecken Sie Produkte und Packungsgrößen und kontaktieren Sie uns, um den Versorgungsbedarf zu besprechen."
+      },
+      "text-43": {
+        "expected": "Al-Kawakib packs",
+        "de": "Al-Kawakib-Packungen"
+      },
+      "text-44": {
+        "expected": "Paths for your business",
+        "de": "Wege für Ihr Business"
+      },
+      "text-45": {
+        "expected": "Known professional formats",
+        "de": "Bekannte professionelle Formate"
+      },
+      "text-46": {
+        "expected": "Options for preparation and supply",
+        "de": "Optionen für Aufbereitung und Versorgung"
+      },
+      "text-47": {
+        "expected": "Commercial inquiry",
+        "de": "Handelsbezogene Untersuchung"
+      },
+      "text-48": {
+        "expected": "Tell us about your needs",
+        "de": "Erzählen Sie uns von Ihren Bedürfnissen"
+      },
+      "text-49": {
+        "expected": "Share the products, sizes, approximate quantities and destination country to begin a conversation with our team.",
+        "de": "Teilen Sie die Produkte, Größen, ungefähre Mengen und das Zielland, um ein Gespräch mit unserem Team zu beginnen."
+      },
+      "text-50": {
+        "expected": "Supply inquiry journey",
+        "de": "Sondierungsreise"
+      },
+      "text-51": {
+        "expected": "Choose products → create and verify an account → review the inquiry → track the company response",
+        "de": "Produkte auswählen → Konto erstellen und verifizieren → Anfrage überprüfen → Antwort des Unternehmens verfolgen"
+      },
+      "text-53": {
+        "expected": "Frequently asked questions",
+        "de": "Häufig gestellte Fragen"
+      }
+    },
+    "rows": {
+      "columns": [
+        1,
+        3
+      ],
+      "expected": [
+        [
+          "How do I request a quotation?",
+          "Specify products, sizes, approximate quantities and destination country, then contact the company team to discuss your request."
+        ],
+        [
+          "Can I inquire about supply to Germany?",
+          "You can name Germany or any requested destination in your inquiry and discuss supply feasibility and requirements directly with the company."
+        ],
+        [
+          "Can I buy directly from the website?",
+          "The website introduces our products and helps you choose. Pricing and supply terms are discussed directly with the company."
+        ],
+        [
+          "How do I obtain packaging and specification details?",
+          "Include the product name, required size and the technical information you need in your inquiry."
+        ]
+      ],
+      "de": [
+        [
+          "Wie kann ich ein Angebot anfordern?",
+          "Geben Sie Produkte, Größen, ungefähre Mengen und Zielland an und wenden Sie sich dann an das Unternehmensteam, um Ihre Anfrage zu besprechen."
+        ],
+        [
+          "Kann ich mich nach Lieferungen nach Deutschland erkundigen?",
+          "Sie können in Ihrer Anfrage Deutschland oder ein beliebiges gewünschtes Ziel benennen und die Lieferdurchführbarkeit und -anforderungen direkt mit dem Unternehmen besprechen."
+        ],
+        [
+          "Kann ich direkt von der Website kaufen?",
+          "Die Website stellt unsere Produkte vor und hilft Ihnen bei der Auswahl. Preise und Lieferbedingungen werden direkt mit dem Unternehmen besprochen."
+        ],
+        [
+          "Wie bekomme ich Verpackungs- und Spezifikationsdetails?",
+          "Geben Sie den Produktnamen, die erforderliche Größe und die technischen Informationen, die Sie benötigen, in Ihre Anfrage ein."
+        ]
+      ]
+    }
+  },
+  "pages:about": {
+    "texts": {
+      "text-54": {
+        "expected": "Since 1953",
+        "de": "Seit 1953"
+      },
+      "text-55": {
+        "expected": "A story that began in Nablus",
+        "de": "Eine Geschichte, die in Nablus begann"
+      },
+      "text-56": {
+        "expected": "Vegetable Oil Industries Co. was established in 1953 in Nablus's Eastern Industrial Area. It began by refining and packing olive oil, then expanded into vegetable ghee and liquid vegetable-oil refining. Today its range includes ghee, soybean, corn and sunflower oil brands.",
+        "de": "Vegetable Oil Industries Co. wurde 1953 im östlichen Industriegebiet von Nablus gegründet. Es begann mit der Raffination und Verpackung von Olivenöl, expandierte dann zu Gemüse-Ghee und flüssiger Pflanzenölraffination. Heute umfasst das Sortiment Ghee-, Soja-, Mais- und Sonnenblumenölmarken."
+      },
+      "text-57": {
+        "expected": "VOIC factory in Nablus",
+        "de": "VOIC Fabrik in Nablus"
+      },
+      "text-58": {
+        "expected": "Milestones",
+        "de": "Meilensteine"
+      },
+      "text-59": {
+        "expected": "Our vision",
+        "de": "Unsere Vision"
+      },
+      "text-60": {
+        "expected": "Authentic flavour and products we are proud of.",
+        "de": "Authentisches Aroma und Produkte, auf die wir stolz sind."
+      },
+      "text-61": {
+        "expected": "Our mission",
+        "de": "Unsere Mission"
+      },
+      "text-62": {
+        "expected": "We work to provide vegetable ghee and oils, develop our operations, build long-term customer relationships, and contribute to Palestinian industry and the economy.",
+        "de": "Wir arbeiten daran, pflanzliches Ghee und Öl zu liefern, unsere Aktivitäten zu entwickeln, langfristige Kundenbeziehungen aufzubauen und zur palästinensischen Industrie und Wirtschaft beizutragen."
+      },
+      "text-63": {
+        "expected": "Our quality approach",
+        "de": "Unser Qualitätsansatz"
+      },
+      "text-64": {
+        "expected": "Quality at the heart of our work",
+        "de": "Qualität im Mittelpunkt unserer Arbeit"
+      },
+      "text-65": {
+        "expected": "We use quality management as a basis for developing our technical and administrative work, monitoring product quality and continuously improving our processes.",
+        "de": "Wir nutzen das Qualitätsmanagement als Grundlage für die Weiterentwicklung unserer technischen und administrativen Arbeit, die Überwachung der Produktqualität und die kontinuierliche Verbesserung unserer Prozesse."
+      },
+      "text-67": {
+        "expected": "Company facilities",
+        "de": "Betriebsstätten"
+      }
+    },
+    "rows": {
+      "columns": [
+        2
+      ],
+      "expected": [
+        [
+          "VOIC was established in Nablus, beginning with olive-oil refining and packing."
+        ],
+        [
+          "Vegetable ghee production began, with technical expertise developed in cooperation with Dutch experts."
+        ],
+        [
+          "The company expanded into liquid vegetable-oil refining and modernised factory equipment."
+        ]
+      ],
+      "de": [
+        [
+          "VOIC wurde in Nablus gegründet, beginnend mit der Raffination und Verpackung von Olivenöl."
+        ],
+        [
+          "Die Produktion von Gemüse-Ghee begann, wobei das technische Know-how in Zusammenarbeit mit niederländischen Experten entwickelt wurde."
+        ],
+        [
+          "Das Unternehmen expandierte in die flüssige Pflanzenölraffination und modernisierte Fabrikausrüstung."
+        ]
+      ]
+    }
+  },
+  "pages:contact": {
+    "texts": {
+      "text-68": {
+        "expected": "Vegetable Oil Industries Co.",
+        "de": "Vegetable Oil Industries Co."
+      },
+      "text-69": {
+        "expected": "Let's stay in touch",
+        "de": "Wir freuen uns auf Ihre Nachricht"
+      },
+      "text-70": {
+        "expected": "Have a product question or want to discuss supply needs? Contact us through the following channels.",
+        "de": "Haben Sie eine Produktfrage oder möchten Sie den Versorgungsbedarf besprechen? Kontaktieren Sie uns über die folgenden Kanäle."
+      },
+      "text-75": {
+        "expected": "P.O. Box 95",
+        "de": "P.O. Feld 95"
+      }
+    }
+  },
+  "pages:privacy": {
+    "texts": {
+      "text-80": {
+        "expected": "Company and contact details",
+        "de": "Unternehmens- und Kontaktdaten"
+      },
+      "text-81": {
+        "expected": "Vegetable Oil Industries Co., Eastern Industrial Area, Nablus, Palestine. For privacy requests and questions: {{email}}.",
+        "de": "Vegetable Oil Industries Co., Eastern Industrial Area, Nablus, Palestine. Bei Datenschutzanfragen oder Fragen schreiben Sie an {{email}}."
+      },
+      "text-82": {
+        "expected": "Account and inquiry information",
+        "de": "Konto- und Anfrageinformationen"
+      },
+      "text-83": {
+        "expected": "When you create an account, we store your name, email, account type and country, along with the company name for company accounts and a phone number if provided. Supply inquiries include products, packages, quantities, destination, contact details, notes and messages you send. We also store session and verification records needed for account security.",
+        "de": "Wenn Sie ein Konto erstellen, speichern wir Ihren Namen, Ihre E-Mail, Ihren Kontotyp und Ihr Land, zusammen mit dem Firmennamen für Firmenkonten und gegebenenfalls einer Telefonnummer. Lieferanfragen umfassen Produkte, Pakete, Mengen, Ziel, Kontaktdaten, Notizen und Nachrichten, die Sie senden. Wir speichern auch Sitzungs- und Verifizierungsaufzeichnungen, die für die Kontosicherheit erforderlich sind."
+      },
+      "text-84": {
+        "expected": "How we use your information",
+        "de": "Wie wir Ihre Informationen verwenden"
+      },
+      "text-85": {
+        "expected": "We use this information to manage your account, verify your email, support password recovery, save and review supply inquiries, communicate with you about them, and protect accounts and the service.",
+        "de": "Wir verwenden diese Informationen, um Ihr Konto zu verwalten, Ihre E-Mails zu überprüfen, die Passwortwiederherstellung zu unterstützen, Lieferanfragen zu speichern und zu überprüfen, mit Ihnen darüber zu kommunizieren und Konten und den Dienst zu schützen."
+      },
+      "text-86": {
+        "expected": "Access to information",
+        "de": "Zugang zu Informationen"
+      },
+      "text-87": {
+        "expected": "You can view your account details and inquiries from your account. Inquiry drafts remain private to you. Authorized sales staff and administrators can access submitted inquiries and the contact details needed to review them. Staff access to website information is restricted by their work permissions.",
+        "de": "Sie können Ihre Kontodaten und Anfragen von Ihrem Konto einsehen. Anfrageentwürfe bleiben für Sie privat. Autorisierte Verkaufsmitarbeiter und Administratoren können auf eingereichte Anfragen und die Kontaktdaten zugreifen, die zur Überprüfung erforderlich sind. Der Zugriff der Mitarbeiter auf Websiteinformationen ist durch ihre Arbeitserlaubnisse eingeschränkt."
+      },
+      "text-88": {
+        "expected": "Privacy requests",
+        "de": "Datenschutzanfragen"
+      },
+      "text-89": {
+        "expected": "You can update your profile details from your account. To request access to, correction of, or deletion of your information, contact the company using the details on this page and explain your request.",
+        "de": "Um Zugriff auf, Korrektur oder Löschung Ihrer Informationen anzufordern, kontaktieren Sie das Unternehmen über die Details auf dieser Seite und erklären Sie Ihre Anfrage."
+      },
+      "text-90": {
+        "expected": "Essential cookies",
+        "de": "Wichtige Cookies"
+      },
+      "text-91": {
+        "expected": "We use essential cookies for sign-in and session security. You can browse products and recipes without creating an account. Blocking cookies may prevent you from using your account and submitting inquiries.",
+        "de": "Wir verwenden wesentliche Cookies für die Anmelde- und Sitzungssicherheit. Sie können Produkte und Rezepte durchsuchen, ohne ein Konto zu erstellen. Das Blockieren von Cookies kann Sie daran hindern, Ihr Konto zu verwenden und Anfragen einzureichen."
+      },
+      "text-93": {
+        "expected": "Privacy Policy",
+        "de": "Datenschutzerklärung"
+      },
+      "text-94": {
+        "expected": "This policy explains how Vegetable Oil Industries Co. uses your account and inquiry information when you use this website.",
+        "de": "In dieser Richtlinie wird erläutert, wie Vegetable Oil Industries Co. Ihr Konto und Ihre Anfrageinformationen verwendet, wenn Sie diese Website nutzen."
+      }
+    }
+  },
+  "pages:header": {
+    "texts": {
+      "identity": {
+        "expected": "Made in Palestine • From Nablus to your table since 1953",
+        "de": "Hergestellt in Palästina • Seit 1953 aus Nablus auf Ihren Tisch"
+      }
+    }
+  },
+  "recipes:semolina-maamoul": {
+    "expected": {
+      "titleEn": "Date-filled Semolina Maamoul",
+      "descriptionEn": "Semolina maamoul with date filling, mahlab and Al-Nabatin ghee.",
+      "stepsEn": [
+        "Rub the semolina with the mahlab and ghee, then cover and leave for four hours.",
+        "Add the yeast and milk gradually and knead until a soft dough forms.",
+        "Prepare the date filling with cinnamon, nutmeg and a little oil.",
+        "Divide the dough, fill with dates and shape in a mould. Rest for 15 minutes.",
+        "Bake at 175°C for 15–20 minutes, watching the colour. Cool and serve with sugar if desired."
+      ],
+      "ingredients": [
+        [
+          "fine semolina",
+          "kg",
+          1
+        ],
+        [
+          "ground mahlab",
+          "tbsp",
+          2
+        ],
+        [
+          "Al-Nabatin ghee",
+          "cups",
+          3
+        ],
+        [
+          "instant yeast",
+          "tbsp",
+          1
+        ],
+        [
+          "warm whole milk",
+          "cup",
+          1
+        ],
+        [
+          "mashed dates",
+          "g",
+          400
+        ],
+        [
+          "nutmeg",
+          "tsp",
+          2
+        ],
+        [
+          "cinnamon",
+          "tbsp",
+          1
+        ],
+        [
+          "olive oil for the filling, as needed",
+          "",
+          null
+        ],
+        [
+          "icing sugar to serve, if desired",
+          "",
+          null
+        ]
+      ],
+      "knownTimeEn": "Dough rest: 4 hours, then 15 minutes after shaping. Baking: 15–20 minutes."
+    },
+    "de": {
+      "titleDe": "Grieß-Maamoul mit Dattelfüllung",
+      "descriptionDe": "Grieß-Maamoul mit Dattelfüllung, Mahlab und pflanzlichem Ghee von Al-Nabatin.",
+      "stepsDe": [
+        "Reiben Sie das Grieß mit dem Mahlab und Ghee, dann decken und lassen Sie für vier Stunden.",
+        "Fügen Sie die Hefe und die Milch nach und nach hinzu und kneten Sie, bis sich ein weicher Teig bildet.",
+        "Bereiten Sie die Dattelfüllung mit Zimt, Muskatnuss und etwas Öl vor.",
+        "Den Teig teilen, mit Datteln und Form füllen und 15 Minuten ruhen.",
+        "15-20 Minuten bei 175°C backen, Farbe beobachten, abkühlen und gegebenenfalls mit Zucker servieren."
+      ],
+      "ingredients": [
+        {
+          "nameDe": "Feingrieß",
+          "unitDe": "kg"
+        },
+        {
+          "nameDe": "gemahlenes Mahlab",
+          "unitDe": "EL"
+        },
+        {
+          "nameDe": "Al-Nabatin-Ghee",
+          "unitDe": "Tassen"
+        },
+        {
+          "nameDe": "Instant-Hefe",
+          "unitDe": "EL"
+        },
+        {
+          "nameDe": "warme Vollmilch",
+          "unitDe": "Tasse"
+        },
+        {
+          "nameDe": "pürierte Daten",
+          "unitDe": "g"
+        },
+        {
+          "nameDe": "Muskatnuss",
+          "unitDe": "TL"
+        },
+        {
+          "nameDe": "Zimt",
+          "unitDe": "EL"
+        },
+        {
+          "nameDe": "Olivenöl für die Abfüllung, je nach Bedarf",
+          "unitDe": ""
+        },
+        {
+          "nameDe": "Glasurzucker, falls gewünscht",
+          "unitDe": ""
+        }
+      ],
+      "knownTimeDe": "Teigruhe: 4 Stunden, dann 15 Minuten nach der Formgebung, Backen: 15-20 Minuten."
+    }
+  },
+  "recipes:qidra-with-lamb": {
+    "expected": {
+      "titleEn": "Qidra with Lamb",
+      "descriptionEn": "Rice, lamb and chickpeas prepared with vegetable oil and Al-Nabatin ghee.",
+      "stepsEn": [
+        "Sauté the chopped onion in half the oil. Add the lamb, bay leaves and cardamom pods. Add the water and cook until tender, reserving the stock.",
+        "Brown the sliced onions in the remaining oil, then stir in the chickpeas, cumin and pepper.",
+        "Season the rice with garlic, turmeric, ground cardamom and salt. Layer half the rice, the chickpea mixture, then the remaining rice.",
+        "Add the stock cube and four cups of strained lamb stock. Bring to a boil, then reduce the heat until the rice is cooked.",
+        "Spread the ghee over the rice and cover until it melts, then serve with the lamb."
+      ],
+      "ingredients": [
+        [
+          "basmati rice",
+          "cups",
+          2
+        ],
+        [
+          "lamb",
+          "kg",
+          1
+        ],
+        [
+          "cooked chickpeas",
+          "cup",
+          1
+        ],
+        [
+          "Reem or Al-Ghazalein oil",
+          "cup",
+          0.5
+        ],
+        [
+          "Al-Nabatin ghee",
+          "tbsp",
+          1
+        ],
+        [
+          "water",
+          "L",
+          2
+        ],
+        [
+          "onions, chopped",
+          "",
+          2
+        ],
+        [
+          "onions, sliced",
+          "",
+          2
+        ],
+        [
+          "crushed garlic",
+          "tbsp",
+          3
+        ],
+        [
+          "chicken stock cube",
+          "",
+          1
+        ],
+        [
+          "bay leaves",
+          "",
+          2
+        ],
+        [
+          "cumin",
+          "tsp",
+          0.5
+        ],
+        [
+          "turmeric",
+          "tsp",
+          1
+        ],
+        [
+          "cardamom pods",
+          "tsp",
+          1
+        ],
+        [
+          "ground cardamom",
+          "tbsp",
+          1
+        ],
+        [
+          "salt and black pepper to taste",
+          "",
+          null
+        ]
+      ],
+      "knownTimeEn": null
+    },
+    "de": {
+      "titleDe": "Qidra mit Lamm",
+      "descriptionDe": "Reis, Lamm und Kichererbsen, zubereitet mit Pflanzenöl und Al-Nabatin-Ghee.",
+      "stepsDe": [
+        "Sauté die gehackte Zwiebel in der Hälfte des Öls, das Lamm, Lorbeerblätter und Kardamomhülsen, das Wasser und Kochen bis zur Ausschreibung hinzufügen, wobei der Bestand reserviert wird.",
+        "Die in Scheiben geschnittenen Zwiebeln werden in dem verbleibenden Öl gebräunt und dann in Kichererbsen, Kreuzkümmel und Pfeffer umgerührt.",
+        "Den Reis mit Knoblauch, Kurkuma, gemahlenem Kardamom und Salz würzen, die Hälfte des Reis, die Kichererbsenmischung und dann den restlichen Reis aufschichten.",
+        "Fügen Sie den Lagerwürfel und vier Tassen Lammfleisch hinzu und kochen Sie, dann reduzieren Sie die Hitze, bis der Reis gekocht ist.",
+        "Verbreiten Sie das Ghee über den Reis und decken Sie es, bis es schmilzt, dann dienen Sie mit dem Lamm."
+      ],
+      "ingredients": [
+        {
+          "nameDe": "Basmati-Reis",
+          "unitDe": "Tassen"
+        },
+        {
+          "nameDe": "Lamm",
+          "unitDe": "kg"
+        },
+        {
+          "nameDe": "gekochte Kichererbsen",
+          "unitDe": "Tasse"
+        },
+        {
+          "nameDe": "Öl von Reem oder Al-Ghazalein",
+          "unitDe": "Tasse"
+        },
+        {
+          "nameDe": "Al-Nabatin-Ghee",
+          "unitDe": "EL"
+        },
+        {
+          "nameDe": "Wasser",
+          "unitDe": "l"
+        },
+        {
+          "nameDe": "Zwiebeln, gehackt",
+          "unitDe": ""
+        },
+        {
+          "nameDe": "Zwiebeln, geschnitten",
+          "unitDe": ""
+        },
+        {
+          "nameDe": "zerkleinerter Knoblauch",
+          "unitDe": "EL"
+        },
+        {
+          "nameDe": "Hühnerstockwürfel",
+          "unitDe": ""
+        },
+        {
+          "nameDe": "Lorbeeren",
+          "unitDe": ""
+        },
+        {
+          "nameDe": "Kreuzkümmel",
+          "unitDe": "TL"
+        },
+        {
+          "nameDe": "Kurkuma",
+          "unitDe": "TL"
+        },
+        {
+          "nameDe": "Kardamomhülsen",
+          "unitDe": "TL"
+        },
+        {
+          "nameDe": "Erdkardamom",
+          "unitDe": "EL"
+        },
+        {
+          "nameDe": "Salz und schwarzer Pfeffer nach Geschmack",
+          "unitDe": ""
+        }
+      ],
+      "knownTimeDe": null
+    },
+    "previousGermanIngredients": {
+      "3": "Reemöl oder Al-GhazalEIN"
+    }
+  },
+  "recipes:shishbarak-with-yogurt": {
+    "expected": {
+      "titleEn": "Shishbarak with Yogurt",
+      "descriptionEn": "Meat-filled dumplings served with yogurt, garlic and coriander.",
+      "stepsEn": [
+        "Knead the flour and salt with water added gradually. Cover and chill the dough for 30 minutes.",
+        "Sauté the onion in oil, add the meat, spices and nutmeg, and cook the filling through.",
+        "Roll out the dough, cut into circles, fill and close into shishbarak shapes.",
+        "Arrange on a lightly greased tray and bake at 180°C for about 10 minutes, watching the browning.",
+        "Stir the yogurt with the starch over medium heat until thick. Sauté the garlic and coriander in oil, add to the yogurt and serve with the shishbarak."
+      ],
+      "ingredients": [
+        [
+          "minced meat",
+          "g",
+          500
+        ],
+        [
+          "sifted flour",
+          "cups",
+          2
+        ],
+        [
+          "small onion, chopped",
+          "",
+          1
+        ],
+        [
+          "Reem oil for the filling",
+          "tbsp",
+          2
+        ],
+        [
+          "oil for the garlic and coriander",
+          "tbsp",
+          0.5
+        ],
+        [
+          "nutmeg",
+          "tsp",
+          1
+        ],
+        [
+          "salt and spices to taste",
+          "",
+          null
+        ],
+        [
+          "yogurt",
+          "kg",
+          1
+        ],
+        [
+          "chopped coriander",
+          "tbsp",
+          2
+        ],
+        [
+          "chopped garlic",
+          "clove",
+          1
+        ],
+        [
+          "starch",
+          "tbsp",
+          3
+        ],
+        [
+          "water to dissolve the starch",
+          "cup",
+          0.5
+        ],
+        [
+          "water for the dough, as needed",
+          "",
+          null
+        ]
+      ],
+      "knownTimeEn": "Chilling the dough: 30 minutes. Baking the dumplings: about 10 minutes."
+    },
+    "de": {
+      "titleDe": "Shishbarak mit Joghurt",
+      "descriptionDe": "Gefüllte Teigtaschen mit Fleisch, serviert mit Joghurt, Knoblauch und Koriander.",
+      "stepsDe": [
+        "Mehl und Salz werden nach und nach mit Wasser geknetet; der Teig wird abgedeckt und 30 Minuten lang gekühlt.",
+        "Sauté die Zwiebel in Öl, fügen Sie das Fleisch, Gewürze und Muskatnuss hinzu und kochen Sie die Füllung durch.",
+        "Rollen Sie den Teig aus, schneiden Sie ihn in Kreise, füllen Sie ihn und schließen Sie ihn in Shisbarak-Formen.",
+        "Vereinbaren Sie sich auf einem leicht gefetteten Tablett und backen Sie etwa 10 Minuten bei 180°C und beobachten Sie die Bräunung.",
+        "Den Joghurt mit Stärke bei mittlerer Hitze bis dick rühren, den Knoblauch und den Koriander in Öl Sauté geben, dem Joghurt hinzufügen und mit dem Shishbarak dienen."
+      ],
+      "ingredients": [
+        {
+          "nameDe": "Hackfleisch/Faschierte",
+          "unitDe": "g"
+        },
+        {
+          "nameDe": "gesiebtes Mehl",
+          "unitDe": "Tassen"
+        },
+        {
+          "nameDe": "kleine Zwiebeln, gehackt",
+          "unitDe": ""
+        },
+        {
+          "nameDe": "Reemöl für die Befüllung",
+          "unitDe": "EL"
+        },
+        {
+          "nameDe": "Öl für Knoblauch und Koriander",
+          "unitDe": "EL"
+        },
+        {
+          "nameDe": "Muskatnuss",
+          "unitDe": "TL"
+        },
+        {
+          "nameDe": "Salz und Gewürze nach Geschmack",
+          "unitDe": ""
+        },
+        {
+          "nameDe": "Joghurt",
+          "unitDe": "kg"
+        },
+        {
+          "nameDe": "Gehackter Koriander",
+          "unitDe": "EL"
+        },
+        {
+          "nameDe": "gehackter Knoblauch",
+          "unitDe": "Zehe"
+        },
+        {
+          "nameDe": "Stärke",
+          "unitDe": "EL"
+        },
+        {
+          "nameDe": "Wasser zum Auflösen der Stärke",
+          "unitDe": "Tasse"
+        },
+        {
+          "nameDe": "Wasser für den Teig nach Bedarf",
+          "unitDe": ""
+        }
+      ],
+      "knownTimeDe": "Der Teig wird gekühlt: 30 Minuten. Die Knödel werden gebacken: etwa 10 Minuten."
+    }
+  },
+  "recipes:fish-with-vegetables": {
+    "expected": {
+      "titleEn": "Baked Fish with Vegetables",
+      "descriptionEn": "Oven-baked fish with vegetables, lemon, garlic and spices.",
+      "stepsEn": [
+        "Prepare, clean and drain the fish. Mix the lemon juice, oil, garlic, parsley and spices.",
+        "Season the fish inside and out, placing one bay leaf inside each fish.",
+        "Spread some vegetables and lemon in the tray, then add the fish, remaining vegetables, tomato and marinade.",
+        "Cover with foil and bake at 190°C for about 60 minutes until cooked, then uncover to brown and serve hot."
+      ],
+      "ingredients": [
+        [
+          "medium fish",
+          "",
+          4
+        ],
+        [
+          "chopped parsley, plus a little to garnish",
+          "cup",
+          1
+        ],
+        [
+          "lemon juice",
+          "cup",
+          0.25
+        ],
+        [
+          "olive oil",
+          "tbsp",
+          2
+        ],
+        [
+          "crushed garlic",
+          "cloves",
+          6
+        ],
+        [
+          "turmeric, cumin, paprika and salt",
+          "tsp each",
+          1
+        ],
+        [
+          "saffron",
+          "tsp",
+          0.5
+        ],
+        [
+          "black pepper",
+          "tsp",
+          0.5
+        ],
+        [
+          "hot pepper, sliced",
+          "",
+          1
+        ],
+        [
+          "large carrots, sliced",
+          "",
+          3
+        ],
+        [
+          "bay leaves",
+          "",
+          4
+        ],
+        [
+          "lemon, sliced",
+          "",
+          1
+        ],
+        [
+          "onion, sliced",
+          "",
+          1
+        ],
+        [
+          "green sweet peppers, diced",
+          "",
+          2
+        ],
+        [
+          "tomato, peeled and chopped",
+          "",
+          1
+        ]
+      ],
+      "knownTimeEn": "Baking: about 60 minutes, followed by browning."
+    },
+    "de": {
+      "titleDe": "Gebackener Fisch mit Gemüse",
+      "descriptionDe": "Ofengebackener Fisch mit Gemüse, Zitrone, Knoblauch und Gewürzen.",
+      "stepsDe": [
+        "Den Fisch zubereiten, reinigen und abtropfen lassen; Zitronensaft, Öl, Knoblauch, Petersilie und Gewürze mischen.",
+        "Würzen Sie den Fisch innen und außen und legen Sie ein Lorbeerblatt in jeden Fisch.",
+        "Verteilen Sie etwas Gemüse und Zitrone in das Tablett, fügen Sie dann den Fisch, das verbleibende Gemüse, Tomaten und Marinade hinzu.",
+        "Decken Sie mit Folie ab und backen Sie ca. 60 Minuten bei 190 °C bis zum Kochen, decken Sie dann braun auf und servieren Sie heiß."
+      ],
+      "ingredients": [
+        {
+          "nameDe": "mittelgroßer Fisch",
+          "unitDe": ""
+        },
+        {
+          "nameDe": "gehackte Petersilie, plus ein wenig zu garnieren",
+          "unitDe": "Tasse"
+        },
+        {
+          "nameDe": "Zitronensaft",
+          "unitDe": "Tasse"
+        },
+        {
+          "nameDe": "Olivenöl",
+          "unitDe": "EL"
+        },
+        {
+          "nameDe": "zerkleinerter Knoblauch",
+          "unitDe": "Zehen"
+        },
+        {
+          "nameDe": "Kurkuma, Kreuzkümmel, Paprika und Salz",
+          "unitDe": "je TL"
+        },
+        {
+          "nameDe": "Safran",
+          "unitDe": "TL"
+        },
+        {
+          "nameDe": "Schwarzer Pfeffer",
+          "unitDe": "TL"
+        },
+        {
+          "nameDe": "heißer Pfeffer, in Scheiben geschnitten",
+          "unitDe": ""
+        },
+        {
+          "nameDe": "große Karotten in Scheiben",
+          "unitDe": ""
+        },
+        {
+          "nameDe": "Lorbeeren",
+          "unitDe": ""
+        },
+        {
+          "nameDe": "Zitrone, geschnitten",
+          "unitDe": ""
+        },
+        {
+          "nameDe": "Zwiebel, in Scheiben geschnitten",
+          "unitDe": ""
+        },
+        {
+          "nameDe": "grüner Gemüsepaprika, gewürfelt",
+          "unitDe": ""
+        },
+        {
+          "nameDe": "Tomaten, geschält und gehackt",
+          "unitDe": ""
+        }
+      ],
+      "knownTimeDe": "Backen: ca. 60 Minuten, gefolgt von Bräunung."
+    }
+  },
+  "products:ghazal-butter": {
+    "expected": {
+      "nameEn": "Al-Ghazal Butter Flavor",
+      "descriptionEn": "Butter-flavored vegetable ghee for desserts and home cooking, in a 455 g tin.",
+      "ingredientsEn": "A blend of palm oils, ghee flavouring, beta-carotene, and vitamins A and D."
+    },
+    "de": {
+      "nameDe": "Al-Ghazal mit Buttergeschmack",
+      "descriptionDe": "Pflanzliches Ghee mit Buttergeschmack für Desserts und die Küche zu Hause, in einer 455-g-Dose.",
+      "ingredientsDe": "Eine Mischung aus Palmölen, Ghee-Aroma, Beta-Carotin und den Vitaminen A und D."
+    }
+  },
+  "products:nabateen": {
+    "expected": {
+      "nameEn": "Al-Nabatin",
+      "descriptionEn": "Vegetable ghee for cooking, Eastern and Western desserts and baking, in small packs and a 15 kg professional format.",
+      "ingredientsEn": null
+    },
+    "de": {
+      "nameDe": "Al-Nabatin",
+      "descriptionDe": "Pflanzliches Ghee zum Kochen und Backen sowie für orientalische und westliche Süßspeisen. Erhältlich in kleinen Packungen und im 15-kg-Gebinde für Profiküchen.",
+      "ingredientsDe": null
+    }
+  },
+  "products:kawakeb": {
+    "expected": {
+      "nameEn": "Al-Kawakib",
+      "descriptionEn": "Vegetable ghee for cooking and traditional sweets, associated with Nabulsi kunafa and offered in household and professional pack formats.",
+      "ingredientsEn": "A blend of palm oils, Al-Kawakib flavouring, beta-carotene, and vitamins A and D."
+    },
+    "de": {
+      "nameDe": "Al-Kawakib",
+      "descriptionDe": "Pflanzliches Ghee zum Kochen und für traditionelle Süßspeisen wie Kunafa aus Nablus. Erhältlich in Packungsgrößen für Haushalte und Profiküchen.",
+      "ingredientsDe": "Eine Mischung aus Palmölen, Al-Kawakib-Aroma, Beta-Carotin und den Vitaminen A und D."
+    }
+  },
+  "products:ghazal": {
+    "expected": {
+      "nameEn": "Al-Ghazal",
+      "descriptionEn": "Vegetable ghee for cooking, sweets and baking, with pack sizes suited to home kitchens.",
+      "ingredientsEn": "Palm oil, vitamins A and D3, flavouring, and beta-carotene."
+    },
+    "de": {
+      "nameDe": "Al-Ghazal",
+      "descriptionDe": "Pflanzliches Ghee zum Kochen, Backen und für Süßspeisen, in Packungsgrößen für den Haushalt.",
+      "ingredientsDe": "Palmöl, Vitamine A und D3, Aromastoffe und Beta-Carotin."
+    }
+  },
+  "products:balqa": {
+    "expected": {
+      "nameEn": "Al-Balqa",
+      "descriptionEn": "Vegetable ghee for cooking and traditional sweets, in a 15 kg pack for larger-batch preparation.",
+      "ingredientsEn": "A blend of palm oils, ghee flavouring, beta-carotene, and vitamins A and D."
+    },
+    "de": {
+      "nameDe": "Al-Balqa",
+      "descriptionDe": "Pflanzliches Ghee zum Kochen und für traditionelle Süßspeisen, im 15-kg-Gebinde für größere Mengen.",
+      "ingredientsDe": "Eine Mischung aus Palmölen, Ghee-Aroma, Beta-Carotin und den Vitaminen A und D."
+    }
+  },
+  "products:mumtaz": {
+    "expected": {
+      "nameEn": "Al-Mumtaz",
+      "descriptionEn": "Vegetable ghee for cooking and sweets, with a 15 kg tin for professional kitchens and larger batches.",
+      "ingredientsEn": "Palm oil, vitamins A and D, Al-Mumtaz flavouring, and beta-carotene."
+    },
+    "de": {
+      "nameDe": "Al-Mumtaz",
+      "descriptionDe": "Pflanzliches Ghee zum Kochen und für Süßspeisen, in einer 15-kg-Dose für Profiküchen und größere Mengen.",
+      "ingredientsDe": "Palmöl, Vitamine A und D, Geschmacksstoff Al-Mumtaz und Beta-Carotin."
+    }
+  },
+  "products:aseel": {
+    "expected": {
+      "nameEn": "Al-Aseel",
+      "descriptionEn": "Vegetable ghee for cooking, sweets, bread, cakes and biscuits, in 10 kg and 12.5 kg cartons.",
+      "ingredientsEn": "Palm oil and vitamins A and D."
+    },
+    "de": {
+      "nameDe": "Al-Aseel",
+      "descriptionDe": "Pflanzliches Ghee zum Kochen und für Süßspeisen, Brot, Kuchen und Kekse. Erhältlich in 10-kg- und 12,5-kg-Kartons.",
+      "ingredientsDe": "Palmöl und Vitamine A und D."
+    }
+  },
+  "products:kawkab-soybean-oil": {
+    "expected": {
+      "nameEn": "Al-Kawkab Soybean Oil",
+      "descriptionEn": "Soybean oil for frying and cooking, also intended for food-industry use, in a 16 kg PET pack.",
+      "ingredientsEn": "Soybean oil and vitamins A and D."
+    },
+    "de": {
+      "nameDe": "Al-Kawkab – Sojaöl",
+      "descriptionDe": "Sojaöl zum Braten und Kochen, auch für die Lebensmittelindustrie. Erhältlich im 16-kg-PET-Gebinde.",
+      "ingredientsDe": "Sojaöl und Vitamine A und D."
+    }
+  },
+  "products:ghazalein-corn-oil": {
+    "expected": {
+      "nameEn": "Al-Ghazalein Corn Oil",
+      "descriptionEn": "Corn oil for cooking, frying, salad dressings and pastries, from the liquid vegetable oil range.",
+      "ingredientsEn": null
+    },
+    "de": {
+      "nameDe": "Al-Ghazalein – Maiskeimöl",
+      "descriptionDe": "Flüssiges Maiskeimöl zum Kochen, Braten und Backen sowie für Salatdressings.",
+      "ingredientsDe": null
+    }
+  },
+  "products:reem-sunflower-oil": {
+    "expected": {
+      "nameEn": "Reem Sunflower Oil",
+      "descriptionEn": "Sunflower oil for cooking, frying and sweets, including everyday dishes such as qidra and shishbarak.",
+      "ingredientsEn": null
+    },
+    "de": {
+      "nameDe": "Reem – Sonnenblumenöl",
+      "descriptionDe": "Sonnenblumenöl zum Kochen, Braten und für Süßspeisen, auch für Alltagsgerichte wie Qidra und Shishbarak.",
+      "ingredientsDe": null
+    }
+  },
+  "products:sun-gold-sunflower-oil": {
+    "expected": {
+      "nameEn": "Sun Gold Sunflower Oil",
+      "descriptionEn": "Sunflower oil under the Sun Gold brand, part of the liquid vegetable oil range.",
+      "ingredientsEn": null
+    },
+    "de": {
+      "nameDe": "Sun Gold – Sonnenblumenöl",
+      "descriptionDe": "Sonnenblumenöl der Marke Sun Gold aus dem Sortiment flüssiger Pflanzenöle.",
+      "ingredientsDe": null
+    }
+  },
+  "categories:vegetable-ghee": {
+    "expected": {
+      "en": "Vegetable ghee"
+    },
+    "de": {
+      "de": "Pflanzliches Ghee"
+    }
+  },
+  "categories:soybean-oil": {
+    "expected": {
+      "en": "Soybean oil"
+    },
+    "de": {
+      "de": "Sojaöl"
+    }
+  },
+  "categories:corn-oil": {
+    "expected": {
+      "en": "Corn oil"
+    },
+    "de": {
+      "de": "Maiskeimöl"
+    }
+  },
+  "categories:sunflower-oil": {
+    "expected": {
+      "en": "Sunflower oil"
+    },
+    "de": {
+      "de": "Sonnenblumenöl"
+    }
+  },
+  "uses:cooking": {
+    "expected": {
+      "en": "Cooking"
+    },
+    "de": {
+      "de": "Kochen"
+    }
+  },
+  "uses:frying": {
+    "expected": {
+      "en": "Frying"
+    },
+    "de": {
+      "de": "Braten und Frittieren"
+    }
+  },
+  "uses:oriental-sweets": {
+    "expected": {
+      "en": "Traditional sweets"
+    },
+    "de": {
+      "de": "Traditionelle Süßspeisen"
+    }
+  },
+  "uses:kunafa": {
+    "expected": {
+      "en": "Kunafa"
+    },
+    "de": {
+      "de": "Kunafa"
+    }
+  },
+  "uses:desserts": {
+    "expected": {
+      "en": "Desserts"
+    },
+    "de": {
+      "de": "Desserts"
+    }
+  },
+  "uses:baking": {
+    "expected": {
+      "en": "Baking & pastries"
+    },
+    "de": {
+      "de": "Backen und Gebäck"
+    }
+  },
+  "uses:food-industry": {
+    "expected": {
+      "en": "Food-industry use"
+    },
+    "de": {
+      "de": "Gewerbliche Verwendung"
+    }
+  },
+  "uses:salads": {
+    "expected": {
+      "en": "Salads"
+    },
+    "de": {
+      "de": "Salate"
+    }
+  },
+  "uses:pastry": {
+    "expected": {
+      "en": "Pastries"
+    },
+    "de": {
+      "de": "Gebäck"
+    }
+  }
+}

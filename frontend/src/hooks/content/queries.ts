@@ -12,11 +12,12 @@ export const publishedKeys = {
   recipes: (filters: object) => ["published-content", "recipes", filters] as const,
   recipe: (id: string, lang: string) => ["published-content", "recipe", id, lang] as const,
 };
-export const usePublishedPage = (id: string, lang: string) =>
+export const usePublishedPage = (id: string | undefined, lang: string) =>
   useQuery({
     ...policy,
-    queryKey: publishedKeys.page(id, lang),
-    queryFn: ({ signal }) => readPage(id, lang, signal),
+    queryKey: publishedKeys.page(id ?? "", lang),
+    queryFn: ({ signal }) => readPage(id ?? "", lang, signal),
+    enabled: id !== undefined,
   });
 export const useRecipes = (filters: Record<string, string | number>) =>
   useQuery({

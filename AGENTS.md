@@ -13,8 +13,9 @@ Start with the [README](README.md) and the [documentation index](docs/README.md)
   of its stack, schema, endpoints, capacity targets, or deployment plan.
 - Preserve the more specific instructions in `frontend/AGENTS.md` when working there.
 - Keep research and source notes internal; do not expose them in public content or API responses.
-- Support Arabic (default, RTL) and English (LTR) only. Unsupported locale links fall back
-  to Arabic. Keep approved Arabic brand names and official Latin spellings in English.
+- Support Arabic (default, RTL), English (LTR), and German (LTR). Unsupported locale links fall
+  back to Arabic. Preserve approved Arabic brand names and official Latin spellings. See
+  [localization](docs/localization.md) for translation rules.
 
 ## Change boundaries
 

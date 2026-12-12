@@ -1,0 +1,137 @@
+{
+  "overview": {
+    "ar": "نظرة عامة",
+    "en": "Overview",
+    "de": "Übersicht"
+  },
+  "myInquiries": {
+    "ar": "استفساراتي",
+    "en": "My inquiries",
+    "de": "Meine Anfragen"
+  },
+  "profile": {
+    "ar": "الملف الشخصي",
+    "en": "Profile",
+    "de": "Profil"
+  },
+  "accountSecurity": {
+    "ar": "أمان الحساب",
+    "en": "Account security",
+    "de": "Kontosicherheit"
+  },
+  "voicAccount": {
+    "ar": "حساب VOIC",
+    "en": "VOIC account",
+    "de": "VOIC-Konto"
+  },
+  "accountNavigation": {
+    "ar": "تنقل الحساب",
+    "en": "Account navigation",
+    "de": "Kontonavigation"
+  },
+  "logOut": {
+    "ar": "تسجيل الخروج",
+    "en": "Log out",
+    "de": "Abmelden"
+  },
+  "staffWorkspace": {
+    "ar": "مساحة الموظفين",
+    "en": "Staff workspace",
+    "de": "Mitarbeiterbereich"
+  },
+  "staffMenu": {
+    "ar": "قائمة الموظفين",
+    "en": "Staff menu",
+    "de": "Mitarbeitermenü"
+  },
+  "staffNavigation": {
+    "ar": "تنقل الموظفين",
+    "en": "Staff navigation",
+    "de": "Navigation für Mitarbeitende"
+  },
+  "staffSecurity": {
+    "ar": "أمان الموظف",
+    "en": "Staff security",
+    "de": "Sicherheit für Mitarbeitende"
+  },
+  "dashboard": {
+    "ar": "لوحة الموظفين",
+    "en": "Dashboard",
+    "de": "Dashboard"
+  },
+  "pointsOfSale": {
+    "ar": "نقاط البيع",
+    "en": "Points of sale",
+    "de": "Verkaufsstellen"
+  },
+  "inquiries": {
+    "ar": "الاستفسارات",
+    "en": "Inquiries",
+    "de": "Anfragen"
+  },
+  "products": {
+    "ar": "المنتجات",
+    "en": "Products",
+    "de": "Produkte"
+  },
+  "categories": {
+    "ar": "الفئات",
+    "en": "Categories",
+    "de": "Kategorien"
+  },
+  "uses": {
+    "ar": "الاستخدامات",
+    "en": "Uses",
+    "de": "Verwendung"
+  },
+  "recipes": {
+    "ar": "الوصفات",
+    "en": "Recipes",
+    "de": "Rezepte"
+  },
+  "pageContent": {
+    "ar": "محتوى الصفحات",
+    "en": "Page content",
+    "de": "Seiteninhalt"
+  },
+  "media": {
+    "ar": "الوسائط",
+    "en": "Media",
+    "de": "Medien"
+  },
+  "customers": {
+    "ar": "العملاء",
+    "en": "Customers",
+    "de": "Kunden"
+  },
+  "employeesPermissions": {
+    "ar": "الموظفون والصلاحيات",
+    "en": "Employees & permissions",
+    "de": "Mitarbeitende und Berechtigungen"
+  },
+  "employees": {
+    "ar": "الموظفون",
+    "en": "Employees",
+    "de": "Mitarbeitende"
+  },
+  "auditLog": {
+    "ar": "سجل التدقيق",
+    "en": "Audit log",
+    "de": "Prüfprotokoll"
+  },
+  "pagination": {
+    "ar": "ترقيم الصفحات",
+    "en": "Pagination",
+    "de": "Seitennavigation"
+  },
+  "previous": {
+    "ar": "السابق",
+    "en": "Previous",
+    "de": "Zurück"
+  },
+  "next": {
+    "ar": "التالي",
+    "en": "Next",
+    "de": "Weiter"
+  }
+}

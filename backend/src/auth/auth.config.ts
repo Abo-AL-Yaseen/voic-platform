@@ -108,7 +108,7 @@ export function safeReturnPath(value: unknown): string {
       if (
         v &&
         (key === "lang"
-          ? /^(ar|en)$/.test(v)
+          ? /^(ar|en|de)$/.test(v)
           : key === "draft"
             ? /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(v)
             : /^[a-z0-9,-]{1,1500}$/.test(v))

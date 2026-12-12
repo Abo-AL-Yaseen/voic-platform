@@ -1,0 +1,12 @@
+{
+  "sharedInterfaceStates": {
+    "ar": "حالات الواجهة المشتركة",
+    "en": "Shared interface states",
+    "de": "Gemeinsame Schnittstellenzustände"
+  },
+  "accessUnavailable": {
+    "ar": "الوصول غير متاح",
+    "en": "Access unavailable",
+    "de": "Zugriff nicht verfügbar"
+  }
+}

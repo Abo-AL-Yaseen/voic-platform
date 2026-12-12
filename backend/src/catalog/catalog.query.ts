@@ -1,3 +1,4 @@
+import { resolveLocale, type Locale } from "../locales.js";
 import { BadRequestException } from "@nestjs/common";
 
 export function normalize(value: string): string {
@@ -7,11 +8,13 @@ export function normalize(value: string): string {
     .replace(/[أإآٱ]/g, "ا")
     .replace(/ى/g, "ي")
     .trim()
-    .toLocaleLowerCase("ar");
+    .toLocaleLowerCase("ar")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/ß/g, "ss");
 }
 
 export type CatalogQuery = {
-  lang: "ar" | "en";
+  lang: Locale;
   q: string;
   sort: "asc" | "desc" | "reference";
   page: number;
@@ -52,7 +55,7 @@ export function parseCatalogQuery(raw: Record<string, unknown>, allowed: string[
   const ids = many("ids", 50, 64);
   if (ids.some((id) => !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id))) throw new BadRequestException();
   return {
-    lang: one("lang", "ar", 16) === "en" ? "en" : "ar",
+    lang: resolveLocale(one("lang", "ar", 16)),
     q: normalize(one("q", "")),
     sort: sort as CatalogQuery["sort"],
     page: integer("page", 1, 10000),

@@ -1,3 +1,5 @@
+import { localeSuffix, localeCodes } from "../locale";
+import { translate } from "../translations";
 import { useState, type ReactNode } from "react";
 import {
   editorialFailure,
@@ -11,6 +13,8 @@ import { SelectField, TextAreaField, TextField } from "./FormFields";
 import { RecipeImagePreview } from "./RecipeImage";
 
 type Ingredient = {
+  nameDe?: string;
+  unitDe?: string;
   nameAr: string;
   nameEn: string;
   unitAr?: string | null;
@@ -39,13 +43,13 @@ export default function RecipeEditorFields({
   image,
   errors,
 }: Props) {
-  const suffix = locale === "ar" ? "Ar" : "En";
+  const suffix = localeSuffix[locale];
   const dir = locale === "ar" ? "rtl" : "ltr";
   if (section === "related")
     return (
       <>
         <div className="cms-image-panel">
-          <RecipeImagePreview image={body.image} title={body[pick(lang, "titleAr", "titleEn")]} lang={lang} />
+          <RecipeImagePreview image={body.image} title={body[`title${localeSuffix[lang]}`] ?? ""} lang={lang} />
           {image}
           {errors.image && (
             <p className="field-error" role="alert" tabIndex={-1} data-cms-field="image">
@@ -86,31 +90,27 @@ export default function RecipeEditorFields({
       <LanguageTabs value={locale} select={setLocale} lang={lang}>
         <div className="cms-fields">
           <TextField
-            label={pick(
-              lang,
-              "عنوان الوصفة — مطلوب للنشر",
-              "Recipe title — required for publication",
-            )}
+            label={translate(lang, "recipe-editor-fields:recipeTitleRequiredForPublication")}
             lang={locale}
             dir={dir}
-            value={body[title]}
+            value={body[title] ?? ""}
             data-cms-field={title}
             error={errors[title]}
             maxLength={200}
             onChange={(e) => set(title, e.target.value)}
           />
           <TextAreaField
-            label={pick(lang, "الوصف — مطلوب للنشر", "Description — required for publication")}
+            label={translate(lang, "recipe-editor-fields:descriptionRequiredForPublication")}
             lang={locale}
             dir={dir}
-            value={body[description]}
+            value={body[description] ?? ""}
             error={errors[description]}
             data-cms-field={description}
             maxLength={6000}
             onChange={(e) => set(description, e.target.value)}
           />
           <TextField
-            label={pick(lang, "مدة التحضير — اختياري", "Preparation time — optional")}
+            label={translate(lang, "recipe-editor-fields:preparationTimeOptional")}
             lang={locale}
             dir={dir}
             value={body[time] ?? ""}
@@ -123,18 +123,18 @@ export default function RecipeEditorFields({
       </LanguageTabs>
       <div className="cms-compact-grid">
         <SelectField
-          label={pick(lang, "فئة الوصفة", "Recipe category")}
+          label={translate(lang, "recipe-editor-fields:recipeCategory")}
           value={body.category}
           onChange={(e) => set("category", e.target.value)}
         >
-          <option value="sweets-baking">{pick(lang, "حلويات ومخبوزات", "Sweets & baking")}</option>
-          <option value="main-dishes">{pick(lang, "أطباق رئيسية", "Main dishes")}</option>
+          <option value="sweets-baking">{translate(lang, "recipe-editor-fields:sweetsBaking")}</option>
+          <option value="main-dishes">{translate(lang, "recipe-editor-fields:mainDishes")}</option>
         </SelectField>
         <TextField
           type="number"
           min={0}
           max={500}
-          label={pick(lang, "درجة الحرارة °م — اختياري", "Temperature °C — optional")}
+          label={translate(lang, "recipe-editor-fields:temperatureCOptional")}
           value={body.temperatureC ?? ""}
           data-cms-field="temperatureC"
           error={errors.temperatureC}
@@ -161,7 +161,7 @@ function Ingredients({
   errors: Record<string, string>;
 }) {
   const [keys, setKeys] = useState(() => items.map(() => crypto.randomUUID()));
-  const suffix = locale === "ar" ? "Ar" : "En";
+  const suffix = localeSuffix[locale];
   const dir = locale === "ar" ? "rtl" : "ltr";
   const setItem = (index: number, patch: Partial<Ingredient>) =>
     set(items.map((item, i) => (i === index ? { ...item, ...patch } : item)));
@@ -184,7 +184,7 @@ function Ingredients({
         {items.map((item, i) => (
           <li key={keys[i]} className="cms-ingredient">
             <TextField
-              label={pick(lang, `المكوّن ${i + 1}`, `Ingredient ${i + 1}`)}
+              label={translate(lang, "recipe-editor-fields:ingredient", { i1: i + 1 })}
               dir={dir}
               lang={locale}
               value={item[`name${suffix}`]}
@@ -194,13 +194,13 @@ function Ingredients({
               onChange={(e) => setItem(i, { [`name${suffix}`]: e.target.value })}
             />
             <TextField
-              label={pick(lang, "الكمية", "Quantity")}
+              label={translate(lang, "recipe-editor-fields:quantity")}
               type="number"
               step="any"
               min={0}
               max={1000000}
               value={item.amount ?? ""}
-              placeholder={pick(lang, "اختياري", "Optional")}
+              placeholder={translate(lang, "recipe-editor-fields:optional")}
               error={errors[`quantity-${i}`]}
               data-cms-field={`quantity-${i}`}
               onChange={(e) =>
@@ -208,7 +208,7 @@ function Ingredients({
               }
             />
             <TextField
-              label={pick(lang, "الوحدة", "Unit")}
+              label={translate(lang, "recipe-editor-fields:unit")}
               dir={dir}
               lang={locale}
               maxLength={100}
@@ -224,7 +224,7 @@ function Ingredients({
                   set(items.filter((_, k) => k !== i));
                 }}
               >
-                {pick(lang, "إزالة", "Remove")}
+                {translate(lang, "recipe-editor-fields:remove")}
               </button>
               {items.length > 1 && (
                 <>
@@ -232,7 +232,7 @@ function Ingredients({
                     type="button"
                     disabled={i === 0}
                     onClick={() => move(i, -1)}
-                    aria-label={pick(lang, "نقل المكوّن لأعلى", "Move ingredient up")}
+                    aria-label={translate(lang, "recipe-editor-fields:moveIngredientUp")}
                   >
                     ↑
                   </button>
@@ -240,7 +240,7 @@ function Ingredients({
                     type="button"
                     disabled={i === items.length - 1}
                     onClick={() => move(i, 1)}
-                    aria-label={pick(lang, "نقل المكوّن لأسفل", "Move ingredient down")}
+                    aria-label={translate(lang, "recipe-editor-fields:moveIngredientDown")}
                   >
                     ↓
                   </button>
@@ -259,7 +259,7 @@ function Ingredients({
           set([...items, { nameAr: "", nameEn: "", amount: null }]);
         }}
       >
-        {pick(lang, "إضافة مكوّن", "Add ingredient")}
+        {translate(lang, "recipe-editor-fields:addIngredient")}
       </button>
     </LanguageTabs>
   );
@@ -276,9 +276,10 @@ function Preparation({
   const [keys, setKeys] = useState<Record<Lang, string[]>>(() => ({
     ar: body.stepsAr.map(() => crypto.randomUUID()),
     en: body.stepsEn.map(() => crypto.randomUUID()),
+    de: (body.stepsDe ?? []).map(() => crypto.randomUUID()),
   }));
-  const field = locale === "ar" ? "stepsAr" : "stepsEn";
-  const steps: string[] = body[field];
+  const field = `steps${localeSuffix[locale]}`;
+  const steps: string[] = body[field] ?? [];
   const replace = (values: string[], ids: string[]) => {
     set(field, values);
     setKeys({ ...keys, [locale]: ids });
@@ -301,7 +302,7 @@ function Preparation({
         {steps.map((step, i) => (
           <li key={keys[locale][i]} className="cms-step">
             <TextAreaField
-              label={pick(lang, `الخطوة ${i + 1}`, `Step ${i + 1}`)}
+              label={translate(lang, "recipe-editor-fields:step", { i1: i + 1 })}
               lang={locale}
               dir={locale === "ar" ? "rtl" : "ltr"}
               value={step}
@@ -317,10 +318,10 @@ function Preparation({
             />
             <div className="cms-inline-actions">
               <button type="button" disabled={!i} onClick={() => move(i, -1)}>
-                {pick(lang, "نقل لأعلى", "Move up")}
+                {translate(lang, "recipe-editor-fields:moveUp")}
               </button>
               <button type="button" disabled={i === steps.length - 1} onClick={() => move(i, 1)}>
-                {pick(lang, "نقل لأسفل", "Move down")}
+                {translate(lang, "recipe-editor-fields:moveDown")}
               </button>
               <button
                 type="button"
@@ -332,7 +333,7 @@ function Preparation({
                   )
                 }
               >
-                {pick(lang, "إزالة الخطوة", "Remove step")}
+                {translate(lang, "recipe-editor-fields:removeStep")}
               </button>
             </div>
           </li>
@@ -344,7 +345,7 @@ function Preparation({
         disabled={steps.length >= 100}
         onClick={() => replace([...steps, ""], [...keys[locale], crypto.randomUUID()])}
       >
-        {pick(lang, "إضافة خطوة", "Add step")}
+        {translate(lang, "recipe-editor-fields:addStep")}
       </button>
     </LanguageTabs>
   );
@@ -384,12 +385,12 @@ function RecipeProducts({
         <p role="alert">
           {editorialFailure(query.error, lang)}{" "}
           <button type="button" className="text-link" onClick={() => void query.refetch()}>
-            {pick(lang, "إعادة المحاولة", "Retry")}
+            {translate(lang, "recipe-editor-fields:retry")}
           </button>
         </p>
       )}
       <RelatedPicker
-        title={pick(lang, "المنتجات المرتبطة", "Related products")}
+        title={translate(lang, "recipe-editor-fields:relatedProducts")}
         options={options}
         fallback={selected}
         value={ids}
@@ -400,7 +401,7 @@ function RecipeProducts({
       />
       {(query.data?.total ?? 0) > 50 && (
         <p>
-          {pick(lang, "استخدم البحث لتضييق قائمة المنتجات.", "Search to narrow the product list.")}
+          {translate(lang, "recipe-editor-fields:searchToNarrowTheProductList")}
         </p>
       )}
     </>

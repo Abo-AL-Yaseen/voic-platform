@@ -1,3 +1,4 @@
+import { translate } from "../translations";
 import { useEffect, useRef, useState } from "react";
 import AppLink from "../components/AppLink";
 import SessionGate from "../components/SessionGate";
@@ -19,7 +20,6 @@ type Props = {
   initialStep?: 1 | 2 | 3;
   previewSuccess?: boolean;
 };
-const t = (lang: Lang, ar: string, en: string) => msg(lang, { ar, en });
 const idsFrom = (search: string) =>
   [
     ...new Set(
@@ -57,13 +57,9 @@ function Heading({ lang }: { lang: Lang }) {
   return (
     <header className="flow-heading">
       <p className="eyebrow">VOIC</p>
-      <h1>{t(lang, "استفسار توريد جديد", "New supply inquiry")}</h1>
+      <h1>{translate(lang, "new-inquiry-page-forms:newSupplyInquiry")}</h1>
       <p>
-        {t(
-          lang,
-          "أرسل احتياجاتك لتراجعها الشركة. الاستفسار لا يُعد طلب شراء مقبولًا أو حجزًا للمخزون.",
-          "Send your requirements for company review. An inquiry is not an accepted purchase order or a stock reservation.",
-        )}
+        {translate(lang, "new-inquiry-page-forms:sendYourRequirementsForCompanyReviewAnInquiry")}
       </p>
     </header>
   );
@@ -84,23 +80,19 @@ function Selection({ lang, go, search = "" }: Props) {
     <main className="inquiry-flow section-pad">
       <Heading lang={lang} />
       <section className="flow-panel">
-        <h2>{t(lang, "اختر المنتجات", "Choose products")}</h2>
+        <h2>{translate(lang, "new-inquiry-page-forms:chooseProducts")}</h2>
         {sectorNote && <p>{sectorNote}</p>}
         <p>
-          {t(
-            lang,
-            "اختر حتى 30 منتجًا، ثم تابع لتحديد العبوات والكميات.",
-            "Choose up to 30 products, then continue to select packages and quantities.",
-          )}
+          {translate(lang, "new-inquiry-page-forms:chooseUpTo30ProductsThenContinueTo")}
         </p>
         <CatalogStatus query={catalog} lang={lang} empty={catalog.data?.length === 0} />
         <InquiryProductSelector products={catalog.data} ids={ids} change={setIds} lang={lang} disabled={write.isPending} />
         {auth.pending ? (
-          <p role="status">{t(lang, "جارٍ التحقق من الجلسة…", "Checking session…")}</p>
+          <p role="status">{translate(lang, "new-inquiry-page-forms:checkingSession")}</p>
         ) : auth.error ? (
           <p role="alert">
-            {t(lang, "تعذّر التحقق من الجلسة.", "Session check failed.")}{" "}
-            <button onClick={auth.retry}>{t(lang, "إعادة المحاولة", "Retry")}</button>
+            {translate(lang, "new-inquiry-page-forms:sessionCheckFailed")}{" "}
+            <button onClick={auth.retry}>{translate(lang, "new-inquiry-page-forms:retry")}</button>
           </p>
         ) : user ? (
           user.role === "customer" ? (
@@ -115,16 +107,12 @@ function Selection({ lang, go, search = "" }: Props) {
               }}
             >
               {write.isPending
-                ? t(lang, "جارٍ إنشاء المسودة…", "Creating draft…")
-                : t(lang, "إنشاء مسودة والمتابعة", "Create draft and continue")}
+                ? translate(lang, "new-inquiry-page-forms:creatingDraft")
+                : translate(lang, "new-inquiry-page-forms:createDraftAndContinue")}
             </button>
           ) : (
             <p>
-              {t(
-                lang,
-                "الاستفسارات متاحة لحسابات العملاء فقط.",
-                "Inquiries are available to customer accounts only.",
-              )}
+              {translate(lang, "new-inquiry-page-forms:inquiriesAreAvailableToCustomerAccountsOnly")}
             </p>
           )
         ) : (
@@ -137,8 +125,8 @@ function Selection({ lang, go, search = "" }: Props) {
                 href={withLang(`/${route}?returnTo=${encodeURIComponent(returnTo)}`, lang)}
               >
                 {route === "login"
-                  ? t(lang, "سجّل الدخول للمتابعة", "Sign in to continue")
-                  : t(lang, "إنشاء حساب", "Create account")}
+                  ? translate(lang, "new-inquiry-page-forms:signInToContinue")
+                  : translate(lang, "new-inquiry-page-forms:createAccount")}
               </AppLink>
             ))}
           </div>
@@ -149,7 +137,7 @@ function Selection({ lang, go, search = "" }: Props) {
           go={go}
           href={withLang("/account/inquiries?status=draft", lang)}
         >
-          {t(lang, "متابعة مسودة محفوظة", "Continue a saved draft")}
+          {translate(lang, "new-inquiry-page-forms:continueASavedDraft")}
         </AppLink>
       </section>
     </main>
@@ -160,27 +148,27 @@ function OwnedDraft({ lang, go, search, id }: Props & { id: string }) {
   if (query.isPending)
     return (
       <main className="inquiry-flow section-pad" role="status">
-        {t(lang, "جارٍ تحميل المسودة…", "Loading draft…")}
+        {translate(lang, "new-inquiry-page-forms:loadingDraft")}
       </main>
     );
   if (query.error || !query.data)
     return (
       <main className="inquiry-flow section-pad" role="alert">
         <p>{inquiryFailure(query.error, lang)}</p>
-        <button onClick={() => query.refetch()}>{t(lang, "إعادة المحاولة", "Retry")}</button>
+        <button onClick={() => query.refetch()}>{translate(lang, "new-inquiry-page-forms:retry")}</button>
       </main>
     );
   if (query.data.status !== "draft")
     return (
       <main className="inquiry-flow section-pad">
-        <h1>{t(lang, "الاستفسار محفوظ ومرسل", "Inquiry saved and submitted")}</h1>
+        <h1>{translate(lang, "new-inquiry-page-forms:inquirySavedAndSubmitted")}</h1>
         <p>{query.data.reference}</p>
         <AppLink
           className="button button-primary"
           go={go}
           href={withLang(`/account/inquiries/${id}`, lang)}
         >
-          {t(lang, "عرض الاستفسار", "View inquiry")}
+          {translate(lang, "new-inquiry-page-forms:viewInquiry")}
         </AppLink>
       </main>
     );
@@ -239,22 +227,14 @@ function DraftEditor({
   };
   const validate = () => {
     if (catalog.isPending || catalog.isError)
-      return t(
-        lang,
-        "انتظر تحميل المنتجات أو أعد المحاولة قبل الحفظ.",
-        "Wait for products to load or retry before saving.",
-      );
+      return translate(lang, "new-inquiry-page-forms:waitForProductsToLoadOrRetryBefore");
     if (
       !items.length ||
       items.some(
         (x) => !products.some((p) => p.id === x.productId && p.translationAvailable !== false),
       )
     )
-      return t(
-        lang,
-        "اختر منتجات متاحة أو أزل غير المتاح.",
-        "Select available products or remove unavailable ones.",
-      );
+      return translate(lang, "new-inquiry-page-forms:selectAvailableProductsOrRemoveUnavailableOnes");
     if (
       items.some(
         (x) =>
@@ -263,11 +243,7 @@ function DraftEditor({
           (products.find((p) => p.id === x.productId)?.packageOptions?.length || 0) > 0,
       )
     )
-      return t(
-        lang,
-        "اختر عبوة معروفة، أو اختر مناقشة التعبئة صراحةً لكل منتج.",
-        "Choose a known package, or explicitly choose packaging discussion for each product.",
-      );
+      return translate(lang, "new-inquiry-page-forms:chooseAKnownPackageOrExplicitlyChoosePackaging");
     if (
       items.some((x) =>
         x.packageId
@@ -277,11 +253,7 @@ function DraftEditor({
             : !x.requirements.trim(),
       )
     )
-      return t(
-        lang,
-        "لكل منتج: أدخل عدد عبوات صحيحًا، أو كمية ووحدة، أو متطلبات التعبئة.",
-        "For each product enter a whole package count, an amount with unit, or packaging requirements.",
-      );
+      return translate(lang, "new-inquiry-page-forms:forEachProductEnterAWholePackageCount");
     return "";
   };
   const save = async (next: boolean) => {
@@ -294,11 +266,7 @@ function DraftEditor({
         (fields.kind === "company" && !fields.company.trim()))
     ) {
       setError(
-        t(
-          lang,
-          "أدخل الاسم والوجهة واسم الشركة عند اختيار شركة.",
-          "Enter name, destination and company name for a company request.",
-        ),
+        translate(lang, "new-inquiry-page-forms:enterNameDestinationAndCompanyNameForA"),
       );
       return;
     }
@@ -317,7 +285,7 @@ function DraftEditor({
       });
       setRecord(result);
       setSubmitKey(crypto.randomUUID());
-      setNotice(t(lang, "حُفظت المسودة.", "Draft saved."));
+      setNotice(translate(lang, "new-inquiry-page-forms:draftSaved"));
       if (next) setStep(Math.min(3, step + 1));
     } catch {}
   };
@@ -327,9 +295,9 @@ function DraftEditor({
       <Heading lang={lang} />
       <ol className="flow-steps">
         {[
-          t(lang, "المنتجات", "Products"),
-          t(lang, "التفاصيل", "Details"),
-          t(lang, "المراجعة", "Review"),
+          translate(lang, "new-inquiry-page-forms:products"),
+          translate(lang, "new-inquiry-page-forms:details"),
+          translate(lang, "new-inquiry-page-forms:review"),
         ].map((s, index) => (
           <li
             className={step === index + 1 ? "active" : ""}
@@ -351,10 +319,10 @@ function DraftEditor({
       >
         <h2 ref={heading} tabIndex={-1} className="route-heading">
           {step === 1
-            ? t(lang, "المنتجات والكميات", "Products and quantities")
+            ? translate(lang, "new-inquiry-page-forms:productsAndQuantities")
             : step === 2
-              ? t(lang, "التواصل والوجهة", "Contact and destination")
-              : t(lang, "راجع الاستفسار", "Review inquiry")}
+              ? translate(lang, "new-inquiry-page-forms:contactAndDestination")
+              : translate(lang, "new-inquiry-page-forms:reviewInquiry")}
         </h2>
         {(error || write.error) && (
           <div className="error-summary" role="alert">
@@ -365,15 +333,15 @@ function DraftEditor({
                 void catalog.refetch();
               }}
             >
-              {t(lang, "تحديث الخيارات", "Reload options")}
+              {translate(lang, "new-inquiry-page-forms:reloadOptions")}
             </button>
             <button type="button" onClick={refresh}>
-              {t(lang, "تحقق من السجل المحفوظ", "Check saved record")}
+              {translate(lang, "new-inquiry-page-forms:checkSavedRecord")}
             </button>
           </div>
         )}
         <p role="status" aria-live="polite">
-          {pending ? t(lang, "جارٍ الحفظ…", "Saving…") : notice}
+          {pending ? translate(lang, "new-inquiry-page-forms:saving") : notice}
         </p>
         <fieldset disabled={pending || uncertain} className="inquiry-fields">
           {step === 1 && (
@@ -387,11 +355,7 @@ function DraftEditor({
                       <h3>{p ? productName(p, lang) : item.productId}</h3>
                       {!p && (
                         <p role="alert">
-                          {t(
-                            lang,
-                            "هذا المنتج غير متاح. أزله أو أعد تحميل الخيارات.",
-                            "This product is unavailable. Remove it or reload options.",
-                          )}
+                          {translate(lang, "new-inquiry-page-forms:thisProductIsUnavailableRemoveItOrReload")}
                         </p>
                       )}
                       <button
@@ -399,10 +363,10 @@ function DraftEditor({
                         className="text-link"
                         onClick={() => selectProducts(items.filter((line) => line !== item).map(({ productId }) => productId))}
                       >
-                        {t(lang, "إزالة المنتج", "Remove product")}
+                        {translate(lang, "new-inquiry-page-forms:removeProduct")}
                       </button>
                       <SelectField
-                        label={t(lang, "خيار التعبئة", "Package option")}
+                        label={translate(lang, "new-inquiry-page-forms:packageOption")}
                         value={
                           item.packageId ||
                           (!packageChoice[item.productId] && options.length ? "__choose" : "")
@@ -418,19 +382,15 @@ function DraftEditor({
                       >
                         {!!options.length && (
                           <option value="__choose" disabled>
-                            {t(lang, "اختر العبوة المطلوبة", "Choose the required package")}
+                            {translate(lang, "new-inquiry-page-forms:chooseTheRequiredPackage")}
                           </option>
                         )}
                         <option value="">
-                          {t(lang, "مناقشة التعبئة مع المبيعات", "Discuss packaging with sales")}
+                          {translate(lang, "new-inquiry-page-forms:discussPackagingWithSales")}
                         </option>
                         {item.packageId && !options.some((o) => o.id === item.packageId) && (
                           <option value={item.packageId}>
-                            {t(
-                              lang,
-                              "الخيار المحفوظ غير متاح — اختر مجددًا",
-                              "Saved option unavailable — choose again",
-                            )}
+                            {translate(lang, "new-inquiry-page-forms:savedOptionUnavailableChooseAgain")}
                           </option>
                         )}
                         {options.map((o) => (
@@ -443,12 +403,8 @@ function DraftEditor({
                         <TextField
                           label={
                             item.packageId
-                              ? t(lang, "عدد العبوات", "Number of packages")
-                              : t(
-                                  lang,
-                                  "الكمية المطلوبة (اختياري مع المتطلبات)",
-                                  "Requested amount (optional with requirements)",
-                                )
+                              ? translate(lang, "new-inquiry-page-forms:numberOfPackages")
+                              : translate(lang, "new-inquiry-page-forms:requestedAmountOptionalWithRequirements")
                           }
                           type="number"
                           min={item.packageId ? 1 : 0.001}
@@ -461,11 +417,7 @@ function DraftEditor({
                             (!Number.isInteger(item.quantity) ||
                               item.quantity! < 1 ||
                               item.quantity! > 100000)
-                              ? t(
-                                  lang,
-                                  "أدخل عددًا صحيحًا من 1 إلى 100000 عبوة.",
-                                  "Enter a whole count from 1 to 100000 packages.",
-                                )
+                              ? translate(lang, "new-inquiry-page-forms:enterAWholeCountFrom1To100000")
                               : undefined
                           }
                           value={item.quantity ?? ""}
@@ -481,10 +433,10 @@ function DraftEditor({
                           }
                         />
                         {item.packageId ? (
-                          <p>{t(lang, "الوحدة: عبوة", "Unit: package")}</p>
+                          <p>{translate(lang, "new-inquiry-page-forms:unitPackage")}</p>
                         ) : (
                           <SelectField
-                            label={t(lang, "الوحدة", "Unit")}
+                            label={translate(lang, "new-inquiry-page-forms:unit")}
                             value={item.unit || "kg"}
                             onChange={(e) =>
                               update(item.productId, {
@@ -492,13 +444,13 @@ function DraftEditor({
                               })
                             }
                           >
-                            <option value="kg">{t(lang, "كيلوغرام", "kg")}</option>
-                            <option value="L">{t(lang, "لتر", "L")}</option>
+                            <option value="kg">{translate(lang, "new-inquiry-page-forms:kg")}</option>
+                            <option value="L">{translate(lang, "new-inquiry-page-forms:l")}</option>
                           </SelectField>
                         )}
                       </div>
                       <TextAreaField
-                        label={t(lang, "متطلبات التعبئة", "Packaging requirements")}
+                        label={translate(lang, "new-inquiry-page-forms:packagingRequirements")}
                         maxLength={1000}
                         required={!item.packageId && item.quantity == null}
                         error={
@@ -506,11 +458,7 @@ function DraftEditor({
                           !item.packageId &&
                           item.quantity == null &&
                           !item.requirements.trim()
-                            ? t(
-                                lang,
-                                "اكتب متطلبات التعبئة أو أدخل كمية ووحدة.",
-                                "Describe packaging requirements or enter an amount and unit.",
-                              )
+                            ? translate(lang, "new-inquiry-page-forms:describePackagingRequirementsOrEnterAnAmountAnd")
                             : undefined
                         }
                         value={item.requirements}
@@ -521,7 +469,7 @@ function DraftEditor({
                 })}
               </div>
               <details className="inquiry-edit-products">
-                <summary>{t(lang, "تعديل المنتجات المختارة", "Edit selected products")}</summary>
+                <summary>{translate(lang, "new-inquiry-page-forms:editSelectedProducts")}</summary>
                 <InquiryProductSelector products={catalog.data} ids={items.map(({ productId }) => productId)}
                   change={selectProducts} lang={lang} />
               </details>
@@ -530,15 +478,15 @@ function DraftEditor({
           {step === 2 && (
             <div className="form-grid">
               <SelectField
-                label={t(lang, "نوع العميل", "Customer type")}
+                label={translate(lang, "new-inquiry-page-forms:customerType")}
                 value={fields.kind}
                 onChange={(e) => set("kind", e.target.value)}
               >
-                <option value="individual">{t(lang, "فرد", "Individual")}</option>
-                <option value="company">{t(lang, "شركة", "Company")}</option>
+                <option value="individual">{translate(lang, "new-inquiry-page-forms:individual")}</option>
+                <option value="company">{translate(lang, "new-inquiry-page-forms:company")}</option>
               </SelectField>
               <TextField
-                label={t(lang, "الاسم الكامل", "Full name")}
+                label={translate(lang, "new-inquiry-page-forms:fullName")}
                 required
                 maxLength={100}
                 value={fields.name}
@@ -546,7 +494,7 @@ function DraftEditor({
               />
               {fields.kind === "company" && (
                 <TextField
-                  label={t(lang, "اسم الشركة", "Company name")}
+                  label={translate(lang, "new-inquiry-page-forms:companyName")}
                   required
                   maxLength={150}
                   value={fields.company}
@@ -554,25 +502,25 @@ function DraftEditor({
                 />
               )}
               <TextField
-                label={t(lang, "بلد ومدينة الوجهة", "Destination country and city")}
+                label={translate(lang, "new-inquiry-page-forms:destinationCountryAndCity")}
                 required
                 maxLength={200}
                 value={fields.destination}
                 onChange={(e) => set("destination", e.target.value)}
               />
               <TextField
-                label={t(lang, "البريد الإلكتروني للحساب", "Account email")}
+                label={translate(lang, "new-inquiry-page-forms:accountEmail")}
                 value={record.contactEmail}
                 disabled
               />
               <TextField
-                label={t(lang, "الهاتف (اختياري)", "Phone (optional)")}
+                label={translate(lang, "new-inquiry-page-forms:phoneOptional")}
                 maxLength={40}
                 value={fields.phone}
                 onChange={(e) => set("phone", e.target.value)}
               />
               <TextAreaField
-                label={t(lang, "ملاحظات (اختياري)", "Notes (optional)")}
+                label={translate(lang, "new-inquiry-page-forms:notesOptional")}
                 maxLength={3000}
                 value={fields.notes}
                 onChange={(e) => set("notes", e.target.value)}
@@ -591,23 +539,19 @@ function DraftEditor({
                         <p>
                           {item.packageId
                             ? p?.packageOptions?.find((o) => o.id === item.packageId)?.label ||
-                              t(
-                                lang,
-                                "العبوة غير متاحة — ارجع للمنتجات واختر مجددًا.",
-                                "Package unavailable — return to products and choose again.",
-                              )
-                            : t(lang, "مناقشة التعبئة مع المبيعات", "Discuss packaging with sales")}
+                              translate(lang, "new-inquiry-page-forms:packageUnavailableReturnToProductsAndChoose")
+                            : translate(lang, "new-inquiry-page-forms:discussPackagingWithSales")}
                         </p>
                         <p>{item.requirements}</p>
                       </div>
                       <strong>
                         {item.quantity}{" "}
                         {item.unit === "packages"
-                          ? t(lang, "عبوة", "packages")
+                          ? translate(lang, "new-inquiry-page-forms:packages")
                           : item.unit === "L"
-                            ? t(lang, "لتر", "L")
+                            ? translate(lang, "new-inquiry-page-forms:l")
                             : item.unit === "kg"
-                              ? t(lang, "كيلوغرام", "kg")
+                              ? translate(lang, "new-inquiry-page-forms:kg")
                               : ""}
                       </strong>
                     </article>
@@ -631,11 +575,7 @@ function DraftEditor({
                 </p>
               </div>
               <p className="commercial-note">
-                {t(
-                  lang,
-                  "تراجع الشركة طلبك وتتواصل معك بشأن شروط التوريد. هذا استفسار تجاري وليس طلب شراء مقبولًا.",
-                  "The company will review your request and contact you about supply terms. This commercial inquiry is not an accepted order.",
-                )}
+                {translate(lang, "new-inquiry-page-forms:theCompanyWillReviewYourRequestAndContact")}
               </p>
             </>
           )}
@@ -651,7 +591,7 @@ function DraftEditor({
               write.reset();
             }}
           >
-            {t(lang, "رجوع", "Back")}
+            {translate(lang, "new-inquiry-page-forms:back")}
           </button>
           {step < 3 && (
             <>
@@ -661,10 +601,10 @@ function DraftEditor({
                 disabled={pending || uncertain}
                 onClick={() => void save(false)}
               >
-                {t(lang, "حفظ المسودة", "Save draft")}
+                {translate(lang, "new-inquiry-page-forms:saveDraft")}
               </button>
               <button className="button button-primary" disabled={pending || uncertain}>
-                {t(lang, "حفظ ومتابعة", "Save and continue")}
+                {translate(lang, "new-inquiry-page-forms:saveAndContinue")}
               </button>
             </>
           )}
@@ -681,7 +621,7 @@ function DraftEditor({
                 lang,
               )}
             >
-              {t(lang, "أكد البريد للمتابعة", "Verify email to continue")}
+              {translate(lang, "new-inquiry-page-forms:verifyEmailToContinue")}
             </AppLink>
           ) : (
             <button
@@ -704,18 +644,14 @@ function DraftEditor({
               }}
             >
               {pending
-                ? t(lang, "جارٍ الإرسال…", "Submitting…")
-                : t(lang, "إرسال الاستفسار", "Submit inquiry")}
+                ? translate(lang, "new-inquiry-page-forms:submitting")
+                : translate(lang, "new-inquiry-page-forms:submitInquiry")}
             </button>
           )}
           {uncertain && (
             <div role="alert">
               <p>
-                {t(
-                  lang,
-                  "تعذّر تأكيد الإرسال. تحقق من حالة الاستفسار أولًا؛ إذا بقي مسودة، أعد المحاولة من هذه الصفحة.",
-                  "Submission could not be confirmed. Check the inquiry status first; if it is still a draft, retry from this page.",
-                )}
+                {translate(lang, "new-inquiry-page-forms:submissionCouldNotBeConfirmedCheckTheInquiry")}
               </p>
               <button
                 className="button button-secondary"
@@ -726,16 +662,12 @@ function DraftEditor({
                   else if (q.data && q.data.revision === record.revision) {
                     setUncertain(false);
                     setNotice(
-                      t(
-                        lang,
-                        "ما زالت مسودة. يمكنك إعادة الإرسال.",
-                        "Still a draft. You can retry submission.",
-                      ),
+                      translate(lang, "new-inquiry-page-forms:stillADraftYouCanRetrySubmission"),
                     );
                   } else refresh();
                 }}
               >
-                {t(lang, "تحقق من نتيجة الإرسال", "Check submission result")}
+                {translate(lang, "new-inquiry-page-forms:checkSubmissionResult")}
               </button>
             </div>
           )}

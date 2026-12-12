@@ -1,9 +1,10 @@
+import { translate } from "../translations";
 import { useEffect, useState } from "react";
 import { TextField } from "./FormFields";
 import { useAuthAction, authFailure } from "../hooks/auth/queries";
 import { resendEmailCode, type EmailChallenge } from "../services/auth";
 import { normalizeEmailCode } from "../utils/emailCode";
-import { msg, type Lang } from "../i18n";
+import { type Lang } from "../i18n";
 
 export function EmailCodeEntry({
   challenge,
@@ -23,7 +24,6 @@ export function EmailCodeEntry({
   const [code, setCode] = useState(""),
     [now, setNow] = useState(Date.now());
   const resend = useAuthAction(resendEmailCode);
-  const t = (ar: string, en: string) => msg(lang, { ar, en });
   useEffect(() => {
     setCode("");
     resend.reset();
@@ -37,10 +37,7 @@ export function EmailCodeEntry({
   return (
     <>
       <p>
-        {t(
-          "إذا كان الحساب مؤهلًا، فستصلك رسالة تتضمن رمزًا إلى",
-          "If the account is eligible, a code will be emailed to",
-        )}{" "}
+        {translate(lang, "email-code-entry:recipient")}{" "}
         <bdi dir="ltr">{challenge.recipient}</bdi>.
       </p>
       <form
@@ -57,7 +54,7 @@ export function EmailCodeEntry({
         }}
       >
         <TextField
-          label={t("الرمز المكوّن من 8 أرقام", "8-digit code")}
+          label={translate(lang, "email-code-entry:code")}
           className="email-code-input"
           type="text"
           inputMode="numeric"
@@ -73,23 +70,20 @@ export function EmailCodeEntry({
             e.preventDefault();
             setCode(normalizeEmailCode(e.clipboardData.getData("text")).slice(0, 8));
           }}
-          hint={t(
-            "الرمز صالح لمدة 10 دقائق. يمكنك لصقه هنا.",
-            "The code is valid for 10 minutes. You can paste it here.",
-          )}
+          hint={translate(lang, "email-code-entry:hint")}
           error={error ? authFailure(error, lang) : undefined}
         />
         {expired && (
           <p role="alert">
-            {t("انتهت صلاحية الرمز. اطلب رمزًا جديدًا.", "This code expired. Request a new code.")}
+            {translate(lang, "email-code-entry:expired")}
           </p>
         )}
         <button className="button button-primary" disabled={pending || resend.isPending || expired}>
           {pending
-            ? t("جارٍ التحقق…", "Verifying…")
+            ? translate(lang, "email-code-entry:verifying")
             : challenge.purpose === "verify"
-              ? t("تأكيد البريد الإلكتروني", "Confirm email")
-              : t("تأكيد رمز الاستعادة", "Confirm recovery code")}
+              ? translate(lang, "email-code-entry:confirm")
+              : translate(lang, "email-code-entry:confirmRecovery")}
         </button>
       </form>
       {resend.error && (
@@ -110,16 +104,13 @@ export function EmailCodeEntry({
         }}
       >
         {resend.isPending
-          ? t("جارٍ الطلب…", "Requesting…")
+          ? translate(lang, "email-code-entry:requesting")
           : wait > 0
-            ? t(`إعادة الإرسال بعد ${wait} ثانية`, `Resend in ${wait}s`)
-            : t("إعادة إرسال الرمز", "Resend code")}
+            ? translate(lang, "email-code-entry:resendWaiting", { seconds: wait })
+            : translate(lang, "email-code-entry:resend")}
       </button>
       <p className="form-hint">
-        {t(
-          "استخدم أحدث رمز يصلك، واحتفظ بهذه الصفحة مفتوحة.",
-          "Use the latest code you receive and keep this page open.",
-        )}
+        {translate(lang, "email-code-entry:latest")}
       </p>
     </>
   );

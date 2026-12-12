@@ -1,3 +1,4 @@
+import { regionalLocale } from "../locales.js";
 import {
   ConflictException, Inject, Injectable, NotFoundException, BadRequestException,
   ServiceUnavailableException,
@@ -67,8 +68,8 @@ export class StoreService {
       return {
         items,
         total: items.length,
-        areas: [...areas].map(([region, cities]) => ({ region, cities: [...cities].sort() }))
-          .sort((a, b) => a.region.localeCompare(b.region)),
+        areas: [...areas].map(([region, cities]) => ({ region, cities: [...cities].sort((a, b) => a.localeCompare(b, regionalLocale[filters.lang])) }))
+          .sort((a, b) => a.region.localeCompare(b.region, regionalLocale[filters.lang])),
         products,
       };
     });

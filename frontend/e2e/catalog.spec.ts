@@ -294,15 +294,15 @@ test("comparison limit, selected-product withdrawal and independent retry", asyn
   await page.keyboard.press("Escape");
 });
 
-test("late responses cannot replace a newer query; locale resets page and preserves selection", async ({
+test("late responses cannot replace a newer query; locale preserves page and selection", async ({
   page,
 }) => {
   await page.goto("/products?lang=en&page=2");
   await expect(page.locator(cards)).toHaveCount(5);
   await page.locator(cards).first().getByRole("checkbox").check();
   await page.getByRole("combobox", { name: "Language", exact: true }).selectOption("ar");
-  await expect(page.locator(cards)).toHaveCount(6);
-  expect(new URL(page.url()).searchParams.has("page")).toBe(false);
+  await expect(page.locator(cards)).toHaveCount(5);
+  expect(new URL(page.url()).searchParams.get("page")).toBe("2");
   await expect(page.locator(".comparison-bar")).toContainText("1/3");
   await page.getByRole("combobox", { name: "اللغة", exact: true }).selectOption("en");
   let release!: () => void;

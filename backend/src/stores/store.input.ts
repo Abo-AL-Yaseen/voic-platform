@@ -1,3 +1,4 @@
+import { resolveLocale } from "../locales.js";
 import { BadRequestException } from "@nestjs/common";
 import { normalize } from "../catalog/catalog.query.js";
 import type { LocatorStore, LocationPrecision } from "./store.entities.js";
@@ -84,7 +85,7 @@ export function publicFilters(query: Record<string, unknown>) {
   const product = text(input.product, "product", 64, true);
   if (product && !productKey.test(product)) invalid("product");
   return {
-    lang: text(input.lang, "lang", 16, true) === "en" ? "en" as const : "ar" as const,
+    lang: resolveLocale(text(input.lang, "lang", 16, true)),
     q: storeSearch(text(input.q, "q", 160, true)),
     region: text(input.region, "region", 100, true),
     city: text(input.city, "city", 100, true),

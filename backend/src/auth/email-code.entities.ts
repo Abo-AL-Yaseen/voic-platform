@@ -1,3 +1,4 @@
+import { type Locale } from "../locales.js";
 import { Column, Entity, PrimaryColumn } from "typeorm";
 
 @Entity("auth_email_code_limits")
@@ -28,7 +29,7 @@ export class EmailCodeChallenge {
   @Column({ type: "int" }) failures!: number;
   @Column({ type: "datetime", precision: 3 }) expiresAt!: Date;
   @Column({ type: "varchar", length: 254 }) recipient!: string;
-  @Column({ type: "varchar", length: 2 }) lang!: "ar" | "en";
+  @Column({ type: "varchar", length: 2 }) lang!: Locale;
   @Column({ type: "varchar", length: 2000 }) returnTo!: string;
 }
 @Entity("auth_password_reset_grants")

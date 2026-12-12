@@ -18,6 +18,8 @@ import {
 } from "./catalog.entities.js";
 import { normalize, type CatalogQuery } from "./catalog.query.js";
 
+import { locales, localeSuffix, regionalLocale } from "../locales.js";
+
 export type PublicProduct = {
   id: string;
   slug: string;
@@ -27,6 +29,9 @@ export type PublicProduct = {
   englishName: string;
   description: string;
   descriptionEn: string;
+  nameDe?: string;
+  descriptionDe?: string;
+  ingredientsDe?: string;
   brand: string;
   brandEn: string;
   brandKey: string;
@@ -47,9 +52,16 @@ export type PublicProduct = {
   packageSummaries: { size: string; detail: string | null }[];
 };
 
-function packageSummary(pack: CatalogPackage, lang: Locale) {
-  const size = pack[lang === "ar" ? "sizeAr" : "sizeEn"].trim();
-  let detail = pack.packagingPublished ? pack[lang === "ar" ? "packagingAr" : "packagingEn"]?.trim() : "";
+function termLabel(term: CatalogTerm, lang: Locale) {
+  return term[lang] || (lang === "de" && term.kind === "brand" ? term.en : "");
+}
+
+export function packageSummary(pack: CatalogPackage, lang: Locale) {
+  const number = pack.amount === null ? "" : new Intl.NumberFormat("de-DE").format(Number(pack.amount));
+  const formatted = number && pack.unit ? number + " " + (pack.unit === "L" ? "l" : pack.unit) : "";
+  const size = (pack[`size${localeSuffix[lang]}`] || (lang === "de" ? formatted : "")).trim();
+  let detail = pack.packagingPublished ? pack[`packaging${localeSuffix[lang]}`]?.trim() : "";
+
   if (detail === size) detail = "";
   else if (detail?.startsWith(size)) {
     const remainder = detail.slice(size.length);
@@ -97,12 +109,15 @@ export class CatalogService {
             const f = tr(locale)?.fields[key];
             return f?.published ? (f.value ?? "") : "";
           };
-          const availableLocales = (["ar", "en"] as Locale[]).filter(
-            (l) => field(l, "name") && field(l, "description"),
+          const availableLocales = locales.filter(
+            (l) => field(l, "name") && field(l, "description") &&
+              (l !== "de" || (category.de && [...row.useKeys, ...row.displayUseKeys].every(
+                (id) => !!term("usage", id)?.de,
+              ))),
           );
           const available = availableLocales.includes(lang);
           const pack = packages.filter(
-            (p) => p.productId === row.id && p[lang === "ar" ? "sizeAr" : "sizeEn"],
+            (p) => p.productId === row.id && packageSummary(p, lang).size,
           );
           const useKeys = row.useKeys.filter((id) => term("usage", id));
           const displayUses = row.displayUseKeys.filter((id) => term("usage", id));
@@ -115,14 +130,17 @@ export class CatalogService {
             englishName: field("en", "name"),
             description: field("ar", "description"),
             descriptionEn: field("en", "description"),
+            ...(field("de", "name") ? { nameDe: field("de", "name") } : {}),
+            ...(field("de", "description") ? { descriptionDe: field("de", "description") } : {}),
+            ...(field("de", "ingredients") ? { ingredientsDe: field("de", "ingredients") } : {}),
             brand: brand.ar,
             brandEn: brand.en,
             brandKey: brand.id,
             category: category.ar,
             categoryKey: category.id,
-            categoryLabel: category[lang],
+            categoryLabel: termLabel(category, lang),
             useKeys,
-            useLabels: Object.fromEntries(useKeys.map((id) => [id, term("usage", id)![lang]])),
+            useLabels: Object.fromEntries(useKeys.map((id) => [id, termLabel(term("usage", id)!, lang)])),
             uses: displayUses.map((id) => term("usage", id)!.ar),
             sizes: [...new Set(pack.map((p) => p.sizeAr))],
             packageOptions: pack
@@ -133,23 +151,23 @@ export class CatalogService {
               }),
             packageSummaries: pack.map((p) => packageSummary(p, lang)),
             sizeLabels: Object.fromEntries(
-              pack.map((p) => [p.sizeAr, lang === "ar" ? p.sizeAr : p.sizeEn]),
+              pack.map((p) => [p.sizeAr, packageSummary(p, lang).size]),
             ),
             packagingLabels: Object.fromEntries(
               pack
                 .filter(
-                  (p) => p.packagingPublished && p.packagingAr && (lang === "ar" || p.packagingEn),
+                  (p) => p.packagingPublished && p.packagingAr && p[`packaging${localeSuffix[lang]}`],
                 )
-                .map((p) => [p.packagingAr!, lang === "ar" ? p.packagingAr! : p.packagingEn!]),
+                .map((p) => [p.packagingAr!, p[`packaging${localeSuffix[lang]}`]!]),
             ),
             ...(pack.some(
-              (p) => p.packagingPublished && p.packagingAr && (lang === "ar" || p.packagingEn),
+              (p) => p.packagingPublished && p.packagingAr && p[`packaging${localeSuffix[lang]}`],
             )
               ? {
                   packaging: pack
                     .filter(
                       (p) =>
-                        p.packagingPublished && p.packagingAr && (lang === "ar" || p.packagingEn),
+                        p.packagingPublished && p.packagingAr && p[`packaging${localeSuffix[lang]}`],
                     )
                     .map((p) => p.packagingAr!),
                 }
@@ -180,9 +198,12 @@ export class CatalogService {
             delete product.packaging;
             delete product.ingredientsAr;
             delete product.ingredientsEn;
+            delete product.ingredientsDe;
+            delete product.descriptionDe;
+            delete product.nameDe;
             delete product.image;
           }
-          const aliases = (["ar", "en"] as Locale[]).flatMap((l) => {
+          const aliases = locales.flatMap((l) => {
             const f = tr(l)?.fields.aliases;
             return f?.published ? f.value : [];
           });
@@ -192,6 +213,7 @@ export class CatalogService {
               field("en", "name"),
               field("ar", "description"),
               field("en", "description"),
+              ...(lang === "de" ? [field("de", "name"), field("de", "description"), category.de, ...displayUses.map((id) => term("usage", id)?.de)] : []),
               brand.ar,
               brand.en,
               category.ar,
@@ -252,7 +274,7 @@ export class CatalogService {
     matching.sort((a, b) =>
       query.sort === "reference"
         ? a.row.referenceOrder - b.row.referenceOrder || a.product.id.localeCompare(b.product.id)
-        : a.product.name.localeCompare(b.product.name, "ar") * (query.sort === "desc" ? -1 : 1) ||
+        : (query.lang === "de" ? (a.product.nameDe || "").localeCompare(b.product.nameDe || "", regionalLocale.de) : a.product.name.localeCompare(b.product.name, "ar")) * (query.sort === "desc" ? -1 : 1) ||
           a.product.id.localeCompare(b.product.id),
     );
     return { matching, all, terms: snapshot.terms };
@@ -298,7 +320,7 @@ export class CatalogService {
     return projected.flatMap(({ product }) => product.translationAvailable ? [{
       id: product.id,
       slug: product.slug,
-      name: lang === "ar" ? product.name : product.englishName,
+      name: lang === "de" ? product.nameDe! : lang === "ar" ? product.name : product.englishName,
       image: product.image ?? null,
       categoryKey: product.categoryKey,
     }] : []);
@@ -346,8 +368,9 @@ export class CatalogService {
                 : p.row[kind === "brand" ? "brandKey" : "categoryKey"] === t.id,
             ),
         )
-        .sort((a, b) => a.ar.localeCompare(b.ar, "ar") || a.id.localeCompare(b.id))
-        .map((t) => ({ value: t.id, label: t[query.lang], legacyValues: [t.ar, t.en] })),
+        .filter((t) => termLabel(t, query.lang))
+        .sort((a, b) => (query.lang === "de" ? termLabel(a, "de").localeCompare(termLabel(b, "de"), "de-DE") : a.ar.localeCompare(b.ar, "ar")) || a.id.localeCompare(b.id))
+        .map((t) => ({ value: t.id, label: termLabel(t, query.lang), legacyValues: [t.ar, t.en] })),
     }));
     const packs = matching
       .flatMap((p) => p.pack)
@@ -361,8 +384,9 @@ export class CatalogService {
     return {
       recommendationUses: terms
         .filter((t) => t.kind === "usage" && matching.some((p) => p.useKeys.includes(t.id)))
-        .sort((a, b) => a.ar.localeCompare(b.ar, "ar") || a.id.localeCompare(b.id))
-        .map((t) => ({ value: t.id, label: t[query.lang], legacyValues: [t.ar, t.en] })),
+        .filter((t) => termLabel(t, query.lang))
+        .sort((a, b) => (query.lang === "de" ? termLabel(a, "de").localeCompare(termLabel(b, "de"), "de-DE") : a.ar.localeCompare(b.ar, "ar")) || a.id.localeCompare(b.id))
+        .map((t) => ({ value: t.id, label: termLabel(t, query.lang), legacyValues: [t.ar, t.en] })),
       groups: [
         ...groups,
         {
@@ -373,7 +397,7 @@ export class CatalogService {
                 p.sizeKey,
                 {
                   value: p.sizeKey,
-                  label: query.lang === "ar" ? p.sizeAr : p.sizeEn,
+                  label: packageSummary(p, query.lang).size,
                   legacyValues: [p.sizeAr, p.sizeEn],
                 },
               ]),

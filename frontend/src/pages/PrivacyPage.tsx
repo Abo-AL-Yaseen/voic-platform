@@ -1,3 +1,4 @@
+import { localized } from "../translations";
 import { usePublishedPage } from "../hooks/content/queries";
 import ContentStatus from "../components/ContentStatus";
 import AppLink from "../components/AppLink";
@@ -51,7 +52,7 @@ export default function PrivacyPage({ lang, go }: { lang: Lang; go: (href: strin
         ))}
       </div>
       <AppLink href={withLang("/contact", lang)} go={go} className="button button-secondary">
-        {msg(lang, { ar: "تواصل معنا", en: "Contact us" })}
+        {msg(lang, localized("privacy-page:contactUs"))}
       </AppLink>
     </main>
   );

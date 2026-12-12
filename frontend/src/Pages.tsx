@@ -1,3 +1,5 @@
+import { localeSuffix, regionalLocale } from "./locale";
+import { translate } from "./translations";
 import { usePublishedPage, useRecipes, useRecipe } from "./hooks/content/queries";
 import ContentStatus from "./components/ContentStatus";
 import RecipeImage from "./components/RecipeImage";
@@ -77,7 +79,7 @@ function Breadcrumb({
   return (
     <nav
       className="breadcrumb page-breadcrumb"
-      aria-label={pick(lang, "مسار التنقل", "Breadcrumb")}
+      aria-label={translate(lang, "pages:breadcrumb")}
     >
       <PageLink href={withLang("/", lang)} go={go}>
         {ui[lang].home}
@@ -105,9 +107,9 @@ function ProductImage({ product, lang }: { product: Product; lang: Lang }) {
     <div
       className="missing-product-image"
       role="img"
-      aria-label={pick(lang, "الصورة غير متوفرة", "Image unavailable")}
+      aria-label={translate(lang, "pages:imageUnavailable")}
     >
-      {pick(lang, "الصورة غير متوفرة", "Image unavailable")}
+      {translate(lang, "pages:imageUnavailable")}
     </div>
   );
 }
@@ -178,8 +180,8 @@ function ProductMiniCard({
             onClick={onInquiry}
           >
             {inquirySelected
-              ? pick(lang, "تمت الإضافة للاستفسار", "Added to inquiry")
-              : pick(lang, "أضف لاستفسار توريد", "Add to inquiry")}
+              ? translate(lang, "pages:addedToInquiry")
+              : translate(lang, "pages:addToInquiry")}
           </button>
         )}
       </article>
@@ -215,7 +217,7 @@ export function ProductDetailPage({ product, lang, go }: PageProps & { product: 
           <p className="lead">{productDescription(product, lang)}</p>
           {product.useKeys.length > 0 && (
             <div className="detail-block">
-              <h2>{pick(lang, "الاستخدامات", "Uses")}</h2>
+              <h2>{translate(lang, "pages:uses")}</h2>
               <ul className="product-use-list">
                 {product.useKeys.map((use) => (
                   <li key={use}>{productUseLabel(product, use, lang)}</li>
@@ -225,14 +227,14 @@ export function ProductDetailPage({ product, lang, go }: PageProps & { product: 
           )}
           {(product.packaging?.length || product.sizes.length > 0) && (
             <div className="detail-block">
-              <h2>{pick(lang, "الأحجام وخيارات التعبئة", "Sizes and packaging")}</h2>
+              <h2>{translate(lang, "pages:sizesAndPackaging")}</h2>
               <p><ProductPackages product={product} lang={lang} /></p>
             </div>
           )}
           {product.ingredientsAr && (
             <div className="detail-block">
-              <h2>{pick(lang, "المكونات", "Ingredients")}</h2>
-              <p>{pick(lang, product.ingredientsAr, product.ingredientsEn || "")}</p>
+              <h2>{translate(lang, "pages:ingredients")}</h2>
+              <p>{product[`ingredients${localeSuffix[lang]}`]}</p>
             </div>
           )}
           <div className="product-page-actions">
@@ -251,7 +253,7 @@ export function ProductDetailPage({ product, lang, go }: PageProps & { product: 
       {relatedRecipes.length > 0 && (
         <section className="related-section">
           <div className="page-section-heading">
-            <h2>{pick(lang, "وصفات تستخدم المنتج", "Recipes using this product")}</h2>
+            <h2>{translate(lang, "pages:recipesUsingThisProduct")}</h2>
           </div>
           <div className="related-recipe-grid">
             {relatedRecipes.map((recipe) => (
@@ -262,7 +264,7 @@ export function ProductDetailPage({ product, lang, go }: PageProps & { product: 
                 className="related-recipe"
               >
                 <RecipeImage image={recipe.image} alt="" lang={lang} placement="related" lazy />
-                <strong>{pick(lang, recipe.titleAr, recipe.titleEn)}</strong>
+                <strong>{recipe[`title${localeSuffix[lang]}`]}</strong>
               </PageLink>
             ))}
           </div>
@@ -270,7 +272,7 @@ export function ProductDetailPage({ product, lang, go }: PageProps & { product: 
       )}
       <section className="related-section">
         <div className="page-section-heading">
-          <h2>{pick(lang, "منتجات قريبة", "Related products")}</h2>
+          <h2>{translate(lang, "pages:relatedProducts")}</h2>
         </div>
         <CatalogStatus
           query={relatedQuery}
@@ -293,7 +295,7 @@ export function ProductRoutePage({ id, lang, go, search }: PageProps & { id: str
   useEffect(() => {
     if (product) document.title = `${productName(product, lang) || ui[lang].products} | VOIC`;
     else if (query.isError)
-      document.title = `${pick(lang, "المنتج غير متاح", "Product unavailable")} | VOIC`;
+      document.title = `${translate(lang, "pages:productUnavailable")} | VOIC`;
   }, [product, lang, query.isError]);
   if (product?.translationAvailable !== false && product)
     return (
@@ -362,7 +364,7 @@ export function ChooserPage({ lang, go }: PageProps) {
     if (selected.includes(id)) setSelected(selected.filter((item) => item !== id));
     else if (selected.length === 3)
       setNotice(
-        pick(lang, "يمكنك مقارنة 3 منتجات كحد أقصى.", "You can compare up to three products."),
+        translate(lang, "pages:youCanCompareUpToThreeProducts"),
       );
     else {
       setSelected([...selected, id]);
@@ -382,23 +384,19 @@ export function ChooserPage({ lang, go }: PageProps) {
     <main className="page-shell chooser-page section-pad">
       <Breadcrumb lang={lang} go={go} items={[{ label: ui[lang].chooser }]} />
       <section className="page-intro centered-intro">
-        <p className="eyebrow">{pick(lang, "اختيار بخطوات بسيطة", "A simple guided choice")}</p>
-        <h1>{pick(lang, "خلّينا نساعدك تختار", "Let us help you choose")}</h1>
+        <p className="eyebrow">{translate(lang, "pages:aSimpleGuidedChoice")}</p>
+        <h1>{translate(lang, "pages:letUsHelpYouChoose")}</h1>
         <p>
-          {pick(
-            lang,
-            "احكيلنا عن استخدامك وحجم العبوة اللي بناسبك، وشوف الخيارات الأقرب لاحتياجك.",
-            "Tell us how you plan to use the product and which pack size suits you, then see the closest options.",
-          )}
+          {translate(lang, "pages:tellUsHowYouPlanToUseThe")}
         </p>
       </section>
       <div
         className="chooser-progress"
-        aria-label={pick(lang, "تقدم الخطوات", "Progress")}
+        aria-label={translate(lang, "pages:progress")}
         aria-live="polite"
       >
         <span>
-          {pick(lang, `الخطوة ${Math.min(step, 3)} من 3`, `Step ${Math.min(step, 3)} of 3`)}
+          {translate(lang, "pages:stepOf3", { minStep3: Math.min(step, 3) })}
         </span>
         <div>
           <i style={{ width: `${Math.min(step, 3) * 33.333}%` }} />
@@ -411,12 +409,12 @@ export function ChooserPage({ lang, go }: PageProps) {
           {step === 1 && (
             <>
               <h2>
-                {pick(lang, "بتختار للبيت ولا للشغل؟", "Are you choosing for home or business?")}
+                {translate(lang, "pages:areYouChoosingForHomeOrBusiness")}
               </h2>
               <div className="choice-grid two-choice-grid">
                 {[
-                  ["home", pick(lang, "للبيت", "For home")],
-                  ["business", pick(lang, "لقطاع الأعمال", "For business")],
+                  ["home", translate(lang, "pages:forHome")],
+                  ["business", translate(lang, "pages:forBusiness")],
                 ].map(([value, label]) => (
                   <button
                     key={value}
@@ -432,7 +430,7 @@ export function ChooserPage({ lang, go }: PageProps) {
           )}
           {step === 2 && (
             <>
-              <h2>{pick(lang, "شو الاستخدام الأساسي؟", "What is the main use?")}</h2>
+              <h2>{translate(lang, "pages:whatIsTheMainUse")}</h2>
               <div className="choice-grid">
                 {chooserUses
                   .filter((key) =>
@@ -453,7 +451,7 @@ export function ChooserPage({ lang, go }: PageProps) {
           )}
           {step === 3 && (
             <>
-              <h2>{pick(lang, "أي حجم عبوة بناسبك؟", "Which pack size suits you?")}</h2>
+              <h2>{translate(lang, "pages:whichPackSizeSuitsYou")}</h2>
               <div className="size-choice-groups">
                 <div className="choice-grid size-choice-grid">
                   {availableSizes.map((item) => (
@@ -472,11 +470,7 @@ export function ChooserPage({ lang, go }: PageProps) {
                     onClick={() => setSize("none")}
                   >
                     <strong>
-                      {pick(
-                        lang,
-                        audience === "business" ? "ساعدوني بخيارات التوريد" : "ما عندي تفضيل",
-                        audience === "business" ? "Help me with supply options" : "No preference",
-                      )}
+                      {translate(lang, audience === "business" ? "chooser:supplyHelp" : "chooser:noPreference")}
                     </strong>
                   </button>
                 </div>
@@ -496,7 +490,7 @@ export function ChooserPage({ lang, go }: PageProps) {
               disabled={(step === 1 && !audience) || (step === 2 && !use) || (step === 3 && !size)}
               onClick={() => setStep(step + 1)}
             >
-              {step === 3 ? pick(lang, "شوف النتائج", "See results") : ui[lang].next}
+              {step === 3 ? translate(lang, "pages:seeResults") : ui[lang].next}
             </button>
           </div>
         </section>
@@ -505,20 +499,16 @@ export function ChooserPage({ lang, go }: PageProps) {
         <section className="chooser-results">
           <div className="page-section-heading split-heading">
             <div>
-              <p className="eyebrow">{pick(lang, "نتيجتك", "Your results")}</p>
+              <p className="eyebrow">{translate(lang, "pages:yourResults")}</p>
               <h2>
                 {results.length
-                  ? pick(lang, "خيارات تطابق اختياراتك", "Options matching your choices")
-                  : pick(
-                      lang,
-                      "ما لقينا تطابقًا لكل اختياراتك",
-                      "No exact match for all your choices",
-                    )}
+                  ? translate(lang, "pages:optionsMatchingYourChoices")
+                  : translate(lang, "pages:noExactMatchForAllYourChoices")}
               </h2>
             </div>
             <div className="result-edit-actions">
               <button className="text-link" onClick={() => setStep(2)}>
-                {pick(lang, "عدّل الإجابات", "Edit answers")}
+                {translate(lang, "pages:editAnswers")}
               </button>
               <button className="text-link" onClick={reset}>
                 {ui[lang].reset}
@@ -545,26 +535,18 @@ export function ChooserPage({ lang, go }: PageProps) {
                     )
                   : undefined}
                   inquirySelected={inquirySelected.includes(product.id)}
-                  reason={pick(
-                    lang,
-                    `مناسب لـ${chooserUseLabel(use as UseKey)}${size !== "none" ? `، وبحجم ${size} الذي اخترته` : ""}.`,
-                    `Matches your ${chooserUseLabel(use as UseKey).toLowerCase()} use${size !== "none" ? ` and selected ${chooserSizeLabel(size)} size` : ""}.`,
-                  )}
+                  reason={translate(lang, size === "none" ? "pages:matchesYourUse" : "pages:matchesYourUseAndSize", { use: lang === "en" ? chooserUseLabel(use as UseKey).toLowerCase() : chooserUseLabel(use as UseKey), size: chooserSizeLabel(size) })}
                 />
               ))}
             </div>
           ) : (
             <div className="no-match">
               <p>
-                {pick(
-                  lang,
-                  "جرّب تعديل الاستخدام أو الحجم، أو تصفّح كل المنتجات وتواصل معنا لمناقشة احتياجك.",
-                  "Edit the use or size, browse the full catalog, or contact us to discuss your need.",
-                )}
+                {translate(lang, "pages:editTheUseOrSizeBrowseTheFull")}
               </p>
               <div>
                 <button className="button button-secondary" onClick={() => setStep(2)}>
-                  {pick(lang, "عدّل الإجابات", "Edit answers")}
+                  {translate(lang, "pages:editAnswers")}
                 </button>
                 <PageLink
                   href={withLang("/products", lang)}
@@ -588,7 +570,7 @@ export function ChooserPage({ lang, go }: PageProps) {
               go={go}
               className="button button-primary chooser-business-cta"
             >
-              {pick(lang, "ابدأ استفسارًا تجاريًا", "Start a business inquiry")}
+              {translate(lang, "pages:startABusinessInquiry")}
             </PageLink>
           )}
           {notice && (
@@ -609,15 +591,11 @@ export function ChooserPage({ lang, go }: PageProps) {
                 )
               }
             >
-              {pick(
-                lang,
-                `قارن المنتجات (${selected.length})`,
-                `Compare products (${selected.length})`,
-              )}
+              {translate(lang, "pages:compareProducts", { length: selected.length })}
             </button>
           )}
           {selected.length === 1 && (
-            <p className="field-hint">{pick(lang, "اختر منتجًا آخر للمقارنة.", "Select one more product to compare.")}</p>
+            <p className="field-hint">{translate(lang, "pages:selectOneMoreProductToCompare")}</p>
           )}
           {audience === "business" && inquirySelected.length > 0 && (
             <PageLink
@@ -625,17 +603,13 @@ export function ChooserPage({ lang, go }: PageProps) {
               go={go}
               className="button button-primary chooser-inquiry-button"
             >
-              {pick(
-                lang,
-                `تابع استفسارًا عن ${inquirySelected.length} منتجات`,
-                `Continue inquiry with ${inquirySelected.length} products`,
-              )}
+              {translate(lang, "pages:continueInquiryWithProducts", { length: inquirySelected.length })}
             </PageLink>
           )}
         </section>
       )}
       {selectionIds.length > 0 && (
-        <ul className="chooser-selections" aria-label={pick(lang, "منتجاتك المحددة", "Selected products")}>
+        <ul className="chooser-selections" aria-label={translate(lang, "pages:selectedProducts")}>
           {selectionIds.map((id, index) => {
             const query = selectionQueries[index];
             const product = visibleData(query);
@@ -647,19 +621,19 @@ export function ChooserPage({ lang, go }: PageProps) {
                 <div className="chooser-selection-actions">
                   {selected.includes(id) && (
                     <button type="button" className="text-link"
-                      aria-label={pick(lang, `إزالة ${name} من المقارنة`, `Remove ${name} from comparison`)}
+                      aria-label={translate(lang, "pages:removeFromComparison", { name: name })}
                       onClick={() => {
                         setSelected((ids) => ids.filter((value) => value !== id));
                         setNotice("");
                       }}>
-                      {pick(lang, "إزالة من المقارنة", "Remove from comparison")}
+                      {translate(lang, "pages:removeFromComparison2")}
                     </button>
                   )}
                   {audience === "business" && inquirySelected.includes(id) && (
                     <button type="button" className="text-link"
-                      aria-label={pick(lang, `إزالة ${name} من الاستفسار`, `Remove ${name} from inquiry`)}
+                      aria-label={translate(lang, "pages:removeFromInquiry", { name: name })}
                       onClick={() => setInquirySelected((ids) => ids.filter((value) => value !== id))}>
-                      {pick(lang, "إزالة من الاستفسار", "Remove from inquiry")}
+                      {translate(lang, "pages:removeFromInquiry2")}
                     </button>
                   )}
                 </div>
@@ -682,7 +656,7 @@ export function BusinessPage({ lang, go, search = "", updateSearch }: PageProps 
     ...(params.get("products")?.split(",") || []),
   ]).slice(0, 30);
   const startHref = inquiryHref(lang, selected);
-  const startLabel = pick(lang, "ابدأ طلب توريد", "Start a supply inquiry");
+  const startLabel = translate(lang, "pages:startASupplyInquiry");
   const professionalIds = ["kawakeb", "nabateen", "balqa", "mumtaz", "aseel", "kawkab-soybean-oil"];
   const professionalQuery = useProductLookup(professionalIds, lang);
   const catalog = useAllProducts({ locale: lang });
@@ -713,7 +687,7 @@ export function BusinessPage({ lang, go, search = "", updateSearch }: PageProps 
           <div className="business-hero-actions">
             <PageLink className="button button-light business-start" href={startHref} go={go}>{startLabel}</PageLink>
             <PageLink className="button business-choose" href={withLang("/business" + search + "#business-products", lang)} go={go}>
-              {pick(lang, "اختر المنتجات", "Choose products")}
+              {translate(lang, "pages:chooseProducts")}
             </PageLink>
           </div>
         </div>
@@ -727,10 +701,10 @@ export function BusinessPage({ lang, go, search = "", updateSearch }: PageProps 
           {businessSectors.map((sector) => (
             <article key={sector.id} className="audience-path">
               <span className="audience-icon"><LocatorIcon name={sector.id} size={25} /></span>
-              <h3>{pick(lang, sector.ar, sector.en)}</h3>
-              <p>{pick(lang, sector.descriptionAr, sector.descriptionEn)}</p>
+              <h3>{sector[lang]}</h3>
+              <p>{sector[`description${localeSuffix[lang]}`]}</p>
               <PageLink href={inquiryHref(lang, selected, sector.id)} go={go} className="text-link">
-                {pick(lang, "ابدأ طلبًا لهذا القطاع", "Start a sector inquiry")} {arrow(lang)}
+                {translate(lang, "pages:startASectorInquiry")} {arrow(lang)}
               </PageLink>
             </article>
           ))}
@@ -759,52 +733,47 @@ export function BusinessPage({ lang, go, search = "", updateSearch }: PageProps 
       </section>
       <section className="section-pad inquiry-section business-selection" id="business-products" tabIndex={-1}>
         <div className="page-section-heading">
-          <h2>{pick(lang, "اختر منتجات طلب التوريد", "Choose products for a supply inquiry")}</h2>
-          <p>{pick(lang, "تحدد العبوات والكميات والوجهة في المسودة بعد تسجيل الدخول.", "Set packs, quantities, and the destination in your draft after signing in.")}</p>
+          <h2>{translate(lang, "pages:chooseProductsForASupplyInquiry")}</h2>
+          <p>{translate(lang, "pages:setPacksQuantitiesAndTheDestinationInYour")}</p>
         </div>
         <CatalogStatus query={catalog} lang={lang} empty={catalog.data?.length === 0} />
         <InquiryProductSelector products={catalog.data} ids={selected} change={selectProducts} lang={lang} />
         <div className="business-selection-actions">
           <PageLink href={startHref} go={go} className="button button-primary">{startLabel}</PageLink>
           <PageLink href={withLang("/account/inquiries", lang)} go={go} className="button button-secondary">
-            {pick(lang, "استفساراتي ومتابعة الردود", "My inquiries and replies")}
+            {translate(lang, "pages:myInquiriesAndReplies")}
           </PageLink>
         </div>
         {shared.data && !shared.isError && <a className="text-link business-email" href={`mailto:${shared.data.links.email}`}>
-          {pick(lang, "راسلنا بالبريد (يفتح تطبيق البريد)", "Email us (opens your email app)")}
+          {translate(lang, "pages:emailUsOpensYourEmailApp")}
         </a>}
       </section>
       <section className="section-pad faq-section">
         <div className="page-section-heading"><h2>{content.texts["text-53"][lang]}</h2></div>
         <div className="faq-list">
-          {content.rows.map(([qAr, qEn, aAr, aEn]) => {
-            let answer = pick(lang, aAr, aEn);
+          {content.rows.map(([qAr, qEn, aAr, aEn], index) => {
+            let answer = lang === "de" ? content.rowsDe?.[index]?.[1] ?? "" : pick(lang, aAr, aEn);
             let link: { href: string; text: string } | undefined;
             switch (qEn) {
               case "How do I request a quotation?":
-                answer = pick(lang,
-                  "ابدأ طلب توريد، واختر المنتجات ثم سجّل الدخول واحفظ مسودتك. راجع التفاصيل وأكّد بريدك قبل إرسال الطلب. تجد رد الشركة في استفساراتي.",
-                  "Start a supply inquiry, choose products, then sign in and save your draft. Review the details and verify your email before submitting. Company replies appear in My inquiries.");
+                answer = translate(lang, "pages:startASupplyInquiryChooseProductsThenSign");
                 link = { href: startHref, text: startLabel };
                 break;
               case "Can I inquire about supply to Germany?":
-                answer = pick(lang, "اذكر ألمانيا كوجهة في طلب التوريد لمناقشة الخيارات مع الشركة. للبحث عن متجر، استخدم دليل نقاط البيع.",
-                  "Enter Germany as the destination in your supply inquiry to discuss options with the company. To find a shop, use the store locator.");
+                answer = translate(lang, "pages:enterGermanyAsTheDestinationInYourSupply");
                 link = { href: storeRoute(lang), text: ui[lang].stores };
                 break;
               case "Can I buy directly from the website?":
-                answer = pick(lang, "طلبات التوريد تتيح التواصل مع الشركة بشأن التوريد. للشراء من متجر، ابحث عن المنتج في دليل نقاط البيع وتحقّق من توفره لدى المتجر.",
-                  "Supply inquiries let you discuss supply with the company. To buy from a shop, find the product in Points of sale and check availability with the store.");
+                answer = translate(lang, "pages:supplyInquiriesLetYouDiscussSupplyWithThe");
                 link = { href: storeRoute(lang), text: ui[lang].stores };
                 break;
               case "How do I obtain packaging and specification details?":
-                answer = pick(lang, "اختر المنتج والعبوة المعروضة أو خيار مناقشة التعبئة في المسودة، وأضف ما تحتاجه من تفاصيل. تابع الرد في استفساراتي.",
-                  "Choose the product and a listed pack or the packaging discussion option in your draft. Add the details you need and follow the response in My inquiries.");
-                link = { href: withLang("/account/inquiries", lang), text: pick(lang, "استفساراتي", "My inquiries") };
+                answer = translate(lang, "pages:chooseTheProductAndAListedPackOr");
+                link = { href: withLang("/account/inquiries", lang), text: translate(lang, "pages:myInquiries") };
                 break;
             }
             return <details key={qAr}>
-              <summary>{pick(lang, qAr, qEn)}</summary>
+              <summary>{lang === "de" ? content.rowsDe?.[index]?.[0] : pick(lang, qAr, qEn)}</summary>
               <p>{answer}</p>
               {link && <PageLink href={link.href} go={go} className="text-link">{link.text}</PageLink>}
             </details>;
@@ -819,7 +788,7 @@ export function AboutPage({ lang, go }: PageProps) {
   const contentQuery = usePublishedPage("about", lang),
     content = contentQuery.data;
   if (!content || contentQuery.isError) return <ContentStatus query={contentQuery} lang={lang} />;
-  const milestones = content.rows;
+  const milestones = content.rows.map(([year, ar, en, image], index) => [year, ar, lang === "de" ? content.rowsDe?.[index]?.[0] ?? "" : en, image]);
   return (
     <main className="page-shell about-page">
       <section className="about-hero section-pad">
@@ -873,11 +842,7 @@ export function AboutPage({ lang, go }: PageProps) {
             go={go}
             className="button button-primary"
           >
-            {pick(
-              lang,
-              "استفسر عن المواصفات ووثائق الجودة",
-              "Ask about specifications and quality documents",
-            )}
+            {translate(lang, "pages:askAboutSpecificationsAndQualityDocuments")}
           </PageLink>
         </div>
         <img
@@ -912,13 +877,13 @@ export function ContactPage({ lang, go, search = "" }: PageProps) {
       <div className="contact-layout">
         <section className="contact-details">
           <article>
-            <span>{pick(lang, "البريد الإلكتروني", "Email")}</span>
+            <span>{translate(lang, "pages:email")}</span>
             <a href={`mailto:${shared.links.email}`} dir="ltr" aria-label={shared.links.email}>
               {shared.links.email}
             </a>
           </article>
           <article>
-            <span>{pick(lang, "الهاتف", "Telephone")}</span>
+            <span>{translate(lang, "pages:telephone")}</span>
             <a
               href={`tel:${shared.links["phone"].replace(/ /g, "")}`}
               dir="ltr"
@@ -935,28 +900,28 @@ export function ContactPage({ lang, go, search = "" }: PageProps) {
             </a>
           </article>
           <article>
-            <span>{pick(lang, "العنوان", "Address")}</span>
+            <span>{translate(lang, "pages:address")}</span>
             <p>{shared.texts.address[lang]}</p>
             <p>{content.texts["text-75"][lang]}</p>
             <a href={content.links.map} target="_blank" rel="noreferrer" className="text-link">
-              {pick(lang, "ابحث عن الموقع على الخريطة", "Search for the location on the map")}{" "}
+              {translate(lang, "pages:searchForTheLocationOnTheMap")}{" "}
               {arrow(lang)}
             </a>
           </article>
           <article className="secondary-contact">
-            <span>{pick(lang, "فاكس", "Fax")}</span>
+            <span>{translate(lang, "pages:fax")}</span>
             <p dir="ltr">{shared.links.fax}</p>
           </article>
         </section>
         <section className="contact-form-wrap">
-          <h2>{pick(lang, "جهّز رسالة", "Prepare a message")}</h2>
+          <h2>{translate(lang, "pages:prepareAMessage")}</h2>
           <InquiryForm
             lang={lang}
             mode="contact"
             initialProductId={params.get("product") || undefined}
             initialTopic={
               params.get("topic") === "quality"
-                ? pick(lang, "وثائق الجودة والمواصفات", "Quality and specification documents")
+                ? translate(lang, "pages:qualityAndSpecificationDocuments")
                 : ""
             }
           />
@@ -978,20 +943,16 @@ export function RecipesPage({ lang, go }: PageProps) {
     <main className="page-shell recipes-page section-pad">
       <Breadcrumb lang={lang} go={go} items={[{ label: ui[lang].recipes }]} />
       <section className="page-intro">
-        <p className="eyebrow">{pick(lang, "وصفات من مطبخنا", "Recipes from our kitchen")}</p>
-        <h1>{pick(lang, "من مطبخنا", "From Our Kitchen")}</h1>
+        <p className="eyebrow">{translate(lang, "pages:recipesFromOurKitchen")}</p>
+        <h1>{translate(lang, "pages:fromOurKitchen")}</h1>
         <p>
-          {pick(
-            lang,
-            "وصفات تجمعنا حول المائدة، من الحلويات إلى الأطباق اليومية.",
-            "Recipes that bring us around the table, from sweets to everyday dishes.",
-          )}
+          {translate(lang, "pages:recipesThatBringUsAroundTheTableFrom")}
         </p>
       </section>
       <KitchenEntry lang={lang} go={go} />
       <div className="recipe-filters">
         <label>
-          <span>{pick(lang, "ابحث عن وصفة", "Search recipes")}</span>
+          <span>{translate(lang, "pages:searchRecipes")}</span>
           <input
             type="search"
             value={query}
@@ -999,11 +960,11 @@ export function RecipesPage({ lang, go }: PageProps) {
               setQuery(e.target.value);
               setPage(1);
             }}
-            placeholder={pick(lang, "اسم الوصفة...", "Recipe name...")}
+            placeholder={translate(lang, "pages:recipeName")}
           />
         </label>
         <label>
-          <span>{pick(lang, "الفئة", "Category")}</span>
+          <span>{translate(lang, "pages:category")}</span>
           <select
             value={category}
             onChange={(e) => {
@@ -1011,11 +972,11 @@ export function RecipesPage({ lang, go }: PageProps) {
               setPage(1);
             }}
           >
-            <option value="">{pick(lang, "كل الوصفات", "All recipes")}</option>
+            <option value="">{translate(lang, "pages:allRecipes")}</option>
             <option value="sweets-baking">
-              {pick(lang, "حلويات ومخبوزات", "Sweets & baking")}
+              {translate(lang, "pages:sweetsBaking")}
             </option>
-            <option value="main-dishes">{pick(lang, "أطباق رئيسية", "Main dishes")}</option>
+            <option value="main-dishes">{translate(lang, "pages:mainDishes")}</option>
           </select>
         </label>
       </div>
@@ -1031,7 +992,7 @@ export function RecipesPage({ lang, go }: PageProps) {
               <PageLink href={withLang(`/recipes/${recipe.slug}`, lang)} go={go}>
                 <RecipeImage
                   image={recipe.image}
-                  alt={pick(lang, recipe.titleAr, recipe.titleEn)}
+                  alt={recipe[`title${localeSuffix[lang]}`] ?? ""}
                   lang={lang}
                   placement="card"
                   lazy={index >= 2}
@@ -1040,14 +1001,14 @@ export function RecipesPage({ lang, go }: PageProps) {
               <div>
                 <span>
                   {recipe.category === "sweets-baking"
-                    ? pick(lang, "حلويات ومخبوزات", "Sweets & baking")
-                    : pick(lang, "أطباق رئيسية", "Main dishes")}
+                    ? translate(lang, "pages:sweetsBaking")
+                    : translate(lang, "pages:mainDishes")}
                 </span>
-                <h2>{pick(lang, recipe.titleAr, recipe.titleEn)}</h2>
-                <p>{pick(lang, recipe.descriptionAr, recipe.descriptionEn)}</p>
+                <h2>{recipe[`title${localeSuffix[lang]}`]}</h2>
+                <p>{recipe[`description${localeSuffix[lang]}`]}</p>
                 {linked.length > 0 && (
                   <small>
-                    {pick(lang, "يستخدم:", "Uses:")}{" "}
+                    {translate(lang, "pages:uses2")}{" "}
                     {linked.map((p) => productName(p!, lang)).join(" • ")}
                   </small>
                 )}
@@ -1056,7 +1017,7 @@ export function RecipesPage({ lang, go }: PageProps) {
                   go={go}
                   className="text-link"
                 >
-                  {pick(lang, "شوف الوصفة", "View recipe")} {arrow(lang)}
+                  {translate(lang, "pages:viewRecipe")} {arrow(lang)}
                 </PageLink>
               </div>
             </article>
@@ -1065,7 +1026,7 @@ export function RecipesPage({ lang, go }: PageProps) {
       </div>
       {recipesQuery.data && !recipesQuery.isError && !visible.length && (
         <div className="catalog-empty">
-          <h2>{pick(lang, "ما لقينا وصفات بتطابق بحثك", "No recipes match your search")}</h2>
+          <h2>{translate(lang, "pages:noRecipesMatchYourSearch")}</h2>
           <button
             className="button button-primary"
             onClick={() => {
@@ -1073,20 +1034,20 @@ export function RecipesPage({ lang, go }: PageProps) {
               setCategory("");
             }}
           >
-            {pick(lang, "مسح البحث", "Clear search")}
+            {translate(lang, "pages:clearSearch")}
           </button>
         </div>
       )}
       {recipesQuery.data && recipesQuery.data.totalPages > 1 && (
         <nav className="page-actions">
           <button disabled={page <= 1} onClick={() => setPage(page - 1)}>
-            {pick(lang, "السابق", "Previous")}
+            {translate(lang, "pages:previous")}
           </button>
           <bdi>
             {page} / {recipesQuery.data.totalPages}
           </bdi>
           <button disabled={page >= recipesQuery.data.totalPages} onClick={() => setPage(page + 1)}>
-            {pick(lang, "التالي", "Next")}
+            {translate(lang, "pages:next")}
           </button>
         </nav>
       )}
@@ -1094,12 +1055,26 @@ export function RecipesPage({ lang, go }: PageProps) {
   );
 }
 
+const germanRecipeUnits = [
+  ["Tasse", "Tassen"],
+  ["Zehe", "Zehen"],
+  ["Blatt", "Blätter"],
+  ["Prise", "Prisen"],
+] as const;
+
+function recipeUnit(unit: string, amount: number, lang: Lang) {
+  if (lang !== "de") return unit;
+  const form = germanRecipeUnits.find(([one, other]) => unit === one || unit === other);
+  if (!form) return unit;
+  return new Intl.PluralRules(regionalLocale.de).select(amount) === "one" ? form[0] : form[1];
+}
+
 function formatAmount(value: number, lang: Lang) {
   const rounded = Math.round(value * 100) / 100;
   const fractions: Record<string, string> = { "0.25": "¼", "0.5": "½", "0.75": "¾", "1.5": "1½" };
   return (
-    fractions[String(rounded)] ||
-    new Intl.NumberFormat(lang, { maximumFractionDigits: 2 }).format(rounded)
+    (lang !== "de" ? fractions[String(rounded)] : undefined) ||
+    new Intl.NumberFormat(regionalLocale[lang], { maximumFractionDigits: 2 }).format(rounded)
   );
 }
 
@@ -1119,25 +1094,25 @@ export function RecipeDetailPage({ recipe, lang, go }: PageProps & { recipe: Rec
           go={go}
           items={[
             { label: ui[lang].recipes, href: "/recipes" },
-            { label: pick(lang, recipe.titleAr, recipe.titleEn) },
+            { label: recipe[`title${localeSuffix[lang]}`] ?? "" },
           ]}
         />
         <section className="recipe-hero">
           <div>
             <p className="eyebrow">
               {recipe.category === "sweets-baking"
-                ? pick(lang, "حلويات ومخبوزات", "Sweets & baking")
-                : pick(lang, "أطباق رئيسية", "Main dishes")}
+                ? translate(lang, "pages:sweetsBaking")
+                : translate(lang, "pages:mainDishes")}
             </p>
-            <h1>{pick(lang, recipe.titleAr, recipe.titleEn)}</h1>
-            <p>{pick(lang, recipe.descriptionAr, recipe.descriptionEn)}</p>
-            {(recipe.knownTimeAr || recipe.knownTimeEn) && (
-              <span>{pick(lang, recipe.knownTimeAr || "", recipe.knownTimeEn || "")}</span>
+            <h1>{recipe[`title${localeSuffix[lang]}`]}</h1>
+            <p>{recipe[`description${localeSuffix[lang]}`]}</p>
+            {recipe[`knownTime${localeSuffix[lang]}`] && (
+              <span>{recipe[`knownTime${localeSuffix[lang]}`] ?? ""}</span>
             )}
           </div>
           <RecipeImage
             image={recipe.image}
-            alt={pick(lang, recipe.titleAr, recipe.titleEn)}
+            alt={recipe[`title${localeSuffix[lang]}`] ?? ""}
             lang={lang}
             placement="detail"
           />
@@ -1146,18 +1121,18 @@ export function RecipeDetailPage({ recipe, lang, go }: PageProps & { recipe: Rec
       <div className="recipe-body section-pad">
         <section className="ingredients-panel">
           <div className="recipe-section-title">
-            <h2>{pick(lang, "المكونات", "Ingredients")}</h2>
+            <h2>{translate(lang, "pages:ingredients")}</h2>
             <button className="text-link print-button" onClick={() => window.print()}>
-              {pick(lang, "اطبع الوصفة", "Print recipe")}
+              {translate(lang, "pages:printRecipe")}
             </button>
           </div>
           <fieldset className="quantity-switch">
-            <legend>{pick(lang, "كمية الوصفة", "Recipe quantity")}</legend>
-            {[
-              [0.5, "نصف الكمية", "Half"],
-              [1, "الكمية الأساسية", "Original"],
-              [2, "ضعف الكمية", "Double"],
-            ].map(([value, ar, en]) => (
+            <legend>{translate(lang, "pages:recipeQuantity")}</legend>
+            {([
+              [0.5, "pages:halfQuantity"],
+              [1, "pages:originalQuantity"],
+              [2, "pages:doubleQuantity"],
+            ] as const).map(([value, key]) => (
               <button
                 key={value}
                 className={multiplier === value ? "is-selected" : ""}
@@ -1165,7 +1140,7 @@ export function RecipeDetailPage({ recipe, lang, go }: PageProps & { recipe: Rec
                 onClick={() => setMultiplier(value as number)}
                 type="button"
               >
-                {pick(lang, ar as string, en as string)}
+                {translate(lang, key)}
               </button>
             ))}
           </fieldset>
@@ -1178,10 +1153,10 @@ export function RecipeDetailPage({ recipe, lang, go }: PageProps & { recipe: Rec
                     {ingredient.amount !== undefined && (
                       <b>
                         {formatAmount(ingredient.amount * multiplier, lang)}{" "}
-                        {pick(lang, ingredient.unitAr || "", ingredient.unitEn || "")}{" "}
+                        {recipeUnit(ingredient[`unit${localeSuffix[lang]}`] ?? "", ingredient.amount * multiplier, lang)}{" "}
                       </b>
                     )}
-                    {pick(lang, ingredient.nameAr, ingredient.nameEn)}
+                    {ingredient[`name${localeSuffix[lang]}`]}
                   </span>
                 </label>
               </li>
@@ -1189,9 +1164,9 @@ export function RecipeDetailPage({ recipe, lang, go }: PageProps & { recipe: Rec
           </ul>
         </section>
         <section className="method-panel">
-          <h2>{pick(lang, "طريقة التحضير", "Method")}</h2>
+          <h2>{translate(lang, "pages:method")}</h2>
           <ol>
-            {(lang === "ar" ? recipe.stepsAr : recipe.stepsEn).map((step, index) => (
+            {(recipe[`steps${localeSuffix[lang]}`] ?? []).map((step, index) => (
               <li key={index}>
                 <span>{index + 1}</span>
                 <p>{step}</p>
@@ -1206,7 +1181,7 @@ export function RecipeDetailPage({ recipe, lang, go }: PageProps & { recipe: Rec
       {linkedProducts.length > 0 ? (
         <section className="section-pad recipe-products">
           <div className="page-section-heading">
-            <h2>{pick(lang, "منتجات مستخدمة في الوصفة", "Products used in this recipe")}</h2>
+            <h2>{translate(lang, "pages:productsUsedInThisRecipe")}</h2>
           </div>
           <div className="three-grid">
             {linkedProducts.map((product) => (
@@ -1217,11 +1192,7 @@ export function RecipeDetailPage({ recipe, lang, go }: PageProps & { recipe: Rec
       ) : (
         <section className="section-pad generic-catalog-cta">
           <p>
-            {pick(
-              lang,
-              "اكتشف مجموعة السمن والزيوت النباتية.",
-              "Explore our vegetable ghee and oil range.",
-            )}
+            {translate(lang, "pages:exploreOurVegetableGheeAndOilRange")}
           </p>
           <PageLink href={withLang("/products", lang)} go={go} className="button button-secondary">
             {ui[lang].products}
@@ -1232,7 +1203,7 @@ export function RecipeDetailPage({ recipe, lang, go }: PageProps & { recipe: Rec
       {related.length > 0 && (
         <section className="section-pad related-section">
           <div className="page-section-heading">
-            <h2>{pick(lang, "وصفات قريبة", "Related recipes")}</h2>
+            <h2>{translate(lang, "pages:relatedRecipes")}</h2>
           </div>
           <div className="related-recipe-grid">
             {related.map((item) => (
@@ -1243,7 +1214,7 @@ export function RecipeDetailPage({ recipe, lang, go }: PageProps & { recipe: Rec
                 className="related-recipe"
               >
                 <RecipeImage image={item.image} alt="" lang={lang} placement="related" lazy />
-                <strong>{pick(lang, item.titleAr, item.titleEn)}</strong>
+                <strong>{item[`title${localeSuffix[lang]}`]}</strong>
               </PageLink>
             ))}
           </div>
@@ -1258,13 +1229,9 @@ export function NotFoundPage({ lang, go }: PageProps) {
     <main className="page-shell not-found-page section-pad">
       <div>
         <span>404</span>
-        <h1>{pick(lang, "الصفحة مش موجودة", "Page not found")}</h1>
+        <h1>{translate(lang, "pages:pageNotFound")}</h1>
         <p>
-          {pick(
-            lang,
-            "الرابط اللي فتحته غير متوفر. ارجع للرئيسية أو تصفّح منتجاتنا.",
-            "The page you opened is unavailable. Return home or browse our products.",
-          )}
+          {translate(lang, "pages:thePageYouOpenedIsUnavailableReturnHome")}
         </p>
         <div>
           <PageLink href={withLang("/", lang)} go={go} className="button button-primary">

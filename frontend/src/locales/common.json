@@ -1,0 +1,82 @@
+{
+  "navigationLanguage": {
+    "ar": "اللغة",
+    "en": "Language",
+    "de": "Sprache"
+  },
+  "unavailable": {
+    "ar": "الترجمة غير متاحة.",
+    "en": "Translation unavailable.",
+    "de": "Diese Übersetzung ist derzeit nicht verfügbar."
+  },
+  "removeItem": {
+    "ar": "إزالة {{name}}",
+    "en": "Remove {{name}}",
+    "de": "{{name}} entfernen"
+  },
+  "closeMenu": {
+    "ar": "إغلاق القائمة",
+    "en": "Close menu",
+    "de": "Menü schließen"
+  },
+  "openMenu": {
+    "ar": "فتح القائمة",
+    "en": "Open menu",
+    "de": "Menü öffnen"
+  },
+  "distance": {
+    "ar": "{{distance}} كم",
+    "en": "{{distance}} km",
+    "de": "{{distance}} km"
+  },
+  "businessType": {
+    "ar": "نوع النشاط: {{sector}}",
+    "en": "Business type: {{sector}}",
+    "de": "Branche: {{sector}}"
+  },
+  "germanAltText": {
+    "ar": "النص البديل بالألمانية",
+    "en": "German alternative text",
+    "de": "Deutscher Alternativtext"
+  },
+  "localizedDescription": {
+    "ar": "تصفّح منتجات فويس ووصفاتها ونقاط البيع.",
+    "en": "Explore VOIC products, recipes and points of sale.",
+    "de": "Entdecken Sie Produkte, Rezepte und Verkaufsstellen von VOIC."
+  },
+  "results_one": {
+    "ar": "{{count, number}} نتيجة",
+    "en": "{{count, number}} result",
+    "de": "{{count, number}} Ergebnis"
+  },
+  "results_other": {
+    "ar": "{{count, number}} نتيجة",
+    "en": "{{count, number}} results",
+    "de": "{{count, number}} Ergebnisse"
+  },
+  "stores_one": {
+    "ar": "{{count, number}} متجر",
+    "en": "{{count, number}} store",
+    "de": "{{count, number}} Geschäft"
+  },
+  "stores_other": {
+    "ar": "{{count, number}} متجر",
+    "en": "{{count, number}} stores",
+    "de": "{{count, number}} Geschäfte"
+  },
+  "storesFor_one": {
+    "ar": "{{count, number}} متجر لمنتج {{product}}",
+    "en": "{{count, number}} store for {{product}}",
+    "de": "{{count, number}} Geschäft für {{product}}"
+  },
+  "storesFor_other": {
+    "ar": "{{count, number}} متجر لمنتج {{product}}",
+    "en": "{{count, number}} stores for {{product}}",
+    "de": "{{count, number}} Geschäfte für {{product}}"
+  },
+  "languageChanged": {
+    "ar": "اللغة",
+    "en": "Language",
+    "de": "Sprache"
+  }
+}

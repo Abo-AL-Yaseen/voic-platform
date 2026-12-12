@@ -1,0 +1,17 @@
+{
+  "ltr": {
+    "ar": "rtl",
+    "en": "ltr",
+    "de": "ltr"
+  },
+  "en": {
+    "ar": "ar",
+    "en": "en",
+    "de": "en"
+  },
+  "ar": {
+    "ar": "en",
+    "en": "ar",
+    "de": "ar"
+  }
+}

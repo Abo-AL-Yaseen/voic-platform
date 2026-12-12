@@ -1,3 +1,4 @@
+import { localized, translate } from "../../translations";
 import { useEffect, useRef, useState } from "react";
 import type { Product } from "../../catalog";
 import AppLink from "../../components/AppLink";
@@ -30,11 +31,11 @@ import {
 const storageKey = "voic:heritage-kitchen:saved-plans";
 
 const saveMessages = {
-  saved: { ar: "انحفظت السفرة على هذا الجهاز.", en: "Table saved on this device." },
-  removed: { ar: "انحذفت السفرة المحفوظة.", en: "Saved table removed." },
-  saveError: { ar: "هالمتصفّح ما قدر يحفظ التغيير.", en: "This browser couldn’t save the change." },
-  list: { ar: "اننسخت قائمة التسوّق.", en: "Shopping list copied." },
-  link: { ar: "اننسخ رابط السفرة.", en: "Table link copied." },
+  saved: localized("heritage-kitchen:tableSavedOnThisDevice"),
+  removed: localized("heritage-kitchen:savedTableRemoved"),
+  saveError: localized("heritage-kitchen:thisBrowserCouldnTSaveTheChange"),
+  list: localized("heritage-kitchen:shoppingListCopied"),
+  link: localized("heritage-kitchen:tableLinkCopied"),
 };
 type Status = keyof typeof saveMessages;
 
@@ -84,8 +85,8 @@ function DishCard({
         <p className="eyebrow">{course.label[lang]}</p>
         <h3>{dish.name[lang]}</h3>
         <p className="hk-time">
-          {pick(lang, "حوالي", "About")} {new Intl.NumberFormat(lang).format(dish.minutes)}{" "}
-          {pick(lang, "دقيقة", "minutes")}
+          {translate(lang, "heritage-kitchen:about")} {new Intl.NumberFormat(lang).format(dish.minutes)}{" "}
+          {translate(lang, "heritage-kitchen:minutes")}
         </p>
       </div>
       {image && (
@@ -103,7 +104,7 @@ function DishCard({
               href={withLang(`/recipes/${encodeURIComponent(publishedRecipe.slug)}`, lang)}
               go={go}
             >
-              {pick(lang, "الوصفة الأصلية", "Original recipe")} {arrow(lang)}
+              {translate(lang, "heritage-kitchen:originalRecipe")} {arrow(lang)}
             </AppLink>
           )}
           {recommended.map(
@@ -123,17 +124,13 @@ function DishCard({
       )}
       {products && recommended.some((product) => !product) && (
         <p className="hk-prep" role="status">
-          {pick(
-            lang,
-            "بعض المنتجات المقترحة غير متاحة.",
-            "Some suggested products are unavailable.",
-          )}
+          {translate(lang, "heritage-kitchen:someSuggestedProductsAreUnavailable")}
         </p>
       )}
       {options.length > 1 && (
         <label className="hk-swap">
           <span>
-            {pick(lang, "بدّل", "Swap")} {course.label[lang]}
+            {translate(lang, "heritage-kitchen:swapDish", { dish: course.label[lang] })}
           </span>
           <select value={id} onChange={(event) => onSwap(event.target.value)}>
             {options.map((option) => (
@@ -214,7 +211,7 @@ export default function HeritageKitchen({
 
   return (
     <main className="hk-page page-shell section-pad">
-      <nav className="hk-breadcrumb" aria-label={pick(lang, "مسار التنقل", "Breadcrumb")}>
+      <nav className="hk-breadcrumb" aria-label={translate(lang, "heritage-kitchen:breadcrumb")}>
         <AppLink href={withLang("/", lang)} go={go}>
           {ui[lang].home}
         </AppLink>
@@ -227,17 +224,13 @@ export default function HeritageKitchen({
         <p className="eyebrow">VOIC Heritage Kitchen</p>
         <h1>{msg(lang, kitchenTitle)}</h1>
         <p>
-          {pick(
-            lang,
-            "من عزومة العيلة لضيافة العيد، اختار الأطباق واحسب مقادير السفرة على قدّ ضيوفك.",
-            "From family gatherings to Eid sweets, choose dishes and scale the ingredients to your table.",
-          )}
+          {translate(lang, "heritage-kitchen:fromFamilyGatheringsToEidSweetsChooseDishes")}
         </p>
       </header>
 
-      <section className="hk-controls" aria-label={pick(lang, "إعدادات السفرة", "Table settings")}>
+      <section className="hk-controls" aria-label={translate(lang, "heritage-kitchen:tableSettings")}>
         <label>
-          <span>{pick(lang, "المناسبة", "Occasion")}</span>
+          <span>{translate(lang, "heritage-kitchen:occasion")}</span>
           <select
             value={plan.occasion}
             onChange={(event) => changePlan(makePlan(event.target.value as Occasion, plan.guests))}
@@ -250,7 +243,7 @@ export default function HeritageKitchen({
           </select>
         </label>
         <label>
-          <span>{pick(lang, "عدد الأشخاص", "Guests")}</span>
+          <span>{translate(lang, "heritage-kitchen:guests")}</span>
           <select
             value={plan.guests}
             onChange={(event) =>
@@ -267,7 +260,7 @@ export default function HeritageKitchen({
           </select>
         </label>
         <label>
-          <span>{pick(lang, "وقت التحضير المتاح", "Time available")}</span>
+          <span>{translate(lang, "heritage-kitchen:timeAvailable")}</span>
           <select
             value={plan.time}
             onChange={(event) => {
@@ -278,24 +271,20 @@ export default function HeritageKitchen({
             {timeOptions.map((time) => (
               <option key={time} value={time}>
                 {time === 360
-                  ? pick(lang, "٦ ساعات", "6 hours")
-                  : `${number.format(time)} ${pick(lang, "دقيقة", "minutes")}`}
+                  ? translate(lang, "heritage-kitchen:6Hours")
+                  : `${number.format(time)} ${translate(lang, "heritage-kitchen:minutes")}`}
               </option>
             ))}
           </select>
         </label>
         <p>
-          {pick(
-            lang,
-            "الأوقات تقديرية وبتفترض إنك بتحضّر الأطباق مع بعض.",
-            "Times are approximate and assume dishes are prepared in parallel.",
-          )}
+          {translate(lang, "heritage-kitchen:timesAreApproximateAndAssumeDishesArePrepared")}
         </p>
       </section>
 
       <div className="hk-grid">
         <section aria-labelledby="hk-menu-title" className="hk-menu">
-          <h2 id="hk-menu-title">{pick(lang, "أطباق السفرة", "Your menu")}</h2>
+          <h2 id="hk-menu-title">{translate(lang, "heritage-kitchen:yourMenu")}</h2>
           {productIds.length > 0 && <CatalogStatus query={productQuery} lang={lang} />}
           {occasion.courses.map((course, index) => (
             <DishCard
@@ -317,13 +306,9 @@ export default function HeritageKitchen({
         </section>
 
         <section aria-labelledby="hk-list-title" className="hk-shopping">
-          <h2 id="hk-list-title">{pick(lang, "قائمة التسوّق", "Shopping list")}</h2>
+          <h2 id="hk-list-title">{translate(lang, "heritage-kitchen:shoppingList")}</h2>
           <p>
-            {pick(
-              lang,
-              "المقادير تقديرية حسب حصص السفرة. بتلاقي الكميات الأصلية في الوصفات المنشورة.",
-              "These estimates use the planner’s portions. Published recipes show their original quantities.",
-            )}
+            {translate(lang, "heritage-kitchen:theseEstimatesUseThePlannerSPortionsPublishedRecipes")}
           </p>
           <ul>
             {items.map((row) => (
@@ -339,10 +324,10 @@ export default function HeritageKitchen({
               className="button button-primary"
               onClick={() => void copy("list", shopLines.join("\n"))}
             >
-              {pick(lang, "انسخ القائمة", "Copy list")}
+              {translate(lang, "heritage-kitchen:copyList")}
             </button>
             <button type="button" className="button button-secondary" onClick={saveTable}>
-              {pick(lang, "احفظ على هذا الجهاز", "Save on this device")}
+              {translate(lang, "heritage-kitchen:saveOnThisDevice")}
             </button>
             <button
               type="button"
@@ -354,7 +339,7 @@ export default function HeritageKitchen({
                 )
               }
             >
-              {pick(lang, "انسخ رابط المشاركة", "Copy share link")}
+              {translate(lang, "heritage-kitchen:copyShareLink")}
             </button>
           </div>
           <p className="hk-status" role="status">
@@ -364,8 +349,8 @@ export default function HeritageKitchen({
             <label className="hk-manual-copy">
               <span>
                 {manualCopy.kind === "link"
-                  ? pick(lang, "انسخ الرابط يدوياً", "Copy the link manually")
-                  : pick(lang, "انسخ القائمة يدوياً", "Copy the list manually")}
+                  ? translate(lang, "heritage-kitchen:copyTheLinkManually")
+                  : translate(lang, "heritage-kitchen:copyTheListManually")}
               </span>
               <textarea
                 ref={copyField}
@@ -379,20 +364,16 @@ export default function HeritageKitchen({
           )}
           {saved === null && (
             <p className="hk-status" role="status">
-              {pick(
-                lang,
-                "تعذّر فتح السفرات المحفوظة على هذا الجهاز.",
-                "Couldn’t read the tables saved on this device.",
-              )}
+              {translate(lang, "heritage-kitchen:couldnTReadTheTablesSavedOnThisDevice")}
             </p>
           )}
           {!!saved?.length && (
             <div className="hk-saved">
-              <h3>{pick(lang, "محفوظة على هذا الجهاز", "Saved on this device")}</h3>
+              <h3>{translate(lang, "heritage-kitchen:savedOnThisDevice")}</h3>
               <ul>
                 {saved.map((entry) => {
                   const stored = readPlan(entry);
-                  const guestLabel = pick(lang, "عدد الضيوف", "Guests");
+                  const guestLabel = translate(lang, "heritage-kitchen:guests2");
                   const label = `${getOccasion(stored.occasion).label[lang]} · ${guestLabel} ${number.format(stored.guests)}`;
                   return (
                     <li key={entry}>
@@ -407,12 +388,12 @@ export default function HeritageKitchen({
                       <button
                         type="button"
                         className="hk-remove"
-                        aria-label={`${pick(lang, "احذف", "Remove")} ${label} · ${getDish(stored.dishes[0]).name[lang]}`}
+                        aria-label={`${translate(lang, "heritage-kitchen:remove")} ${label} · ${getDish(stored.dishes[0]).name[lang]}`}
                         onClick={() =>
                           store((current) => current.filter((item) => item !== entry), "removed")
                         }
                       >
-                        {pick(lang, "احذف", "Remove")}
+                        {translate(lang, "heritage-kitchen:remove")}
                       </button>
                     </li>
                   );

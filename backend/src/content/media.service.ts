@@ -38,10 +38,11 @@ export class LocalMediaStorage {
     if (this.active >= 2) throw new BadRequestException({ code: "MEDIA_BUSY" });
     this.active++;
     try {
-      exact(input, ["key", "filename", "data", "altAr", "altEn"]);
+      exact(input, ["key", "filename", "data", "altAr", "altEn", "altDe"]);
       text(input.filename, 120);
       text(input.altAr, 300);
       text(input.altEn, 300);
+      text(input.altDe, 300, true);
       if (
         !input.altAr.trim() ||
         !input.altEn.trim() ||
@@ -206,6 +207,7 @@ export class ContentMediaService {
           source: "upload",
           altAr: input.altAr.trim(),
           altEn: input.altEn.trim(),
+          altDe: input.altDe?.trim() || null,
           version: 1,
           archived: false,
           createdAt: new Date(),
@@ -220,7 +222,7 @@ export class ContentMediaService {
     }
   }
   async mutate(req: AuthRequest, id: string, input: any) {
-    exact(input, ["key", "version", "action", "altAr", "altEn"]);
+    exact(input, ["key", "version", "action", "altAr", "altEn", "altDe"]);
     if (!["save", "archive", "delete"].includes(input.action) || !Number.isInteger(input.version))
       bad();
     let removed: string | null = null;
@@ -240,8 +242,10 @@ export class ContentMediaService {
       if (input.action === "save") {
         text(input.altAr, 300);
         text(input.altEn, 300);
+      text(input.altDe, 300, true);
         media.altAr = input.altAr.trim();
         media.altEn = input.altEn.trim();
+        if (Object.hasOwn(input, "altDe")) media.altDe = input.altDe?.trim() || null;
         media.version++;
         await m.save(media);
       } else {

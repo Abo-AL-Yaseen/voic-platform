@@ -1,3 +1,5 @@
+import { dateLocale } from "../locale";
+import { translate } from "../translations";
 import { useEffect, useRef, useState } from "react";
 import { StaffLayout } from "../components/WorkspaceLayouts";
 import { TextField, SelectField, TextAreaField } from "../components/FormFields";
@@ -13,15 +15,14 @@ import {
   type AuditEvent,
 } from "../services/staff-security";
 import { msg, withLang, type Lang } from "../i18n";
-const t = (lang: Lang, ar: string, en: string) => msg(lang, { ar, en });
 type Props = { lang: Lang; go: (href: string) => void };
 const roles = ["administrator", "sales", "content_editor"] as const;
 const roleName = (r: string, l: Lang) =>
   ({
-    administrator: t(l, "مسؤول", "Administrator"),
-    sales: t(l, "مبيعات", "Sales"),
-    content_editor: t(l, "محرر محتوى", "Content editor"),
-    customer: t(l, "عميل", "Customer"),
+    administrator: translate(l, "staff-administration-pages-forms:administrator"),
+    sales: translate(l, "staff-administration-pages-forms:sales"),
+    content_editor: translate(l, "staff-administration-pages-forms:contentEditor"),
+    customer: translate(l, "staff-administration-pages-forms:customer"),
   })[r] || r;
 function Pager({
   data,
@@ -33,15 +34,15 @@ function Pager({
   lang: Lang;
 }) {
   return data && data.totalPages > 1 ? (
-    <nav className="pagination" aria-label={t(lang, "الصفحات", "Pages")}>
+    <nav className="pagination" aria-label={translate(lang, "staff-administration-pages-forms:pages")}>
       <button disabled={data.page <= 1} onClick={() => change(data.page - 1)}>
-        {t(lang, "السابق", "Previous")}
+        {translate(lang, "staff-administration-pages-forms:previous")}
       </button>
       <span>
         {data.page} / {data.totalPages}
       </span>
       <button disabled={data.page >= data.totalPages} onClick={() => change(data.page + 1)}>
-        {t(lang, "التالي", "Next")}
+        {translate(lang, "staff-administration-pages-forms:next")}
       </button>
     </nav>
   ) : null;
@@ -112,18 +113,10 @@ export function EmployeesPage({ lang, go }: Props) {
       setPending(null);
       setNotice(
         r.delivery === "captured"
-          ? t(
-              lang,
-              "حُفظت الدعوة في البريد المحلي فقط.",
-              "Invitation saved in local mail capture only.",
-            )
+          ? translate(lang, "staff-administration-pages-forms:invitationSavedInLocalMailCaptureOnly")
           : r.delivery === "failed"
-            ? t(
-                lang,
-                "حُفظت الدعوة لكن تعذر تسليم الرسالة. استخدم إعادة الإرسال.",
-                "Invitation saved; delivery failed. Use resend.",
-              )
-            : t(lang, "تم حفظ الإجراء.", "Action saved."),
+            ? translate(lang, "staff-administration-pages-forms:invitationSavedDeliveryFailedUseResend")
+            : translate(lang, "staff-administration-pages-forms:actionSaved"),
       );
       await auth.refresh();
     } catch (e) {
@@ -135,23 +128,19 @@ export function EmployeesPage({ lang, go }: Props) {
   return (
     <StaffLayout lang={lang} go={go} active="/staff/employees">
       <header className="workspace-page-heading">
-        <h1>{t(lang, "إدارة الموظفين", "Employee management")}</h1>
+        <h1>{translate(lang, "staff-administration-pages-forms:employeeManagement")}</h1>
       </header>
       <p>
-        {t(
-          lang,
-          "الإجراءات الحساسة تتطلب كلمة مرور وتحققًا ثانيًا خلال آخر خمس دقائق. لا تُحذف هويات الموظفين.",
-          "Sensitive actions require password and MFA verification within five minutes. Employee identities are retained.",
-        )}
+        {translate(lang, "staff-administration-pages-forms:sensitiveActionsRequirePasswordAndMfaVerificationWithin")}
       </p>
       <AppLink className="text-link" go={go} href={withLang("/staff/security", lang)}>
-        {t(lang, "تأكيد حديث من أمان الموظف", "Reauthenticate in Staff security")}
+        {translate(lang, "staff-administration-pages-forms:reauthenticateInStaffSecurity")}
       </AppLink>
       {!!error && <p role="alert">{securityFailure(error, lang)}</p>}
       {notice && <p role="status">{notice}</p>}
       <div className="security-grid">
         <section className="workspace-card">
-          <h2>{t(lang, "الموظفون", "Employees")}</h2>
+          <h2>{translate(lang, "staff-administration-pages-forms:employees")}</h2>
           <form
             className="stack-form"
             onSubmit={(e) => {
@@ -160,17 +149,17 @@ export function EmployeesPage({ lang, go }: Props) {
             }}
           >
             <TextField
-              label={t(lang, "بحث بالاسم أو البريد", "Search name or email")}
+              label={translate(lang, "staff-administration-pages-forms:searchNameOrEmail")}
               maxLength={100}
               value={filters.q}
               onChange={(e) => setFilters({ ...filters, q: e.target.value, page: 1 })}
             />
             <SelectField
-              label={t(lang, "الدور", "Role")}
+              label={translate(lang, "staff-administration-pages-forms:role")}
               value={filters.role}
               onChange={(e) => setFilters({ ...filters, role: e.target.value, page: 1 })}
             >
-              <option value="">{t(lang, "الكل", "All")}</option>
+              <option value="">{translate(lang, "staff-administration-pages-forms:all")}</option>
               {roles.map((r) => (
                 <option key={r} value={r}>
                   {roleName(r, lang)}
@@ -178,18 +167,18 @@ export function EmployeesPage({ lang, go }: Props) {
               ))}
             </SelectField>
             <SelectField
-              label={t(lang, "الحالة", "Status")}
+              label={translate(lang, "staff-administration-pages-forms:status")}
               value={filters.status}
               onChange={(e) => setFilters({ ...filters, status: e.target.value, page: 1 })}
             >
-              <option value="">{t(lang, "الكل", "All")}</option>
-              <option value="active">{t(lang, "نشط", "Active")}</option>
-              <option value="suspended">{t(lang, "موقوف", "Suspended")}</option>
+              <option value="">{translate(lang, "staff-administration-pages-forms:all")}</option>
+              <option value="active">{translate(lang, "staff-administration-pages-forms:active")}</option>
+              <option value="suspended">{translate(lang, "staff-administration-pages-forms:suspended")}</option>
             </SelectField>
-            <button>{t(lang, "تحديث", "Refresh")}</button>
+            <button>{translate(lang, "staff-administration-pages-forms:refresh")}</button>
           </form>
           {list.error && <p role="alert">{securityFailure(list.error, lang)}</p>}
-          {list.isPending && <p role="status">{t(lang, "جارٍ التحميل…", "Loading…")}</p>}
+          {list.isPending && <p role="status">{translate(lang, "staff-administration-pages-forms:loading")}</p>}
           <ul className="employee-list">
             {list.data?.items.map((u) => (
               <li key={u.id}>
@@ -206,16 +195,16 @@ export function EmployeesPage({ lang, go }: Props) {
                 </button>
                 <p>
                   {roleName(u.role, lang)} ·{" "}
-                  {u.suspendedAt ? t(lang, "موقوف", "Suspended") : t(lang, "نشط", "Active")}
+                  {u.suspendedAt ? translate(lang, "staff-administration-pages-forms:suspended") : translate(lang, "staff-administration-pages-forms:active")}
                 </p>
               </li>
             ))}
           </ul>
-          {list.data && !list.data.items.length && <p>{t(lang, "لا توجد نتائج.", "No results.")}</p>}
+          {list.data && !list.data.items.length && <p>{translate(lang, "staff-administration-pages-forms:noResults")}</p>}
           <Pager data={list.data} lang={lang} change={(page) => setFilters({ ...filters, page })} />
         </section>
         <section className="workspace-card">
-          <h2>{t(lang, "دعوة موظف جديد", "Invite a new employee")}</h2>
+          <h2>{translate(lang, "staff-administration-pages-forms:inviteANewEmployee")}</h2>
           <form
             className="stack-form"
             onSubmit={(e) => {
@@ -223,12 +212,12 @@ export function EmployeesPage({ lang, go }: Props) {
               request(
                 "staff/invitations",
                 { email, role: inviteRole, lang },
-                t(lang, "تأكيد إرسال الدعوة", "Confirm invitation"),
+                translate(lang, "staff-administration-pages-forms:confirmInvitation"),
               );
             }}
           >
             <TextField
-              label={t(lang, "بريد الدعوة", "Invitation email")}
+              label={translate(lang, "staff-administration-pages-forms:invitationEmail")}
               type="email"
               dir="ltr"
               required
@@ -237,7 +226,7 @@ export function EmployeesPage({ lang, go }: Props) {
               onChange={(e) => setEmail(e.target.value)}
             />
             <SelectField
-              label={t(lang, "دور الدعوة", "Invitation role")}
+              label={translate(lang, "staff-administration-pages-forms:invitationRole")}
               value={inviteRole}
               onChange={(e) => setInviteRole(e.target.value)}
             >
@@ -248,11 +237,7 @@ export function EmployeesPage({ lang, go }: Props) {
               ))}
             </SelectField>
             <TextAreaField
-              label={t(
-                lang,
-                "سبب الإجراء (10 أحرف على الأقل)",
-                "Action reason (at least 10 characters)",
-              )}
+              label={translate(lang, "staff-administration-pages-forms:actionReasonAtLeast10Characters")}
               required
               minLength={10}
               maxLength={500}
@@ -260,10 +245,10 @@ export function EmployeesPage({ lang, go }: Props) {
               onChange={(e) => setReason(e.target.value)}
             />
             <button className="button button-primary" disabled={busy}>
-              {t(lang, "إنشاء دعوة", "Create invitation")}
+              {translate(lang, "staff-administration-pages-forms:createInvitation")}
             </button>
           </form>
-          <h2>{t(lang, "ترقية حساب موجود صراحةً", "Explicitly promote an existing account")}</h2>
+          <h2>{translate(lang, "staff-administration-pages-forms:explicitlyPromoteAnExistingAccount")}</h2>
           <form
             className="stack-form"
             onSubmit={(e) => {
@@ -273,27 +258,23 @@ export function EmployeesPage({ lang, go }: Props) {
             }}
           >
             <TextField
-              label={t(lang, "بريد الحساب الموجود", "Existing account email")}
+              label={translate(lang, "staff-administration-pages-forms:existingAccountEmail")}
               required
               type="email"
               maxLength={254}
               value={lookup}
               onChange={(e) => setLookup(e.target.value)}
             />
-            <button>{t(lang, "مراجعة الحساب", "Review account")}</button>
+            <button>{translate(lang, "staff-administration-pages-forms:reviewAccount")}</button>
           </form>
           <p>
-            {t(
-              lang,
-              "تظل كلمة المرور والملف والاستفسارات كما هي.",
-              "Password, profile and inquiries are preserved.",
-            )}
+            {translate(lang, "staff-administration-pages-forms:passwordProfileAndInquiriesArePreserved")}
           </p>
         </section>
       </div>
       {(selected || lookupEmail) && (
         <section className="workspace-card">
-          <h2>{t(lang, "تفاصيل الحساب", "Account details")}</h2>
+          <h2>{translate(lang, "staff-administration-pages-forms:accountDetails")}</h2>
           {detail.error && <p role="alert">{securityFailure(detail.error, lang)}</p>}
           {detail.data && (
             <>
@@ -305,14 +286,14 @@ export function EmployeesPage({ lang, go }: Props) {
               <p>
                 {roleName(detail.data.role, lang)} ·{" "}
                 {detail.data.mfaEnrolled
-                  ? t(lang, "التحقق مفعّل", "MFA enrolled")
-                  : t(lang, "يلزم إعداد التحقق", "MFA enrollment required")}
+                  ? translate(lang, "staff-administration-pages-forms:mfaEnrolled")
+                  : translate(lang, "staff-administration-pages-forms:mfaEnrollmentRequired")}
               </p>
               <p>
-                {t(lang, "الإصدار:", "Version:")} {detail.data.version}
+                {translate(lang, "staff-administration-pages-forms:version")} {detail.data.version}
               </p>
               <SelectField
-                label={t(lang, "الدور الجديد", "New role")}
+                label={translate(lang, "staff-administration-pages-forms:newRole")}
                 value={targetRole}
                 onChange={(e) => setTargetRole(e.target.value)}
               >
@@ -346,42 +327,38 @@ export function EmployeesPage({ lang, go }: Props) {
                           ...(a === "promote" ? { expectedRole: "customer" } : {}),
                         },
                         {
-                          promote: t(lang, "تأكيد ترقية الحساب", "Confirm account promotion"),
-                          role: t(lang, "تأكيد تغيير الدور", "Confirm role change"),
-                          activate: t(lang, "تأكيد إعادة التفعيل", "Confirm reactivation"),
-                          suspend: t(lang, "تأكيد إيقاف الموظف", "Confirm suspension"),
-                          revoke_sessions: t(
-                            lang,
-                            "تأكيد إلغاء جميع الجلسات",
-                            "Confirm session revocation",
-                          ),
-                          reset_mfa: t(lang, "تأكيد إعادة ضبط التحقق", "Confirm MFA reset"),
+                          promote: translate(lang, "staff-administration-pages-forms:confirmAccountPromotion"),
+                          role: translate(lang, "staff-administration-pages-forms:confirmRoleChange"),
+                          activate: translate(lang, "staff-administration-pages-forms:confirmReactivation"),
+                          suspend: translate(lang, "staff-administration-pages-forms:confirmSuspension"),
+                          revoke_sessions: translate(lang, "staff-administration-pages-forms:confirmSessionRevocation"),
+                          reset_mfa: translate(lang, "staff-administration-pages-forms:confirmMfaReset"),
                         }[a] || a,
                       )
                     }
                   >
                     {
                       {
-                        promote: t(lang, "ترقية إلى موظف", "Promote to staff"),
-                        role: t(lang, "تغيير الدور", "Change role"),
-                        activate: t(lang, "إعادة التفعيل", "Reactivate"),
-                        suspend: t(lang, "إيقاف", "Suspend"),
-                        revoke_sessions: t(lang, "إلغاء الجلسات", "Revoke sessions"),
-                        reset_mfa: t(lang, "إعادة ضبط MFA", "Reset MFA"),
+                        promote: translate(lang, "staff-administration-pages-forms:promoteToStaff"),
+                        role: translate(lang, "staff-administration-pages-forms:changeRole"),
+                        activate: translate(lang, "staff-administration-pages-forms:reactivate"),
+                        suspend: translate(lang, "staff-administration-pages-forms:suspend"),
+                        revoke_sessions: translate(lang, "staff-administration-pages-forms:revokeSessions"),
+                        reset_mfa: translate(lang, "staff-administration-pages-forms:resetMfa"),
                       }[a]
                     }
                   </button>
                 ))}
               </div>
               <button onClick={() => detail.refetch()}>
-                {t(lang, "تحديث التفاصيل", "Refresh details")}
+                {translate(lang, "staff-administration-pages-forms:refreshDetails")}
               </button>
             </>
           )}
         </section>
       )}
       <section className="workspace-card">
-        <h2>{t(lang, "الدعوات الأخيرة", "Recent invitations")}</h2>
+        <h2>{translate(lang, "staff-administration-pages-forms:recentInvitations")}</h2>
         {invitations.error && <p role="alert">{securityFailure(invitations.error, lang)}</p>}
         <ul className="employee-list">
           {invitations.data?.items.map((i) => (
@@ -389,12 +366,12 @@ export function EmployeesPage({ lang, go }: Props) {
               <bdi>{i.email}</bdi> · {roleName(i.role, lang)}
               <p>
                 {i.consumedAt
-                  ? t(lang, "مقبولة", "Accepted")
+                  ? translate(lang, "staff-administration-pages-forms:accepted")
                   : i.revokedAt
-                    ? t(lang, "ملغاة", "Revoked")
+                    ? translate(lang, "staff-administration-pages-forms:revoked")
                     : Date.parse(i.expiresAt) <= Date.now()
-                      ? t(lang, "منتهية", "Expired")
-                      : t(lang, "بانتظار القبول", "Pending")}
+                      ? translate(lang, "staff-administration-pages-forms:expired")
+                      : translate(lang, "staff-administration-pages-forms:pending")}
               </p>
               {!i.consumedAt && !i.revokedAt && (
                 <div className="page-actions">
@@ -407,19 +384,15 @@ export function EmployeesPage({ lang, go }: Props) {
                           `staff/invitations/${i.id}/actions`,
                           { action: a, lang },
                           a === "resend"
-                            ? t(
-                                lang,
-                                "تأكيد تجديد وإعادة إرسال الدعوة",
-                                "Confirm renewed invitation",
-                              )
-                            : t(lang, "تأكيد إلغاء الدعوة", "Confirm invitation revocation"),
+                            ? translate(lang, "staff-administration-pages-forms:confirmRenewedInvitation")
+                            : translate(lang, "staff-administration-pages-forms:confirmInvitationRevocation"),
                           i.email,
                         )
                       }
                     >
                       {a === "resend"
-                        ? t(lang, "إعادة الإرسال", "Resend")
-                        : t(lang, "إلغاء الدعوة", "Revoke invitation")}
+                        ? translate(lang, "staff-administration-pages-forms:resend")
+                        : translate(lang, "staff-administration-pages-forms:revokeInvitation")}
                     </button>
                   ))}
                 </div>
@@ -444,11 +417,7 @@ export function EmployeesPage({ lang, go }: Props) {
       >
         <h2 id="employee-confirm-title">{pending?.title}</h2>
         <p>
-          {t(
-            lang,
-            "سيُسجَّل السبب، وقد تُلغى جلسات الحساب. راجع الهوية والإجراء قبل التأكيد.",
-            "The reason is recorded and sessions may be revoked. Review the account and action before confirming.",
-          )}
+          {translate(lang, "staff-administration-pages-forms:theReasonIsRecordedAndSessionsMayBe")}
         </p>
         <p>
           <bdi>{pending?.target}</bdi>
@@ -457,10 +426,10 @@ export function EmployeesPage({ lang, go }: Props) {
         {!!error && <p role="alert">{securityFailure(error, lang)}</p>}
         <div className="page-actions">
           <button disabled={busy} onClick={() => setPending(null)}>
-            {t(lang, "إلغاء", "Cancel")}
+            {translate(lang, "staff-administration-pages-forms:cancel")}
           </button>
           <button className="button button-primary" disabled={busy} onClick={confirm}>
-            {busy ? t(lang, "جارٍ الحفظ…", "Saving…") : t(lang, "تأكيد الإجراء", "Confirm action")}
+            {busy ? translate(lang, "staff-administration-pages-forms:saving") : translate(lang, "staff-administration-pages-forms:confirmAction")}
           </button>
         </div>
       </dialog>
@@ -474,14 +443,10 @@ export function AuditPage({ lang, go }: Props) {
   return (
     <StaffLayout lang={lang} go={go} active="/staff/audit-log">
       <header className="workspace-page-heading">
-        <h1>{t(lang, "سجل التدقيق", "Audit log")}</h1>
+        <h1>{translate(lang, "staff-administration-pages-forms:auditLog")}</h1>
       </header>
       <p>
-        {t(
-          lang,
-          "سجل الموظفين والأمان والتحرير والاستفسارات. السجلات السابقة محفوظة؛ قد لا تحتوي القديمة على معرّف طلب.",
-          "Staff, security, editorial and inquiry history. Historical records are retained; older events may lack request correlation.",
-        )}
+        {translate(lang, "staff-administration-pages-forms:staffSecurityEditorialAndInquiryHistoryHistoricalRecords")}
       </p>
       <form
         className="security-grid"
@@ -497,11 +462,11 @@ export function AuditPage({ lang, go }: Props) {
       >
         {(
           [
-            ["actor", t(lang, "معرّف المنفذ", "Actor ID")],
-            ["action", t(lang, "الإجراء المطابق", "Exact action")],
-            ["target", t(lang, "الهدف المطابق", "Exact target")],
-            ["from", t(lang, "من تاريخ", "From date")],
-            ["to", t(lang, "إلى تاريخ", "To date")],
+            ["actor", translate(lang, "staff-administration-pages-forms:actorId")],
+            ["action", translate(lang, "staff-administration-pages-forms:exactAction")],
+            ["target", translate(lang, "staff-administration-pages-forms:exactTarget")],
+            ["from", translate(lang, "staff-administration-pages-forms:fromDate")],
+            ["to", translate(lang, "staff-administration-pages-forms:toDate")],
           ] as const
         ).map(([k, label]) => (
           <TextField
@@ -513,14 +478,14 @@ export function AuditPage({ lang, go }: Props) {
           />
         ))}
         <button className="button button-secondary">
-          {t(lang, "تطبيق المرشحات", "Apply filters")}
+          {translate(lang, "staff-administration-pages-forms:applyFilters")}
         </button>
       </form>
-      {query.isPending && <p role="status">{t(lang, "جارٍ التحميل…", "Loading…")}</p>}
+      {query.isPending && <p role="status">{translate(lang, "staff-administration-pages-forms:loading")}</p>}
       {query.error && (
         <p role="alert">
           {securityFailure(query.error, lang)}{" "}
-          <button onClick={() => query.refetch()}>{t(lang, "إعادة المحاولة", "Retry")}</button>
+          <button onClick={() => query.refetch()}>{translate(lang, "staff-administration-pages-forms:retry")}</button>
         </p>
       )}
       <ul className="audit-list">
@@ -530,20 +495,20 @@ export function AuditPage({ lang, go }: Props) {
               <bdi>{e.action}</bdi>
             </h2>
             <time dateTime={e.createdAt}>
-              {new Date(e.createdAt).toLocaleString(lang === "ar" ? "ar-PS" : "en-GB")}
+              {new Date(e.createdAt).toLocaleString(dateLocale[lang])}
             </time>
             <p>
-              {t(lang, "المنفذ:", "Actor:")}{" "}
+              {translate(lang, "staff-administration-pages-forms:actor")}{" "}
               <bdi>
                 {e.actorId || "operator"} ({e.actorRole})
               </bdi>
             </p>
             <p>
-              {t(lang, "الهدف:", "Target:")} <bdi>{e.target}</bdi>
+              {translate(lang, "staff-administration-pages-forms:target")} <bdi>{e.target}</bdi>
             </p>
             <p>
-              {t(lang, "معرّف الطلب:", "Request ID:")}{" "}
-              <bdi>{e.requestId || t(lang, "سجل سابق", "Historical event")}</bdi>
+              {translate(lang, "staff-administration-pages-forms:requestId")}{" "}
+              <bdi>{e.requestId || translate(lang, "staff-administration-pages-forms:historicalEvent")}</bdi>
             </p>
             <dl>
               {Object.entries(e.changes).map(([k, v]) => (
@@ -559,7 +524,7 @@ export function AuditPage({ lang, go }: Props) {
         ))}
       </ul>
       {query.data && !query.data.items.length && (
-        <p>{t(lang, "لا توجد سجلات مطابقة.", "No matching records.")}</p>
+        <p>{translate(lang, "staff-administration-pages-forms:noMatchingRecords")}</p>
       )}
       <Pager data={query.data} lang={lang} change={(page) => setFilters({ ...filters, page })} />
     </StaffLayout>

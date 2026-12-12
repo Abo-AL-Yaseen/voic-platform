@@ -13,16 +13,17 @@ export type EditorIssue = { field: string; section: EditorSection; locale?: Lang
 
 export function editorIssues(kind: ContentKind, body: Body, reviewing: boolean, lang: Lang) {
   const issues: EditorIssue[] = [];
-  const add = (field: string, section: EditorSection, ar: string, en: string, locale?: Lang) =>
-    issues.push({ field, section, locale, message: pick(lang, ar, en) });
+  const add = (field: string, section: EditorSection, ar: string, en: string, de: string, locale?: Lang) =>
+    issues.push({ field, section, locale, message: lang === "de" ? de : pick(lang, ar, en) });
   const required = (
     field: string,
     section: EditorSection,
     ar: string,
     en: string,
+    de: string,
     locale?: Lang,
   ) => {
-    if (reviewing && !body[field]?.trim()) add(field, section, ar, en, locale);
+    if (reviewing && !body[field]?.trim()) add(field, section, ar, en, de, locale);
   };
   const locales = [
     ["Ar", "ar", "العربية", "Arabic"],
@@ -30,9 +31,9 @@ export function editorIssues(kind: ContentKind, body: Body, reviewing: boolean, 
   ] as const;
 
   if (kind === "products") {
-    if (!body.brandKey) add("brandKey", "information", "اختر العلامة التجارية.", "Select a brand.");
+    if (!body.brandKey) add("brandKey", "information", "اختر العلامة التجارية.", "Select a brand.", "Wählen Sie eine Marke.");
     if (!body.categoryKey)
-      add("categoryKey", "classification", "اختر الفئة.", "Select a category.");
+      add("categoryKey", "classification", "اختر الفئة.", "Select a category.", "Wählen Sie eine Kategorie.");
     if (
       !Number.isInteger(body.referenceOrder) ||
       body.referenceOrder < 0 ||
@@ -42,7 +43,7 @@ export function editorIssues(kind: ContentKind, body: Body, reviewing: boolean, 
         "referenceOrder",
         "information",
         "أدخل ترتيب عرض بين 0 و1000000.",
-        "Enter a display order between 0 and 1000000.",
+        "Enter a display order between 0 and 1000000.", "Geben Sie eine Anzeigeposition zwischen 0 und 1.000.000 an.",
       );
     if (
       body.featuredOrder !== null &&
@@ -52,21 +53,21 @@ export function editorIssues(kind: ContentKind, body: Body, reviewing: boolean, 
         "featuredOrder",
         "information",
         "أدخل موضعًا بين 0 و3، أو اتركه فارغًا.",
-        "Enter a featured position from 0 to 3, or leave it blank.",
+        "Enter a featured position from 0 to 3, or leave it blank.", "Geben Sie eine Position zwischen 0 und 3 an oder lassen Sie das Feld frei.",
       );
     for (const [suffix, locale, ar, en] of locales) {
       required(
         `name${suffix}`,
         "information",
         `أدخل اسم المنتج بـ${ar}.`,
-        `Enter the ${en} product name.`,
+        `Enter the ${en} product name.`, `Geben Sie den Produktnamen auf ${locale === "ar" ? "Arabisch" : "Englisch"} ein.`,
         locale,
       );
       required(
         `description${suffix}`,
         "information",
         `أدخل وصف المنتج بـ${ar}.`,
-        `Enter the ${en} product description.`,
+        `Enter the ${en} product description.`, `Geben Sie die Produktbeschreibung auf ${locale === "ar" ? "Arabisch" : "Englisch"} ein.`,
         locale,
       );
       if (body.ingredientsApproved)
@@ -74,7 +75,7 @@ export function editorIssues(kind: ContentKind, body: Body, reviewing: boolean, 
           `ingredients${suffix}`,
           "information",
           `أدخل المكونات المؤكدة بـ${ar}.`,
-          `Enter the confirmed ingredients in ${en}.`,
+          `Enter the confirmed ingredients in ${en}.`, `Geben Sie die bestätigten Zutaten auf ${locale === "ar" ? "Arabisch" : "Englisch"} ein.`,
           locale,
         );
     }
@@ -88,7 +89,7 @@ export function editorIssues(kind: ContentKind, body: Body, reviewing: boolean, 
             `package-${pack.id}`,
             "packaging",
             `أكمل ترجمتَي العبوة ${i + 1} قبل إظهارها.`,
-            `Complete both labels for package ${i + 1} before showing it.`,
+            `Complete both labels for package ${i + 1} before showing it.`, `Ergänzen Sie beide Bezeichnungen der Verpackung ${i + 1}, bevor Sie sie anzeigen.`,
           );
       });
   }
@@ -101,28 +102,28 @@ export function editorIssues(kind: ContentKind, body: Body, reviewing: boolean, 
         "temperatureC",
         "information",
         "أدخل درجة حرارة بين 0 و500.",
-        "Enter a temperature between 0 and 500.",
+        "Enter a temperature between 0 and 500.", "Geben Sie eine Temperatur zwischen 0 und 500 an.",
       );
     if (reviewing && !body.ingredients.length)
       add(
         "ingredients",
         "ingredients",
         "أضف مكوّنًا واحدًا على الأقل.",
-        "Add at least one ingredient.",
+        "Add at least one ingredient.", "Fügen Sie mindestens eine Zutat hinzu.",
       );
     for (const [suffix, locale, ar, en] of locales) {
       required(
         `title${suffix}`,
         "information",
         `أدخل عنوان الوصفة بـ${ar}.`,
-        `Enter the ${en} recipe title.`,
+        `Enter the ${en} recipe title.`, `Geben Sie den Rezepttitel auf ${locale === "ar" ? "Arabisch" : "Englisch"} ein.`,
         locale,
       );
       required(
         `description${suffix}`,
         "information",
         `أدخل الوصف بـ${ar}.`,
-        `Enter the ${en} description.`,
+        `Enter the ${en} description.`, `Geben Sie die Beschreibung auf ${locale === "ar" ? "Arabisch" : "Englisch"} ein.`,
         locale,
       );
       if (!reviewing) continue;
@@ -132,7 +133,7 @@ export function editorIssues(kind: ContentKind, body: Body, reviewing: boolean, 
             `ingredient-${index}-${locale}`,
             "ingredients",
             `أدخل اسم المكوّن ${index + 1} بـ${ar}.`,
-            `Enter the ${en} name for ingredient ${index + 1}.`,
+            `Enter the ${en} name for ingredient ${index + 1}.`, `Geben Sie den Namen der Zutat ${index + 1} auf ${locale === "ar" ? "Arabisch" : "Englisch"} ein.`,
             locale,
           );
       });
@@ -143,7 +144,7 @@ export function editorIssues(kind: ContentKind, body: Body, reviewing: boolean, 
           field,
           "preparation",
           `أكمل خطوات ${ar}. يتطلب النشر العدد نفسه في اللغتين.`,
-          `Complete the ${en} steps. Publication requires the same number in both languages.`,
+          `Complete the ${en} steps. Publication requires the same number in both languages.`, `Vervollständigen Sie die Schritte auf ${locale === "ar" ? "Arabisch" : "Englisch"}. Die beiden Sprachfassungen müssen für die Veröffentlichung gleich viele Schritte haben.`,
           locale,
         );
       steps.forEach((step, index) => {
@@ -152,7 +153,7 @@ export function editorIssues(kind: ContentKind, body: Body, reviewing: boolean, 
             `${field}-${index}`,
             "preparation",
             `أدخل الخطوة ${index + 1} بـ${ar}.`,
-            `Enter ${en} step ${index + 1}.`,
+            `Enter ${en} step ${index + 1}.`, `Geben Sie Schritt ${index + 1} auf ${locale === "ar" ? "Arabisch" : "Englisch"} ein.`,
             locale,
           );
       });
@@ -166,19 +167,19 @@ export function editorIssues(kind: ContentKind, body: Body, reviewing: boolean, 
           `quantity-${index}`,
           "ingredients",
           "أدخل كمية بين 0 و1000000 أو اتركها فارغة.",
-          "Enter a quantity between 0 and 1000000, or leave it blank.",
+          "Enter a quantity between 0 and 1000000, or leave it blank.", "Geben Sie eine Menge zwischen 0 und 1.000.000 an oder lassen Sie das Feld frei.",
         );
     });
     required(
       "image",
       "related",
       "اختر صورة للوصفة قبل النشر.",
-      "Choose a recipe image before publication.",
+      "Choose a recipe image before publication.", "Wählen Sie vor der Veröffentlichung ein Rezeptbild.",
     );
   }
   if (kind === "categories" || kind === "uses") {
-    required("ar", "information", "أدخل الاسم بالعربية.", "Enter the Arabic name.");
-    required("en", "information", "أدخل الاسم بالإنجليزية.", "Enter the English name.");
+    required("ar", "information", "أدخل الاسم بالعربية.", "Enter the Arabic name.", "Geben Sie den arabischen Namen ein.");
+    required("en", "information", "أدخل الاسم بالإنجليزية.", "Enter the English name.", "Geben Sie den englischen Namen ein.");
   }
   return issues;
 }

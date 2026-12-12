@@ -1,6 +1,7 @@
 import { Column, Entity, PrimaryColumn } from "typeorm";
 
-export type Locale = "ar" | "en";
+import type { Locale } from "../locales.js";
+export type { Locale } from "../locales.js";
 export type PublicField = { value: string | null; published: boolean };
 export type TranslationFields = {
   name: PublicField;
@@ -42,6 +43,7 @@ export class CatalogTerm {
   @PrimaryColumn({ type: "varchar", length: 64 }) id!: string;
   @Column({ type: "varchar", length: 100 }) ar!: string;
   @Column({ type: "varchar", length: 100 }) en!: string;
+  @Column({ type: "varchar", length: 100, nullable: true }) de?: string | null;
   @Column({ type: "boolean", default: false }) published!: boolean;
 }
 
@@ -55,8 +57,10 @@ export class CatalogPackage {
   @Column({ type: "varchar", length: 8, nullable: true }) unit!: string | null;
   @Column({ type: "varchar", length: 100 }) sizeAr!: string;
   @Column({ type: "varchar", length: 100 }) sizeEn!: string;
+  @Column({ type: "varchar", length: 100, nullable: true }) sizeDe?: string | null;
   @Column({ type: "varchar", length: 150, nullable: true }) packagingAr!: string | null;
   @Column({ type: "varchar", length: 150, nullable: true }) packagingEn!: string | null;
+  @Column({ type: "varchar", length: 150, nullable: true }) packagingDe?: string | null;
   @Column({ type: "boolean", default: false }) published!: boolean;
   @Column({ type: "boolean", default: false }) packagingPublished!: boolean;
 }

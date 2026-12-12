@@ -1,3 +1,4 @@
+import { translate } from "../translations";
 import { useEffect, useRef } from "react";
 import { pick, type Lang } from "../i18n";
 
@@ -20,11 +21,7 @@ export function useUnsavedEditor(enabled: boolean, dirty: boolean, lang: Lang) {
       if (
         changed.current &&
         !window.confirm(
-          pick(
-            lang,
-            "لديك تغييرات غير محفوظة. هل تريد المغادرة وفقدانها؟",
-            "You have unsaved changes. Leave and discard them?",
-          ),
+          translate(lang, "use-unsaved-editor:youHaveUnsavedChangesLeaveAndDiscardThem"),
         )
       )
         event.preventDefault();

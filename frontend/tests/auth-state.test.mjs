@@ -121,7 +121,7 @@ test("auth return destinations reject foreign origins/loops and preserve only pu
     safeInternalPath("/inquiries/new?products=ghazal,nabateen&password=private#secret"),
     "/inquiries/new?products=ghazal%2Cnabateen",
   );
-  assert.equal(safeInternalPath("/account/security?lang=de"), "/account/security");
+  assert.equal(safeInternalPath("/account/security?lang=de"), "/account/security?lang=de");
   assert.equal(safeInternalPath("/inquiries/new?products=balqa&sector=bakery"), "/inquiries/new?products=balqa&sector=bakery");
   assert.equal(safeInternalPath("/inquiries/new?sector=unlisted"), "/inquiries/new");
   assert.equal(safeInternalPath("/account?sector=restaurant"), "/account");

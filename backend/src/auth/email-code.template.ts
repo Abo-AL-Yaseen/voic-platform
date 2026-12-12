@@ -1,7 +1,11 @@
+import { resolveLocale } from "../locales.js";
+
 export function emailCodeMessage(purpose: "verify" | "reset", code: string, lang = "ar") {
   if (!/^[0-9]{8}$/.test(code)) throw new Error("Invalid email-code format.");
-  const ar = lang !== "en";
-  const title =
+  const locale = resolveLocale(lang);
+  const ar = locale === "ar";
+  const de = locale === "de";
+  const title = de ? (purpose === "verify" ? "E-Mail-Adresse bestätigen" : "Passwort zurücksetzen") :
     purpose === "verify"
       ? ar
         ? "تأكيد البريد الإلكتروني"
@@ -9,7 +13,7 @@ export function emailCodeMessage(purpose: "verify" | "reset", code: string, lang
       : ar
         ? "استعادة كلمة المرور"
         : "Reset your password";
-  const introduction =
+  const introduction = de ? (purpose === "verify" ? "Geben Sie diesen Code auf der Bestätigungsseite ein, um Ihr Konto zu bestätigen." : "Geben Sie diesen Code auf der Seite zur Passwortwiederherstellung ein und wählen Sie anschließend ein neues Passwort.") :
     purpose === "verify"
       ? ar
         ? "أدخل الرمز التالي في صفحة تأكيد البريد الإلكتروني لإكمال تأكيد حسابك."
@@ -17,16 +21,16 @@ export function emailCodeMessage(purpose: "verify" | "reset", code: string, lang
       : ar
         ? "أدخل الرمز التالي في صفحة استعادة كلمة المرور، ثم اختر كلمة مرور جديدة."
         : "Enter this code on the password recovery page, then choose a new password.";
-  const expiry = ar
+  const expiry = de ? "Der Code ist 10 Minuten gültig und kann nur einmal verwendet werden." : ar
     ? "الرمز صالح لمدة 10 دقائق ويُستخدم مرة واحدة فقط."
     : "This code expires in 10 minutes and can be used only once.";
-  const ignore = ar
+  const ignore = de ? "Falls Sie diese Nachricht nicht angefordert haben, ignorieren Sie sie. Geben Sie den Code nicht weiter." : ar
     ? "إذا لم تطلب هذه الرسالة، فتجاهلها ولا تشارك الرمز مع أي شخص."
     : "If you did not request this message, ignore it. Do not share this code with anyone.";
   const subject = `VOIC: ${title}`;
   const text = `${subject}\n\n${introduction}\n\n${code}\n\n${expiry}\n\n${ignore}`;
   const html = `<!doctype html>
-<html lang="${ar ? "ar" : "en"}" dir="${ar ? "rtl" : "ltr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${subject}</title>
+<html lang="${locale}" dir="${ar ? "rtl" : "ltr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${subject}</title>
 <style>@media(max-width:600px){.wrapper{padding:20px 12px!important}.content{padding:28px 20px!important}.code{font-size:32px!important;letter-spacing:5px!important}}</style></head>
 <body style="margin:0;background:#faf7e8;color:#35402a;font-family:Arial,Tahoma,sans-serif;line-height:1.8">
 <div style="display:none;max-height:0;overflow:hidden">${title} — ${expiry}</div>

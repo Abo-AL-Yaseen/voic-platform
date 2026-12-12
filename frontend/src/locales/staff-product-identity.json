@@ -1,0 +1,42 @@
+{
+  "loading": {
+    "ar": "تحميل…",
+    "en": "Loading…",
+    "de": "Wird geladen …"
+  },
+  "imageUnavailable": {
+    "ar": "الصورة غير متاحة",
+    "en": "Image unavailable",
+    "de": "Bild nicht verfügbar"
+  },
+  "noImage": {
+    "ar": "لا توجد صورة",
+    "en": "No image",
+    "de": "Kein Bild"
+  },
+  "loadingName": {
+    "ar": "جارٍ تحميل الاسم…",
+    "en": "Loading name…",
+    "de": "Ladename ..."
+  },
+  "productDetailsUnavailable": {
+    "ar": "تفاصيل المنتج غير متاحة",
+    "en": "Product details unavailable",
+    "de": "Produktdetails nicht verfügbar"
+  },
+  "englishNameUnavailable": {
+    "ar": "الاسم العربي غير متاح",
+    "en": "English name unavailable",
+    "de": "Englischer Name nicht verfügbar"
+  },
+  "nameImageDraftRevision": {
+    "ar": "الاسم والصورة: مراجعة المسودة",
+    "en": "Name/image: draft revision",
+    "de": "Name/Bild: Revisionsentwurf"
+  },
+  "retry": {
+    "ar": "إعادة المحاولة",
+    "en": "Retry",
+    "de": "Erneut versuchen"
+  }
+}

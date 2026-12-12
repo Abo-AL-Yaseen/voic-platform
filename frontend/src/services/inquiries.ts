@@ -1,3 +1,4 @@
+import type { Lang as Locale } from "../locale";
 import { apiRequest } from "./api";
 export const submittedStatuses = [
   "submitted",
@@ -37,7 +38,7 @@ export type Inquiry = {
   reference: string;
   status: InquiryStatus;
   revision: number;
-  lang: "ar" | "en";
+  lang: Locale;
   fields: InquiryFields;
   contactEmail: string;
   items: InquiryItem[];

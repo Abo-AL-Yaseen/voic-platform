@@ -1,0 +1,27 @@
+{
+  "integrationIsNotConnectedYet": {
+    "ar": "التكامل غير متصل بعد",
+    "en": "Integration is not connected yet",
+    "de": "Integration ist noch nicht verbunden"
+  },
+  "thisInterfaceIsReadyForIntegrationButIt": {
+    "ar": "هذه الواجهة جاهزة للربط، لكنها لا ترسل أو تحفظ بيانات دون خدمة خلفية حقيقية.",
+    "en": "This interface is ready for integration, but it does not send or save data without a real backend.",
+    "de": "Diese Schnittstelle ist bereit für die Integration, sendet oder speichert jedoch keine Daten ohne ein echtes Backend."
+  },
+  "youDoNotHaveAccess": {
+    "ar": "لا تملك صلاحية الوصول",
+    "en": "You do not have access",
+    "de": "Sie haben keinen Zugriff"
+  },
+  "theServerMustDetermineEachEmployeeSPermissionsContact": {
+    "ar": "يجب أن يقرر الخادم الصلاحيات الفعلية لكل موظف. تواصل مع مسؤول النظام إذا كنت تتوقع هذه الصلاحية.",
+    "en": "The server must determine each employee's permissions. Contact an administrator if you expect this access.",
+    "de": "Der Server muss die Berechtigungen jedes Mitarbeiters festlegen und einen Administrator kontaktieren, wenn Sie diesen Zugriff erwarten."
+  },
+  "cancel": {
+    "ar": "إلغاء",
+    "en": "Cancel",
+    "de": "Abbrechen"
+  }
+}

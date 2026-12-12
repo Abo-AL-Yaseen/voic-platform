@@ -95,7 +95,7 @@ test("SMTP check propagates failure and closes transport; capture cannot claim S
   assert.equal(closed, 1);
 });
 
-test("verification and recovery emails carry distinct branded bilingual codes and no token links", async (t) => {
+test("verification and recovery emails carry distinct branded localized codes and no token links", async (t) => {
   const messages: { subject: string; text: string; html: string }[] = [];
   t.mock.method(nodemailer, "createTransport", () => ({
     async sendMail(message: { subject: string; text: string; html: string }) {
@@ -106,11 +106,14 @@ test("verification and recovery emails carry distinct branded bilingual codes an
   const mail = new MailService(config);
   await mail.sendCode("test@voic.test", "verify", "00123456", "ar");
   await mail.sendCode("test@voic.test", "reset", "00876543", "en");
-  assert.equal(messages.length, 2);
+  await mail.sendCode("test@voic.test", "verify", "00991234", "de");
+  assert.equal(messages.length, 3);
   assert.match(messages[0]!.text, /\n00123456\n/);
   assert.match(messages[1]!.text, /\n00876543\n/);
   assert.match(messages[0]!.html, /<html lang="ar" dir="rtl">/);
   assert.match(messages[1]!.html, /<html lang="en" dir="ltr">/);
+  assert.match(messages[2]!.html, /<html lang="de" dir="ltr">/);
+  assert.match(messages[2]!.subject, /E-Mail-Adresse bestätigen/);
   for (const message of messages) {
     assert.match(message.html, /dir="ltr"/);
     assert.ok(!/https?:|token=|Fitmind|Laravel|development/i.test(message.text + message.html));

@@ -1,0 +1,197 @@
+{
+  "aProductOrPackageIsUnavailable": {
+    "ar": "منتج أو عبوة لم يعد متاحًا. أعد تحميل الخيارات، ثم أزل المنتج أو اختر عبوة متاحة واحفظ مجددًا.",
+    "en": "A product or package is unavailable. Reload options, then remove the product or choose an available package and save again.",
+    "de": "Ein Produkt oder eine Packungsgröße ist nicht mehr verfügbar. Laden Sie die Optionen neu, entfernen Sie das Produkt oder wählen Sie eine verfügbare Packungsgröße und speichern Sie erneut."
+  },
+  "verifyYourAccountEmailBeforeSubmission": {
+    "ar": "أكد بريد حسابك قبل الإرسال.",
+    "en": "Verify your account email before submission.",
+    "de": "Bestätigen Sie vor dem Absenden Ihre E-Mail-Adresse."
+  },
+  "enterExplanatoryTextUpTo4000": {
+    "ar": "أدخل نصًا توضيحيًا حتى 4000 محرف في الحقل المناسب.",
+    "en": "Enter explanatory text up to 4000 characters in the appropriate field.",
+    "de": "Geben Sie im passenden Feld eine Erläuterung mit höchstens 4.000 Zeichen ein."
+  },
+  "thisTransitionIsUnavailableFromThe": {
+    "ar": "هذا الانتقال غير متاح من الحالة الحالية. حدّث السجل وراجعه.",
+    "en": "This transition is unavailable from the current state. Refresh and review.",
+    "de": "Diese Statusänderung ist vom aktuellen Status aus nicht möglich. Aktualisieren und prüfen Sie die Anfrage."
+  },
+  "thisInquiryIsClosedAndReadOnly": {
+    "ar": "الاستفسار مغلق وللقراءة فقط.",
+    "en": "This inquiry is closed and read-only.",
+    "de": "Diese Anfrage ist geschlossen und kann nur gelesen werden."
+  },
+  "staffBusinessActionsAreDisabledIn": {
+    "ar": "إجراءات الموظفين غير مفعلة في هذه البيئة.",
+    "en": "Staff business actions are disabled in this environment.",
+    "de": "Mitarbeiteraktionen sind in dieser Umgebung deaktiviert."
+  },
+  "youDoNotHaveInquiryManagement": {
+    "ar": "لا تملك صلاحية إدارة الاستفسارات.",
+    "en": "You do not have inquiry management permission.",
+    "de": "Sie haben keine Berechtigung zur Verwaltung von Anfragen."
+  },
+  "checkNameDestinationCompanyProductsQuantities": {
+    "ar": "راجع الاسم والوجهة والشركة والمنتجات والكميات أو متطلبات التعبئة.",
+    "en": "Check name, destination, company, products, quantities or packaging requirements.",
+    "de": "Prüfen Sie Name, Zielort, Unternehmen, Produkte, Mengen und Verpackungsanforderungen."
+  },
+  "theInquiryChangedOrWasAlready": {
+    "ar": "تغير الاستفسار أو جرت معالجته بالفعل. أعد تحميله وتحقق من حالته قبل المتابعة.",
+    "en": "The inquiry changed or was already processed. Reload it and check its status before continuing.",
+    "de": "Die Anfrage wurde geändert oder bereits bearbeitet. Laden Sie sie neu und prüfen Sie ihren Status."
+  },
+  "thisInquiryWasNotFoundIn": {
+    "ar": "الاستفسار غير موجود في حسابك.",
+    "en": "This inquiry was not found in your account.",
+    "de": "Diese Anfrage wurde in Ihrem Konto nicht gefunden."
+  },
+  "yourSessionExpiredSignInAgain": {
+    "ar": "انتهت الجلسة. سجّل الدخول مجددًا.",
+    "en": "Your session expired. Sign in again.",
+    "de": "Ihre Sitzung ist abgelaufen. Melden Sie sich erneut an."
+  },
+  "thisRequestIsForbiddenReloadTo": {
+    "ar": "لا تملك صلاحية هذا الطلب. أعد تحميل الصفحة للتحقق من الجلسة.",
+    "en": "This request is forbidden. Reload to check your session.",
+    "de": "Sie haben keine Berechtigung für diese Anfrage. Laden Sie die Seite neu, um Ihre Sitzung zu prüfen."
+  },
+  "tooManyRequestsWait15Minutes": {
+    "ar": "طلبات كثيرة. انتظر 15 دقيقة.",
+    "en": "Too many requests. Wait 15 minutes.",
+    "de": "Zu viele Anfragen. Warten Sie 15 Minuten."
+  },
+  "theResultCouldNotBeConfirmed": {
+    "ar": "تعذّر تأكيد النتيجة. أعد تحميل حالة الاستفسار قبل إعادة المحاولة.",
+    "en": "The result could not be confirmed. Reload the inquiry state before retrying.",
+    "de": "Das Ergebnis konnte nicht bestätigt werden. Laden Sie den Anfragestatus neu und versuchen Sie es erneut."
+  },
+  "selectRegisteredActiveMediaWithBoth": {
+    "ar": "اختر صورة مسجلة غير مؤرشفة وأكمل النص البديل باللغتين.",
+    "en": "Select registered active media with both localized alt texts.",
+    "de": "Wählen Sie ein registriertes, aktives Medium mit arabischem und englischem Alternativtext."
+  },
+  "thisItemIsLinkedToAnother": {
+    "ar": "هذا المحتوى مرتبط بسجل آخر أو بمراجعة محفوظة، لذلك تعذّر تنفيذ الإجراء.",
+    "en": "This item is linked to another record or a retained revision, so the action could not be completed.",
+    "de": "Dieser Eintrag ist mit einem anderen Datensatz oder einer früheren Revision verknüpft. Die Aktion konnte nicht ausgeführt werden."
+  },
+  "thisItemIsArchivedAndCannot": {
+    "ar": "هذا السجل مؤرشف ولا يمكن تعديله أو نشره.",
+    "en": "This item is archived and cannot be edited or published.",
+    "de": "Dieser Eintrag ist archiviert und kann weder bearbeitet noch veröffentlicht werden."
+  },
+  "theVersionOrIdentityConflictsYour": {
+    "ar": "تغيرت النسخة أو تعارضت الهوية. بقيت مدخلاتك؛ قارن النسخ قبل الحفظ.",
+    "en": "The version or identity conflicts. Your input is retained. Compare revisions before saving.",
+    "de": "Die Version oder Kennung steht in Konflikt. Ihre Eingaben bleiben erhalten. Vergleichen Sie vor dem Speichern die Revisionen."
+  },
+  "writesAreDisabledInThisEnvironment": {
+    "ar": "الكتابة غير مفعلة في هذه البيئة أو البريد غير مؤكد.",
+    "en": "Writes are disabled in this environment or email is unverified.",
+    "de": "Änderungen sind in dieser Umgebung deaktiviert oder Ihre E-Mail-Adresse ist unbestätigt."
+  },
+  "youDoNotHavePermissionFor": {
+    "ar": "لا تملك صلاحية الإجراء.",
+    "en": "You do not have permission for this action.",
+    "de": "Sie haben keine Berechtigung für diese Aktion."
+  },
+  "checkRequiredFieldsBothLocalesFile": {
+    "ar": "راجع الحقول المطلوبة واللغتين والملف والروابط والعلاقات قبل المتابعة.",
+    "en": "Check required fields, both locales, file, links and relationships before continuing.",
+    "de": "Prüfen Sie die Pflichtfelder, die arabische und englische Fassung, die Datei, die Links und die Verknüpfungen."
+  },
+  "tooManyRequestsWait15Minutes2": {
+    "ar": "طلبات كثيرة. انتظر 15 دقيقة ثم حاول مجددًا.",
+    "en": "Too many requests. Wait 15 minutes and try again.",
+    "de": "Zu viele Anfragen. Warten Sie 15 Minuten und versuchen Sie es erneut."
+  },
+  "theResultCouldNotBeConfirmed2": {
+    "ar": "تعذر تأكيد النتيجة. احتُفظ بمدخلاتك؛ تحقق من السجل قبل إعادة المحاولة.",
+    "en": "The result could not be confirmed. Your input remains; check the record before retrying.",
+    "de": "Das Ergebnis konnte nicht bestätigt werden. Ihre Eingaben bleiben erhalten. Prüfen Sie den Eintrag und versuchen Sie es erneut."
+  },
+  "emailCodeInvalid": {
+    "ar": "الرمز غير صحيح أو غير متاح في هذه الجلسة. راجعه أو اطلب رمزًا جديدًا.",
+    "en": "The code is incorrect or unavailable in this session. Check it or request a new code.",
+    "de": "Der Code ist falsch oder für diese Sitzung nicht verfügbar. Prüfen Sie den Code oder fordern Sie einen neuen an."
+  },
+  "emailCodeExpired": {
+    "ar": "انتهت صلاحية الرمز. اطلب رمزًا جديدًا.",
+    "en": "This code expired. Request a new code.",
+    "de": "Der Code ist abgelaufen. Fordern Sie einen neuen Code an."
+  },
+  "emailCodeUsed": {
+    "ar": "استُخدم هذا الرمز سابقًا. اطلب رمزًا جديدًا عند الحاجة.",
+    "en": "This code was already used. Request a new code if needed.",
+    "de": "Der Code wurde bereits verwendet. Fordern Sie bei Bedarf einen neuen an."
+  },
+  "emailCodeSuperseded": {
+    "ar": "استُبدل هذا الرمز. استخدم أحدث رمز وصلك.",
+    "en": "This code was replaced. Use the latest code you received.",
+    "de": "Dieser Code wurde ersetzt. Verwenden Sie den zuletzt erhaltenen Code."
+  },
+  "emailCodeExhausted": {
+    "ar": "بلغت الحد الأقصى للمحاولات. انتظر 15 دقيقة ثم اطلب رمزًا جديدًا.",
+    "en": "The attempt limit was reached. Wait 15 minutes, then request a new code.",
+    "de": "Sie haben die maximale Anzahl an Versuchen erreicht. Warten Sie 15 Minuten und fordern Sie dann einen neuen Code an."
+  },
+  "emailCodeCooldown": {
+    "ar": "انتظر دقيقة بين طلبات إرسال الرمز.",
+    "en": "Wait one minute between code requests.",
+    "de": "Warten Sie eine Minute zwischen zwei Codeanforderungen."
+  },
+  "emailCodeSendLimit": {
+    "ar": "بلغت حد إرسال الرموز. انتظر 15 دقيقة ثم حاول مجددًا.",
+    "en": "The code request limit was reached. Wait 15 minutes and try again.",
+    "de": "Sie haben das Limit für Codeanforderungen erreicht. Warten Sie 15 Minuten und versuchen Sie es erneut."
+  },
+  "resetAuthInvalid": {
+    "ar": "انتهت صلاحية إذن الاستعادة أو لم يعد متاحًا. اطلب رمز استعادة جديدًا.",
+    "en": "Reset authorization expired or is unavailable. Request a new recovery code.",
+    "de": "Die Berechtigung zum Zurücksetzen ist abgelaufen oder nicht verfügbar. Fordern Sie einen neuen Wiederherstellungscode an."
+  },
+  "thisLinkExpiredRequestANew": {
+    "ar": "انتهت صلاحية الرابط. اطلب رابطًا جديدًا.",
+    "en": "This link expired. Request a new link.",
+    "de": "Dieser Link ist abgelaufen. Fordern Sie einen neuen Link an."
+  },
+  "thisLinkWasAlreadyUsedRequest": {
+    "ar": "استُخدم هذا الرابط سابقًا. اطلب رابطًا جديدًا عند الحاجة.",
+    "en": "This link was already used. Request a new link if needed.",
+    "de": "Dieser Link wurde bereits verwendet. Fordern Sie bei Bedarf einen neuen Link an."
+  },
+  "thisLinkIsInvalidRequestA": {
+    "ar": "الرابط غير صالح. اطلب رابطًا جديدًا.",
+    "en": "This link is invalid. Request a new link.",
+    "de": "Dieser Link ist ungültig. Fordern Sie einen neuen Link an."
+  },
+  "theCurrentPasswordIsIncorrect": {
+    "ar": "كلمة المرور الحالية غير صحيحة.",
+    "en": "The current password is incorrect.",
+    "de": "Das aktuelle Passwort ist falsch."
+  },
+  "signInFailedOrTheSessionExpired": {
+    "ar": "تعذّر تسجيل الدخول أو انتهت الجلسة. راجع البيانات وسجّل الدخول.",
+    "en": "Sign-in failed or the session expired. Check your details and sign in.",
+    "de": "Die Anmeldung ist fehlgeschlagen oder die Sitzung ist abgelaufen. Prüfen Sie Ihre Daten und melden Sie sich erneut an."
+  },
+  "checkTheFieldsAndTryAgain": {
+    "ar": "راجع الحقول وحاول مجددًا.",
+    "en": "Check the fields and try again.",
+    "de": "Prüfen Sie die Angaben und versuchen Sie es erneut."
+  },
+  "theRequestCouldNotBeVerified": {
+    "ar": "تعذّر تأكيد الطلب. أعد تحميل الصفحة وحاول مجددًا.",
+    "en": "The request could not be verified. Reload and try again.",
+    "de": "Die Anfrage konnte nicht geprüft werden. Laden Sie die Seite neu und versuchen Sie es erneut."
+  },
+  "theServiceCouldNotBeReached": {
+    "ar": "تعذّر الاتصال بالخدمة. حاول مجددًا.",
+    "en": "The service could not be reached. Try again.",
+    "de": "Der Dienst ist nicht erreichbar. Versuchen Sie es erneut."
+  }
+}

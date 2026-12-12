@@ -1,3 +1,4 @@
+import { localized } from "../translations";
 import type { ReactNode } from "react";
 import { useAuth } from "../hooks/auth/queries";
 import { msg, withLang, type Lang } from "../i18n";
@@ -27,21 +28,21 @@ export default function SessionGate({
   if (auth.pending)
     return (
       <main className="section-pad" role="status">
-        {msg(lang, { ar: "جارٍ التحقق من الجلسة…", en: "Checking session…" })}
+        {msg(lang, localized("session-gate:checkingSession"))}
       </main>
     );
   if (auth.error || !auth.session)
     return (
       <main className="section-pad" role="alert">
-        {msg(lang, { ar: "تعذّر التحقق من الجلسة.", en: "The session could not be checked." })}
-        <button onClick={auth.retry}>{msg(lang, { ar: "إعادة المحاولة", en: "Retry" })}</button>
+        {msg(lang, localized("session-gate:theSessionCouldNotBeChecked"))}
+        <button onClick={auth.retry}>{msg(lang, localized("session-gate:retry"))}</button>
       </main>
     );
   if (!user)
     return (
       <main className="access-page section-pad">
         <div>
-          <h1>{msg(lang, { ar: "سجّل الدخول للمتابعة", en: "Sign in to continue" })}</h1>
+          <h1>{msg(lang, localized("session-gate:signInToContinue"))}</h1>
           <AppLink
             className="button button-primary"
             go={go}
@@ -50,7 +51,7 @@ export default function SessionGate({
               lang,
             )}
           >
-            {msg(lang, { ar: "تسجيل الدخول", en: "Sign in" })}
+            {msg(lang, localized("session-gate:signIn"))}
           </AppLink>
         </div>
       </main>
@@ -59,19 +60,16 @@ export default function SessionGate({
     return (
       <main className="access-page section-pad">
         <section>
-          <h1>{msg(lang, { ar: "أكمل التحقق بخطوتين", en: "Complete staff verification" })}</h1>
+          <h1>{msg(lang, localized("session-gate:completeStaffVerification"))}</h1>
           <p>
-            {msg(lang, {
-              ar: "الجلسة مقيدة. أكمل التحقق للوصول إلى مساحة الموظفين.",
-              en: "This session is restricted. Complete verification to access staff data.",
-            })}
+            {msg(lang, localized("session-gate:thisSessionIsRestrictedCompleteVerificationToAccess"))}
           </p>
           <AppLink
             className="button button-primary"
             go={go}
             href={withLang("/staff/security", lang)}
           >
-            {msg(lang, { ar: "أمان الموظف", en: "Staff security" })}
+            {msg(lang, localized("session-gate:staffSecurity"))}
           </AppLink>
         </section>
       </main>
@@ -89,16 +87,10 @@ export default function SessionGate({
         <section className="access-denied-card">
           <p className="eyebrow">VOIC</p>
           <h1 id="access-denied-title">
-            {msg(lang, {
-              ar: "لا تملك صلاحية الوصول لهذه المساحة",
-              en: "You do not have access to this workspace",
-            })}
+            {msg(lang, localized("session-gate:youDoNotHaveAccessToThisWorkspace"))}
           </h1>
           <p>
-            {msg(lang, {
-              ar: "هذه المساحة مخصصة لصلاحيات أخرى. يمكنك متابعة بياناتك واستفساراتك من حسابك.",
-              en: "This workspace requires a different role. You can continue to your own account and inquiries.",
-            })}
+            {msg(lang, localized("session-gate:thisWorkspaceRequiresADifferentRoleYouCan"))}
           </p>
           <AppLink
             className="button button-primary"
@@ -106,8 +98,8 @@ export default function SessionGate({
             href={withLang(user.role === "customer" ? "/account" : "/staff", lang)}
           >
             {user.role === "customer"
-              ? msg(lang, { ar: "العودة إلى حسابي", en: "Return to my account" })
-              : msg(lang, { ar: "العودة إلى مساحتي", en: "Return to my workspace" })}
+              ? msg(lang, localized("session-gate:returnToMyAccount"))
+              : msg(lang, localized("session-gate:returnToMyWorkspace"))}
           </AppLink>
         </section>
       </main>

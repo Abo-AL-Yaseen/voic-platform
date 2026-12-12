@@ -1,0 +1,12 @@
+{
+  "expandCluster_one": {
+    "ar": "وسّع مجموعة من {{count}} متجر",
+    "en": "Expand cluster of {{count}} store",
+    "de": "Gruppe mit {{count}} Geschäft öffnen"
+  },
+  "expandCluster_other": {
+    "ar": "وسّع مجموعة من {{count}} متاجر",
+    "en": "Expand cluster of {{count}} stores",
+    "de": "Gruppe mit {{count}} Geschäften öffnen"
+  }
+}

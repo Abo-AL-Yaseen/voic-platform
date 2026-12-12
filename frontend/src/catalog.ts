@@ -1,3 +1,4 @@
+import type { Lang as Locale } from "./locale";
 export const assets = {
   logo: "/assets/18972.png",
   kunafa: "/assets/25cf4.png",
@@ -18,7 +19,7 @@ export const assets = {
 
 export type Product = {
   translationAvailable?: boolean;
-  availableLocales?: ("ar" | "en")[];
+  availableLocales?: (Locale)[];
   categoryLabel?: string;
   useLabels?: Record<string, string>;
   sizeLabels?: Record<string, string>;
@@ -35,6 +36,9 @@ export type Product = {
   categoryKey: "vegetable-ghee" | "soybean-oil" | "corn-oil" | "sunflower-oil";
   description: string;
   descriptionEn: string;
+  nameDe?: string;
+  descriptionDe?: string;
+  ingredientsDe?: string;
   sizes: string[];
   uses: string[];
   useKeys: UseKey[];

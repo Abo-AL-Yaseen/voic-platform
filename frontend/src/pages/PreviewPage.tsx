@@ -1,3 +1,4 @@
+import { localized } from "../translations";
 import AppLink from "../components/AppLink";
 import { useEffect } from "react";
 import {
@@ -119,10 +120,7 @@ export default function PreviewPage({ lang, go, search }: Props) {
     return (
       <main className="preview-standalone section-pad">
         <h1>
-          {msg(lang, {
-            ar: "حالات الواجهة المشتركة",
-            en: "Shared interface states",
-          })}
+          {msg(lang, localized("preview-page:sharedInterfaceStates"))}
         </h1>
         <SkeletonState />
         <EmptyState title="Empty state" description="A confirmed empty result." />
@@ -139,10 +137,7 @@ export default function PreviewPage({ lang, go, search }: Props) {
     return (
       <main className="preview-standalone section-pad">
         <h1>
-          {msg(lang, {
-            ar: "الوصول غير متاح",
-            en: "Access unavailable",
-          })}
+          {msg(lang, localized("preview-page:accessUnavailable"))}
         </h1>
         <AccessDenied lang={lang} />
       </main>

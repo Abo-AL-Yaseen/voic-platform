@@ -1,3 +1,4 @@
+import { translate } from "./translations";
 import { productUseLabel } from "./utils/productLabels";
 import type { ReactNode } from "react";
 import type { Product } from "./catalog";
@@ -40,9 +41,9 @@ export default function ProductQuickView({
           <div
             className="missing-product-image detail-missing-image"
             role="img"
-            aria-label={pick(lang, "الصورة غير متوفرة", "Image unavailable")}
+            aria-label={translate(lang, "product-quick-view:imageUnavailable")}
           >
-            <span>{pick(lang, "الصورة غير متوفرة", "Image unavailable")}</span>
+            <span>{translate(lang, "product-quick-view:imageUnavailable")}</span>
           </div>
         )}
         <div>
@@ -50,11 +51,11 @@ export default function ProductQuickView({
           <p className="detail-english-name" dir={lang === "ar" ? "ltr" : "rtl"}>
             {secondaryProductName(product, lang)}
           </p>
-          <h3>{pick(lang, "عن المنتج", "About the product")}</h3>
+          <h3>{translate(lang, "product-quick-view:aboutTheProduct")}</h3>
           <p>{productDescription(product, lang)}</p>
           {product.useKeys.length > 0 && (
             <>
-              <h3>{pick(lang, "الاستخدامات", "Uses")}</h3>
+              <h3>{translate(lang, "product-quick-view:uses")}</h3>
               <ul className="product-use-list">
                 {product.useKeys.map((use) => (
                   <li key={use}>{productUseLabel(product, use, lang)}</li>
@@ -64,7 +65,7 @@ export default function ProductQuickView({
           )}
           {(product.packaging?.length || product.sizes.length > 0) && (
             <>
-              <h3>{pick(lang, "الأحجام وخيارات التعبئة", "Sizes and packaging")}</h3>
+              <h3>{translate(lang, "product-quick-view:sizesAndPackaging")}</h3>
               <p><ProductPackages product={product} lang={lang} /></p>
             </>
           )}

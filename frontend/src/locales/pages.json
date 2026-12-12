@@ -1,0 +1,422 @@
+{
+  "breadcrumb": {
+    "ar": "مسار التنقل",
+    "en": "Breadcrumb",
+    "de": "Pfadnavigation"
+  },
+  "imageUnavailable": {
+    "ar": "الصورة غير متوفرة",
+    "en": "Image unavailable",
+    "de": "Bild nicht verfügbar"
+  },
+  "addedToInquiry": {
+    "ar": "تمت الإضافة للاستفسار",
+    "en": "Added to inquiry",
+    "de": "Zur Anfrage hinzugefügt"
+  },
+  "addToInquiry": {
+    "ar": "أضف لاستفسار توريد",
+    "en": "Add to inquiry",
+    "de": "Zur Anfrage hinzufügen"
+  },
+  "uses": {
+    "ar": "الاستخدامات",
+    "en": "Uses",
+    "de": "Verwendung"
+  },
+  "sizesAndPackaging": {
+    "ar": "الأحجام وخيارات التعبئة",
+    "en": "Sizes and packaging",
+    "de": "Größen und Verpackungen"
+  },
+  "ingredients": {
+    "ar": "المكونات",
+    "en": "Ingredients",
+    "de": "Zutaten"
+  },
+  "recipesUsingThisProduct": {
+    "ar": "وصفات تستخدم المنتج",
+    "en": "Recipes using this product",
+    "de": "Rezepte mit diesem Produkt"
+  },
+  "relatedProducts": {
+    "ar": "منتجات قريبة",
+    "en": "Related products",
+    "de": "Ähnliche Produkte"
+  },
+  "productUnavailable": {
+    "ar": "المنتج غير متاح",
+    "en": "Product unavailable",
+    "de": "Produkt nicht verfügbar"
+  },
+  "youCanCompareUpToThreeProducts": {
+    "ar": "يمكنك مقارنة 3 منتجات كحد أقصى.",
+    "en": "You can compare up to three products.",
+    "de": "Sie können bis zu drei Produkte vergleichen."
+  },
+  "aSimpleGuidedChoice": {
+    "ar": "اختيار بخطوات بسيطة",
+    "en": "A simple guided choice",
+    "de": "In wenigen Schritten zur passenden Auswahl"
+  },
+  "letUsHelpYouChoose": {
+    "ar": "خلّينا نساعدك تختار",
+    "en": "Let us help you choose",
+    "de": "Finden Sie das passende Produkt"
+  },
+  "tellUsHowYouPlanToUseThe": {
+    "ar": "احكيلنا عن استخدامك وحجم العبوة اللي بناسبك، وشوف الخيارات الأقرب لاحتياجك.",
+    "en": "Tell us how you plan to use the product and which pack size suits you, then see the closest options.",
+    "de": "Sagen Sie uns, wie Sie das Produkt verwenden möchten und welche Packungsgröße zu Ihnen passt, und sehen Sie dann die nächstgelegenen Optionen."
+  },
+  "progress": {
+    "ar": "تقدم الخطوات",
+    "en": "Progress",
+    "de": "Fortschritt"
+  },
+  "stepOf3": {
+    "ar": "الخطوة {{minStep3}} من 3",
+    "en": "Step {{minStep3}} of 3",
+    "de": "Schritt {{minStep3}} von 3"
+  },
+  "areYouChoosingForHomeOrBusiness": {
+    "ar": "بتختار للبيت ولا للشغل؟",
+    "en": "Are you choosing for home or business?",
+    "de": "Entscheiden Sie sich für Ihr Zuhause oder Ihr Geschäft?"
+  },
+  "forHome": {
+    "ar": "للبيت",
+    "en": "For home",
+    "de": "Für den Haushalt"
+  },
+  "forBusiness": {
+    "ar": "لقطاع الأعمال",
+    "en": "For business",
+    "de": "Für Unternehmen"
+  },
+  "whatIsTheMainUse": {
+    "ar": "شو الاستخدام الأساسي؟",
+    "en": "What is the main use?",
+    "de": "Was ist die Hauptverwendung?"
+  },
+  "whichPackSizeSuitsYou": {
+    "ar": "أي حجم عبوة بناسبك؟",
+    "en": "Which pack size suits you?",
+    "de": "Welche Packungsgröße passt zu Ihnen?"
+  },
+  "seeResults": {
+    "ar": "شوف النتائج",
+    "en": "See results",
+    "de": "Ergebnisse anzeigen"
+  },
+  "yourResults": {
+    "ar": "نتيجتك",
+    "en": "Your results",
+    "de": "Ihre Ergebnisse"
+  },
+  "optionsMatchingYourChoices": {
+    "ar": "خيارات تطابق اختياراتك",
+    "en": "Options matching your choices",
+    "de": "Passende Produkte"
+  },
+  "noExactMatchForAllYourChoices": {
+    "ar": "ما لقينا تطابقًا لكل اختياراتك",
+    "en": "No exact match for all your choices",
+    "de": "Kein Produkt entspricht allen Ihren Angaben"
+  },
+  "editAnswers": {
+    "ar": "عدّل الإجابات",
+    "en": "Edit answers",
+    "de": "Antworten bearbeiten"
+  },
+  "matchesYourUse": {
+    "ar": "مناسب لـ{{use}}.",
+    "en": "Matches your {{use}} use.",
+    "de": "Passend für die Verwendung „{{use}}“."
+  },
+  "editTheUseOrSizeBrowseTheFull": {
+    "ar": "جرّب تعديل الاستخدام أو الحجم، أو تصفّح كل المنتجات وتواصل معنا لمناقشة احتياجك.",
+    "en": "Edit the use or size, browse the full catalog, or contact us to discuss your need.",
+    "de": "Bearbeiten Sie die Verwendung oder Größe, durchsuchen Sie den vollständigen Katalog oder kontaktieren Sie uns, um Ihren Bedarf zu besprechen."
+  },
+  "startABusinessInquiry": {
+    "ar": "ابدأ استفسارًا تجاريًا",
+    "en": "Start a business inquiry",
+    "de": "Lieferanfrage erstellen"
+  },
+  "compareProducts": {
+    "ar": "قارن المنتجات ({{length}})",
+    "en": "Compare products ({{length}})",
+    "de": "Produkte vergleichen ( {{length}})"
+  },
+  "selectOneMoreProductToCompare": {
+    "ar": "اختر منتجًا آخر للمقارنة.",
+    "en": "Select one more product to compare.",
+    "de": "Wählen Sie ein weiteres Produkt zum Vergleichen aus."
+  },
+  "continueInquiryWithProducts": {
+    "ar": "تابع استفسارًا عن {{length}} منتجات",
+    "en": "Continue inquiry with {{length}} products",
+    "de": "Weiterlesen über {{length}} Produkte"
+  },
+  "selectedProducts": {
+    "ar": "منتجاتك المحددة",
+    "en": "Selected products",
+    "de": "Ausgewählte Produkte"
+  },
+  "removeFromComparison": {
+    "ar": "إزالة {{name}} من المقارنة",
+    "en": "Remove {{name}} from comparison",
+    "de": "{{name}} aus dem Vergleich entfernen"
+  },
+  "removeFromComparison2": {
+    "ar": "إزالة من المقارنة",
+    "en": "Remove from comparison",
+    "de": "Aus dem Vergleich entfernen"
+  },
+  "removeFromInquiry": {
+    "ar": "إزالة {{name}} من الاستفسار",
+    "en": "Remove {{name}} from inquiry",
+    "de": "{{name}} aus der Anfrage entfernen"
+  },
+  "removeFromInquiry2": {
+    "ar": "إزالة من الاستفسار",
+    "en": "Remove from inquiry",
+    "de": "Aus der Anfrage entfernen"
+  },
+  "startASupplyInquiry": {
+    "ar": "ابدأ طلب توريد",
+    "en": "Start a supply inquiry",
+    "de": "Lieferanfrage erstellen"
+  },
+  "chooseProducts": {
+    "ar": "اختر المنتجات",
+    "en": "Choose products",
+    "de": "Wählen Sie Produkte aus"
+  },
+  "startASectorInquiry": {
+    "ar": "ابدأ طلبًا لهذا القطاع",
+    "en": "Start a sector inquiry",
+    "de": "Anfrage für diese Branche erstellen"
+  },
+  "chooseProductsForASupplyInquiry": {
+    "ar": "اختر منتجات طلب التوريد",
+    "en": "Choose products for a supply inquiry",
+    "de": "Produkte für eine Lieferanfrage auswählen"
+  },
+  "setPacksQuantitiesAndTheDestinationInYour": {
+    "ar": "تحدد العبوات والكميات والوجهة في المسودة بعد تسجيل الدخول.",
+    "en": "Set packs, quantities, and the destination in your draft after signing in.",
+    "de": "Legen Sie nach der Anmeldung Packungen, Mengen und das Ziel in Ihrem Entwurf fest."
+  },
+  "myInquiriesAndReplies": {
+    "ar": "استفساراتي ومتابعة الردود",
+    "en": "My inquiries and replies",
+    "de": "Meine Anfragen und Antworten"
+  },
+  "emailUsOpensYourEmailApp": {
+    "ar": "راسلنا بالبريد (يفتح تطبيق البريد)",
+    "en": "Email us (opens your email app)",
+    "de": "E-Mail an uns (öffnet Ihre E-Mail-App)"
+  },
+  "startASupplyInquiryChooseProductsThenSign": {
+    "ar": "ابدأ طلب توريد، واختر المنتجات ثم سجّل الدخول واحفظ مسودتك. راجع التفاصيل وأكّد بريدك قبل إرسال الطلب. تجد رد الشركة في استفساراتي.",
+    "en": "Start a supply inquiry, choose products, then sign in and save your draft. Review the details and verify your email before submitting. Company replies appear in My inquiries.",
+    "de": "Starten Sie eine Lieferanfrage, wählen Sie Produkte aus, melden Sie sich an und speichern Sie Ihren Entwurf. Überprüfen Sie die Details und überprüfen Sie Ihre E-Mail, bevor Sie senden."
+  },
+  "enterGermanyAsTheDestinationInYourSupply": {
+    "ar": "اذكر ألمانيا كوجهة في طلب التوريد لمناقشة الخيارات مع الشركة. للبحث عن متجر، استخدم دليل نقاط البيع.",
+    "en": "Enter Germany as the destination in your supply inquiry to discuss options with the company. To find a shop, use the store locator.",
+    "de": "Geben Sie Deutschland als Zielort in Ihre Versorgungsanfrage ein, um Optionen mit dem Unternehmen zu besprechen."
+  },
+  "supplyInquiriesLetYouDiscussSupplyWithThe": {
+    "ar": "طلبات التوريد تتيح التواصل مع الشركة بشأن التوريد. للشراء من متجر، ابحث عن المنتج في دليل نقاط البيع وتحقّق من توفره لدى المتجر.",
+    "en": "Supply inquiries let you discuss supply with the company. To buy from a shop, find the product in Points of sale and check availability with the store.",
+    "de": "Um in einem Geschäft zu kaufen, finden Sie das Produkt in Verkaufsstellen und überprüfen Sie die Verfügbarkeit mit dem Geschäft."
+  },
+  "chooseTheProductAndAListedPackOr": {
+    "ar": "اختر المنتج والعبوة المعروضة أو خيار مناقشة التعبئة في المسودة، وأضف ما تحتاجه من تفاصيل. تابع الرد في استفساراتي.",
+    "en": "Choose the product and a listed pack or the packaging discussion option in your draft. Add the details you need and follow the response in My inquiries.",
+    "de": "Wählen Sie das Produkt und eine gelistete Packung oder die Verpackungsdiskussionsoption in Ihrem Entwurf. Fügen Sie die benötigten Details hinzu und folgen Sie der Antwort in Meine Anfragen."
+  },
+  "myInquiries": {
+    "ar": "استفساراتي",
+    "en": "My inquiries",
+    "de": "Meine Anfragen"
+  },
+  "askAboutSpecificationsAndQualityDocuments": {
+    "ar": "استفسر عن المواصفات ووثائق الجودة",
+    "en": "Ask about specifications and quality documents",
+    "de": "Fragen Sie nach Spezifikationen und Qualitätsdokumenten"
+  },
+  "email": {
+    "ar": "البريد الإلكتروني",
+    "en": "Email",
+    "de": "E-Mail"
+  },
+  "telephone": {
+    "ar": "الهاتف",
+    "en": "Telephone",
+    "de": "Telefon"
+  },
+  "address": {
+    "ar": "العنوان",
+    "en": "Address",
+    "de": "Anschrift"
+  },
+  "searchForTheLocationOnTheMap": {
+    "ar": "ابحث عن الموقع على الخريطة",
+    "en": "Search for the location on the map",
+    "de": "Suchen Sie nach dem Standort auf der Karte"
+  },
+  "fax": {
+    "ar": "فاكس",
+    "en": "Fax",
+    "de": "Fax"
+  },
+  "prepareAMessage": {
+    "ar": "جهّز رسالة",
+    "en": "Prepare a message",
+    "de": "Nachricht vorbereiten"
+  },
+  "qualityAndSpecificationDocuments": {
+    "ar": "وثائق الجودة والمواصفات",
+    "en": "Quality and specification documents",
+    "de": "Qualitäts- und Spezifikationsdokumente"
+  },
+  "recipesFromOurKitchen": {
+    "ar": "وصفات من مطبخنا",
+    "en": "Recipes from our kitchen",
+    "de": "Rezepte aus unserer Küche"
+  },
+  "fromOurKitchen": {
+    "ar": "من مطبخنا",
+    "en": "From Our Kitchen",
+    "de": "Aus unserer Küche"
+  },
+  "recipesThatBringUsAroundTheTableFrom": {
+    "ar": "وصفات تجمعنا حول المائدة، من الحلويات إلى الأطباق اليومية.",
+    "en": "Recipes that bring us around the table, from sweets to everyday dishes.",
+    "de": "Rezepte, die uns um den Tisch bringen, von Süßigkeiten bis hin zu alltäglichen Gerichten."
+  },
+  "searchRecipes": {
+    "ar": "ابحث عن وصفة",
+    "en": "Search recipes",
+    "de": "Rezepte suchen"
+  },
+  "recipeName": {
+    "ar": "اسم الوصفة...",
+    "en": "Recipe name...",
+    "de": "Rezeptname …"
+  },
+  "category": {
+    "ar": "الفئة",
+    "en": "Category",
+    "de": "Kategorie"
+  },
+  "allRecipes": {
+    "ar": "كل الوصفات",
+    "en": "All recipes",
+    "de": "Alle Rezepte"
+  },
+  "sweetsBaking": {
+    "ar": "حلويات ومخبوزات",
+    "en": "Sweets & baking",
+    "de": "Süßspeisen und Gebäck"
+  },
+  "mainDishes": {
+    "ar": "أطباق رئيسية",
+    "en": "Main dishes",
+    "de": "Hauptgerichte"
+  },
+  "uses2": {
+    "ar": "يستخدم:",
+    "en": "Uses:",
+    "de": "Verwendung:"
+  },
+  "viewRecipe": {
+    "ar": "شوف الوصفة",
+    "en": "View recipe",
+    "de": "Rezept ansehen"
+  },
+  "noRecipesMatchYourSearch": {
+    "ar": "ما لقينا وصفات بتطابق بحثك",
+    "en": "No recipes match your search",
+    "de": "Keine Rezepte passen zu Ihrer Suche"
+  },
+  "clearSearch": {
+    "ar": "مسح البحث",
+    "en": "Clear search",
+    "de": "Suche zurücksetzen"
+  },
+  "previous": {
+    "ar": "السابق",
+    "en": "Previous",
+    "de": "Zurück"
+  },
+  "next": {
+    "ar": "التالي",
+    "en": "Next",
+    "de": "Weiter"
+  },
+  "printRecipe": {
+    "ar": "اطبع الوصفة",
+    "en": "Print recipe",
+    "de": "Rezept drucken"
+  },
+  "recipeQuantity": {
+    "ar": "كمية الوصفة",
+    "en": "Recipe quantity",
+    "de": "Menge"
+  },
+  "method": {
+    "ar": "طريقة التحضير",
+    "en": "Method",
+    "de": "Zubereitung"
+  },
+  "productsUsedInThisRecipe": {
+    "ar": "منتجات مستخدمة في الوصفة",
+    "en": "Products used in this recipe",
+    "de": "In diesem Rezept verwendete Produkte"
+  },
+  "exploreOurVegetableGheeAndOilRange": {
+    "ar": "اكتشف مجموعة السمن والزيوت النباتية.",
+    "en": "Explore our vegetable ghee and oil range.",
+    "de": "Entdecken Sie unser Gemüse-Ghee und Ölsortiment."
+  },
+  "relatedRecipes": {
+    "ar": "وصفات قريبة",
+    "en": "Related recipes",
+    "de": "Ähnliche Rezepte"
+  },
+  "pageNotFound": {
+    "ar": "الصفحة مش موجودة",
+    "en": "Page not found",
+    "de": "Seite nicht gefunden"
+  },
+  "thePageYouOpenedIsUnavailableReturnHome": {
+    "ar": "الرابط اللي فتحته غير متوفر. ارجع للرئيسية أو تصفّح منتجاتنا.",
+    "en": "The page you opened is unavailable. Return home or browse our products.",
+    "de": "Die Seite, die Sie geöffnet haben, ist nicht verfügbar. Zurück nach Hause oder durchsuchen Sie unsere Produkte."
+  },
+  "matchesYourUseAndSize": {
+    "ar": "مناسب لـ{{use}}، وبحجم {{size}} الذي اخترته.",
+    "en": "Matches your {{use}} use and selected {{size}} size.",
+    "de": "Passend für die Verwendung „{{use}}“ und die gewählte Packungsgröße ({{size}})."
+  },
+  "halfQuantity": {
+    "ar": "نصف الكمية",
+    "en": "Half",
+    "de": "Halbe Menge"
+  },
+  "originalQuantity": {
+    "ar": "الكمية الأساسية",
+    "en": "Original",
+    "de": "Grundmenge"
+  },
+  "doubleQuantity": {
+    "ar": "ضعف الكمية",
+    "en": "Double",
+    "de": "Doppelte Menge"
+  }
+}

@@ -1,0 +1,342 @@
+{
+  "newSupplyInquiry": {
+    "ar": "استفسار توريد جديد",
+    "en": "New supply inquiry",
+    "de": "Neue Lieferanfrage"
+  },
+  "sendYourRequirementsForCompanyReviewAnInquiry": {
+    "ar": "أرسل احتياجاتك لتراجعها الشركة. الاستفسار لا يُعد طلب شراء مقبولًا أو حجزًا للمخزون.",
+    "en": "Send your requirements for company review. An inquiry is not an accepted purchase order or a stock reservation.",
+    "de": "Senden Sie Ihre Anforderungen zur Prüfung an VOIC. Eine Anfrage gilt weder als Auftragsbestätigung noch als Reservierung von Lagerbestand."
+  },
+  "chooseProducts": {
+    "ar": "اختر المنتجات",
+    "en": "Choose products",
+    "de": "Wählen Sie Produkte aus"
+  },
+  "chooseUpTo30ProductsThenContinueTo": {
+    "ar": "اختر حتى 30 منتجًا، ثم تابع لتحديد العبوات والكميات.",
+    "en": "Choose up to 30 products, then continue to select packages and quantities.",
+    "de": "Wählen Sie bis zu 30 Produkte aus und wählen Sie dann weiterhin Pakete und Mengen aus."
+  },
+  "checkingSession": {
+    "ar": "جارٍ التحقق من الجلسة…",
+    "en": "Checking session…",
+    "de": "Kontrollsitzung..."
+  },
+  "sessionCheckFailed": {
+    "ar": "تعذّر التحقق من الجلسة.",
+    "en": "Session check failed.",
+    "de": "Session Check ist fehlgeschlagen."
+  },
+  "retry": {
+    "ar": "إعادة المحاولة",
+    "en": "Retry",
+    "de": "Erneut versuchen"
+  },
+  "creatingDraft": {
+    "ar": "جارٍ إنشاء المسودة…",
+    "en": "Creating draft…",
+    "de": "Erstellung eines Entwurfs..."
+  },
+  "createDraftAndContinue": {
+    "ar": "إنشاء مسودة والمتابعة",
+    "en": "Create draft and continue",
+    "de": "Entwurf erstellen und fortfahren"
+  },
+  "inquiriesAreAvailableToCustomerAccountsOnly": {
+    "ar": "الاستفسارات متاحة لحسابات العملاء فقط.",
+    "en": "Inquiries are available to customer accounts only.",
+    "de": "Anfragen sind nur für Kundenkonten verfügbar."
+  },
+  "signInToContinue": {
+    "ar": "سجّل الدخول للمتابعة",
+    "en": "Sign in to continue",
+    "de": "Melden Sie sich an, um weiterzumachen"
+  },
+  "createAccount": {
+    "ar": "إنشاء حساب",
+    "en": "Create account",
+    "de": "Konto erstellen"
+  },
+  "continueASavedDraft": {
+    "ar": "متابعة مسودة محفوظة",
+    "en": "Continue a saved draft",
+    "de": "Gespeicherten Entwurf fortsetzen"
+  },
+  "loadingDraft": {
+    "ar": "جارٍ تحميل المسودة…",
+    "en": "Loading draft…",
+    "de": "Ladeentwurf..."
+  },
+  "inquirySavedAndSubmitted": {
+    "ar": "الاستفسار محفوظ ومرسل",
+    "en": "Inquiry saved and submitted",
+    "de": "Anfrage gespeichert und eingereicht"
+  },
+  "viewInquiry": {
+    "ar": "عرض الاستفسار",
+    "en": "View inquiry",
+    "de": "View-Anfrage"
+  },
+  "waitForProductsToLoadOrRetryBefore": {
+    "ar": "انتظر تحميل المنتجات أو أعد المحاولة قبل الحفظ.",
+    "en": "Wait for products to load or retry before saving.",
+    "de": "Warten Sie, bis die Produkte geladen oder wiederholt werden, bevor Sie speichern."
+  },
+  "selectAvailableProductsOrRemoveUnavailableOnes": {
+    "ar": "اختر منتجات متاحة أو أزل غير المتاح.",
+    "en": "Select available products or remove unavailable ones.",
+    "de": "Wählen Sie verfügbare Produkte aus oder entfernen Sie nicht verfügbare."
+  },
+  "chooseAKnownPackageOrExplicitlyChoosePackaging": {
+    "ar": "اختر عبوة معروفة، أو اختر مناقشة التعبئة صراحةً لكل منتج.",
+    "en": "Choose a known package, or explicitly choose packaging discussion for each product.",
+    "de": "Wählen Sie ein bekanntes Paket oder wählen Sie explizit die Verpackungsdiskussion für jedes Produkt."
+  },
+  "forEachProductEnterAWholePackageCount": {
+    "ar": "لكل منتج: أدخل عدد عبوات صحيحًا، أو كمية ووحدة، أو متطلبات التعبئة.",
+    "en": "For each product enter a whole package count, an amount with unit, or packaging requirements.",
+    "de": "Für jedes Produkt geben Sie eine ganze Paketzahl, einen Betrag mit Einheit oder Verpackungsanforderungen ein."
+  },
+  "enterNameDestinationAndCompanyNameForA": {
+    "ar": "أدخل الاسم والوجهة واسم الشركة عند اختيار شركة.",
+    "en": "Enter name, destination and company name for a company request.",
+    "de": "Geben Sie Name, Ziel und Firmenname für eine Firmenanfrage ein."
+  },
+  "draftSaved": {
+    "ar": "حُفظت المسودة.",
+    "en": "Draft saved.",
+    "de": "Entwurf gespeichert."
+  },
+  "products": {
+    "ar": "المنتجات",
+    "en": "Products",
+    "de": "Produkte"
+  },
+  "details": {
+    "ar": "التفاصيل",
+    "en": "Details",
+    "de": "Details"
+  },
+  "review": {
+    "ar": "المراجعة",
+    "en": "Review",
+    "de": "Prüfung"
+  },
+  "productsAndQuantities": {
+    "ar": "المنتجات والكميات",
+    "en": "Products and quantities",
+    "de": "Produkte und Mengen"
+  },
+  "contactAndDestination": {
+    "ar": "التواصل والوجهة",
+    "en": "Contact and destination",
+    "de": "Kontakt und Bestimmungsort"
+  },
+  "reviewInquiry": {
+    "ar": "راجع الاستفسار",
+    "en": "Review inquiry",
+    "de": "Anfrage prüfen"
+  },
+  "reloadOptions": {
+    "ar": "تحديث الخيارات",
+    "en": "Reload options",
+    "de": "Reload Optionen"
+  },
+  "checkSavedRecord": {
+    "ar": "تحقق من السجل المحفوظ",
+    "en": "Check saved record",
+    "de": "Speicherdaten überprüfen"
+  },
+  "saving": {
+    "ar": "جارٍ الحفظ…",
+    "en": "Saving…",
+    "de": "Rettung..."
+  },
+  "thisProductIsUnavailableRemoveItOrReload": {
+    "ar": "هذا المنتج غير متاح. أزله أو أعد تحميل الخيارات.",
+    "en": "This product is unavailable. Remove it or reload options.",
+    "de": "Dieses Produkt ist nicht verfügbar. Entfernen Sie es oder laden Sie Optionen neu."
+  },
+  "removeProduct": {
+    "ar": "إزالة المنتج",
+    "en": "Remove product",
+    "de": "Entfernen Sie das Produkt"
+  },
+  "packageOption": {
+    "ar": "خيار التعبئة",
+    "en": "Package option",
+    "de": "Packungsgröße"
+  },
+  "chooseTheRequiredPackage": {
+    "ar": "اختر العبوة المطلوبة",
+    "en": "Choose the required package",
+    "de": "Wählen Sie das gewünschte Paket"
+  },
+  "discussPackagingWithSales": {
+    "ar": "مناقشة التعبئة مع المبيعات",
+    "en": "Discuss packaging with sales",
+    "de": "Packungsgröße mit dem Vertrieb besprechen"
+  },
+  "savedOptionUnavailableChooseAgain": {
+    "ar": "الخيار المحفوظ غير متاح — اختر مجددًا",
+    "en": "Saved option unavailable — choose again",
+    "de": "Gespeicherte Option nicht verfügbar - erneut auswählen"
+  },
+  "numberOfPackages": {
+    "ar": "عدد العبوات",
+    "en": "Number of packages",
+    "de": "Anzahl der Packungen"
+  },
+  "requestedAmountOptionalWithRequirements": {
+    "ar": "الكمية المطلوبة (اختياري مع المتطلبات)",
+    "en": "Requested amount (optional with requirements)",
+    "de": "Gewünschte Menge (bei Verpackungsvorgaben optional)"
+  },
+  "enterAWholeCountFrom1To100000": {
+    "ar": "أدخل عددًا صحيحًا من 1 إلى 100000 عبوة.",
+    "en": "Enter a whole count from 1 to 100000 packages.",
+    "de": "Geben Sie eine ganze Anzahl von 1 bis 100000 Paketen ein."
+  },
+  "unitPackage": {
+    "ar": "الوحدة: عبوة",
+    "en": "Unit: package",
+    "de": "Einheit: Packung"
+  },
+  "unit": {
+    "ar": "الوحدة",
+    "en": "Unit",
+    "de": "Einheit"
+  },
+  "kg": {
+    "ar": "كيلوغرام",
+    "en": "kg",
+    "de": "kg"
+  },
+  "l": {
+    "ar": "لتر",
+    "en": "L",
+    "de": "L"
+  },
+  "packagingRequirements": {
+    "ar": "متطلبات التعبئة",
+    "en": "Packaging requirements",
+    "de": "Anforderungen an die Verpackung"
+  },
+  "describePackagingRequirementsOrEnterAnAmountAnd": {
+    "ar": "اكتب متطلبات التعبئة أو أدخل كمية ووحدة.",
+    "en": "Describe packaging requirements or enter an amount and unit.",
+    "de": "Beschreiben Sie die Verpackungsanforderungen oder geben Sie eine Menge und Einheit ein."
+  },
+  "editSelectedProducts": {
+    "ar": "تعديل المنتجات المختارة",
+    "en": "Edit selected products",
+    "de": "Bearbeiten ausgewählter Produkte"
+  },
+  "customerType": {
+    "ar": "نوع العميل",
+    "en": "Customer type",
+    "de": "Kundentyp"
+  },
+  "individual": {
+    "ar": "فرد",
+    "en": "Individual",
+    "de": "Einzelperson"
+  },
+  "company": {
+    "ar": "شركة",
+    "en": "Company",
+    "de": "Unternehmen"
+  },
+  "fullName": {
+    "ar": "الاسم الكامل",
+    "en": "Full name",
+    "de": "Vollständiger Name"
+  },
+  "companyName": {
+    "ar": "اسم الشركة",
+    "en": "Company name",
+    "de": "Unternehmensname"
+  },
+  "destinationCountryAndCity": {
+    "ar": "بلد ومدينة الوجهة",
+    "en": "Destination country and city",
+    "de": "Zielland und Stadt"
+  },
+  "accountEmail": {
+    "ar": "البريد الإلكتروني للحساب",
+    "en": "Account email",
+    "de": "Konto-E-Mail"
+  },
+  "phoneOptional": {
+    "ar": "الهاتف (اختياري)",
+    "en": "Phone (optional)",
+    "de": "Telefon (optional)"
+  },
+  "notesOptional": {
+    "ar": "ملاحظات (اختياري)",
+    "en": "Notes (optional)",
+    "de": "Anmerkungen (fakultativ)"
+  },
+  "packageUnavailableReturnToProductsAndChoose": {
+    "ar": "العبوة غير متاحة — ارجع للمنتجات واختر مجددًا.",
+    "en": "Package unavailable — return to products and choose again.",
+    "de": "Paket nicht verfügbar - zu Produkten zurückkehren und erneut auswählen."
+  },
+  "packages": {
+    "ar": "عبوة",
+    "en": "packages",
+    "de": "Packungen"
+  },
+  "theCompanyWillReviewYourRequestAndContact": {
+    "ar": "تراجع الشركة طلبك وتتواصل معك بشأن شروط التوريد. هذا استفسار تجاري وليس طلب شراء مقبولًا.",
+    "en": "The company will review your request and contact you about supply terms. This commercial inquiry is not an accepted order.",
+    "de": "Das Unternehmen wird Ihre Anfrage prüfen und Sie über die Lieferbedingungen kontaktieren. Diese kommerzielle Anfrage ist keine angenommene Bestellung."
+  },
+  "back": {
+    "ar": "رجوع",
+    "en": "Back",
+    "de": "Zurück"
+  },
+  "saveDraft": {
+    "ar": "حفظ المسودة",
+    "en": "Save draft",
+    "de": "Entwurf speichern"
+  },
+  "saveAndContinue": {
+    "ar": "حفظ ومتابعة",
+    "en": "Save and continue",
+    "de": "Speichern und weiter"
+  },
+  "verifyEmailToContinue": {
+    "ar": "أكد البريد للمتابعة",
+    "en": "Verify email to continue",
+    "de": "E-Mails überprüfen, um weiterzumachen"
+  },
+  "submitting": {
+    "ar": "جارٍ الإرسال…",
+    "en": "Submitting…",
+    "de": "Einreichung..."
+  },
+  "submitInquiry": {
+    "ar": "إرسال الاستفسار",
+    "en": "Submit inquiry",
+    "de": "Anfrage absenden"
+  },
+  "submissionCouldNotBeConfirmedCheckTheInquiry": {
+    "ar": "تعذّر تأكيد الإرسال. تحقق من حالة الاستفسار أولًا؛ إذا بقي مسودة، أعد المحاولة من هذه الصفحة.",
+    "en": "Submission could not be confirmed. Check the inquiry status first; if it is still a draft, retry from this page.",
+    "de": "Die Einreichung konnte nicht bestätigt werden. Überprüfen Sie zuerst den Status der Anfrage; wenn es sich noch um einen Entwurf handelt, versuchen Sie es erneut von dieser Seite."
+  },
+  "stillADraftYouCanRetrySubmission": {
+    "ar": "ما زالت مسودة. يمكنك إعادة الإرسال.",
+    "en": "Still a draft. You can retry submission.",
+    "de": "Noch ein Entwurf. Sie können die Einreichung wiederholen."
+  },
+  "checkSubmissionResult": {
+    "ar": "تحقق من نتيجة الإرسال",
+    "en": "Check submission result",
+    "de": "Ergebnis der Prüfung"
+  }
+}

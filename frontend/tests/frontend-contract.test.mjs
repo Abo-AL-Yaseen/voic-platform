@@ -45,8 +45,8 @@ test("all approved product and recipe records remain present", async () => {
 });
 
 test("locale and preview routing contracts are explicit", async () => {
-  const [app, i18n] = await Promise.all([read("src/App.tsx"), read("src/i18n.ts")]);
-  assert.match(i18n, /export type Lang = "ar" \| "en";/);
+  const [app, i18n] = await Promise.all([read("src/App.tsx"), read("src/locale.ts")]);
+  assert.match(i18n, /de: { name: "Deutsch", direction: "ltr", region: "de-DE" }/);
   assert.match(app, /path === "\/login"/);
   assert.match(app, /path === "\/inquiries\/new"/);
   assert.match(app, /path === "\/privacy"/);

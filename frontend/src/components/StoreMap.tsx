@@ -1,3 +1,4 @@
+import { storeClusterLabel, translate } from "../translations";
 import { useEffect, useRef, useState } from "react";
 import { LngLatBounds, Map as LibreMap, Marker, setWorkerUrl, type GeoJSONSource } from "maplibre-gl";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
@@ -104,7 +105,7 @@ export default function StoreMap(props: Props) {
     }
     mapRef.current = map;
     const currentMarkers = markers.current;
-    map.getCanvas().setAttribute("aria-label", pick(lang, "خريطة نقاط البيع", "Points of sale map"));
+    map.getCanvas().setAttribute("aria-label", translate(lang, "store-map:pointsOfSaleMap"));
     map.touchZoomRotate.disableRotation();
     let wasVisible = true;
     const ro = new ResizeObserver(() => {
@@ -140,7 +141,7 @@ export default function StoreMap(props: Props) {
         visible.add(id);
         let marker = currentMarkers.get(id);
         if (!marker) {
-          const label = store.approximate ? store.name + " · " + pick(lang, "موقع تقريبي", "Approximate location") : store.name;
+          const label = store.approximate ? store.name + " · " + translate(lang, "store-map:approximateLocation") : store.name;
           const button = buttonMarker("locator-pin", label, () => latest.current.onSelect?.(id));
           const namespace = "http://www.w3.org/2000/svg";
           const icon = document.createElementNS(namespace, "svg");
@@ -181,7 +182,7 @@ export default function StoreMap(props: Props) {
         visible.add(key);
         if (currentMarkers.has(key)) continue;
         const pos: Coordinates = [lng, lat];
-        const label = pick(lang, "وسّع مجموعة من " + count + " متاجر", "Expand cluster of " + count + " stores");
+        const label = storeClusterLabel(lang, count);
         const button = buttonMarker("locator-cluster", label, () => {
           const requested = ++cameraAction.current;
           void source.getClusterExpansionZoom(clusterId)
@@ -280,27 +281,27 @@ export default function StoreMap(props: Props) {
     <div className={"locator-map-view" + (pickMode ? " locator-map-picker" : "")}>
       <div className="locator-map-canvas" ref={root} dir="ltr" />
       {status === "ready" && (
-        <div className="locator-map-tools" role="group" aria-label={pick(lang, "أدوات الخريطة", "Map controls")}>
-          {action(pick(lang, "تكبير", "Zoom in"), "plus", () => mapRef.current?.zoomIn({ duration: duration() }))}
-          {action(pick(lang, "تصغير", "Zoom out"), "minus", () => mapRef.current?.zoomOut({ duration: duration() }))}
-          {action(pick(lang, "إظهار جميع المواقع", "Fit all locations"), "fit", () => {
+        <div className="locator-map-tools" role="group" aria-label={translate(lang, "store-map:mapControls")}>
+          {action(translate(lang, "store-map:zoomIn"), "plus", () => mapRef.current?.zoomIn({ duration: duration() }))}
+          {action(translate(lang, "store-map:zoomOut"), "minus", () => mapRef.current?.zoomOut({ duration: duration() }))}
+          {action(translate(lang, "store-map:fitAllLocations"), "fit", () => {
             ++cameraAction.current;
             if (mapRef.current) fitStores(mapRef.current, stores, true);
           })}
-          {locate && action(pick(lang, "استخدم موقعي", "Use my location"), "locate", locate)}
+          {locate && action(translate(lang, "store-map:useMyLocation"), "locate", locate)}
         </div>
       )}
       {status !== "ready" && (
         <div className="locator-map-notice" role="status">
           <div>
             <LocatorIcon name="map" size={27} />
-            <strong>{status === "loading" ? pick(lang, "جارٍ تحميل الخريطة…", "Loading map…")
-              : pick(lang, "الخريطة غير متاحة الآن", "The map is unavailable")}</strong>
+            <strong>{status === "loading" ? translate(lang, "store-map:loadingMap")
+              : translate(lang, "store-map:theMapIsUnavailable")}</strong>
             {status === "error" && <>
-              <p>{pickMode ? pick(lang, "يمكنك إدخال الإحداثيات يدويًا.", "You can still enter coordinates.")
-                : pick(lang, "يمكنك متابعة البحث وفتح الاتجاهات من قائمة المتاجر.", "You can still find stores and open directions from the list.")}</p>
+              <p>{pickMode ? translate(lang, "store-map:youCanStillEnterCoordinates")
+                : translate(lang, "store-map:youCanStillFindStoresAndOpenDirections")}</p>
               <button type="button" className="locator-outline" onClick={() => { setStatus("loading"); retry(attempt + 1); }}>
-                {pick(lang, "إعادة المحاولة", "Retry map")}
+                {translate(lang, "store-map:retryMap")}
               </button>
             </>}
           </div>

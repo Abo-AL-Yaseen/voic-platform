@@ -1,0 +1,232 @@
+{
+  "someComparisonIdsAreUnavailableOrExceedThe": {
+    "ar": "بعض معرّفات المقارنة غير متاحة أو تتجاوز حد ثلاثة منتجات.",
+    "en": "Some comparison IDs are unavailable or exceed the three-product limit.",
+    "de": "Einige Vergleichs-IDs sind nicht verfügbar oder überschreiten das Drei-Produkt-Limit."
+  },
+  "youCanCompareUpToThreeProductsRemove": {
+    "ar": "يمكنك مقارنة 3 منتجات كحد أقصى. أزل منتجًا من المقارنة لإضافة منتج آخر.",
+    "en": "You can compare up to three products. Remove one before adding another.",
+    "de": "Sie können bis zu drei Produkte vergleichen und eines entfernen, bevor Sie ein anderes hinzufügen."
+  },
+  "category": {
+    "ar": "الفئة",
+    "en": "Category",
+    "de": "Kategorie"
+  },
+  "brand": {
+    "ar": "العلامة التجارية",
+    "en": "Brand",
+    "de": "Marke"
+  },
+  "use": {
+    "ar": "الاستخدام",
+    "en": "Use",
+    "de": "Verwendung"
+  },
+  "packSize": {
+    "ar": "حجم العبوة",
+    "en": "Pack size",
+    "de": "Packungsgröße"
+  },
+  "breadcrumb": {
+    "ar": "مسار التنقل",
+    "en": "Breadcrumb",
+    "de": "Pfadnavigation"
+  },
+  "fromOurNablusFactoryToYourKitchen": {
+    "ar": "من مصانع نابلس… إلى مطبخك.",
+    "en": "From our Nablus factory to your kitchen.",
+    "de": "Von unserer Nablus-Fabrik bis zu Ihrer Küche."
+  },
+  "aProductForEveryRecipe": {
+    "ar": "منتج مناسب لكل وصفة",
+    "en": "A product for every recipe",
+    "de": "Ein Produkt für jedes Rezept"
+  },
+  "exploreOurProductsAndChooseWhatSuitsYour": {
+    "ar": "اكتشف منتجاتنا واختار الأنسب لاستخدامك.",
+    "en": "Explore our products and choose what suits your use.",
+    "de": "Entdecken Sie unsere Produkte und wählen Sie, was zu Ihrer Verwendung passt."
+  },
+  "vegetableGheeAndOils": {
+    "ar": "سمن وزيوت نباتية",
+    "en": "Vegetable ghee and oils",
+    "de": "Pflanzliches Ghee und Öle"
+  },
+  "searchProducts": {
+    "ar": "ابحث عن منتج",
+    "en": "Search products",
+    "de": "Produkte suchen"
+  },
+  "searchProducts2": {
+    "ar": "ابحث عن منتج...",
+    "en": "Search products...",
+    "de": "Produkte suchen …"
+  },
+  "sortProducts": {
+    "ar": "ترتيب المنتجات",
+    "en": "Sort products",
+    "de": "Produkte sortieren"
+  },
+  "alphabeticalAZ": {
+    "ar": "أبجديًا: أ — ي",
+    "en": "Alphabetical: A–Z",
+    "de": "Alphabetisch: A–Z"
+  },
+  "alphabeticalZA": {
+    "ar": "أبجديًا: ي — أ",
+    "en": "Alphabetical: Z–A",
+    "de": "Alphabetisch: Z–A"
+  },
+  "ofProducts": {
+    "ar": "{{total}} من {{totalpublished}} منتجات",
+    "en": "{{total}} of {{totalpublished}} products",
+    "de": "{{total}} von {{totalpublished}} Produkten"
+  },
+  "clearFilters": {
+    "ar": "مسح الفلاتر",
+    "en": "Clear filters",
+    "de": "Filter zurücksetzen"
+  },
+  "activeFilters": {
+    "ar": "الفلاتر النشطة",
+    "en": "Active filters",
+    "de": "Aktive Filter"
+  },
+  "search": {
+    "ar": "البحث:",
+    "en": "Search:",
+    "de": "Suche:"
+  },
+  "filterProducts": {
+    "ar": "تصفية المنتجات",
+    "en": "Filter products",
+    "de": "Produkte filtern"
+  },
+  "chooseWhatSuitsYou": {
+    "ar": "اختار الأنسب إلك",
+    "en": "Choose what suits you",
+    "de": "Wählen Sie, was zu Ihnen passt"
+  },
+  "imageUnavailable": {
+    "ar": "الصورة غير متوفرة",
+    "en": "Image unavailable",
+    "de": "Bild nicht verfügbar"
+  },
+  "addedToInquiry": {
+    "ar": "تمت الإضافة للاستفسار",
+    "en": "Added to inquiry",
+    "de": "Zur Anfrage hinzugefügt"
+  },
+  "addToInquiry": {
+    "ar": "أضف لاستفسار توريد",
+    "en": "Add to inquiry",
+    "de": "Zur Anfrage hinzufügen"
+  },
+  "noPublishedProductsYet": {
+    "ar": "لا توجد منتجات منشورة حاليًا",
+    "en": "No published products yet",
+    "de": "Noch keine veröffentlichten Produkte"
+  },
+  "noProductsMatchYourSearch": {
+    "ar": "ما لقينا منتجات بتطابق بحثك",
+    "en": "No products match your search",
+    "de": "Keine Produkte passen zu Ihrer Suche"
+  },
+  "tryChangingTheSearchTermOrFilters": {
+    "ar": "جرّب تغيّر كلمة البحث أو اختيارات الفلاتر.",
+    "en": "Try changing the search term or filters.",
+    "de": "Versuchen Sie, den Suchbegriff oder die Filter zu ändern."
+  },
+  "thisPageIsNoLongerValidReturnTo": {
+    "ar": "هذا الجزء غير صالح. ارجع لأول نتيجة.",
+    "en": "This page is no longer valid. Return to the first page.",
+    "de": "Diese Seite ist nicht mehr gültig. Zurück zur ersten Seite."
+  },
+  "firstPage": {
+    "ar": "أول جزء",
+    "en": "First page",
+    "de": "Erste Seite"
+  },
+  "resultPages": {
+    "ar": "أجزاء النتائج",
+    "en": "Result pages",
+    "de": "Ergebnisseiten"
+  },
+  "productsSelectedForComparison": {
+    "ar": "المنتجات المحددة للمقارنة",
+    "en": "Products selected for comparison",
+    "de": "Für den Vergleich ausgewählte Produkte"
+  },
+  "compare3": {
+    "ar": "للمقارنة ({{length}}/3)",
+    "en": "Compare ({{length}}/3)",
+    "de": "Vergleichen ({{length}} /3)"
+  },
+  "clearSelection": {
+    "ar": "مسح الاختيار",
+    "en": "Clear selection",
+    "de": "Auswahl aufheben"
+  },
+  "compareProducts": {
+    "ar": "قارن المنتجات",
+    "en": "Compare products",
+    "de": "Produkte vergleichen"
+  },
+  "productsSelectedForInquiry": {
+    "ar": "{{length}} منتجات في استفسارك",
+    "en": "{{length}} products selected for inquiry",
+    "de": "{{length}}-Produkte für Anfrage ausgewählt"
+  },
+  "inquirySelectionIsNotLimitedToThreeProducts": {
+    "ar": "يمكنك اختيار أكثر من ثلاثة منتجات.",
+    "en": "Inquiry selection is not limited to three products.",
+    "de": "Die Auswahl der Anfrage ist nicht auf drei Produkte beschränkt."
+  },
+  "continueInquiry": {
+    "ar": "تابع الاستفسار",
+    "en": "Continue inquiry",
+    "de": "Anfrage fortsetzen"
+  },
+  "productComparison": {
+    "ar": "مقارنة المنتجات",
+    "en": "Product comparison",
+    "de": "Produktvergleich"
+  },
+  "compareProductTypeUsesAndPackFormatsTo": {
+    "ar": "قارن بين نوع المنتج، استخداماته، وأحجام التعبئة لاختيار الأنسب لاحتياجك.",
+    "en": "Compare product type, uses and pack formats to choose what suits your needs.",
+    "de": "Vergleichen Sie Produkttyp, Verwendungen und Packformate, um auszuwählen, was Ihren Bedürfnissen entspricht."
+  },
+  "productComparisonTable": {
+    "ar": "جدول مقارنة المنتجات",
+    "en": "Product comparison table",
+    "de": "Vergleichstabelle"
+  },
+  "product": {
+    "ar": "المنتج",
+    "en": "Product",
+    "de": "Produkt"
+  },
+  "otherName": {
+    "ar": "الاسم الآخر",
+    "en": "Other name",
+    "de": "Weiterer Name"
+  },
+  "productType": {
+    "ar": "نوع المنتج",
+    "en": "Product type",
+    "de": "Produktart"
+  },
+  "uses": {
+    "ar": "الاستخدامات",
+    "en": "Uses",
+    "de": "Verwendung"
+  },
+  "sizesAndPackaging": {
+    "ar": "الأحجام وخيارات التعبئة",
+    "en": "Sizes and packaging",
+    "de": "Größen und Verpackungen"
+  }
+}

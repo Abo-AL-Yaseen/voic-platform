@@ -1,0 +1,147 @@
+{
+  "commercialInquiryAbout": {
+    "ar": "استفسار تجاري عن {{name}}",
+    "en": "Commercial inquiry about {{name}}",
+    "de": "Kommerzielle Anfrage zu {{name}}"
+  },
+  "helloVegetableOilIndustriesCoTeamIWould": {
+    "ar": "مرحبًا فريق شركة مصانع الزيوت النباتية،\n\nأرغب بالاستفسار عن المنتج: {{name}}\n\nاسم الشركة:\nبلد الوجهة:\nحجم العبوة المطلوب:\nالكمية التقديرية:\n\nتفاصيل إضافية:\n",
+    "en": "Hello Vegetable Oil Industries Co. team,\n\nI would like to inquire about: {{name}}\n\nCompany name:\nDestination country:\nDesired package size:\nEstimated quantity:\n\nAdditional details:\n",
+    "de": "Hallo Vegetable Oil Industries Co. Team, ich möchte fragen über: {{name}} Firmenname: Zielland: Gewünschte Paketgröße: Geschätzte Menge: Weitere Details:"
+  },
+  "kg": {
+    "ar": "كغم",
+    "en": "kg",
+    "de": "kg"
+  },
+  "thisFieldIsRequired": {
+    "ar": "هذا الحقل مطلوب",
+    "en": "This field is required",
+    "de": "Dieses Feld ist erforderlich"
+  },
+  "enterAValidEmailAddress": {
+    "ar": "أدخل بريدًا إلكترونيًا صحيحًا",
+    "en": "Enter a valid email address",
+    "de": "Geben Sie eine gültige E-Mail-Adresse ein"
+  },
+  "chooseAProductOrTopic": {
+    "ar": "اختر منتجًا أو موضوعًا",
+    "en": "Choose a product or topic",
+    "de": "Wählen Sie ein Produkt oder ein Thema"
+  },
+  "inquiryFromTheVoicWebsite": {
+    "ar": "استفسار من موقع VOIC",
+    "en": "Inquiry from the VOIC website",
+    "de": "Anfrage von der VOIC-Website"
+  },
+  "copyFailedSelectTheTextManually": {
+    "ar": "تعذّر النسخ. يمكنك تحديد النص يدويًا.",
+    "en": "Copy failed. Select the text manually.",
+    "de": "Kopieren Sie fehlgeschlagen. Wählen Sie den Text manuell aus."
+  },
+  "businessType": {
+    "ar": "نوع النشاط",
+    "en": "Business type",
+    "de": "Art des Unternehmens"
+  },
+  "select": {
+    "ar": "اختر",
+    "en": "Select",
+    "de": "Wählen"
+  },
+  "restaurantProfessionalKitchen": {
+    "ar": "مطعم أو مطبخ مهني",
+    "en": "Restaurant / professional kitchen",
+    "de": "Restaurant / Profi-Küche"
+  },
+  "sweetShop": {
+    "ar": "محل حلويات",
+    "en": "Sweet shop",
+    "de": "Süßwarenladen"
+  },
+  "bakery": {
+    "ar": "مخبز",
+    "en": "Bakery",
+    "de": "Backwaren"
+  },
+  "distributorImporter": {
+    "ar": "موزع أو مستورد",
+    "en": "Distributor / importer",
+    "de": "Händler/Importeur"
+  },
+  "inquiryTopic": {
+    "ar": "موضوع الاستفسار",
+    "en": "Inquiry topic",
+    "de": "Anfragethema"
+  },
+  "chooseATopic": {
+    "ar": "اختر الموضوع",
+    "en": "Choose a topic",
+    "de": "Wählen Sie ein Thema"
+  },
+  "productQuestion": {
+    "ar": "سؤال عن منتج",
+    "en": "Product question",
+    "de": "Produktfrage"
+  },
+  "supplyInquiry": {
+    "ar": "استفسار توريد",
+    "en": "Supply inquiry",
+    "de": "Lieferanfrage"
+  },
+  "qualityAndSpecificationDocuments": {
+    "ar": "وثائق الجودة والمواصفات",
+    "en": "Quality and specification documents",
+    "de": "Qualitäts- und Spezifikationsdokumente"
+  },
+  "generalInquiry": {
+    "ar": "استفسار عام",
+    "en": "General inquiry",
+    "de": "Allgemeine Untersuchung"
+  },
+  "products": {
+    "ar": "المنتجات",
+    "en": "Products",
+    "de": "Produkte"
+  },
+  "remove": {
+    "ar": "إزالة",
+    "en": "Remove",
+    "de": "Entfernen"
+  },
+  "unit": {
+    "ar": "الوحدة",
+    "en": "Unit",
+    "de": "Einheit"
+  },
+  "notes": {
+    "ar": "ملاحظات",
+    "en": "Notes",
+    "de": "Anmerkungen"
+  },
+  "prepareInquiryEmail": {
+    "ar": "جهّز رسالة الاستفسار",
+    "en": "Prepare inquiry email",
+    "de": "Erstellen Sie eine Anfrage-E-Mail"
+  },
+  "copyMessage": {
+    "ar": "انسخ نص الرسالة",
+    "en": "Copy message",
+    "de": "Kopiermeldung"
+  },
+  "opensYourEmailAppYouCanReviewAnd": {
+    "ar": "يفتح تطبيق البريد لإرسال استفسارك. يمكنك مراجعة الرسالة وتعديلها قبل الإرسال.",
+    "en": "Opens your email app. You can review and edit the message before sending.",
+    "de": "Öffnet Ihre E-Mail-App. Sie können die Nachricht vor dem Senden überprüfen und bearbeiten."
+  },
+  "messageCopied": {
+    "ar": "تم نسخ نص الرسالة.",
+    "en": "Message copied.",
+    "de": "Nachricht kopiert."
+  },
+  "messageTextToCopy": {
+    "ar": "نص الرسالة للنسخ",
+    "en": "Message text to copy",
+    "de": "Text der Nachricht zum Kopieren"
+  }
+}

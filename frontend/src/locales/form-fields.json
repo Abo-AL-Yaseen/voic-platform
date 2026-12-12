@@ -1,0 +1,12 @@
+{
+  "hide": {
+    "ar": "إخفاء",
+    "en": "Hide",
+    "de": "Ausblenden"
+  },
+  "show": {
+    "ar": "إظهار",
+    "en": "Show",
+    "de": "Anzeigen"
+  }
+}

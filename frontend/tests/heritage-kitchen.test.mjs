@@ -1,15 +1,8 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import ts from "typescript";
+import { loadSource } from "./load-source.mjs";
 
-const source = await readFile(
-  new URL("../src/features/heritageKitchen/planner.ts", import.meta.url),
-  "utf8",
-);
-const { outputText } = ts.transpileModule(source, {
-  compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
-});
 const {
   availableDishes,
   formatAmount,
@@ -22,7 +15,7 @@ const {
   shoppingList,
   timeOptions,
   weeklyPlan,
-} = await import(`data:text/javascript;base64,${Buffer.from(outputText).toString("base64")}`);
+} = await loadSource("features/heritageKitchen/planner.ts");
 
 test("builds an eight-guest family menu and combines only matching shopping units", () => {
   const plan = readPlan("");
@@ -45,6 +38,8 @@ test("formats singular and plural shopping units without converting amounts", ()
   const row = (guests, key) =>
     shoppingList(makePlan("family", guests)).find((item) => item.key === key);
   assert.equal(formatAmount(row(2, "rice:cup"), "en"), "1 cup");
+  assert.equal(formatAmount(row(1, "rice:cup"), "de"), "0,5 Tassen");
+  assert.equal(formatAmount(row(12, "rice:cup"), "de"), "6 Tassen");
   assert.equal(formatAmount(row(2, "bay:leaf"), "en"), "1 leaf");
   assert.equal(formatAmount(row(8, "rice:cup"), "en"), "4 cups");
   assert.equal(formatAmount(row(8, "rice:cup"), "ar").endsWith("أكواب"), true);
@@ -56,6 +51,7 @@ test("formats singular and plural shopping units without converting amounts", ()
 test("round trips shared menus and falls back from invalid or slow dish choices", () => {
   const plan = makePlan("ramadan", 17, 150, ["qidra", "yogurt", "datesWalnuts"]);
   assert.deepEqual(readPlan(`?lang=en&${planQuery(plan)}`), plan);
+  assert.deepEqual(readPlan(`?lang=de&${planQuery(plan)}`), plan);
   assert.deepEqual(readPlan("?occasion=ramadan&time=45&guests=250&menu=qidra,yogurt,dateBites"), {
     occasion: "ramadan",
     time: 45,

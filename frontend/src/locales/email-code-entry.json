@@ -1,0 +1,57 @@
+{
+  "recipient": {
+    "ar": "إذا كان الحساب مؤهلًا، فستصلك رسالة تتضمن رمزًا إلى",
+    "en": "If the account is eligible, a code will be emailed to",
+    "de": "Wenn Ihr Konto berechtigt ist, senden wir einen Code an"
+  },
+  "code": {
+    "ar": "الرمز المكوّن من 8 أرقام",
+    "en": "8-digit code",
+    "de": "8-stelliger Code"
+  },
+  "hint": {
+    "ar": "الرمز صالح لمدة 10 دقائق. يمكنك لصقه هنا.",
+    "en": "The code is valid for 10 minutes. You can paste it here.",
+    "de": "Der Code ist 10 Minuten gültig. Sie können ihn hier einfügen."
+  },
+  "expired": {
+    "ar": "انتهت صلاحية الرمز. اطلب رمزًا جديدًا.",
+    "en": "This code expired. Request a new code.",
+    "de": "Der Code ist abgelaufen. Fordern Sie einen neuen Code an."
+  },
+  "verifying": {
+    "ar": "جارٍ التحقق…",
+    "en": "Verifying…",
+    "de": "Code wird geprüft …"
+  },
+  "confirm": {
+    "ar": "تأكيد البريد الإلكتروني",
+    "en": "Confirm email",
+    "de": "E-Mail-Adresse bestätigen"
+  },
+  "confirmRecovery": {
+    "ar": "تأكيد رمز الاستعادة",
+    "en": "Confirm recovery code",
+    "de": "Wiederherstellungscode bestätigen"
+  },
+  "requesting": {
+    "ar": "جارٍ الطلب…",
+    "en": "Requesting…",
+    "de": "Code wird angefordert …"
+  },
+  "resendWaiting": {
+    "ar": "إعادة الإرسال بعد {{seconds}} ثانية",
+    "en": "Resend in {{seconds}}s",
+    "de": "Erneut senden in {{seconds}} s"
+  },
+  "resend": {
+    "ar": "إعادة إرسال الرمز",
+    "en": "Resend code",
+    "de": "Code erneut senden"
+  },
+  "latest": {
+    "ar": "استخدم أحدث رمز يصلك، واحتفظ بهذه الصفحة مفتوحة.",
+    "en": "Use the latest code you receive and keep this page open.",
+    "de": "Verwenden Sie den zuletzt erhaltenen Code und lassen Sie diese Seite geöffnet."
+  }
+}

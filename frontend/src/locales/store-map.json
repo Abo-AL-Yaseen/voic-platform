@@ -1,0 +1,62 @@
+{
+  "pointsOfSaleMap": {
+    "ar": "خريطة نقاط البيع",
+    "en": "Points of sale map",
+    "de": "Karte der Verkaufsstellen"
+  },
+  "approximateLocation": {
+    "ar": "موقع تقريبي",
+    "en": "Approximate location",
+    "de": "Ungefährer Standort"
+  },
+  "mapControls": {
+    "ar": "أدوات الخريطة",
+    "en": "Map controls",
+    "de": "Kartenkontrollen"
+  },
+  "zoomIn": {
+    "ar": "تكبير",
+    "en": "Zoom in",
+    "de": "Vergrößern"
+  },
+  "zoomOut": {
+    "ar": "تصغير",
+    "en": "Zoom out",
+    "de": "Zoom raus"
+  },
+  "fitAllLocations": {
+    "ar": "إظهار جميع المواقع",
+    "en": "Fit all locations",
+    "de": "Anpassen aller Standorte"
+  },
+  "useMyLocation": {
+    "ar": "استخدم موقعي",
+    "en": "Use my location",
+    "de": "Verwenden Sie meinen Standort"
+  },
+  "loadingMap": {
+    "ar": "جارٍ تحميل الخريطة…",
+    "en": "Loading map…",
+    "de": "Karte wird geladen …"
+  },
+  "theMapIsUnavailable": {
+    "ar": "الخريطة غير متاحة الآن",
+    "en": "The map is unavailable",
+    "de": "Die Karte ist nicht verfügbar"
+  },
+  "youCanStillEnterCoordinates": {
+    "ar": "يمكنك إدخال الإحداثيات يدويًا.",
+    "en": "You can still enter coordinates.",
+    "de": "Sie können immer noch Koordinaten eingeben."
+  },
+  "youCanStillFindStoresAndOpenDirections": {
+    "ar": "يمكنك متابعة البحث وفتح الاتجاهات من قائمة المتاجر.",
+    "en": "You can still find stores and open directions from the list.",
+    "de": "Sie können immer noch Geschäfte und offene Anweisungen aus der Liste finden."
+  },
+  "retryMap": {
+    "ar": "إعادة المحاولة",
+    "en": "Retry map",
+    "de": "Versuchslandkarte"
+  }
+}

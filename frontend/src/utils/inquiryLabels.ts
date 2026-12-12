@@ -1,5 +1,7 @@
+import { localized, translateCount } from "../translations";
 import { msg, type Lang } from "../i18n";
 export function inquiryResultCount(total: number, lang: Lang) {
+  if (lang === "de") return translateCount(lang, "common:results", total);
   if (lang === "en") return `${total} ${total === 1 ? "result" : "results"}`;
   const count = new Intl.NumberFormat("ar-PS").format(total);
   switch (new Intl.PluralRules("ar").select(total)) {
@@ -18,13 +20,13 @@ export function inquiryResultCount(total: number, lang: Lang) {
 
 export function inquiryStatus(status: string, lang: Lang) {
   const labels: Record<string, { ar: string; en: string }> = {
-    draft: { ar: "مسودة", en: "Draft" },
-    submitted: { ar: "مرسل للمراجعة", en: "Submitted for review" },
-    under_review: { ar: "قيد المراجعة", en: "Under review" },
-    awaiting_customer: { ar: "بانتظار معلومات العميل", en: "Needs customer information" },
-    responded: { ar: "تم الرد", en: "Responded" },
-    closed: { ar: "مغلق", en: "Closed" },
-    cancelled: { ar: "ملغى", en: "Cancelled" },
+    draft: localized("inquiry-labels:draft"),
+    submitted: localized("inquiry-labels:submittedForReview"),
+    under_review: localized("inquiry-labels:underReview"),
+    awaiting_customer: localized("inquiry-labels:needsCustomerInformation"),
+    responded: localized("inquiry-labels:responded"),
+    closed: localized("inquiry-labels:closed"),
+    cancelled: localized("inquiry-labels:cancelled"),
   };
-  return msg(lang, labels[status] || { ar: "حالة غير متاحة", en: "Status unavailable" });
+  return msg(lang, labels[status] || localized("inquiry-labels:statusUnavailable"));
 }

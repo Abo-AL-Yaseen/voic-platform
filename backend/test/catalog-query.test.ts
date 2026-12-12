@@ -4,7 +4,9 @@ import { normalize, parseCatalogQuery } from "../src/catalog/catalog.query.js";
 test("catalog query normalizes Arabic, defaults locale, and bounds untrusted input", () => {
   assert.equal(normalize(" أَلْغَـزَال "), "الغزال");
   const allowed = ["q", "page", "pageSize", "lang", "sort", "ids"];
-  assert.equal(parseCatalogQuery({ lang: "de" }, allowed).lang, "ar");
+  assert.equal(parseCatalogQuery({ lang: "de" }, allowed).lang, "de");
+  assert.equal(parseCatalogQuery({ lang: "fr" }, allowed).lang, "ar");
+  assert.equal(normalize("Süßspeisen"), "sussspeisen");
   assert.equal(parseCatalogQuery({}, allowed).pageSize, 6);
   assert.deepEqual(parseCatalogQuery({ ids: ["ghazal", "ghazal"] }, allowed).ids, ["ghazal"]);
   for (const raw of [

@@ -1,3 +1,4 @@
+import { translate } from "../translations";
 import { withLang, pick, type Lang } from "../i18n";
 import type { StoreFields, StoreFilters } from "../services/stores";
 
@@ -8,13 +9,14 @@ export function storePosition(store: StoreFields): Coordinates | null {
 }
 
 export function mapLabel(lang: Lang, area: string) {
+  if (lang === "de" && area === "Germany") return "Deutschland";
   return lang === "ar" ? ({
     Berlin: "برلين", Thüringen: "تورينغن", Erfurt: "إرفورت", Weimar: "فايمار", Germany: "ألمانيا",
   } as Record<string, string>)[area] ?? area : area;
 }
 
 export function storeAddress(store: StoreFields, lang: Lang) {
-  return [store.address, mapLabel(lang, store.city), mapLabel(lang, store.country)].join(lang === "ar" ? "، " : ", ");
+  return [store.address, mapLabel(lang, store.city), mapLabel(lang, store.country)].join(translate(lang, "store-locator:text"));
 }
 
 export function storeRoute(lang: Lang, product?: string) {
@@ -55,5 +57,5 @@ export function formatDistance(from: Coordinates, to: Coordinates, lang: Lang) {
     Math.cos(from[1] * radians) * Math.cos(to[1] * radians) * Math.sin(longitudeDelta / 2) ** 2;
   const km = 6371 * 2 * Math.asin(Math.sqrt(Math.min(arc, 1)));
   const number = new Intl.NumberFormat(lang, { maximumFractionDigits: 1 }).format(km);
-  return pick(lang, number + " كم", number + " km");
+  return translate(lang, "common:distance", { distance: number });
 }

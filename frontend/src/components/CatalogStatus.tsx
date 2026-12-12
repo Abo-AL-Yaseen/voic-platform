@@ -1,3 +1,4 @@
+import { translate } from "../translations";
 import type { ReactNode } from "react";
 import { ApiError } from "../services/api";
 import type { Product } from "../catalog";
@@ -22,7 +23,7 @@ export default function CatalogStatus({
   if (query.isPending)
     return (
       <p className="catalog-feedback" role="status">
-        {pick(lang, "جارٍ تحميل المنتجات…", "Loading products…")}
+        {translate(lang, "catalog-status:loadingProducts")}
       </p>
     );
   if (query.isError) {
@@ -31,28 +32,16 @@ export default function CatalogStatus({
       <div className="catalog-feedback" role="alert">
         <p>
           {status === 404
-            ? pick(lang, "المنتج غير موجود أو غير متاح.", "Product not found or unavailable.")
+            ? translate(lang, "catalog-status:productNotFoundOrUnavailable")
             : status === 400
-              ? pick(
-                  lang,
-                  "الرابط أو الفلاتر غير صالحة. عدّل الاختيارات أو امسح الفلاتر.",
-                  "Invalid link or filters. Change the selection or clear filters.",
-                )
+              ? translate(lang, "catalog-status:invalidLinkOrFiltersChangeTheSelectionOr")
               : query.data
-                ? pick(
-                    lang,
-                    "تعذّر تحديث البيانات. نعرض المعلومات المحمّلة سابقًا؛ حاول التحديث مجددًا.",
-                    "Could not refresh. Previously loaded information is shown; please try again.",
-                  )
-                : pick(
-                    lang,
-                    "تعذر تحميل المنتجات. حاول مرة أخرى.",
-                    "Could not load products. Please try again.",
-                  )}
+                ? translate(lang, "catalog-status:couldNotRefreshPreviouslyLoadedInformationIsShown")
+                : translate(lang, "catalog-status:couldNotLoadProductsPleaseTryAgain")}
         </p>
         {status !== 400 && status !== 404 && (
           <button className="button button-secondary" onClick={() => query.refetch()}>
-            {pick(lang, "إعادة المحاولة", "Retry")}
+            {translate(lang, "catalog-status:retry")}
           </button>
         )}
       </div>
@@ -61,12 +50,12 @@ export default function CatalogStatus({
   if (query.isFetching)
     return (
       <p className="catalog-feedback" role="status">
-        {pick(lang, "جارٍ تحديث المنتجات…", "Refreshing products…")}
+        {translate(lang, "catalog-status:refreshingProducts")}
       </p>
     );
   return empty ? (
     <p className="catalog-feedback" role="status">
-      {pick(lang, "لا توجد منتجات متاحة هنا.", "No products available here.")}
+      {translate(lang, "catalog-status:noProductsAvailableHere")}
     </p>
   ) : null;
 }
@@ -83,11 +72,7 @@ export function ProductTranslation({
   return (
     <div className="catalog-feedback" role="status">
       <p>
-        {pick(
-          lang,
-          "معلومات المنتج غير متاحة بهذه اللغة.",
-          "Product information is unavailable in this language.",
-        )}
+        {translate(lang, "catalog-status:productInformationIsUnavailableInThisLanguage")}
       </p>
       {product.availableLocales
         ?.filter((l) => l !== lang)
@@ -97,7 +82,7 @@ export function ProductTranslation({
             className="text-link"
             href={withLang(window.location.pathname + window.location.search, locale)}
           >
-            {locale === "ar" ? "العربية" : "English"}
+            {translate(locale, "catalog-status:english")}
           </a>
         ))}
     </div>

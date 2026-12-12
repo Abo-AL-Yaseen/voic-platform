@@ -1,0 +1,17 @@
+{
+  "imageUnavailable": {
+    "ar": "تعذّر عرض الصورة.",
+    "en": "Image unavailable.",
+    "de": "Bild nicht verfügbar."
+  },
+  "noImageSelected": {
+    "ar": "لم تُحدد صورة.",
+    "en": "No image selected.",
+    "de": "Kein Bild ausgewählt."
+  },
+  "recipeImage": {
+    "ar": "صورة الوصفة",
+    "en": "Recipe image",
+    "de": "Rezeptionsbild"
+  }
+}

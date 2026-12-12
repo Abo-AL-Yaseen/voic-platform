@@ -1,7 +1,7 @@
 ﻿import assert from "node:assert/strict";
 import { test } from "node:test";
 import sharp from "sharp";
-import { validateContent } from "../src/content/content.validation.js";
+import { germanContentAvailable, validateContent } from "../src/content/content.validation.js";
 import { LocalMediaStorage } from "../src/content/media.service.js";
 const recipe = {
   id: "test-recipe",
@@ -71,4 +71,15 @@ test("media decoding re-encodes supported signatures, strips metadata and reject
     .png()
     .toBuffer();
   await assert.rejects(storage.process({ ...input, data: huge.toString("base64") }));
+});
+
+test("German recipe publication requires a complete localized revision without blocking older locales", () => {
+  assert.equal(germanContentAvailable("recipes", recipe), false);
+  const german = { ...recipe, titleDe: "Rezept", descriptionDe: "Beschreibung",
+    ingredients: [{ ...recipe.ingredients[0], nameDe: "Mehl" }], stepsDe: ["Vermengen Sie die Zutaten."] };
+  assert.doesNotThrow(() => validateContent("recipes", german, true));
+  assert.equal(germanContentAvailable("recipes", german), true);
+  const partial = { ...german, stepsDe: [] };
+  assert.doesNotThrow(() => validateContent("recipes", partial, true));
+  assert.equal(germanContentAvailable("recipes", partial), false);
 });

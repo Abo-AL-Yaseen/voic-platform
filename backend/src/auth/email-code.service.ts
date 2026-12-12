@@ -1,3 +1,4 @@
+import { resolveLocale, type Locale } from "../locales.js";
 import { BadRequestException, HttpException, Inject, Injectable } from "@nestjs/common";
 import { createHash, randomBytes } from "node:crypto";
 import { type DataSource, type EntityManager } from "typeorm";
@@ -100,7 +101,7 @@ export class EmailCodeService {
       user?.id || null,
       maskEmail(normalized),
       purpose,
-      lang === "en" ? "en" : "ar",
+      resolveLocale(lang),
       safeReturnPath(returnTo),
     );
   }
@@ -117,7 +118,7 @@ export class EmailCodeService {
     userId: string | null,
     recipient: string,
     purpose: Purpose,
-    lang: "ar" | "en",
+    lang: Locale,
     returnTo: string,
   ) {
     await this.limits.take("email-code:send-ip", this.ip(req), 10, policy.windowMs);

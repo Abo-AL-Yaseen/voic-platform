@@ -1,3 +1,4 @@
+import { localized } from "../translations";
 import { useId, useState, type ReactNode } from "react";
 import AppLink from "./AppLink";
 import { msg, ui, withLang, type Lang } from "../i18n";
@@ -18,29 +19,26 @@ export function AccountLayout({
 }) {
   const logout = useLogout();
   const items: NavItem[] = [
-    { href: "/account", label: msg(lang, { ar: "نظرة عامة", en: "Overview" }) },
+    { href: "/account", label: msg(lang, localized("workspace-layouts:overview")) },
     {
       href: "/account/inquiries",
-      label: msg(lang, { ar: "استفساراتي", en: "My inquiries" }),
+      label: msg(lang, localized("workspace-layouts:myInquiries")),
     },
     {
       href: "/account/profile",
-      label: msg(lang, { ar: "الملف الشخصي", en: "Profile" }),
+      label: msg(lang, localized("workspace-layouts:profile")),
     },
     {
       href: "/account/security",
-      label: msg(lang, { ar: "أمان الحساب", en: "Account security" }),
+      label: msg(lang, localized("workspace-layouts:accountSecurity")),
     },
   ];
   return (
     <main className="workspace-shell account-shell section-pad">
       <aside className="workspace-sidebar">
-        <p className="eyebrow">{msg(lang, { ar: "حساب VOIC", en: "VOIC account" })}</p>
+        <p className="eyebrow">{msg(lang, localized("workspace-layouts:voicAccount"))}</p>
         <nav
-          aria-label={msg(lang, {
-            ar: "تنقل الحساب",
-            en: "Account navigation",
-          })}
+          aria-label={msg(lang, localized("workspace-layouts:accountNavigation"))}
         >
           {items.map((item) => (
             <AppLink
@@ -64,7 +62,7 @@ export function AccountLayout({
             } catch {}
           }}
         >
-          {msg(lang, { ar: "تسجيل الخروج", en: "Log out" })}
+          {msg(lang, localized("workspace-layouts:logOut"))}
         </button>
         {logout.error && <p role="alert">{authFailure(logout.error, lang)}</p>}
       </aside>
@@ -124,7 +122,7 @@ export function StaffLayout({
         <AppLink href={withLang("/", lang)} go={go} className="workspace-brand">
           VOIC
         </AppLink>
-        <span>{msg(lang, { ar: "مساحة الموظفين", en: "Staff workspace" })}</span>
+        <span>{msg(lang, localized("workspace-layouts:staffWorkspace"))}</span>
         <button
           type="button"
           className="staff-menu-toggle"
@@ -132,17 +130,14 @@ export function StaffLayout({
           aria-controls={navigationId}
           onClick={() => setMenuOpen((open) => !open)}
         >
-          {msg(lang, { ar: "قائمة الموظفين", en: "Staff menu" })}
+          {msg(lang, localized("workspace-layouts:staffMenu"))}
           <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
             <path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.5" />
           </svg>
         </button>
         <nav
           id={navigationId}
-          aria-label={msg(lang, {
-            ar: "تنقل الموظفين",
-            en: "Staff navigation",
-          })}
+          aria-label={msg(lang, localized("workspace-layouts:staffNavigation"))}
         >
           {staffNavigation
             .filter((item) => preview || visible(item.href))
@@ -168,23 +163,20 @@ export function StaffLayout({
                   lang,
                   (
                     {
-                      "Staff security": { ar: "أمان الموظف", en: "Staff security" },
-                      Dashboard: { ar: "لوحة الموظفين", en: "Dashboard" },
-                      "Points of sale": { ar: "نقاط البيع", en: "Points of sale" },
-                      Inquiries: { ar: "الاستفسارات", en: "Inquiries" },
-                      Products: { ar: "المنتجات", en: "Products" },
-                      Categories: { ar: "الفئات", en: "Categories" },
-                      Uses: { ar: "الاستخدامات", en: "Uses" },
-                      Recipes: { ar: "الوصفات", en: "Recipes" },
-                      "Page content": { ar: "محتوى الصفحات", en: "Page content" },
-                      Media: { ar: "الوسائط", en: "Media" },
-                      Customers: { ar: "العملاء", en: "Customers" },
-                      "Employees & permissions": {
-                        ar: "الموظفون والصلاحيات",
-                        en: "Employees & permissions",
-                      },
-                      Employees: { ar: "الموظفون", en: "Employees" },
-                      "Audit log": { ar: "سجل التدقيق", en: "Audit log" },
+                      "Staff security": localized("workspace-layouts:staffSecurity"),
+                      Dashboard: localized("workspace-layouts:dashboard"),
+                      "Points of sale": localized("workspace-layouts:pointsOfSale"),
+                      Inquiries: localized("workspace-layouts:inquiries"),
+                      Products: localized("workspace-layouts:products"),
+                      Categories: localized("workspace-layouts:categories"),
+                      Uses: localized("workspace-layouts:uses"),
+                      Recipes: localized("workspace-layouts:recipes"),
+                      "Page content": localized("workspace-layouts:pageContent"),
+                      Media: localized("workspace-layouts:media"),
+                      Customers: localized("workspace-layouts:customers"),
+                      "Employees & permissions": localized("workspace-layouts:employeesPermissions"),
+                      Employees: localized("workspace-layouts:employees"),
+                      "Audit log": localized("workspace-layouts:auditLog"),
                     } as Record<string, { ar: string; en: string }>
                   )[item.label] || { ar: "قسم غير متصل", en: item.label },
                 )}
@@ -197,8 +189,8 @@ export function StaffLayout({
           <span>
             {ui[lang].home} /{" "}
             {active.startsWith("/staff/inquiries")
-              ? msg(lang, { ar: "الاستفسارات", en: "Inquiries" })
-              : msg(lang, { ar: "مساحة الموظفين", en: "Staff workspace" })}
+              ? msg(lang, localized("workspace-layouts:inquiries"))
+              : msg(lang, localized("workspace-layouts:staffWorkspace"))}
           </span>
           {preview && <strong>Frontend preview</strong>}
         </header>
@@ -231,13 +223,13 @@ export function TranslationTabs({ lang }: { lang: Lang }) {
 
 export function Pagination({ lang }: { lang: Lang }) {
   return (
-    <nav className="pagination" aria-label={msg(lang, { ar: "ترقيم الصفحات", en: "Pagination" })}>
+    <nav className="pagination" aria-label={msg(lang, localized("workspace-layouts:pagination"))}>
       <button type="button" disabled>
-        {msg(lang, { ar: "السابق", en: "Previous" })}
+        {msg(lang, localized("workspace-layouts:previous"))}
       </button>
       <span aria-current="page">1</span>
       <button type="button" disabled>
-        {msg(lang, { ar: "التالي", en: "Next" })}
+        {msg(lang, localized("workspace-layouts:next"))}
       </button>
     </nav>
   );

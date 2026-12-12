@@ -25,7 +25,7 @@ The [staff inquiry guide](../docs/staff-inquiries.md) documents the fourth migra
 local staff provisioning, two-session manual tests, and the production write restriction.
 See [authentication](../docs/authentication.md)
 for endpoints, CSRF, mail capture, SMTP settings and security/deployment limits.
-Arabic and English are the only product languages. Project rules: [project plan](../docs/project-plan.md).
+The platform supports Arabic, English, and German. See [localization and the development import](../docs/localization.md).
 Schema, publication rules, API contracts, import and checks: [catalog implementation](../docs/catalog-implementation.md).
 All VOIC work stays on the permanent `mahmoud` branch; do not create feature/task branches.
 The application and migrations have **no Docker dependency**. Their MySQL connection uses

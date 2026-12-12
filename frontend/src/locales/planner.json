@@ -1,0 +1,462 @@
+{
+  "aTableFromNablus": {
+    "ar": "سفرة من نابلس",
+    "en": "A Table from Nablus",
+    "de": "Ein Tisch aus Nablus"
+  },
+  "basmatiRice": {
+    "ar": "أرز بسمتي",
+    "en": "Basmati rice",
+    "de": "Basmati-Reis"
+  },
+  "lamb": {
+    "ar": "لحم غنم",
+    "en": "Lamb",
+    "de": "Lamm"
+  },
+  "mincedMeat": {
+    "ar": "لحم مفروم",
+    "en": "Minced meat",
+    "de": "Hackfleisch/Faschiertes"
+  },
+  "cookedChickpeas": {
+    "ar": "حمص مسلوق",
+    "en": "Cooked chickpeas",
+    "de": "Gekochte Kichererbsen"
+  },
+  "brownLentils": {
+    "ar": "عدس بني",
+    "en": "Brown lentils",
+    "de": "Braune Linsen"
+  },
+  "vegetableOil": {
+    "ar": "زيت نباتي",
+    "en": "Vegetable oil",
+    "de": "Pflanzenöl"
+  },
+  "oliveOil": {
+    "ar": "زيت زيتون",
+    "en": "Olive oil",
+    "de": "Olivenöl"
+  },
+  "alNabatinGhee": {
+    "ar": "سمن النباتين",
+    "en": "Al-Nabatin ghee",
+    "de": "Al-Nabatin-Ghee"
+  },
+  "onions": {
+    "ar": "بصل",
+    "en": "Onions",
+    "de": "Zwiebeln"
+  },
+  "garlic": {
+    "ar": "ثوم",
+    "en": "Garlic",
+    "de": "Knoblauch"
+  },
+  "chickenStockCubes": {
+    "ar": "مكعب مرق دجاج",
+    "en": "Chicken stock cubes",
+    "de": "Würfel aus Hühnerbeständen"
+  },
+  "bayLeaves": {
+    "ar": "ورق غار",
+    "en": "Bay leaves",
+    "de": "Lorbeeren"
+  },
+  "cumin": {
+    "ar": "كمون",
+    "en": "Cumin",
+    "de": "Kümmel"
+  },
+  "turmeric": {
+    "ar": "كركم",
+    "en": "Turmeric",
+    "de": "Kurkuma"
+  },
+  "cardamomPods": {
+    "ar": "حب هيل",
+    "en": "Cardamom pods",
+    "de": "Kardamomhülsen"
+  },
+  "groundCardamom": {
+    "ar": "هيل مطحون",
+    "en": "Ground cardamom",
+    "de": "Erdkardamom"
+  },
+  "salt": {
+    "ar": "ملح",
+    "en": "Salt",
+    "de": "Salz"
+  },
+  "blackPepper": {
+    "ar": "فلفل أسود",
+    "en": "Black pepper",
+    "de": "Schwarzer Pfeffer"
+  },
+  "yogurt": {
+    "ar": "لبن زبادي",
+    "en": "Yogurt",
+    "de": "Joghurt"
+  },
+  "choppedCoriander": {
+    "ar": "كزبرة مفرومة",
+    "en": "Chopped coriander",
+    "de": "Gehackter Koriander"
+  },
+  "flour": {
+    "ar": "دقيق",
+    "en": "Flour",
+    "de": "Mehl"
+  },
+  "starch": {
+    "ar": "نشا",
+    "en": "Starch",
+    "de": "Stärke"
+  },
+  "nutmeg": {
+    "ar": "جوزة الطيب",
+    "en": "Nutmeg",
+    "de": "Muskatnuss"
+  },
+  "water": {
+    "ar": "ماء",
+    "en": "Water",
+    "de": "Wasser"
+  },
+  "mediumWholeFish": {
+    "ar": "سمك متوسط الحجم",
+    "en": "Medium whole fish",
+    "de": "Mittelgroße ganze Fische"
+  },
+  "choppedParsley": {
+    "ar": "بقدونس مفروم",
+    "en": "Chopped parsley",
+    "de": "Gehackte Petersilie"
+  },
+  "lemonJuice": {
+    "ar": "عصير ليمون",
+    "en": "Lemon juice",
+    "de": "Zitronensaft"
+  },
+  "lemons": {
+    "ar": "ليمون",
+    "en": "Lemons",
+    "de": "Zitronen"
+  },
+  "paprika": {
+    "ar": "بابريكا",
+    "en": "Paprika",
+    "de": "Paprika"
+  },
+  "saffron": {
+    "ar": "زعفران",
+    "en": "Saffron",
+    "de": "Safran"
+  },
+  "hotPeppers": {
+    "ar": "فلفل حار",
+    "en": "Hot peppers",
+    "de": "Paprika"
+  },
+  "carrots": {
+    "ar": "جزر",
+    "en": "Carrots",
+    "de": "Karotten"
+  },
+  "greenPeppers": {
+    "ar": "فلفل أخضر حلو",
+    "en": "Green peppers",
+    "de": "Grünpaprika"
+  },
+  "tomatoes": {
+    "ar": "بندورة",
+    "en": "Tomatoes",
+    "de": "Tomaten"
+  },
+  "cucumbers": {
+    "ar": "خيار",
+    "en": "Cucumbers",
+    "de": "Gurken"
+  },
+  "driedMint": {
+    "ar": "نعناع مجفف",
+    "en": "Dried mint",
+    "de": "Getrocknete Minze"
+  },
+  "fineSemolina": {
+    "ar": "سميد ناعم",
+    "en": "Fine semolina",
+    "de": "Feines Grieß"
+  },
+  "groundMahlab": {
+    "ar": "محلب مطحون",
+    "en": "Ground mahlab",
+    "de": "Mahlabschliff"
+  },
+  "instantYeast": {
+    "ar": "خميرة فورية",
+    "en": "Instant yeast",
+    "de": "Instant-Hefe"
+  },
+  "wholeMilk": {
+    "ar": "حليب كامل الدسم",
+    "en": "Whole milk",
+    "de": "Vollmilch"
+  },
+  "mashedDates": {
+    "ar": "تمر مهروس",
+    "en": "Mashed dates",
+    "de": "Verprügelte Daten"
+  },
+  "cinnamon": {
+    "ar": "قرفة",
+    "en": "Cinnamon",
+    "de": "Zimt"
+  },
+  "icingSugarOptional": {
+    "ar": "سكر بودرة (اختياري)",
+    "en": "Icing sugar (optional)",
+    "de": "Eiszucker (fakultativ)"
+  },
+  "tahini": {
+    "ar": "طحينية",
+    "en": "Tahini",
+    "de": "Tahini"
+  },
+  "toastedSesame": {
+    "ar": "سمسم محمّص",
+    "en": "Toasted sesame",
+    "de": "Gerösteter Sesam"
+  },
+  "kataifiDough": {
+    "ar": "عجينة كنافة شعر",
+    "en": "Kataifi dough",
+    "de": "Kataifikanter Teig"
+  },
+  "desaltedAkkawiCheese": {
+    "ar": "جبنة عكاوي محلّاة",
+    "en": "Desalted Akkawi cheese",
+    "de": "Desaltierter Akkawi-Käse"
+  },
+  "sugarSyrup": {
+    "ar": "قطر",
+    "en": "Sugar syrup",
+    "de": "Zuckersirup"
+  },
+  "crushedPistachios": {
+    "ar": "فستق حلبي مجروش",
+    "en": "Crushed pistachios",
+    "de": "Zerkleinerte Pistazien"
+  },
+  "choppedWalnuts": {
+    "ar": "جوز مفروم",
+    "en": "Chopped walnuts",
+    "de": "Gehackte Walnüsse"
+  },
+  "ea": {
+    "ar": "حبة",
+    "en": "ea",
+    "de": "Stück"
+  },
+  "leaf": {
+    "ar": "ورقة",
+    "en": "leaf",
+    "de": "Blatt"
+  },
+  "clove": {
+    "ar": "فص",
+    "en": "clove",
+    "de": "Nelken"
+  },
+  "cup": {
+    "ar": "كوب",
+    "en": "cup",
+    "de": "Tasse"
+  },
+  "g": {
+    "ar": "غم",
+    "en": "g",
+    "de": "g"
+  },
+  "l": {
+    "ar": "لتر",
+    "en": "L",
+    "de": "l"
+  },
+  "tbsp": {
+    "ar": "ملعقة كبيرة",
+    "en": "tbsp",
+    "de": "EL"
+  },
+  "tsp": {
+    "ar": "ملعقة صغيرة",
+    "en": "tsp",
+    "de": "TL"
+  },
+  "ea2": {
+    "ar": "حبات",
+    "en": "ea",
+    "de": "Stück"
+  },
+  "leaves": {
+    "ar": "أوراق",
+    "en": "leaves",
+    "de": "Blätter"
+  },
+  "cloves": {
+    "ar": "فصوص",
+    "en": "cloves",
+    "de": "Nelken"
+  },
+  "cups": {
+    "ar": "أكواب",
+    "en": "cups",
+    "de": "Tassen"
+  },
+  "l2": {
+    "ar": "لترات",
+    "en": "L",
+    "de": "l"
+  },
+  "tbsp2": {
+    "ar": "ملاعق كبيرة",
+    "en": "tbsp",
+    "de": "EL"
+  },
+  "tsp2": {
+    "ar": "ملاعق صغيرة",
+    "en": "tsp",
+    "de": "TL"
+  },
+  "nablusStyleLambQidra": {
+    "ar": "قدرة نابلسية باللحم",
+    "en": "Nablus-style lamb qidra",
+    "de": "Qidra mit Lamm nach Nabluser Art"
+  },
+  "bakedFishWithVegetables": {
+    "ar": "صينية سمك بالخضروات",
+    "en": "Baked fish with vegetables",
+    "de": "Gebackener Fisch mit Gemüse"
+  },
+  "shishbarakWithYogurt": {
+    "ar": "شيشبرك باللبن",
+    "en": "Shishbarak with yogurt",
+    "de": "Shishbarak mit Joghurt"
+  },
+  "mujadaraWithRiceAndOnions": {
+    "ar": "مجدّرة بالأرز والبصل",
+    "en": "Mujadara with rice and onions",
+    "de": "Mujadara mit Reis und Zwiebeln"
+  },
+  "simmerTheLentilsUntilPartlyTenderThenAdd": {
+    "ar": "اسلق العدس حتى يطرى جزئياً، ثم أضف الأرز والكمون وكمّل الطبخ. حمّر البصل بالزيت وقدّمه فوق المجدّرة.",
+    "en": "Simmer the lentils until partly tender, then add the rice and cumin and cook through. Fry the onions in oil and serve them over the mujadara.",
+    "de": "Köcheln Sie die Linsen, bis sie fast gar sind. Geben Sie Reis und Kreuzkümmel dazu und garen Sie alles fertig. Braten Sie die Zwiebeln in Öl und geben Sie sie beim Servieren über die Mujadara."
+  },
+  "choppedArabicSalad": {
+    "ar": "سلطة عربية",
+    "en": "Chopped Arabic salad",
+    "de": "Arabischer Salat"
+  },
+  "chopTheCucumbersAndTomatoesThenTossWith": {
+    "ar": "قطّع الخيار والبندورة، ثم قلّبهما مع البقدونس وعصير الليمون والزيت.",
+    "en": "Chop the cucumbers and tomatoes, then toss with parsley, lemon juice and oil.",
+    "de": "Würfeln Sie Gurken und Tomaten und mischen Sie sie mit Petersilie, Zitronensaft und Öl."
+  },
+  "cucumberAndMintYogurt": {
+    "ar": "خيار بلبن ونعناع",
+    "en": "Cucumber and mint yogurt",
+    "de": "Joghurt mit Gurke und Minze"
+  },
+  "stirChoppedCucumberGarlicAndMintIntoThe": {
+    "ar": "اخلط الخيار المقطّع مع اللبن والثوم والنعناع وقدّمه بارداً.",
+    "en": "Stir chopped cucumber, garlic and mint into the yogurt and serve chilled.",
+    "de": "Rühren Sie gehackte Gurken, Knoblauch und Minze unter den Joghurt und servieren Sie ihn gekühlt."
+  },
+  "dateFilledSemolinaMaamoul": {
+    "ar": "معمول السميد بالتمر",
+    "en": "Date-filled semolina maamoul",
+    "de": "Dattelgefülltes Grießmaamoul"
+  },
+  "nablusStyleCheeseKunafa": {
+    "ar": "كنافة نابلسية بالجبنة",
+    "en": "Nablus-style cheese kunafa",
+    "de": "Nablus-Käse-Kunafa"
+  },
+  "rubTheKataifiWithGheePressHalfInto": {
+    "ar": "فتّت عجينة الكنافة واخلطها بالسمن. افرد نصفها بالصينية، وزّع الجبنة، وغطّها بباقي العجينة. اخبزها على ١٨٠°م حتى تتحمّر، واسقِها بالقطر وزيّنها بالفستق.",
+    "en": "Rub the kataifi with ghee. Press half into a pan, spread the cheese over it and cover with the rest. Bake at 180°C until golden, then pour over the syrup and add pistachios.",
+    "de": "Vermengen Sie die Kataifi-Teigfäden mit dem Ghee. Drücken Sie die Hälfte in eine Form, verteilen Sie den Käse darauf und bedecken Sie ihn mit den übrigen Teigfäden. Backen Sie die Kunafa bei 180 °C goldbraun. Geben Sie anschließend Sirup und Pistazien darüber."
+  },
+  "dateAndSesameBites": {
+    "ar": "كرات التمر والسمسم",
+    "en": "Date and sesame bites",
+    "de": "Dattel-Sesam-Kugeln"
+  },
+  "kneadTheDatesWithTheTahiniRollInto": {
+    "ar": "اعجن التمر مع الطحينية، شكّله كرات صغيرة وغلّفها بالسمسم.",
+    "en": "Knead the dates with the tahini, roll into small balls and coat with sesame.",
+    "de": "Verkneten Sie Datteln und Tahin. Formen Sie kleine Kugeln und wälzen Sie sie in Sesam."
+  },
+  "dateAndWalnutBites": {
+    "ar": "لقيمات التمر بالجوز",
+    "en": "Date and walnut bites",
+    "de": "Dattel-Walnuss-Häppchen"
+  },
+  "mixTheDatesWithCinnamonShapeIntoBites": {
+    "ar": "اخلط التمر مع القرفة، شكّله لقيمات واضغط عليها بالجوز المفروم.",
+    "en": "Mix the dates with cinnamon, shape into bites and press into chopped walnuts.",
+    "de": "Mischen Sie die Datteln mit Zimt, formen Sie sie zu Bissen und drücken Sie sie in gehackte Walnüsse."
+  },
+  "mainDish": {
+    "ar": "الطبق الرئيسي",
+    "en": "Main dish",
+    "de": "Hauptgericht"
+  },
+  "sideDish": {
+    "ar": "طبق جانبي",
+    "en": "Side dish",
+    "de": "Beilage"
+  },
+  "dessert": {
+    "ar": "الحلو",
+    "en": "Dessert",
+    "de": "Dessert"
+  },
+  "familyGathering": {
+    "ar": "عزومة عائلية",
+    "en": "Family gathering",
+    "de": "Familientreffen"
+  },
+  "everydayCooking": {
+    "ar": "طبخ يومي",
+    "en": "Everyday cooking",
+    "de": "Alltagsküche"
+  },
+  "ramadanTable": {
+    "ar": "سفرة رمضان",
+    "en": "Ramadan table",
+    "de": "Ramadan-Menü"
+  },
+  "eidSweets": {
+    "ar": "حلويات العيد",
+    "en": "Eid sweets",
+    "de": "Süßes zum Eid-Fest"
+  },
+  "forServing": {
+    "ar": "ضيافة",
+    "en": "For serving",
+    "de": "zum Servieren"
+  },
+  "nablusDesserts": {
+    "ar": "حلويات نابلسية",
+    "en": "Nablus desserts",
+    "de": "Nachspeisen aus Nablus"
+  },
+  "asNeeded": {
+    "ar": "حسب الحاجة",
+    "en": "As needed",
+    "de": "Nach Bedarf"
+  }
+}

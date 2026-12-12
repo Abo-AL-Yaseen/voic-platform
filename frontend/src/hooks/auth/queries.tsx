@@ -1,3 +1,5 @@
+import { translate } from "../../translations";
+import type { Lang as Locale } from "../../locale";
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { queryClient, clearPrivateQueries } from "../../services/queryClient";
@@ -208,7 +210,7 @@ export function usePasswordChange() {
     },
   });
 }
-export function authFailure(error: unknown, lang: "ar" | "en") {
+export function authFailure(error: unknown, lang: Locale) {
   const ar = lang === "ar",
     status = error instanceof ApiError ? error.status : 0;
   const code =
@@ -218,63 +220,31 @@ export function authFailure(error: unknown, lang: "ar" | "en") {
     "code" in error.details
       ? error.details.code
       : "";
-  const codeMessages: Record<string, [string, string]> = {
-    EMAIL_CODE_INVALID: [
-      "الرمز غير صحيح أو غير متاح في هذه الجلسة. راجعه أو اطلب رمزًا جديدًا.",
-      "The code is incorrect or unavailable in this session. Check it or request a new code.",
-    ],
-    EMAIL_CODE_EXPIRED: [
-      "انتهت صلاحية الرمز. اطلب رمزًا جديدًا.",
-      "This code expired. Request a new code.",
-    ],
-    EMAIL_CODE_USED: [
-      "استُخدم هذا الرمز سابقًا. اطلب رمزًا جديدًا عند الحاجة.",
-      "This code was already used. Request a new code if needed.",
-    ],
-    EMAIL_CODE_SUPERSEDED: [
-      "استُبدل هذا الرمز. استخدم أحدث رمز وصلك.",
-      "This code was replaced. Use the latest code you received.",
-    ],
-    EMAIL_CODE_EXHAUSTED: [
-      "بلغت الحد الأقصى للمحاولات. انتظر 15 دقيقة ثم اطلب رمزًا جديدًا.",
-      "The attempt limit was reached. Wait 15 minutes, then request a new code.",
-    ],
-    EMAIL_CODE_COOLDOWN: [
-      "انتظر دقيقة بين طلبات إرسال الرمز.",
-      "Wait one minute between code requests.",
-    ],
-    EMAIL_CODE_SEND_LIMIT: [
-      "بلغت حد إرسال الرموز. انتظر 15 دقيقة ثم حاول مجددًا.",
-      "The code request limit was reached. Wait 15 minutes and try again.",
-    ],
-    RESET_AUTH_INVALID: [
-      "انتهت صلاحية إذن الاستعادة أو لم يعد متاحًا. اطلب رمز استعادة جديدًا.",
-      "Reset authorization expired or is unavailable. Request a new recovery code.",
-    ],
+  const codeMessages: Record<string, string> = {
+    EMAIL_CODE_INVALID: translate(lang, "operations:emailCodeInvalid"),
+    EMAIL_CODE_EXPIRED: translate(lang, "operations:emailCodeExpired"),
+    EMAIL_CODE_USED: translate(lang, "operations:emailCodeUsed"),
+    EMAIL_CODE_SUPERSEDED: translate(lang, "operations:emailCodeSuperseded"),
+    EMAIL_CODE_EXHAUSTED: translate(lang, "operations:emailCodeExhausted"),
+    EMAIL_CODE_COOLDOWN: translate(lang, "operations:emailCodeCooldown"),
+    EMAIL_CODE_SEND_LIMIT: translate(lang, "operations:emailCodeSendLimit"),
+    RESET_AUTH_INVALID: translate(lang, "operations:resetAuthInvalid"),
   };
-  if (typeof code === "string" && codeMessages[code]) return codeMessages[code][ar ? 0 : 1];
+  if (typeof code === "string" && codeMessages[code]) return codeMessages[code];
   if (code === "TOKEN_EXPIRED")
-    return ar ? "انتهت صلاحية الرابط. اطلب رابطًا جديدًا." : "This link expired. Request a new link.";
+    return translate(lang, "operations:thisLinkExpiredRequestANew");
   if (code === "TOKEN_USED")
-    return ar
-      ? "استُخدم هذا الرابط سابقًا. اطلب رابطًا جديدًا عند الحاجة."
-      : "This link was already used. Request a new link if needed.";
+    return translate(lang, "operations:thisLinkWasAlreadyUsedRequest");
   if (code === "TOKEN_INVALID")
-    return ar ? "الرابط غير صالح. اطلب رابطًا جديدًا." : "This link is invalid. Request a new link.";
+    return translate(lang, "operations:thisLinkIsInvalidRequestA");
   if (code === "INVALID_CURRENT_PASSWORD")
-    return ar ? "كلمة المرور الحالية غير صحيحة." : "The current password is incorrect.";
+    return translate(lang, "operations:theCurrentPasswordIsIncorrect");
   if (status === 429)
-    return ar
-      ? "طلبات كثيرة. انتظر 15 دقيقة ثم حاول مجددًا."
-      : "Too many requests. Wait 15 minutes and try again.";
+    return translate(lang, "operations:tooManyRequestsWait15Minutes2");
   if (status === 401)
-    return ar
-      ? "تعذّر تسجيل الدخول أو انتهت الجلسة. راجع البيانات وسجّل الدخول."
-      : "Sign-in failed or the session expired. Check your details and sign in.";
-  if (status === 400) return ar ? "راجع الحقول وحاول مجددًا." : "Check the fields and try again.";
+    return translate(lang, "operations:signInFailedOrTheSessionExpired");
+  if (status === 400) return translate(lang, "operations:checkTheFieldsAndTryAgain");
   if (status === 403)
-    return ar
-      ? "تعذّر تأكيد الطلب. أعد تحميل الصفحة وحاول مجددًا."
-      : "The request could not be verified. Reload and try again.";
-  return ar ? "تعذّر الاتصال بالخدمة. حاول مجددًا." : "The service could not be reached. Try again.";
+    return translate(lang, "operations:theRequestCouldNotBeVerified");
+  return translate(lang, "operations:theServiceCouldNotBeReached");
 }

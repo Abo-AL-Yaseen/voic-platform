@@ -2,9 +2,9 @@
 
 [![VOIC release verification](https://github.com/Abo-AL-Yaseen/voic-platform/actions/workflows/verification.yml/badge.svg?branch=mahmoud)](https://github.com/Abo-AL-Yaseen/voic-platform/actions/workflows/verification.yml)
 
-VOIC is a bilingual food-product discovery and supply-inquiry platform. This repository contains the hackathon and development implementation for local review. The project has no documented production deployment. [Release requirements and operational limits](docs/operations.md)
+VOIC is a multilingual food-product discovery and supply-inquiry platform. This repository contains the hackathon and development implementation for local review. The project has no documented production deployment. [Release requirements and operational limits](docs/operations.md)
 
-**نبذة عربية** — يتيح المشروع تصفّح المنتجات ومقارنتها، واستكشاف الوصفات وتعديل مقاديرها، والبحث عن نقاط البيع، وإرسال استفسارات التوريد. يدعم العربية افتراضيًا من اليمين إلى اليسار والإنجليزية من اليسار إلى اليمين.
+**نبذة عربية** — يتيح المشروع تصفّح المنتجات ومقارنتها، واستكشاف الوصفات وتعديل مقاديرها، والبحث عن نقاط البيع، وإرسال استفسارات التوريد. يدعم العربية افتراضيًا من اليمين إلى اليسار والإنجليزية والألمانية من اليسار إلى اليمين.
 
 ![English VOIC homepage with food and product photography](docs/assets/homepage.jpg)
 
@@ -14,7 +14,7 @@ VOIC is a bilingual food-product discovery and supply-inquiry platform. This rep
 
 | Area | What is available |
 | --- | --- |
-| Website and catalog | Arabic RTL and English LTR, published product pages, search, filters, comparison, and the guided product chooser. |
+| Website and catalog | Arabic RTL, English LTR, and German LTR, published product pages, search, filters, comparison, and the guided product chooser. |
 | Recipes and Sufra from Nablus | Published recipes with ingredient scaling. The Sufra planner builds a menu and estimates shopping quantities for an occasion, guest count and time budget. It supports sharing links and saving plans in the current browser on the same site origin. Plans are not synchronized with accounts. |
 | Points of sale | Interactive MapLibre map, searchable list, product and area filtering, directions and a staff store workspace. Seeded store/product associations are demo assignments, not live inventory. |
 | Business inquiries | Customers can manage drafts, submit supply inquiries after email verification and exchange replies with the company. Staff can manage submitted inquiries and keep internal notes. |
@@ -63,6 +63,8 @@ Migrations are explicit. Startup does not change the schema. From `backend/`, us
 1. Catalog via `pnpm.cmd catalog:seed`, with its development confirmation. [Catalog setup](backend/README.md#catalog-development-workflow)
 2. Published development pages and recipes via `node scripts/import-development-content.mjs`, after building to its expected output directory and setting its development confirmation. [Content import](docs/content-management.md#أوامر-الإعداد-والتحقق)
 3. Store records via `node dist/stores/seed-command.js seed`, with `check` for read-only verification. [Store seed and safe reruns](docs/store-locator.md#البيانات-والتشغيل-المحلي)
+
+For the German development migration and repeatable content import, follow the [localization setup](docs/localization.md#existing-development-database).
 
 MySQL data persists across app restarts. Uploaded editorial media is stored separately in the configured media directory. [Backup and restore](docs/operations.md)
 

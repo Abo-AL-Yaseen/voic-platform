@@ -1,3 +1,4 @@
+import { translate } from "../translations";
 ﻿import { ApiError } from "../services/api";
 import { pick, type Lang } from "../i18n";
 export default function ContentStatus({
@@ -10,7 +11,7 @@ export default function ContentStatus({
   if (query.isPending)
     return (
       <div className="content-feedback section-pad" role="status">
-        {pick(lang, "جارٍ تحميل المحتوى…", "Loading content…")}
+        {translate(lang, "content-status:loadingContent")}
       </div>
     );
   if (query.isError)
@@ -18,15 +19,11 @@ export default function ContentStatus({
       <div className="content-feedback section-pad" role="alert">
         <p>
           {query.error instanceof ApiError && query.error.status === 404
-            ? pick(lang, "هذا المحتوى غير متاح حاليًا.", "This content is currently unavailable.")
-            : pick(
-                lang,
-                "تعذر تحميل المحتوى. أعد المحاولة.",
-                "Could not load content. Please retry.",
-              )}
+            ? translate(lang, "content-status:thisContentIsCurrentlyUnavailable")
+            : translate(lang, "content-status:couldNotLoadContentPleaseRetry")}
         </p>
         <button className="button button-secondary" onClick={() => query.refetch()}>
-          {pick(lang, "إعادة المحاولة", "Retry")}
+          {translate(lang, "content-status:retry")}
         </button>
       </div>
     );

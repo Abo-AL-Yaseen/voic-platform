@@ -1,3 +1,4 @@
+import { translate } from "../translations";
 import { useState } from "react";
 import AppLink from "../components/AppLink";
 import { StatusBadge } from "../components/Feedback";
@@ -16,20 +17,15 @@ type Props = {
   inquiryId?: string;
   search?: string;
 };
-const text = (lang: Lang, ar: string, en: string) => msg(lang, { ar, en });
 export function AccountAccessPage({ lang, go, search = "" }: Props) {
   const returnTo = `/account${search}`;
   return (
     <main className="access-page section-pad">
       <div>
         <p className="eyebrow">VOIC</p>
-        <h1>{text(lang, "سجّل الدخول لعرض حسابك", "Sign in to view your account")}</h1>
+        <h1>{translate(lang, "account-pages-forms:signInToViewYourAccount")}</h1>
         <p>
-          {text(
-            lang,
-            "تبقى المنتجات والوصفات متاحة للجميع.",
-            "Products and recipes remain public.",
-          )}
+          {translate(lang, "account-pages-forms:productsAndRecipesRemainPublic")}
         </p>
         <div className="page-actions">
           <AppLink
@@ -37,14 +33,14 @@ export function AccountAccessPage({ lang, go, search = "" }: Props) {
             go={go}
             className="button button-primary"
           >
-            {text(lang, "تسجيل الدخول", "Sign in")}
+            {translate(lang, "account-pages-forms:signIn")}
           </AppLink>
           <AppLink
             href={withLang(`/register?returnTo=${encodeURIComponent(returnTo)}`, lang)}
             go={go}
             className="button button-secondary"
           >
-            {text(lang, "إنشاء حساب", "Create account")}
+            {translate(lang, "account-pages-forms:createAccount")}
           </AppLink>
         </div>
       </div>
@@ -76,18 +72,18 @@ export function AccountOverviewPage({ lang, go }: Props) {
     <AccountLayout lang={lang} go={go} active="/account">
       <PreviewHeader
         lang={lang}
-        title={text(lang, "نظرة عامة", "Account overview")}
+        title={translate(lang, "account-pages-forms:accountOverview")}
         description={user?.name || ""}
       />
       <div className="account-summary-grid">
         <section>
-          <span>{text(lang, "حالة البريد", "Email status")}</span>
+          <span>{translate(lang, "account-pages-forms:emailStatus")}</span>
           <StatusBadge
             status={user?.emailVerified ? "success" : "warning"}
             label={
               user?.emailVerified
-                ? text(lang, "تم التحقق", "Verified")
-                : text(lang, "لم يتم التحقق بعد", "Not verified yet")
+                ? translate(lang, "account-pages-forms:verified")
+                : translate(lang, "account-pages-forms:notVerifiedYet")
             }
           />
           <p>{user?.email}</p>
@@ -97,7 +93,7 @@ export function AccountOverviewPage({ lang, go }: Props) {
               go={go}
               href={withLang("/verify-email?returnTo=/account", lang)}
             >
-              {text(lang, "تحقق من البريد الإلكتروني", "Verify email")}
+              {translate(lang, "account-pages-forms:verifyEmail")}
             </AppLink>
           )}
         </section>
@@ -112,14 +108,14 @@ export function ProfilePage({ lang, go }: Props) {
   if (query.isPending)
     return (
       <p role="status" className="section-pad">
-        {text(lang, "جارٍ تحميل الملف…", "Loading profile…")}
+        {translate(lang, "account-pages-forms:loadingProfile")}
       </p>
     );
   if (query.isError || !query.data)
     return (
       <div className="section-pad" role="alert">
         {authFailure(query.error, lang)}{" "}
-        <button onClick={() => query.refetch()}>{text(lang, "إعادة المحاولة", "Retry")}</button>
+        <button onClick={() => query.refetch()}>{translate(lang, "account-pages-forms:retry")}</button>
       </div>
     );
   return <ProfileForm key={query.data.id} initial={query.data} lang={lang} go={go} save={save} />;
@@ -147,12 +143,8 @@ function ProfileForm({
     <AccountLayout lang={lang} go={go} active="/account/profile">
       <PreviewHeader
         lang={lang}
-        title={text(lang, "الملف الشخصي", "Profile")}
-        description={text(
-          lang,
-          "حدّث اسمك وبيانات التواصل الخاصة بك.",
-          "Update your name and contact details.",
-        )}
+        title={translate(lang, "account-pages-forms:profile")}
+        description={translate(lang, "account-pages-forms:updateYourNameAndContactDetails")}
       />
       <form
         className="workspace-form"
@@ -176,23 +168,23 @@ function ProfileForm({
       >
         <div className="form-grid">
           <TextField
-            label={text(lang, "الاسم الكامل", "Full name")}
+            label={translate(lang, "account-pages-forms:fullName")}
             value={values.name}
             onChange={(e) => set("name", e.target.value)}
             required
             maxLength={100}
           />
           <SelectField
-            label={text(lang, "نوع الحساب", "Account type")}
+            label={translate(lang, "account-pages-forms:accountType")}
             value={values.kind}
             onChange={(e) => set("kind", e.target.value)}
           >
-            <option value="individual">{text(lang, "فرد", "Individual")}</option>
-            <option value="company">{text(lang, "شركة", "Company")}</option>
+            <option value="individual">{translate(lang, "account-pages-forms:individual")}</option>
+            <option value="company">{translate(lang, "account-pages-forms:company")}</option>
           </SelectField>
           {values.kind === "company" && (
             <TextField
-              label={text(lang, "اسم الشركة", "Company name")}
+              label={translate(lang, "account-pages-forms:companyName")}
               value={values.company || ""}
               onChange={(e) => set("company", e.target.value)}
               required
@@ -200,38 +192,34 @@ function ProfileForm({
             />
           )}
           <TextField
-            label={text(lang, "الدولة", "Country")}
+            label={translate(lang, "account-pages-forms:country")}
             value={values.country}
             onChange={(e) => set("country", e.target.value)}
             required
             maxLength={100}
           />
           <TextField
-            label={text(lang, "الهاتف (اختياري)", "Phone (optional)")}
+            label={translate(lang, "account-pages-forms:phoneOptional")}
             value={values.phone || ""}
             onChange={(e) => set("phone", e.target.value)}
             maxLength={40}
           />
           <TextField
-            label={text(lang, "البريد الإلكتروني", "Email")}
+            label={translate(lang, "account-pages-forms:email")}
             value={initial.email}
             disabled
-            hint={text(
-              lang,
-              "هذا هو البريد المرتبط بتسجيل الدخول وتأكيد حسابك.",
-              "This email is used to sign in and verify your account.",
-            )}
+            hint={translate(lang, "account-pages-forms:thisEmailIsUsedToSignInAnd")}
           />
         </div>
         <div className="page-actions">
           <button className="button button-primary" disabled={save.isPending}>
-            {text(lang, "حفظ التغييرات", "Save changes")}
+            {translate(lang, "account-pages-forms:saveChanges")}
           </button>
           <button className="button button-secondary" type="reset">
-            {text(lang, "إلغاء", "Cancel")}
+            {translate(lang, "account-pages-forms:cancel")}
           </button>
         </div>
-        {save.isSuccess && <p role="status">{text(lang, "حُفظت التغييرات.", "Changes saved.")}</p>}
+        {save.isSuccess && <p role="status">{translate(lang, "account-pages-forms:changesSaved")}</p>}
         {save.error && <p role="alert">{authFailure(save.error, lang)}</p>}
       </form>
     </AccountLayout>
@@ -247,12 +235,8 @@ export function SecurityPage({ lang, go }: Props) {
     <AccountLayout lang={lang} go={go} active="/account/security">
       <PreviewHeader
         lang={lang}
-        title={text(lang, "أمان الحساب", "Account security")}
-        description={text(
-          lang,
-          "تغيير كلمة المرور يلغي جميع جلسات الحساب ويطلب تسجيل الدخول مجددًا.",
-          "Changing your password revokes every account session and requires sign-in again.",
-        )}
+        title={translate(lang, "account-pages-forms:accountSecurity")}
+        description={translate(lang, "account-pages-forms:changingYourPasswordRevokesEveryAccountSessionAnd")}
       />
       <form
         className="workspace-form compact-form"
@@ -260,7 +244,7 @@ export function SecurityPage({ lang, go }: Props) {
           e.preventDefault();
           if (change.isPending) return;
           if (values.password !== values.confirm) {
-            setError(text(lang, "كلمتا المرور غير متطابقتين.", "Passwords do not match."));
+            setError(translate(lang, "account-pages-forms:passwordsDoNotMatch"));
             return;
           }
           setError("");
@@ -275,7 +259,7 @@ export function SecurityPage({ lang, go }: Props) {
       >
         <PasswordField
           lang={lang}
-          label={text(lang, "كلمة المرور الحالية", "Current password")}
+          label={translate(lang, "account-pages-forms:currentPassword")}
           autoComplete="current-password"
           value={values.currentPassword}
           onChange={(e) => set("currentPassword", e.target.value)}
@@ -284,18 +268,18 @@ export function SecurityPage({ lang, go }: Props) {
         />
         <PasswordField
           lang={lang}
-          label={text(lang, "كلمة المرور الجديدة", "New password")}
+          label={translate(lang, "account-pages-forms:newPassword")}
           autoComplete="new-password"
           value={values.password}
           onChange={(e) => set("password", e.target.value)}
           required
           minLength={15}
           maxLength={128}
-          hint={text(lang, "15 محرفًا على الأقل.", "At least 15 characters.")}
+          hint={translate(lang, "account-pages-forms:atLeast15Characters")}
         />
         <PasswordField
           lang={lang}
-          label={text(lang, "تأكيد كلمة المرور", "Confirm password")}
+          label={translate(lang, "account-pages-forms:confirmPassword")}
           autoComplete="new-password"
           value={values.confirm}
           onChange={(e) => set("confirm", e.target.value)}
@@ -304,12 +288,12 @@ export function SecurityPage({ lang, go }: Props) {
           maxLength={128}
         />
         <button className="button button-primary" disabled={change.isPending}>
-          {text(lang, "تحديث كلمة المرور", "Update password")}
+          {translate(lang, "account-pages-forms:updatePassword")}
         </button>
         {(error || change.error) && <p role="alert">{error || authFailure(change.error, lang)}</p>}
       </form>
       <section className="workspace-section">
-        <h2>{text(lang, "الجلسة الحالية", "Current session")}</h2>
+        <h2>{translate(lang, "account-pages-forms:currentSession")}</h2>
         <button
           className="button button-secondary"
           disabled={logout.isPending}
@@ -320,7 +304,7 @@ export function SecurityPage({ lang, go }: Props) {
             } catch {}
           }}
         >
-          {text(lang, "تسجيل الخروج من هذه الجلسة", "Log out of this session")}
+          {translate(lang, "account-pages-forms:logOutOfThisSession")}
         </button>
         {logout.error && <p role="alert">{authFailure(logout.error, lang)}</p>}
       </section>

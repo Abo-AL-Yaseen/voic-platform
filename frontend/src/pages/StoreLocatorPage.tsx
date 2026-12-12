@@ -1,3 +1,4 @@
+import { translate, translateCount } from "../translations";
 import { Fragment, lazy, Suspense, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import LocatorIcon from "../components/LocatorIcon";
 import AppLink from "../components/AppLink";
@@ -51,7 +52,7 @@ function StoreCard({
           <strong><bdi>{store.name}</bdi></strong>
           <span className="locator-address">
             {[store.address, mapLabel(lang, store.city), mapLabel(lang, store.country)].map((part, index) => (
-              <Fragment key={index}>{index > 0 && pick(lang, "، ", ", ")}<bdi>{part}</bdi></Fragment>
+              <Fragment key={index}>{index > 0 && translate(lang, "store-locator-page:text")}<bdi>{part}</bdi></Fragment>
             ))}
           </span>
         </span>
@@ -60,13 +61,13 @@ function StoreCard({
       {(approximate || missing || (coordinates && position)) && (
         <div className="locator-location-meta">
           {(approximate || missing) && <span>{approximate
-            ? pick(lang, "موقع تقريبي", "Approximate location")
-            : pick(lang, "الموقع غير محدد", "Location unavailable")}</span>}
-          {coordinates && position && <span>{formatDistance(position, coordinates, lang)} · {pick(lang, "خط مستقيم", "straight line")}</span>}
+            ? translate(lang, "store-locator-page:approximateLocation")
+            : translate(lang, "store-locator-page:locationUnavailable")}</span>}
+          {coordinates && position && <span>{formatDistance(position, coordinates, lang)} · {translate(lang, "store-locator-page:straightLine")}</span>}
         </div>
       )}
       {thumbnails.length > 0 && (
-        <ul className={"locator-store-products" + (selected ? " is-expanded" : "")} aria-label={pick(lang, "المنتجات المرتبطة", "Associated products")}>
+        <ul className={"locator-store-products" + (selected ? " is-expanded" : "")} aria-label={translate(lang, "store-locator-page:associatedProducts")}>
           {thumbnails.map((product) => (
             <li key={product.id} title={product.name}>
               {product.image ? <img src={product.image} alt="" width={38} height={38} loading="lazy" />
@@ -83,13 +84,13 @@ function StoreCard({
           {destination ? (
             <a className="button button-primary locator-directions" href={destination} target="_blank" rel="noopener noreferrer">
               <LocatorIcon name={approximate ? "map" : "compass"} size={18} />
-              {approximate ? pick(lang, "عرض المنطقة", "View area") : pick(lang, "الاتجاهات", "Directions")}
+              {approximate ? translate(lang, "store-locator-page:viewArea") : translate(lang, "store-locator-page:directions")}
             </a>
           ) : (
             <button className="button button-primary locator-directions" type="button" onClick={async () => {
               try { await navigator.clipboard.writeText(address); setCopied(true); }
               catch { setCopied(false); }
-            }}>{copied ? pick(lang, "تم نسخ العنوان", "Address copied") : pick(lang, "نسخ العنوان", "Copy address")}</button>
+            }}>{copied ? translate(lang, "store-locator-page:addressCopied") : translate(lang, "store-locator-page:copyAddress")}</button>
           )}
         </div>
       )}
@@ -170,72 +171,72 @@ export default function StoreLocatorPage({ lang, search, go, updateSearch }: {
   }
 
   const locationFeedback = location === "denied"
-    ? pick(lang, "لم تُمنح صلاحية الموقع. يمكنك اختيار المدينة أو البحث بالعنوان.", "Location permission was denied. Search by address or choose a city.")
+    ? translate(lang, "store-locator-page:locationPermissionWasDeniedSearchByAddressOr")
     : location === "unavailable"
-      ? pick(lang, "تعذّر تحديد موقعك. يمكنك مواصلة البحث بالمدينة أو العنوان.", "Your location is unavailable. You can still search by city or address.")
-      : location === "requesting" ? pick(lang, "جارٍ تحديد موقعك…", "Finding your location…") : "";
+      ? translate(lang, "store-locator-page:yourLocationIsUnavailableYouCanStillSearch")
+      : location === "requesting" ? translate(lang, "store-locator-page:findingYourLocation") : "";
 
   const product = products.get(filters.product);
   return (
     <main id="main-content" className="locator-page section-pad">
       <header className="locator-heading">
-        <div><AppLink go={go} href={withLang("/products", lang)} className="locator-back">{pick(lang, "المنتجات", "Products")}</AppLink>
-          <h1>{pick(lang, "نقاط البيع", "Points of sale")}</h1>
+        <div><AppLink go={go} href={withLang("/products", lang)} className="locator-back">{translate(lang, "store-locator-page:products")}</AppLink>
+          <h1>{translate(lang, "store-locator-page:pointsOfSale")}</h1>
         </div>
-        <p>{pick(lang, "اعثر على متجر يبيع منتجات VOIC بالقرب منك.", "Find a store for your VOIC products.")}</p>
+        <p>{translate(lang, "store-locator-page:findAStoreForYourVoicProducts")}</p>
       </header>
-      <section className={"locator-workspace locator-sheet-" + sheet} aria-label={pick(lang, "البحث عن متاجر", "Find stores")}>
-        <div className="locator-filters" role="group" aria-label={pick(lang, "تصفية المتاجر", "Filter stores")}>
+      <section className={"locator-workspace locator-sheet-" + sheet} aria-label={translate(lang, "store-locator-page:findStores")}>
+        <div className="locator-filters" role="group" aria-label={translate(lang, "store-locator-page:filterStores")}>
           <label className="locator-filter locator-product-filter">
-            <span id="locator-product-label">{pick(lang, "المنتج", "Product")}</span>
+            <span id="locator-product-label">{translate(lang, "store-locator-page:product")}</span>
             <span className="locator-filter-control">
               {product?.image ? <img src={product.image} alt="" width={24} height={24} /> : <LocatorIcon name="products" size={17} />}
               <select aria-labelledby="locator-product-label" value={filters.product} onChange={(event) => update({ ...filters, product: event.target.value })}>
-                <option value="">{pick(lang, "كل المنتجات", "All products")}</option>
+                <option value="">{translate(lang, "store-locator-page:allProducts")}</option>
                 {filters.product && !product && <option value={filters.product}>{results.data
-                  ? pick(lang, "المنتج غير متاح", "Product unavailable") : pick(lang, "المنتج المحدد", "Selected product")}</option>}
+                  ? translate(lang, "store-locator-page:productUnavailable") : translate(lang, "store-locator-page:selectedProduct")}</option>}
                 {Array.from(products.values(), (item) => <option key={item.id} value={item.id}>{item.name}</option>)}
               </select>
             </span>
           </label>
           <label className="locator-filter">
-            <span id="locator-area-label">{pick(lang, "المدينة أو الولاية", "City or region")}</span>
+            <span id="locator-area-label">{translate(lang, "store-locator-page:cityOrRegion")}</span>
             <span className="locator-filter-control">
               <LocatorIcon name="pin" size={16} />
               <select aria-labelledby="locator-area-label" value={areaValue} onChange={(event) => {
                 const [region, city] = JSON.parse(event.target.value) as [string, string];
                 update({ ...filters, region, city });
               }}>
-                <option value={JSON.stringify(["", ""])}>{pick(lang, "كل المناطق", "All areas")}</option>
+                <option value={JSON.stringify(["", ""])}>{translate(lang, "store-locator-page:allAreas")}</option>
                 {(filters.region || filters.city) && !areaAvailable && <option value={areaValue}>
                   {mapLabel(lang, filters.city || filters.region)}
                 </option>}
                 {areas.map(({ region, cities }) => <optgroup key={region} label={mapLabel(lang, region)}>
-                  <option value={JSON.stringify([region, ""])}>{mapLabel(lang, region)} · {pick(lang, "الولاية", "region")}</option>
+                  <option value={JSON.stringify([region, ""])}>{mapLabel(lang, region)} · {translate(lang, "store-locator-page:region")}</option>
                   {cities.map((city) => <option key={city} value={JSON.stringify([region, city])}>{mapLabel(lang, city)}</option>)}
                 </optgroup>)}
               </select>
             </span>
           </label>
           <label className="locator-filter locator-search-filter">
-            <span id="locator-search-label">{pick(lang, "بحث", "Search")}</span>
+            <span id="locator-search-label">{translate(lang, "store-locator-page:search")}</span>
             <span className="locator-filter-control"><LocatorIcon name="search" size={17} /><input type="search" aria-labelledby="locator-search-label" value={filters.q} maxLength={160}
-              placeholder={pick(lang, "اسم أو عنوان", "Name or address")}
+              placeholder={translate(lang, "store-locator-page:nameOrAddress")}
               onChange={(event) => update({ ...filters, q: event.target.value })} /></span>
           </label>
           <button type="button" className="locator-reset" disabled={!changed}
-            onClick={() => update(emptyStoreFilters)} title={pick(lang, "مسح الفلاتر", "Reset filters")}>
-            <LocatorIcon name="reset" size={16} /><span>{pick(lang, "مسح", "Reset")}</span>
+            onClick={() => update(emptyStoreFilters)} title={translate(lang, "store-locator-page:resetFilters")}>
+            <LocatorIcon name="reset" size={16} /><span>{translate(lang, "store-locator-page:reset")}</span>
           </button>
         </div>
         <div className="locator-map-stage">
-          <Suspense fallback={<div className="locator-map-notice" role="status">{pick(lang, "جارٍ تحميل الخريطة…", "Loading map…")}</div>}>
+          <Suspense fallback={<div className="locator-map-notice" role="status">{translate(lang, "store-locator-page:loadingMap")}</div>}>
             <StoreMap lang={lang} stores={points} selected={selected} userPosition={position} locate={locate} onSelect={select} />
           </Suspense>
         </div>
-        <aside className="locator-results" aria-label={pick(lang, "نتائج البحث", "Search results")}>
+        <aside className="locator-results" aria-label={translate(lang, "store-locator-page:searchResults")}>
           <button type="button" className="locator-sheet-handle" aria-controls={items.length ? "locator-store-results" : undefined}
-            aria-expanded={sheet !== "peek"} aria-label={sheet === "peek" ? pick(lang, "توسيع النتائج", "Expand results") : pick(lang, "طي النتائج", "Collapse results")}
+            aria-expanded={sheet !== "peek"} aria-label={sheet === "peek" ? translate(lang, "store-locator-page:expandResults") : translate(lang, "store-locator-page:collapseResults")}
             onClick={() => {
               if (dragHandled.current) { dragHandled.current = false; return; }
               setSheet(sheet === "peek" ? "expanded" : "peek");
@@ -257,40 +258,42 @@ export default function StoreLocatorPage({ lang, search, go, updateSearch }: {
             <h2>
               <span role="status">
                 {results.isPlaceholderData || deferred !== filters
-                  ? pick(lang, "جارٍ تحديث النتائج…", "Updating results…")
+                  ? translate(lang, "store-locator-page:updatingResults")
                   : results.data && !results.isError ? (
-                    <>{resultCount(results.data.total, lang)}{product && <>{pick(lang, " لمنتج ", " for ")}<bdi>{product.name}</bdi></>}</>
-                  ) : pick(lang, "المتاجر", "Stores")}
+                    lang === "de"
+                        ? translateCount(lang, product ? "common:storesFor" : "common:stores", results.data.total, { product: product?.name })
+                        : <>{resultCount(results.data.total, lang)}{product && <>{translate(lang, "store-locator-page:for")}<bdi>{product.name}</bdi></>}</>
+                  ) : translate(lang, "store-locator-page:stores")}
               </span>
             </h2>
-            <div className="locator-views" role="group" aria-label={pick(lang, "طريقة العرض", "Results view")}>
-              <button type="button" aria-pressed={sheet !== "list"} onClick={() => setSheet("peek")}><LocatorIcon name="map" size={16} />{pick(lang, "خريطة", "Map")}</button>
-              <button type="button" aria-pressed={sheet === "list"} onClick={() => setSheet("list")}><LocatorIcon name="list" size={16} />{pick(lang, "قائمة", "List")}</button>
+            <div className="locator-views" role="group" aria-label={translate(lang, "store-locator-page:resultsView")}>
+              <button type="button" aria-pressed={sheet !== "list"} onClick={() => setSheet("peek")}><LocatorIcon name="map" size={16} />{translate(lang, "store-locator-page:map")}</button>
+              <button type="button" aria-pressed={sheet === "list"} onClick={() => setSheet("list")}><LocatorIcon name="list" size={16} />{translate(lang, "store-locator-page:list")}</button>
             </div>
           </header>
           {locationFeedback && <div className="locator-feedback" role="status">{locationFeedback}</div>}
           {results.isError && <div className="locator-results-message" role="alert">
-            <strong>{pick(lang, "تعذّر تحميل المتاجر", "Stores could not be loaded")}</strong>
-            <button type="button" className="locator-outline" onClick={() => void results.refetch()}>{pick(lang, "إعادة المحاولة", "Retry")}</button>
+            <strong>{translate(lang, "store-locator-page:storesCouldNotBeLoaded")}</strong>
+            <button type="button" className="locator-outline" onClick={() => void results.refetch()}>{translate(lang, "store-locator-page:retry")}</button>
           </div>}
-          {results.isPending && <div className="locator-results-message" role="status">{pick(lang, "جارٍ تحميل المتاجر…", "Loading stores…")}</div>}
+          {results.isPending && <div className="locator-results-message" role="status">{translate(lang, "store-locator-page:loadingStores")}</div>}
           {!results.isError && !results.isPending && !items.length && (
             <div className="locator-results-message">
               <LocatorIcon name="search" size={25} />
-              <strong>{pick(lang, "لا توجد متاجر مطابقة", "No matching stores")}</strong>
-              <p>{pick(lang, "جرّب منتجًا آخر أو منطقة أوسع.", "Try another product or a wider area.")}</p>
-              {changed && <button type="button" className="locator-outline" onClick={() => update(emptyStoreFilters)}>{pick(lang, "مسح الفلاتر", "Clear filters")}</button>}
+              <strong>{translate(lang, "store-locator-page:noMatchingStores")}</strong>
+              <p>{translate(lang, "store-locator-page:tryAnotherProductOrAWiderArea")}</p>
+              {changed && <button type="button" className="locator-outline" onClick={() => update(emptyStoreFilters)}>{translate(lang, "store-locator-page:clearFilters")}</button>}
             </div>
           )}
           {items.length > 0 && <>
             <ul className="locator-store-results" id="locator-store-results" ref={resultList}
-              aria-busy={results.isFetching} tabIndex={0} aria-label={pick(lang, "المتاجر المطابقة", "Matching stores")}>
+              aria-busy={results.isFetching} tabIndex={0} aria-label={translate(lang, "store-locator-page:matchingStores")}>
               {items.map((store) => <StoreCard key={store.id} store={store} lang={lang} products={products} position={position}
                 short={peek === store.id} selected={selected === store.id} select={() => select(store.id)} />)}
             </ul>
-            {items.length > 1 && <button className="locator-show-all locator-outline" type="button" onClick={() => setSheet("expanded")}>{pick(lang, "عرض كل المتاجر", "Show all stores")}</button>}
+            {items.length > 1 && <button className="locator-show-all locator-outline" type="button" onClick={() => setSheet("expanded")}>{translate(lang, "store-locator-page:showAllStores")}</button>}
           </>}
-          <p className="locator-stock-note">{pick(lang, "اسأل المتجر عن توفّر المنتج قبل الزيارة.", "Check product availability with the store before visiting.")}</p>
+          <p className="locator-stock-note">{translate(lang, "store-locator-page:checkProductAvailabilityWithTheStoreBeforeVisiting")}</p>
         </aside>
       </section>
     </main>

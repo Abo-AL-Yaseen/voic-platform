@@ -1,7 +1,8 @@
+import type { Lang as Locale } from "../locale";
 import type { InquiryFields, InquiryItem, SaveInquiry } from "../services/inquiries";
 export function inquiryPayload(
   revision: number,
-  lang: "ar" | "en",
+  lang: Locale,
   fields: InquiryFields,
   items: InquiryItem[],
 ): SaveInquiry {

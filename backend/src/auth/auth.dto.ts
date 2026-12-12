@@ -1,3 +1,4 @@
+import { locales, type Locale } from "../locales.js";
 import {
   IsEmail,
   IsIn,
@@ -21,7 +22,7 @@ export class ProfileDto {
   @IsOptional() @IsString() @MaxLength(40) phone?: string;
 }
 export class ContextDto {
-  @IsOptional() @IsIn(["ar", "en"]) lang?: "ar" | "en";
+  @IsOptional() @IsIn(locales) lang?: Locale;
   @IsOptional() @IsString() @MaxLength(2000) returnTo?: string;
 }
 export class EmailDto extends ContextDto {
@@ -36,7 +37,7 @@ export class RegisterDto extends ProfileDto {
   @Matches(/^[\x21-\x7e]+$/)
   email!: string;
   @IsString() @Length(15, 128) password!: string;
-  @IsOptional() @IsIn(["ar", "en"]) lang?: "ar" | "en";
+  @IsOptional() @IsIn(locales) lang?: Locale;
   @IsOptional() @IsString() @MaxLength(2000) returnTo?: string;
 }
 export class LoginDto {

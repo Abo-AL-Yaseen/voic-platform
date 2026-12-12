@@ -1,3 +1,5 @@
+import { localeSuffix, localeCodes, locales } from "../locale";
+import { translate } from "../translations";
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import StaffProductIdentity from "../components/StaffProductIdentity";
 import ProductEditorFields, { ProductPicture, type ProductSection } from "../components/ProductEditorFields";
@@ -35,23 +37,23 @@ import {
   type Media,
 } from "../services/editorial";
 import { pick, withLang, type Lang } from "../i18n";
-const names: Record<string, [string, string]> = {
-  products: ["المنتجات", "Products"],
-  categories: ["الفئات", "Categories"],
-  uses: ["الاستخدامات", "Uses"],
-  recipes: ["الوصفات", "Recipes"],
-  pages: ["محتوى الصفحات", "Page content"],
-  media: ["الوسائط", "Media"],
+const names: Record<string, [string, string, string]> = {
+  products: ["المنتجات", "Products", "Produkte"],
+  categories: ["الفئات", "Categories", "Kategorien"],
+  uses: ["الاستخدامات", "Uses", "Verwendung"],
+  recipes: ["الوصفات", "Recipes", "Rezepte"],
+  pages: ["محتوى الصفحات", "Page content", "Seiteninhalte"],
+  media: ["الوسائط", "Media", "Medien"],
 };
-const label = (kind: string, lang: Lang) => names[kind]?.[lang === "ar" ? 0 : 1] || kind;
+const label = (kind: string, lang: Lang) => names[kind]?.[lang === "ar" ? 0 : lang === "de" ? 2 : 1] || kind;
 const route = (kind: string) => (kind === "pages" ? "content" : kind);
 const singular = {
   products: ["منتج", "product"], recipes: ["وصفة", "recipe"],
   categories: ["فئة", "category"], uses: ["استخدام", "use"], pages: ["صفحة", "page"],
 };
 const addLabels = {
-  products: ["إضافة منتج", "Add product"], recipes: ["إضافة وصفة", "Add recipe"],
-  categories: ["إضافة فئة", "Add category"], uses: ["إضافة استخدام", "Add use"],
+  products: ["إضافة منتج", "Add product", "Produkt hinzufügen"], recipes: ["إضافة وصفة", "Add recipe", "Rezept hinzufügen"],
+  categories: ["إضافة فئة", "Add category", "Kategorie hinzufügen"], uses: ["إضافة استخدام", "Add use", "Verwendungszweck hinzufügen"],
 };
 const initial = (kind: ContentKind): Body =>
   kind === "products"
@@ -94,13 +96,9 @@ type Props = { lang: Lang; go: (href: string) => void; path: string; search: str
 export function ContentDashboard({ lang, go }: { lang: Lang; go: Props["go"] }) {
   return (
     <>
-      <h1>{pick(lang, "إدارة المحتوى", "Content management")}</h1>
+      <h1>{translate(lang, "editorial-pages:contentManagement")}</h1>
       <p>
-        {pick(
-          lang,
-          "مسودات ومراجعة ونشر بإذن المسؤول. دليل العملاء العام للموظفين غير متصل.",
-          "Drafts, review and administrator publication. The general staff customer directory remains disconnected.",
-        )}
+        {translate(lang, "editorial-pages:draftsReviewAndAdministratorPublicationTheGeneralStaff")}
       </p>
       <div className="staff-overview-grid">
         {Object.keys(names).map((k) => (
@@ -147,10 +145,10 @@ export default function EditorialWorkspace({ lang, go, path, search }: Props) {
             } catch {}
           }}
         >
-          {pick(lang, "تسجيل الخروج", "Log out")}
+          {translate(lang, "editorial-pages:logOut")}
         </button>
         <AppLink go={go} href={withLang("/staff", lang)}>
-          {pick(lang, "لوحة الموظفين", "Staff dashboard")}
+          {translate(lang, "editorial-pages:staffDashboard")}
         </AppLink>
       </div>
       {!id && !unavailable && (
@@ -160,9 +158,9 @@ export default function EditorialWorkspace({ lang, go, path, search }: Props) {
       )}
       {unavailable ? (
         <section className="cms-message">
-          <h1>{pick(lang, "الصفحة غير موجودة", "Page not found")}</h1>
+          <h1>{translate(lang, "editorial-pages:pageNotFound")}</h1>
           <AppLink className="text-link" go={go} href={withLang(listPath, lang)}>
-            {pick(lang, "العودة إلى القائمة", "Back to list")}
+            {translate(lang, "editorial-pages:backToList")}
           </AppLink>
         </section>
       ) : kind === "media" ? (
@@ -243,7 +241,7 @@ function EditorialList({
             go={go}
             href={editorHref("new")}
           >
-            {pick(lang, addLabels[kind][0], addLabels[kind][1])}
+            {addLabels[kind][lang === "ar" ? 0 : lang === "de" ? 2 : 1]}
           </AppLink>
         )}
         <button
@@ -254,12 +252,12 @@ function EditorialList({
             setPreviewRefresh((previous) => previous + 1);
           }}
         >
-          {pick(lang, "تحديث", "Refresh")}
+          {translate(lang, "editorial-pages:refresh")}
         </button>
       </div>
       {metadata.error && <p role="alert">{editorialFailure(metadata.error, lang)}{" "}
         <button type="button" className="text-link" onClick={() => void metadata.refetch()}>
-          {pick(lang, "إعادة المحاولة", "Retry")}
+          {translate(lang, "editorial-pages:retry")}
         </button>
       </p>}
       {archivedNotice && <p role="status">{archivedNotice}</p>}
@@ -272,44 +270,44 @@ function EditorialList({
         }}
       >
         <TextField
-          label={pick(lang, "بحث بالاسم", "Search by name")}
+          label={translate(lang, "editorial-pages:searchByName")}
           value={searchText}
           maxLength={100}
           onChange={(e) => setSearchText(e.target.value)}
         />
         <SelectField
-          label={pick(lang, "حالة التحرير", "Editorial state")}
+          label={translate(lang, "editorial-pages:editorialState")}
           value={status}
           onChange={(e) => setStatus(e.target.value)}
         >
           {[
-            ["", "الكل", "All"],
-            ["draft", "مسودة", "Draft"],
-            ["review", "بانتظار المراجعة", "In review"],
-            ["published", "منشور", "Published"],
-            ["archived", "مؤرشف", "Archived"],
-          ].map(([v, ar, en]) => (
+            ["", "الكل", "All", "Alle"],
+            ["draft", "مسودة", "Draft", "Entwurf"],
+            ["review", "بانتظار المراجعة", "In review", "In Prüfung"],
+            ["published", "منشور", "Published", "Veröffentlicht"],
+            ["archived", "مؤرشف", "Archived", "Archiviert"],
+          ].map(([v, ar, en, de]) => (
             <option key={v} value={v}>
-              {pick(lang, ar, en)}
+              {{ ar, en, de }[lang]}
             </option>
           ))}
         </SelectField>
         {products ? (
           <div className="staff-product-actions">
             <button type="submit" className="button button-secondary">
-              {pick(lang, "تطبيق", "Apply")}
+              {translate(lang, "editorial-pages:apply")}
             </button>
           </div>
         ) : (
           <button type="submit" className="button button-secondary">
-            {pick(lang, "تطبيق", "Apply")}
+            {translate(lang, "editorial-pages:apply")}
           </button>
         )}
       </form>
       {products && (
         <>
           <p className="staff-list-progress" role="status">
-            {q.isFetching ? pick(lang, "جارٍ تحميل المنتجات…", "Loading products…") : ""}
+            {q.isFetching ? translate(lang, "editorial-pages:loadingProducts") : ""}
           </p>
         </>
       )}
@@ -321,7 +319,7 @@ function EditorialList({
       >
         {q.isPending ? (
           products ? null : (
-            <p role="status">{pick(lang, "جارٍ التحميل…", "Loading…")}</p>
+            <p role="status">{translate(lang, "editorial-pages:loading")}</p>
           )
         ) : q.error ? (
           <div role="alert">
@@ -332,7 +330,7 @@ function EditorialList({
                 q.refetch();
               }}
             >
-              {pick(lang, "إعادة المحاولة", "Retry")}
+              {translate(lang, "editorial-pages:retry")}
             </button>
           </div>
         ) : (
@@ -343,7 +341,7 @@ function EditorialList({
                 tabIndex={products ? -1 : undefined}
               >
                 {lang === "ar" ? (
-                  <>{pick(lang, "عدد النتائج", "Results")} <bdi>{new Intl.NumberFormat(lang).format(q.data.total)}</bdi></>
+                  <>{translate(lang, "editorial-pages:results")} <bdi>{new Intl.NumberFormat(lang).format(q.data.total)}</bdi></>
                 ) : (
                   <><bdi>{q.data.total}</bdi> {q.data.total === 1 ? singular[kind][1] : label(kind, lang).toLowerCase()}</>
                 )}
@@ -351,10 +349,10 @@ function EditorialList({
               {!q.data.items.length ? (
                 <div className="cms-empty">
                   <p>{filters.q || filters.status
-                    ? pick(lang, "لم نجد نتائج. جرّب اسمًا آخر أو امسح عوامل التصفية.", "No matches. Try another name or clear the filters.")
-                    : pick(lang, "لا توجد عناصر بعد.", "There are no items yet.")}</p>
+                    ? translate(lang, "editorial-pages:noMatchesTryAnotherNameOrClearThe")
+                    : translate(lang, "editorial-pages:thereAreNoItemsYet")}</p>
                   {(filters.q || filters.status) && <button type="button" className="text-link" onClick={() => go(withLang(`/staff/${route(kind)}`, lang))}>
-                    {pick(lang, "مسح عوامل التصفية", "Clear filters")}
+                    {translate(lang, "editorial-pages:clearFilters")}
                   </button>}
                 </div>
               ) : (
@@ -362,15 +360,15 @@ function EditorialList({
                   className="responsive-table"
                   role={products ? "region" : undefined}
                   tabIndex={products ? 0 : undefined}
-                  aria-label={products ? pick(lang, "قائمة المنتجات", "Product list") : undefined}
+                  aria-label={products ? translate(lang, "editorial-pages:productList") : undefined}
                 >
                   <table className="data-table cms-management-table">
                     <thead>
                       <tr>
                         {[
-                          pick(lang, "الاسم", "Name"),
-                          pick(lang, "الحالة", "State"),
-                          pick(lang, "الإجراءات", "Actions"),
+                          translate(lang, "editorial-pages:name"),
+                          translate(lang, "editorial-pages:state"),
+                          translate(lang, "editorial-pages:actions"),
                         ].map((x) => (
                           <th scope="col" key={x}>
                             {x}
@@ -381,7 +379,7 @@ function EditorialList({
                     <tbody>
                       {q.data.items.map((i) => {
                         const name = savedName(i, lang) || savedName(i, lang === "ar" ? "en" : "ar") ||
-                          (kind === "pages" ? i.id : pick(lang, "مسودة دون اسم", "Untitled draft"));
+                          (kind === "pages" ? i.id : translate(lang, "editorial-pages:untitledDraft"));
                         const href = editorHref(i.id);
                         return (
                         <tr key={i.id}>
@@ -412,21 +410,21 @@ function EditorialList({
                           </td>
                           <td>
                             <span className="cms-state-pill">{i.archived
-                              ? pick(lang, "مؤرشف", "Archived")
+                              ? translate(lang, "editorial-pages:archived")
                               : i.review
-                                ? pick(lang, "بانتظار المراجعة", "In review")
+                                ? translate(lang, "editorial-pages:inReview")
                                 : i.published
-                                  ? i.changed ? pick(lang, "منشور · مسودة جديدة", "Published · draft changes") : pick(lang, "منشور", "Published")
-                                  : pick(lang, "مسودة", "Draft")}</span>
+                                  ? i.changed ? translate(lang, "editorial-pages:publishedDraftChanges") : translate(lang, "editorial-pages:published")
+                                  : translate(lang, "editorial-pages:draft")}</span>
                           </td>
                           <td>
                             <div className="cms-inline-actions">
                               <AppLink go={go} href={href} className="text-link">
-                                {permissions?.canWrite && !i.archived ? pick(lang, "تعديل", "Edit") : pick(lang, "عرض", "View")}
+                                {permissions?.canWrite && !i.archived ? translate(lang, "editorial-pages:edit") : translate(lang, "editorial-pages:view")}
                               </AppLink>
                               {kind !== "pages" && permissions?.canWrite && permissions.canPublish && !i.archived &&
                                 <button type="button" className="text-link" onClick={() => setArchive(i)}>
-                                  {pick(lang, "أرشفة", "Archive")}
+                                  {translate(lang, "editorial-pages:archive")}
                                 </button>}
                             </div>
                           </td>
@@ -450,10 +448,10 @@ function EditorialList({
       </EditorialListResults>
       {archive && <ArchiveDialog kind={kind} id={archive.id} version={archive.version}
         published={archive.published} lang={lang}
-        name={savedName(archive, lang) || savedName(archive, lang === "ar" ? "en" : "ar") || pick(lang, "مسودة دون اسم", "Untitled draft")}
+        name={savedName(archive, lang) || savedName(archive, lang === "ar" ? "en" : "ar") || translate(lang, "editorial-pages:untitledDraft")}
         close={() => setArchive(undefined)} onArchived={() => {
           setArchive(undefined);
-          setArchivedNotice(pick(lang, "أُرشف السجل. تبقى مراجعاته في السجل.", "Item archived. Its revision history is retained."));
+          setArchivedNotice(translate(lang, "editorial-pages:itemArchivedItsRevisionHistoryIsRetained"));
         }} />}
     </>
   );
@@ -495,7 +493,7 @@ function EditorRoute({
   const q = useEditorialDetail(kind, id),
     meta = useEditorialMetadata();
   if (meta.isPending || (id !== "new" && q.isPending))
-    return <p role="status">{pick(lang, "جارٍ التحميل…", "Loading…")}</p>;
+    return <p role="status">{translate(lang, "editorial-pages:loading")}</p>;
   const retainInput = true;
   if (
     (meta.error && (!retainInput || !meta.data)) ||
@@ -510,7 +508,7 @@ function EditorRoute({
             meta.refetch();
           }}
         >
-          {pick(lang, "إعادة المحاولة", "Retry")}
+          {translate(lang, "editorial-pages:retry")}
         </button>
       </div>
     );
@@ -520,11 +518,7 @@ function EditorRoute({
         <div role="alert">
           <p>
             {editorialFailure(meta.error || q.error, lang)}{" "}
-            {pick(
-              lang,
-              "بقيت مدخلاتك؛ تعذر تحديث بيانات المحرر.",
-              "Your input is retained; editor data could not be refreshed.",
-            )}
+            {translate(lang, "editorial-pages:yourInputIsRetainedEditorDataCouldNot")}
           </p>
           <button
             type="button"
@@ -534,7 +528,7 @@ function EditorRoute({
               void meta.refetch();
             }}
           >
-            {pick(lang, "إعادة المحاولة", "Retry")}
+            {translate(lang, "editorial-pages:retry")}
           </button>
         </div>
       )}
@@ -576,26 +570,24 @@ function ArchiveDialog({ kind, id, version, name, published, lang, close, onArch
       const code = errorCode(e);
       setChanged(code === "CONTENT_CONFLICT" || code === "CONTENT_ARCHIVED");
       setError(code === "CONTENT_CONFLICT"
-        ? pick(lang, "تغيّر السجل. أغلق النافذة وافتح الأرشفة مجددًا بعد التحديث.", "This item changed. Close the dialog, refresh, and open Archive again.")
+        ? translate(lang, "editorial-pages:thisItemChangedCloseTheDialogRefreshAnd")
         : editorialFailure(e, lang));
     } finally {
       pending.current = false;
     }
   };
   const dismiss = () => { if (!pending.current) close(); };
-  return <Modal title={pick(lang, `أرشفة «${name}»؟`, `Archive “${name}”?`)} lang={lang} onClose={dismiss}>
+  return <Modal title={translate(lang, "editorial-pages:archive2", { name: name })} lang={lang} onClose={dismiss}>
     <p>{published
-      ? pick(lang, "سيختفي العنصر من الموقع فور الأرشفة. تبقى بياناته ومراجعاته وسجل التدقيق محفوظة.",
-        "Archiving hides this item from the website immediately and keeps its data, revisions, and audit history.")
-      : pick(lang, "ستُنقل المسودة إلى المؤرشفات. تبقى بياناتها ومراجعاتها وسجل التدقيق محفوظة.",
-        "The draft moves to Archived. Its data, revisions, and audit history are kept.")}</p>
+      ? translate(lang, "editorial-pages:archivingHidesThisItemFromTheWebsiteImmediately")
+      : translate(lang, "editorial-pages:theDraftMovesToArchivedItsDataRevisions")}</p>
     {error && <p role="alert">{error}</p>}
     <div className="cms-inline-actions">
       <button type="button" className="button button-primary" disabled={mutation.isPending || changed} onClick={() => void confirmArchive()}>
-        {mutation.isPending ? pick(lang, "جارٍ الأرشفة…", "Archiving…") : pick(lang, "تأكيد الأرشفة", "Confirm archive")}
+        {mutation.isPending ? translate(lang, "editorial-pages:archiving") : translate(lang, "editorial-pages:confirmArchive")}
       </button>
       <button type="button" className="button button-secondary" disabled={mutation.isPending} onClick={dismiss}>
-        {pick(lang, "إلغاء", "Cancel")}
+        {translate(lang, "editorial-pages:cancel")}
       </button>
     </div>
   </Modal>;
@@ -654,11 +646,11 @@ function Editor({
     resetFields((key) => key + 1);
   }, [current, stale, dirty, pending, conflict]);
   const name = (value: Body) => {
-    const key = lang === "ar" ? "Ar" : "En";
+    const key = localeSuffix[lang];
     const alternate = lang === "ar" ? "En" : "Ar";
     return (value[`name${key}`] || value[`title${key}`] || value[lang] ||
       value[`name${alternate}`] || value[`title${alternate}`] || value[lang === "ar" ? "en" : "ar"] ||
-      (kind === "pages" ? value.id : pick(lang, "مسودة دون اسم", "Untitled draft"))) as string;
+      (kind === "pages" ? value.id : translate(lang, "editorial-pages:untitledDraft"))) as string;
   };
   useEffect(() => {
     if (!focusField.current) return;
@@ -717,10 +709,10 @@ function Editor({
       setSaved(JSON.stringify(result.draft.body));
       setVersion(result.version);
       attempt.current = undefined;
-      setNotice(action === "publish" ? pick(lang, "تم النشر.", "Published.")
-        : action === "review" ? pick(lang, "أُرسلت المسودة للمراجعة.", "Draft submitted for review.")
-        : action === "unpublish" ? pick(lang, "أُلغي النشر.", "Unpublished.")
-        : pick(lang, "حُفظت المسودة.", "Draft saved."));
+      setNotice(action === "publish" ? translate(lang, "editorial-pages:published2")
+        : action === "review" ? translate(lang, "editorial-pages:draftSubmittedForReview")
+        : action === "unpublish" ? translate(lang, "editorial-pages:unpublished")
+        : translate(lang, "editorial-pages:draftSaved"));
       if (isNew) {
         savedNavigation();
         const next = new URL(withLang(`/staff/${route(kind)}/${encodeURIComponent(result.id)}`, lang), location.origin);
@@ -733,7 +725,7 @@ function Editor({
       if (isNew && code === "CONTENT_UNIQUE") {
         const generated = newEditorialIdentity(kind);
         setBody((previous) => ({ ...previous, id: generated, slug: generated }));
-        setError(pick(lang, "كان الرابط مستخدمًا. أُنشئ رابط آخر. احفظ مرة أخرى.", "That link was in use. A new link was generated. Save again."));
+        setError(translate(lang, "editorial-pages:thatLinkWasInUseANewLink"));
       } else {
         setError(editorialFailure(e, lang));
       }
@@ -750,67 +742,67 @@ function Editor({
   const needsReview = current && !current.archived && current.draftId !== current.reviewId && current.draftId !== current.publishedId;
   const readyToPublish = current?.reviewId && current.reviewId === current.draftId && !current.archived;
   const publishLabel = current?.publishedId
-    ? pick(lang, "تحديث النسخة المنشورة", "Update published version")
-    : pick(lang, "نشر", "Publish");
+    ? translate(lang, "editorial-pages:updatePublishedVersion")
+    : translate(lang, "editorial-pages:publish");
   const workflowDisabled = pending || dirty || stale || conflict;
   const publicationHint = !canWrite || stale || conflict || pending ? "" :
-    dirty && current ? pick(lang, "احفظ التعديلات قبل مراجعة النسخة الجديدة.", "Save changes before submitting the new revision for review.") :
+    dirty && current ? translate(lang, "editorial-pages:saveChangesBeforeSubmittingTheNewRevisionFor") :
     needsReview ? canPublish
-      ? pick(lang, "أرسل المسودة للمراجعة لإظهار زر النشر.", "Submit this draft for review to enable publishing.")
-      : pick(lang, "أرسل المسودة للمراجعة كي ينشرها مسؤول.", "Send the draft for an administrator to publish.")
+      ? translate(lang, "editorial-pages:submitThisDraftForReviewToEnablePublishing")
+      : translate(lang, "editorial-pages:sendTheDraftForAnAdministratorToPublish")
     : readyToPublish && !canPublish
-      ? pick(lang, "بانتظار أن ينشر مسؤول هذه المسودة.", "An administrator can now publish this draft.")
+      ? translate(lang, "editorial-pages:anAdministratorCanNowPublishThisDraft")
       : "";
-  const state = current?.archived ? pick(lang, "مؤرشف", "Archived")
-    : readyToPublish ? pick(lang, "بانتظار المراجعة", "In review")
-    : current?.publishedId && current.publishedId === current.draftId ? pick(lang, "منشور", "Published")
-    : pick(lang, "مسودة", "Draft");
-  const actionLabel = canWrite ? pick(lang, "تعديل", "Edit") : pick(lang, "عرض", "View");
-  const title = isNew && kind !== "pages" ? pick(lang, addLabels[kind][0], addLabels[kind][1])
+  const state = current?.archived ? translate(lang, "editorial-pages:archived")
+    : readyToPublish ? translate(lang, "editorial-pages:inReview")
+    : current?.publishedId && current.publishedId === current.draftId ? translate(lang, "editorial-pages:published")
+    : translate(lang, "editorial-pages:draft");
+  const actionLabel = canWrite ? translate(lang, "editorial-pages:edit") : translate(lang, "editorial-pages:view");
+  const title = isNew && kind !== "pages" ? addLabels[kind][lang === "ar" ? 0 : lang === "de" ? 2 : 1]
     : `${actionLabel} ${name(current?.draft.body ?? body)}`;
 
   const image = <ImageField value={body.image} set={(value) => set("image", value || (kind === "products" ? null : ""))}
     lang={lang} hidePath disabled={!canWrite || pending} />;
   const tabs = kind === "products"
     ? [
-        { key: "information", label: pick(lang, "المعلومات", "Information") },
-        { key: "image", label: pick(lang, "الصورة", "Image") },
-        { key: "packaging", label: pick(lang, "العبوات", "Packaging") },
-        { key: "classification", label: pick(lang, "التصنيف", "Classification") },
+        { key: "information", label: translate(lang, "editorial-pages:information") },
+        { key: "image", label: translate(lang, "editorial-pages:image") },
+        { key: "packaging", label: translate(lang, "editorial-pages:packaging") },
+        { key: "classification", label: translate(lang, "editorial-pages:classification") },
       ] as const
     : [
-        { key: "information", label: pick(lang, "المعلومات", "Information") },
-        { key: "ingredients", label: pick(lang, "المكونات", "Ingredients") },
-        { key: "preparation", label: pick(lang, "التحضير", "Preparation") },
-        { key: "related", label: pick(lang, "الصورة والمنتجات المرتبطة", "Image and related products") },
+        { key: "information", label: translate(lang, "editorial-pages:information") },
+        { key: "ingredients", label: translate(lang, "editorial-pages:ingredients") },
+        { key: "preparation", label: translate(lang, "editorial-pages:preparation") },
+        { key: "related", label: translate(lang, "editorial-pages:imageAndRelatedProducts") },
       ] as const;
 
   return <div className="cms-editor">
-    <AppLink className="text-link cms-back" go={go} href={back}>{pick(lang, "العودة إلى القائمة", "Back to list")}</AppLink>
+    <AppLink className="text-link cms-back" go={go} href={back}>{translate(lang, "editorial-pages:backToList")}</AppLink>
     <header className="workspace-page-heading cms-editor-heading">
       <h1>{title}</h1>
       <div className="cms-inline-actions">
         <span className="cms-state-pill">{state}</span>
         {canPublish && current && kind !== "pages" &&
           <button type="button" className="text-link" disabled={workflowDisabled} onClick={() => setConfirm("archive")}>
-            {pick(lang, "أرشفة", "Archive")}
+            {translate(lang, "editorial-pages:archive")}
           </button>}
       </div>
     </header>
     {!canWrite && !current?.archived && <p role="status">
-      {pick(lang, "يمكنك مشاهدة السجل. الكتابة غير متاحة لحسابك حاليًا.", "You can view this item. Editing is currently unavailable for your account.")}
+      {translate(lang, "editorial-pages:youCanViewThisItemEditingIsCurrently")}
     </p>}
     {(stale || conflict) && <div role="alert" className="cms-message">
-      <p>{pick(lang, "حُفظت نسخة أحدث. قارنها بمدخلاتك قبل الحفظ.", "A newer version was saved. Compare it with your changes before saving.")}</p>
+      <p>{translate(lang, "editorial-pages:aNewerVersionWasSavedCompareItWith")}</p>
       <button type="button" className="button button-secondary" onClick={async () => {
         const latest = await refresh();
         if (latest.data && !latest.error) { setComparison(latest.data); setError(""); }
         else setError(editorialFailure(latest.error, lang));
-      }}>{pick(lang, "مقارنة النسخ", "Compare revisions")}</button>
+      }}>{translate(lang, "editorial-pages:compareRevisions")}</button>
     </div>}
     {error && <p role="alert" className="cms-message">{error}</p>}
     {!!issues.length && <div className="error-summary" role="alert">
-      <strong>{pick(lang, "راجع الحقول المحددة.", "Check the highlighted fields.")}</strong>
+      <strong>{translate(lang, "editorial-pages:checkTheHighlightedFields")}</strong>
       <ul>{issues.map((issue) => <li key={issue.field}>
         <button type="button" className="text-link" onClick={() => goToIssue(issue)}>{issue.message}</button>
       </li>)}</ul>
@@ -820,7 +812,7 @@ function Editor({
       <fieldset disabled={pending || !canWrite}>
         {kind === "products" || kind === "recipes" ? (
           <EditorTabs<EditorSection> tabs={[...tabs]} value={section} select={setSection} lang={lang}
-            label={pick(lang, "أقسام التحرير", "Editor sections")}>
+            label={translate(lang, "editorial-pages:editorSections")}>
             {kind === "products" ? <ProductEditorFields body={body} set={set} lang={lang} locale={locale}
               setLocale={setLocale} section={section as ProductSection} savedPackages={JSON.parse(saved).packages.map((p: { id: string }) => p.id)}
               brands={brands} image={image} errors={errors} />
@@ -829,44 +821,47 @@ function Editor({
           </EditorTabs>
         ) : kind === "categories" || kind === "uses" ? (
           <div className="cms-compact-grid">
-            <TextField label={pick(lang, "الاسم بالعربية — مطلوب للنشر", "Arabic name — required for publication")}
+            <TextField label={translate(lang, "editorial-pages:arabicNameRequiredForPublication")}
               dir="rtl" lang="ar" value={body.ar} maxLength={100} error={errors.ar} data-cms-field="ar"
               onChange={(event) => set("ar", event.target.value)} />
-            <TextField label={pick(lang, "الاسم بالإنجليزية — مطلوب للنشر", "English name — required for publication")}
+            <TextField label={translate(lang, "editorial-pages:englishNameRequiredForPublication")}
               dir="ltr" lang="en" value={body.en} maxLength={100} error={errors.en} data-cms-field="en"
               onChange={(event) => set("en", event.target.value)} />
+            <TextField label={translate(lang, "editorial-pages:germanName")}
+              dir="ltr" lang="de" value={body.de ?? ""} maxLength={100}
+              onChange={(event) => set("de", event.target.value)} />
           </div>
         ) : <BodyFields body={body} set={set} lang={lang} />}
         <details className="cms-advanced">
-          <summary>{pick(lang, "إعدادات متقدمة", "Advanced settings")}</summary>
+          <summary>{translate(lang, "editorial-pages:advancedSettings")}</summary>
           <div className="cms-compact-grid">
-            <TextField label={pick(lang, "المعرّف", "ID")} dir="ltr" value={body.id} readOnly />
-            <TextField label={pick(lang, "الرابط", "URL slug")} dir="ltr" value={body.slug} readOnly />
+            <TextField label={translate(lang, "editorial-pages:id")} dir="ltr" value={body.id} readOnly />
+            <TextField label={translate(lang, "editorial-pages:urlSlug")} dir="ltr" value={body.slug} readOnly />
             {kind === "products" && <>
-              <TextField label={pick(lang, "ترتيب العرض", "Display order")} type="number" min="0" max="1000000"
+              <TextField label={translate(lang, "editorial-pages:displayOrder")} type="number" min="0" max="1000000"
                 data-cms-field="referenceOrder" error={errors.referenceOrder} value={body.referenceOrder}
                 onChange={(e) => set("referenceOrder", e.target.valueAsNumber)} />
-              <TextField label={pick(lang, "موضع المنتج المميز", "Featured position")} type="number" min="0" max="3"
+              <TextField label={translate(lang, "editorial-pages:featuredPosition")} type="number" min="0" max="3"
                 data-cms-field="featuredOrder" error={errors.featuredOrder} value={body.featuredOrder ?? ""}
                 onChange={(e) => set("featuredOrder", e.target.value ? e.target.valueAsNumber : null)} />
               <label className="check-option"><input type="checkbox" checked={body.ingredientsApproved}
                 onChange={(e) => set("ingredientsApproved", e.target.checked)} />
-                {pick(lang, "المكونات مؤكدة باللغتين", "Ingredients confirmed in both languages")}</label>
+                {translate(lang, "editorial-pages:ingredientsConfirmedInBothLanguages")}</label>
             </>}
           </div>
-          {current && <p>{pick(lang, "نسخة المسودة", "Draft revision")} <bdi>{current.draft.number}</bdi>
-            {" · "}{pick(lang, "النسخة المنشورة", "Published revision")} <bdi>{current.published?.number ?? "—"}</bdi></p>}
+          {current && <p>{translate(lang, "editorial-pages:draftRevision")} <bdi>{current.draft.number}</bdi>
+            {" · "}{translate(lang, "editorial-pages:publishedRevision")} <bdi>{current.published?.number ?? "—"}</bdi></p>}
         </details>
       </fieldset>
       <div className="cms-action-bar">
         <div className="cms-inline-actions">
           {canWrite && <button type="submit" className="button button-primary" disabled={pending || stale || conflict || (!isNew && !dirty)}>
-            {pending ? pick(lang, "جارٍ الحفظ…", "Saving…") : pick(lang, "حفظ التغييرات", "Save changes")}
+            {pending ? translate(lang, "editorial-pages:saving") : translate(lang, "editorial-pages:saveChanges")}
           </button>}
-          <button type="button" className="button button-secondary" onClick={() => setPreview(true)}>{pick(lang, "معاينة", "Preview")}</button>
+          <button type="button" className="button button-secondary" onClick={() => setPreview(true)}>{translate(lang, "editorial-pages:preview")}</button>
           {canWrite && needsReview && <button type="button" className="button button-secondary" disabled={workflowDisabled}
             onClick={() => void act("review")}>
-            {pick(lang, "إرسال للمراجعة", "Submit for review")}
+            {translate(lang, "editorial-pages:submitForReview")}
           </button>}
           {canPublish && readyToPublish && <button type="button" className="button button-primary" disabled={workflowDisabled}
             onClick={() => { setApprove(false); setLegal(false); setConfirm("publish"); }}>
@@ -874,39 +869,39 @@ function Editor({
           </button>}
         </div>
         {canWrite && <small role="status">
-          {notice || (dirty ? pick(lang, "تغييرات غير محفوظة", "Unsaved changes")
-            : pick(lang, "الحفظ للمسودة فقط.", "Saves to draft."))}
+          {notice || (dirty ? translate(lang, "editorial-pages:unsavedChanges")
+            : translate(lang, "editorial-pages:savesToDraft"))}
         </small>}
         {publicationHint && <small>{publicationHint}</small>}
       </div>
     </form>
     {canPublish && current?.publishedId && (
       <button type="button" className="text-link cms-unpublish" disabled={workflowDisabled} onClick={() => setConfirm("unpublish")}>
-        {pick(lang, "إلغاء النشر", "Unpublish")}
+        {translate(lang, "editorial-pages:unpublish")}
       </button>
     )}
     {canPublish && kind === "pages" && current && (
       <button type="button" className="text-link" disabled={workflowDisabled} onClick={() => setConfirm("archive")}>
-        {pick(lang, "أرشفة", "Archive")}
+        {translate(lang, "editorial-pages:archive")}
       </button>
     )}
-    {preview && <Modal title={pick(lang, "معاينة المسودة الحالية", "Current draft preview")}
+    {preview && <Modal title={translate(lang, "editorial-pages:currentDraftPreview")}
       lang={lang} onClose={() => setPreview(false)}><DraftPreview body={body} lang={kind === "products" || kind === "recipes" ? locale : lang} /></Modal>}
-    {comparison && <Modal title={pick(lang, "مقارنة النسخ", "Compare revisions")}
+    {comparison && <Modal title={translate(lang, "editorial-pages:compareRevisions")}
       lang={lang} onClose={() => setComparison(undefined)}>
       <div className="cms-compact-grid">
-        <div><h3>{pick(lang, "مدخلاتي", "My changes")}</h3><DraftPreview body={body} lang={locale} /></div>
-        <div><h3>{pick(lang, "نسخة الخادم", "Server version")}</h3><DraftPreview body={comparison.draft.body} lang={locale} /></div>
+        <div><h3>{translate(lang, "editorial-pages:myChanges")}</h3><DraftPreview body={body} lang={locale} /></div>
+        <div><h3>{translate(lang, "editorial-pages:serverVersion")}</h3><DraftPreview body={comparison.draft.body} lang={locale} /></div>
       </div>
       <div className="cms-inline-actions">
         <button type="button" className="button button-secondary" onClick={() => {
           setVersion(comparison.version); setSaved(JSON.stringify(comparison.draft.body));
           setConflict(false); setComparison(undefined);
-        }}>{pick(lang, "الاحتفاظ بمدخلاتي", "Keep my changes")}</button>
+        }}>{translate(lang, "editorial-pages:keepMyChanges")}</button>
         <button type="button" className="button button-secondary" onClick={() => {
           setBody(structuredClone(comparison.draft.body)); setSaved(JSON.stringify(comparison.draft.body));
           setVersion(comparison.version); setIssues([]); setConflict(false); setComparison(undefined); resetFields((key) => key + 1);
-        }}>{pick(lang, "استخدام نسخة الخادم", "Use server version")}</button>
+        }}>{translate(lang, "editorial-pages:useServerVersion")}</button>
       </div>
     </Modal>}
     {confirm === "archive" && canPublish && current &&
@@ -915,25 +910,25 @@ function Editor({
           setConfirm(undefined); go(back);
         }} />}
     {(confirm === "publish" || confirm === "unpublish") && canPublish && <Modal
-      title={confirm === "publish" ? publishLabel : pick(lang, "تأكيد إلغاء النشر", "Confirm unpublish")}
+      title={confirm === "publish" ? publishLabel : translate(lang, "editorial-pages:confirmUnpublish")}
       lang={lang} onClose={() => setConfirm(undefined)}>
       <p>{confirm === "publish"
-        ? pick(lang, `ستنشر المسودة المحفوظة لـ«${name(body)}» على الموقع.`, `Publish the saved draft of “${name(body)}” to the website.`)
-        : pick(lang, `سيختفي «${name(body)}» من الموقع مع حفظ المسودة.`, `Hide “${name(body)}” from the website and keep its draft.`)}</p>
+        ? translate(lang, "editorial-pages:publishTheSavedDraftOfToThe", { nameBody: name(body) })
+        : translate(lang, "editorial-pages:hideFromTheWebsiteAndKeepIts", { nameBody: name(body) })}</p>
       {confirm === "publish" && <>
         <label className="check-option"><input type="checkbox" checked={approve} onChange={(e) => setApprove(e.target.checked)} />
-          {pick(lang, "اعتماد الشركة للنشر الإنتاجي باللغتين (اختياري)", "Company approval for production in both languages (optional)")}
+          {translate(lang, "editorial-pages:companyApprovalForProductionInBothLanguagesOptional")}
         </label>
         {kind === "pages" && id === "privacy" && <label className="check-option">
           <input type="checkbox" checked={legal} onChange={(e) => setLegal(e.target.checked)} />
-          {pick(lang, "اكتملت المراجعة القانونية.", "Legal review is complete.")}
+          {translate(lang, "editorial-pages:legalReviewIsComplete")}
         </label>}
       </>}
       <div className="cms-inline-actions">
         <button type="button" className="button button-primary" onClick={() => void act(confirm)} disabled={workflowDisabled}>
-          {confirm === "publish" ? pick(lang, "تأكيد النشر", "Confirm publication") : pick(lang, "إلغاء النشر", "Unpublish")}
+          {confirm === "publish" ? translate(lang, "editorial-pages:confirmPublication") : translate(lang, "editorial-pages:unpublish")}
         </button>
-        <button type="button" className="button button-secondary" onClick={() => setConfirm(undefined)}>{pick(lang, "إلغاء", "Cancel")}</button>
+        <button type="button" className="button button-secondary" onClick={() => setConfirm(undefined)}>{translate(lang, "editorial-pages:cancel")}</button>
       </div>
     </Modal>}
   </div>;
@@ -946,11 +941,13 @@ function BodyFields({ body: b, set, lang }: {
     <>
       {Object.entries(b.texts).map(([key, pair]: [string, any]) => (
         <div className="form-grid cms-row" key={key}>
-          {(["ar", "en"] as const).map((l) => (
+          {localeCodes.map((l) => (
             <TextAreaField
               key={l}
-              label={`${pick(lang, "نص عربي", "Arabic text")} / ${l === "ar" ? "العربية" : "English"} — ${String(pair[lang]).slice(0, 70)}`}
-              value={pair[l]}
+              label={`${locales[l].name} — ${String(pair[lang] ?? pair.en).slice(0, 70)}`}
+              value={pair[l] ?? ""}
+              lang={l}
+              dir={locales[l].direction}
               maxLength={6000}
               onChange={(e) =>
                 set("texts", { ...b.texts, [key]: { ...pair, [l]: e.target.value } })
@@ -962,7 +959,7 @@ function BodyFields({ body: b, set, lang }: {
       {Object.entries(b.links).map(([k, v]) => (
         <TextField
           key={k}
-          label={pick(lang, "رابط أو قناة تواصل", "Link or contact channel") + ` — ${k}`}
+          label={translate(lang, "editorial-pages:linkOrContactChannel") + ` — ${k}`}
           value={v as string}
           onChange={(e) => set("links", { ...b.links, [k]: e.target.value })}
         />
@@ -981,7 +978,7 @@ function BodyFields({ body: b, set, lang }: {
           {row.map((value, index) => (
             <TextAreaField
               key={index}
-              label={`${pick(lang, "حقل القسم المرتب", "Ordered section field")} ${n + 1}.${index + 1}`}
+              label={`${translate(lang, "editorial-pages:orderedSectionField")} ${n + 1}.${index + 1}`}
               value={value}
               onChange={(e) =>
                 set(
@@ -995,13 +992,28 @@ function BodyFields({ body: b, set, lang }: {
           ))}
         </div>
       ))}
+      {b.rows.map((_: string[], index: number) => {
+        const count = b.id === "about" ? 1 : ["home", "business"].includes(b.id) ? 2 : 0;
+        return Array.from({ length: count }, (_, column) => (
+          <TextAreaField
+            key={`${index}-${column}`}
+            label={`Deutsch — ${translate(lang, "editorial-pages:orderedSectionField")} ${index + 1}.${column + 1}`}
+            value={b.rowsDe?.[index]?.[column] ?? ""}
+            lang="de" dir="ltr"
+            maxLength={6000}
+            onChange={(event) => {
+              const rows = b.rows.map((_: unknown, row: number) =>
+                Array.from({ length: count }, (_, field) => b.rowsDe?.[row]?.[field] ?? ""),
+              );
+              rows[index][column] = event.target.value;
+              set("rowsDe", rows);
+            }}
+          />
+        ));
+      })}
       {!!b.featuredProductIds.length && (
         <StringList
-          label={pick(
-            lang,
-            "المنتجات الأربعة في الرئيسية بالترتيب",
-            "Four homepage products, in order",
-          )}
+          label={translate(lang, "editorial-pages:fourHomepageProductsInOrder")}
           value={b.featuredProductIds}
           set={(v) => set("featuredProductIds", v)}
           lang={lang}
@@ -1037,7 +1049,7 @@ function StringList({
             />
             <button
               type="button"
-              aria-label={pick(lang, "إزالة", "Remove") + ` ${n + 1}`}
+              aria-label={translate(lang, "editorial-pages:remove") + ` ${n + 1}`}
               onClick={() => set(value.filter((_, i) => i !== n))}
             >
               ×
@@ -1045,7 +1057,7 @@ function StringList({
             <button
               type="button"
               disabled={!n}
-              aria-label={pick(lang, "نقل لأعلى", "Move up") + ` ${n + 1}`}
+              aria-label={translate(lang, "editorial-pages:moveUp") + ` ${n + 1}`}
               onClick={() => {
                 const a = [...value];
                 [a[n - 1], a[n]] = [a[n], a[n - 1]];
@@ -1058,7 +1070,7 @@ function StringList({
         );
       })}
       <button type="button" className="text-link" onClick={() => set([...value, ""])}>
-        {pick(lang, "إضافة بند", "Add item")}
+        {translate(lang, "editorial-pages:addItem")}
       </button>
     </fieldset>
   );
@@ -1068,39 +1080,39 @@ function DraftPreview({ body, lang }: { body: Body; lang: Lang }) {
     return (
       <section className="draft-preview">
         <h2>
-          {body[lang === "ar" ? "nameAr" : "nameEn"] ||
-            pick(lang, "الاسم غير متاح", "Name unavailable")}
+          {body[`name${localeSuffix[lang]}`] ||
+            translate(lang, "editorial-pages:nameUnavailable")}
         </h2>
         <ProductPicture value={body.image} lang={lang} />
-        <p className="cms-plain">{body[lang === "ar" ? "descriptionAr" : "descriptionEn"]}</p>
+        <p className="cms-plain">{body[`description${localeSuffix[lang]}`]}</p>
         {body.ingredientsApproved && (
-          <p className="cms-plain">{body[lang === "ar" ? "ingredientsAr" : "ingredientsEn"]}</p>
+          <p className="cms-plain">{body[`ingredients${localeSuffix[lang]}`]}</p>
         )}
-        <h3>{pick(lang, "العبوات والأحجام", "Packaging and sizes")}</h3>
+        <h3>{translate(lang, "editorial-pages:packagingAndSizes")}</h3>
         <ul>
           {body.packages.map((p: any) => (
             <li key={p.id}>
-              {p[lang === "ar" ? "sizeAr" : "sizeEn"] ||
-                pick(lang, "الحجم غير متاح", "Size unavailable")}
+              {p[`size${localeSuffix[lang]}`] ||
+                translate(lang, "editorial-pages:sizeUnavailable")}
               {p.packagingPublished &&
-                ` — ${p[lang === "ar" ? "packagingAr" : "packagingEn"] || ""}`}
-              {!p.published && ` (${pick(lang, "غير مفعّل للعرض", "Not enabled for display")})`}
+                ` — ${p[`packaging${localeSuffix[lang]}`] || ""}`}
+              {!p.published && ` (${translate(lang, "editorial-pages:notEnabledForDisplay")})`}
             </li>
           ))}
         </ul>
       </section>
     );
   if ("titleAr" in body) {
-    const suffix = lang === "ar" ? "Ar" : "En";
+    const suffix = localeSuffix[lang];
     return <section className="draft-preview">
-      <h2>{body[`title${suffix}`] || pick(lang, "عنوان غير متاح", "Title unavailable")}</h2>
+      <h2>{body[`title${suffix}`] || translate(lang, "editorial-pages:titleUnavailable")}</h2>
       <RecipeImagePreview image={body.image} title={body[`title${suffix}`]} lang={lang} />
       <p className="cms-plain">{body[`description${suffix}`]}</p>
-      <h3>{pick(lang, "المكونات", "Ingredients")}</h3>
+      <h3>{translate(lang, "editorial-pages:ingredients")}</h3>
       <ul>{body.ingredients.map((ingredient: Body, index: number) =>
         <li key={index}>{[ingredient.amount, ingredient[`unit${suffix}`], ingredient[`name${suffix}`]]
           .filter((value) => value != null && value !== "").join(" ")}</li>)}</ul>
-      <h3>{pick(lang, "التحضير", "Preparation")}</h3>
+      <h3>{translate(lang, "editorial-pages:preparation")}</h3>
       <ol>{body[`steps${suffix}`].map((step: string, index: number) =>
         <li key={index} className="cms-plain">{step}</li>)}</ol>
     </section>;
@@ -1131,7 +1143,7 @@ function DraftPreview({ body, lang }: { body: Body; lang: Lang }) {
         crossOrigin="use-credentials"
         className="cms-media-preview"
         src={draftImagePreview(v)}
-        alt={pick(lang, "معاينة صورة المسودة", "Draft image preview")}
+        alt={translate(lang, "editorial-pages:draftImagePreview")}
       />
     ) : (
       <p className="cms-plain">{String(v)}</p>
@@ -1139,8 +1151,8 @@ function DraftPreview({ body, lang }: { body: Body; lang: Lang }) {
   return (
     <section className="draft-preview">
       <h2>
-        {body[lang === "ar" ? "nameAr" : "nameEn"] ||
-          body[lang === "ar" ? "titleAr" : "titleEn"] ||
+        {body[`name${localeSuffix[lang]}`] ||
+          body[`title${localeSuffix[lang]}`] ||
           body[lang] ||
           body.id}
       </h2>
@@ -1169,8 +1181,8 @@ export function ImageField({
     <div className="cms-image-field">
       {!hidePath && (
         <p>
-          {caption || pick(lang, "الصورة", "Image")}:{" "}
-          <bdi>{value || pick(lang, "لا توجد صورة", "No image")}</bdi>
+          {caption || translate(lang, "editorial-pages:image")}:{" "}
+          <bdi>{value || translate(lang, "editorial-pages:noImage")}</bdi>
         </p>
       )}
       <div className="page-actions">
@@ -1182,8 +1194,8 @@ export function ImageField({
           onClick={() => setOpen(true)}
         >
           {hidePath && value
-            ? pick(lang, "استبدال الصورة", "Replace image")
-            : pick(lang, "رفع أو اختيار صورة", "Upload or choose image")}
+            ? translate(lang, "editorial-pages:replaceImage")
+            : translate(lang, "editorial-pages:uploadOrChooseImage")}
         </button>
         {value && (
           <button
@@ -1195,13 +1207,13 @@ export function ImageField({
               requestAnimationFrame(() => chooseButton.current?.focus());
             }}
           >
-            {pick(lang, "إزالة الصورة من المسودة", "Remove draft image")}
+            {translate(lang, "editorial-pages:removeDraftImage")}
           </button>
         )}
       </div>
       {open && !disabled && (
         <Modal
-          title={pick(lang, "اختيار صورة مسجلة", "Select registered image")}
+          title={translate(lang, "editorial-pages:selectRegisteredImage")}
           lang={lang}
           onClose={() => setOpen(false)}
         >
@@ -1223,6 +1235,7 @@ function MediaLibrary({ lang, select }: { lang: Lang; select?: (m: Media) => voi
     [selected, setSelected] = useState<Media | null>(null),
     [altAr, setAltAr] = useState(""),
     [altEn, setAltEn] = useState(""),
+    [altDe, setAltDe] = useState(""),
     [file, setFile] = useState<File | null>(null),
     [error, setError] = useState(""),
     [notice, setNotice] = useState("");
@@ -1244,18 +1257,14 @@ function MediaLibrary({ lang, select }: { lang: Lang; select?: (m: Media) => voi
       const uploaded = await mutation.mutateAsync({
         kind: "media",
         path: "/media/upload",
-        body: { key: crypto.randomUUID(), filename: file.name, data, altAr, altEn },
+        body: { key: crypto.randomUUID(), filename: file.name, data, altAr, altEn, altDe },
       });
       if (select) {
         select(uploaded);
         return;
       }
       setNotice(
-        pick(
-          lang,
-          "حُفظت الصورة في التخزين المحلي الدائم.",
-          "Image saved in persistent local storage.",
-        ),
+        translate(lang, "editorial-pages:imageSavedInPersistentLocalStorage"),
       );
       setFile(null);
       setPage(1);
@@ -1267,18 +1276,14 @@ function MediaLibrary({ lang, select }: { lang: Lang; select?: (m: Media) => voi
     <>
       {(select ? meta.data?.permissions.canWrite : true) && (
         <details className="cms-advanced" open={!select || undefined}>
-          <summary>{pick(lang, "رفع صورة", "Upload image")}</summary>
+          <summary>{translate(lang, "editorial-pages:uploadImage")}</summary>
           <form className="workspace-form" onSubmit={upload}>
-          <h2>{pick(lang, "رفع صورة فعلية", "Upload image")}</h2>
+          <h2>{translate(lang, "editorial-pages:uploadImage2")}</h2>
           <p>
-            {pick(
-              lang,
-              "PNG أو JPEG أو WebP، حتى 5 ميغابايت و6000 بكسل لكل بُعد و24 مليون بكسل؛ لا SVG أو صور متحركة.",
-              "PNG, JPEG or WebP, up to 5 MiB, 6000 pixels per side and 24 megapixels; no SVG or animation.",
-            )}
+            {translate(lang, "editorial-pages:pngJpegOrWebpUpTo5Mib")}
           </p>
           <label className="form-field">
-            <span>{pick(lang, "ملف الصورة", "Image file")}</span>
+            <span>{translate(lang, "editorial-pages:imageFile")}</span>
             <input
               type="file"
               accept="image/png,image/jpeg,image/webp"
@@ -1288,25 +1293,27 @@ function MediaLibrary({ lang, select }: { lang: Lang; select?: (m: Media) => voi
           </label>
           <div className="form-grid">
             <TextField
-              label={pick(lang, "النص البديل بالعربية", "Arabic alt text")}
+              label={translate(lang, "editorial-pages:arabicAltText")}
               value={altAr}
               required
               maxLength={300}
               onChange={(e) => setAltAr(e.target.value)}
             />
             <TextField
-              label={pick(lang, "النص البديل بالإنجليزية", "English alt text")}
+              label={translate(lang, "editorial-pages:englishAltText")}
               value={altEn}
               required
               maxLength={300}
               onChange={(e) => setAltEn(e.target.value)}
             />
+            <TextField label={translate(lang, "common:germanAltText")} lang="de"
+              value={altDe} maxLength={300} onChange={(e) => setAltDe(e.target.value)} />
           </div>
           <button
             className="button button-primary"
             disabled={!file || !meta.data?.permissions.canWrite || mutation.isPending}
           >
-            {pick(lang, "رفع الصورة", "Upload image")}
+            {translate(lang, "editorial-pages:uploadImage3")}
           </button>
           </form>
         </details>
@@ -1314,7 +1321,7 @@ function MediaLibrary({ lang, select }: { lang: Lang; select?: (m: Media) => voi
       {error && <p role="alert">{error}</p>}
       {notice && <p role="status">{notice}</p>}
       <TextField
-        label={pick(lang, "بحث الوسائط", "Search media")}
+        label={translate(lang, "editorial-pages:searchMedia")}
         value={q}
         maxLength={100}
         onChange={(e) => {
@@ -1323,7 +1330,7 @@ function MediaLibrary({ lang, select }: { lang: Lang; select?: (m: Media) => voi
         }}
       />
       {query.isPending ? (
-        <p role="status">{pick(lang, "جارٍ التحميل…", "Loading…")}</p>
+        <p role="status">{translate(lang, "editorial-pages:loading")}</p>
       ) : query.error ? (
         <p role="alert">{editorialFailure(query.error, lang)}</p>
       ) : (
@@ -1335,12 +1342,12 @@ function MediaLibrary({ lang, select }: { lang: Lang; select?: (m: Media) => voi
                   <img
                     crossOrigin="use-credentials"
                     src={mediaPreview(m)}
-                    alt={lang === "ar" ? m.altAr : m.altEn}
+                    alt={m[`alt${localeSuffix[lang]}`] ?? ""}
                     loading="lazy"
                   />
                   <p>
-                    {(lang === "ar" ? m.altAr : m.altEn) ||
-                      pick(lang, "النص البديل ناقص", "Alt text missing")}
+                    {m[`alt${localeSuffix[lang]}`] ||
+                      translate(lang, "editorial-pages:altTextMissing")}
                   </p>
                   {!select && <bdi>{m.id}</bdi>}
                   <div className="page-actions">
@@ -1351,11 +1358,11 @@ function MediaLibrary({ lang, select }: { lang: Lang; select?: (m: Media) => voi
                         disabled={m.archived}
                         onClick={() => select(m)}
                       >
-                        {pick(lang, "اختيار الصورة", "Select image")}
+                        {translate(lang, "editorial-pages:selectImage")}
                       </button>
                     ) : (
                       <button className="button button-secondary" onClick={() => setSelected(m)}>
-                        {pick(lang, "الخصائص والاستخدام", "Properties and usage")}
+                        {translate(lang, "editorial-pages:propertiesAndUsage")}
                       </button>
                     )}
                   </div>
@@ -1363,7 +1370,7 @@ function MediaLibrary({ lang, select }: { lang: Lang; select?: (m: Media) => voi
               ))}
             </div>
             {!query.data.items.length && (
-              <p>{pick(lang, "لا توجد وسائط تطابق البحث.", "No media match this search.")}</p>
+              <p>{translate(lang, "editorial-pages:noMediaMatchThisSearch")}</p>
             )}
             <RecordPager info={query.data} lang={lang} onPage={setPage} />
           </>
@@ -1371,7 +1378,7 @@ function MediaLibrary({ lang, select }: { lang: Lang; select?: (m: Media) => voi
       )}
       {selected && (
         <Modal
-          title={pick(lang, "خصائص الوسيط واستخدامه", "Media properties and usage")}
+          title={translate(lang, "editorial-pages:mediaPropertiesAndUsage")}
           lang={lang}
           onClose={() => setSelected(null)}
         >
@@ -1389,6 +1396,7 @@ function MediaLibrary({ lang, select }: { lang: Lang; select?: (m: Media) => voi
 function MediaProperties({ media, lang, close }: { media: Media; lang: Lang; close: () => void }) {
   const [ar, setAr] = useState(media.altAr),
     [en, setEn] = useState(media.altEn),
+    [de, setDe] = useState(media.altDe ?? ""),
     [error, setError] = useState(""),
     [confirm, setConfirm] = useState("");
   const usage = useMediaUsage(media.id),
@@ -1403,7 +1411,7 @@ function MediaProperties({ media, lang, close }: { media: Media; lang: Lang; clo
           key: crypto.randomUUID(),
           version: media.version,
           action: a,
-          ...(a === "save" ? { altAr: ar, altEn: en } : {}),
+          ...(a === "save" ? { altAr: ar, altEn: en, altDe: de } : {}),
         },
       });
       close();
@@ -1418,21 +1426,22 @@ function MediaProperties({ media, lang, close }: { media: Media; lang: Lang; clo
         crossOrigin="use-credentials"
         className="cms-media-preview"
         src={mediaPreview(media)}
-        alt={lang === "ar" ? ar : en}
+        alt={{ ar, en, de }[lang]}
       />
       <TextField
-        label={pick(lang, "النص البديل بالعربية", "Arabic alt text")}
+        label={translate(lang, "editorial-pages:arabicAltText")}
         value={ar}
         onChange={(e) => setAr(e.target.value)}
       />
       <TextField
-        label={pick(lang, "النص البديل بالإنجليزية", "English alt text")}
+        label={translate(lang, "editorial-pages:englishAltText")}
         value={en}
         onChange={(e) => setEn(e.target.value)}
       />
+      <TextField label={translate(lang, "common:germanAltText")} lang="de" value={de} onChange={(e) => setDe(e.target.value)} />
       {error && <p role="alert">{error}</p>}
       <p>
-        {pick(lang, "عدد المراجع في النسخ المحتفظ بها", "References in retained revisions")}:{" "}
+        {translate(lang, "editorial-pages:referencesInRetainedRevisions")}:{" "}
         {usage.data?.total ?? "…"}
       </p>
       {usage.data?.items.map((i) => (
@@ -1446,14 +1455,14 @@ function MediaProperties({ media, lang, close }: { media: Media; lang: Lang; clo
           disabled={mutation.isPending || !meta.data?.permissions.canWrite}
           onClick={() => action("save")}
         >
-          {pick(lang, "حفظ النص البديل", "Save alt text")}
+          {translate(lang, "editorial-pages:saveAltText")}
         </button>
         <button
           className="button button-secondary"
           disabled={mutation.isPending || !meta.data?.permissions.canWrite || !!usage.data?.total}
           onClick={() => setConfirm("archive")}
         >
-          {pick(lang, "أرشفة", "Archive")}
+          {translate(lang, "editorial-pages:archive")}
         </button>
         {media.source === "upload" && (
           <button
@@ -1461,24 +1470,20 @@ function MediaProperties({ media, lang, close }: { media: Media; lang: Lang; clo
             disabled={mutation.isPending || !meta.data?.permissions.canWrite || !!usage.data?.total}
             onClick={() => setConfirm("delete")}
           >
-            {pick(lang, "حذف الملف غير المستخدم", "Delete unused file")}
+            {translate(lang, "editorial-pages:deleteUnusedFile")}
           </button>
         )}
       </div>
       {confirm && (
         <div role="alert">
           <p>
-            {pick(
-              lang,
-              "تأكيد الإجراء على هذا الملف غير المستخدم؟",
-              "Confirm this action on this unused file?",
-            )}
+            {translate(lang, "editorial-pages:confirmThisActionOnThisUnusedFile")}
           </p>
           <button className="button button-primary" onClick={() => action(confirm)}>
-            {pick(lang, "تأكيد الإجراء", "Confirm action")}
+            {translate(lang, "editorial-pages:confirmAction")}
           </button>
           <button className="button button-secondary" onClick={() => setConfirm("")}>
-            {pick(lang, "إلغاء", "Cancel")}
+            {translate(lang, "editorial-pages:cancel")}
           </button>
         </div>
       )}

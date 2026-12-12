@@ -1,3 +1,5 @@
+import { translate } from "../../translations";
+import type { Lang as Locale } from "../../locale";
 import { useEffect, useRef } from "react";
 import { useQuery, useQueries, useMutation } from "@tanstack/react-query";
 import { useAuth } from "../auth/queries";
@@ -88,7 +90,7 @@ export function useEditorialMetadata() {
     queryFn: ({ signal }) =>
       checked(() =>
         api.editorialGet<{
-          brands: { id: string; ar: string; en: string }[];
+          brands: { id: string; ar: string; en: string; de?: string | null }[];
           permissions: { canWrite: boolean; canPublish: boolean };
         }>("/metadata", signal),
       ),
@@ -130,6 +132,7 @@ export function useEditorialTaxonomy(kind: "categories" | "uses") {
             id: record.id,
             ar: String(record.published!.body.ar || ""),
             en: String(record.published!.body.en || ""),
+            de: String(record.published!.body.de || ""),
           }));
       }),
   });
@@ -233,37 +236,25 @@ export function useEditorialMutation<T = api.EditorialRecord>() {
     },
   });
 }
-export function editorialFailure(e: unknown, lang: "ar" | "en") {
+export function editorialFailure(e: unknown, lang: Locale) {
   const ar = lang === "ar",
     code = e instanceof ApiError ? (e.details as any)?.code : "",
     status = e instanceof ApiError ? e.status : 0;
   if (code === "CONTENT_MEDIA")
-    return ar
-      ? "اختر صورة مسجلة غير مؤرشفة وأكمل النص البديل باللغتين."
-      : "Select registered active media with both localized alt texts.";
+    return translate(lang, "operations:selectRegisteredActiveMediaWithBoth");
   if (code === "CONTENT_REFERENCE")
-    return ar
-      ? "هذا المحتوى مرتبط بسجل آخر أو بمراجعة محفوظة، لذلك تعذّر تنفيذ الإجراء."
-      : "This item is linked to another record or a retained revision, so the action could not be completed.";
+    return translate(lang, "operations:thisItemIsLinkedToAnother");
   if (code === "CONTENT_ARCHIVED")
-    return ar ? "هذا السجل مؤرشف ولا يمكن تعديله أو نشره." : "This item is archived and cannot be edited or published.";
+    return translate(lang, "operations:thisItemIsArchivedAndCannot");
   if (status === 409)
-    return ar
-      ? "تغيرت النسخة أو تعارضت الهوية. بقيت مدخلاتك؛ قارن النسخ قبل الحفظ."
-      : "The version or identity conflicts. Your input is retained. Compare revisions before saving.";
+    return translate(lang, "operations:theVersionOrIdentityConflictsYour");
   if (code === "STAFF_WRITES_DISABLED")
-    return ar
-      ? "الكتابة غير مفعلة في هذه البيئة أو البريد غير مؤكد."
-      : "Writes are disabled in this environment or email is unverified.";
+    return translate(lang, "operations:writesAreDisabledInThisEnvironment");
   if (status === 403)
-    return ar ? "لا تملك صلاحية الإجراء." : "You do not have permission for this action.";
+    return translate(lang, "operations:youDoNotHavePermissionFor");
   if (status === 400)
-    return ar
-      ? "راجع الحقول المطلوبة واللغتين والملف والروابط والعلاقات قبل المتابعة."
-      : "Check required fields, both locales, file, links and relationships before continuing.";
+    return translate(lang, "operations:checkRequiredFieldsBothLocalesFile");
   if (status === 429)
-    return ar ? "طلبات كثيرة؛ انتظر 15 دقيقة." : "Too many requests; wait 15 minutes.";
-  return ar
-    ? "تعذر تأكيد النتيجة. احتُفظ بمدخلاتك؛ تحقق من السجل قبل إعادة المحاولة."
-    : "The result could not be confirmed. Your input remains; check the record before retrying.";
+    return translate(lang, "operations:tooManyRequestsWait15Minutes2");
+  return translate(lang, "operations:theResultCouldNotBeConfirmed2");
 }

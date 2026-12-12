@@ -1,0 +1,22 @@
+{
+  "restrictedAccess": {
+    "ar": "وصول مقيّد",
+    "en": "Restricted access",
+    "de": "Zugangsbeschränkung"
+  },
+  "staffWorkspace": {
+    "ar": "مساحة الموظفين",
+    "en": "Staff workspace",
+    "de": "Mitarbeiterbereich"
+  },
+  "anEmployeeSessionAndServerEnforcedPermissionsAreRequired": {
+    "ar": "يلزم تسجيل دخول موظف وصلاحيات يمنحها المسؤول ويطبقها الخادم. إخفاء الروابط في الواجهة ليس حماية.",
+    "en": "An employee session and server-enforced permissions are required. Hiding frontend links is not authorization.",
+    "de": "Eine Mitarbeitersitzung und servererzwungene Berechtigungen sind erforderlich. Frontend-Links auszublenden ist keine Autorisierung."
+  },
+  "sharedSignIn": {
+    "ar": "تسجيل الدخول المشترك",
+    "en": "Shared sign in",
+    "de": "Geteiltes Zeichen in"
+  }
+}
