@@ -4,6 +4,24 @@ Inspected: 2026-11-29. Application baseline:
 `9c9c0310b74c3df34a10ad2828104bf9bc94e897` (`chore: import VOIC frontend baseline`).
 Repository: <https://github.com/Abo-AL-Yaseen/voic-platform>.
 
+## Sufra from Nablus — 2026-12-12
+
+The frontend port of GM25 commit `62b5936f577cc392f7528e2ca4c08112066ad068` adds the
+weekly table after the homepage’s featured products and a planner entry above the recipe filters.
+`/recipes/heritage-kitchen` supports Arabic RTL and English LTR. The planner estimates shopping
+quantities from its own portions and keeps the units separate. Saving is local to the browser
+and site origin. Shared links carry the occasion, guest count, time and selected dishes.
+Recipe images and recipe and product links use the current published services and `RecipeImage`.
+
+Frontend unit tests (24), typecheck and production build passed. Seven Chrome planner tests
+covered both entry cards, the direct route, 320/390/1440px layouts, link availability, calculation,
+language switching, clipboard fallback, sharing and browser-storage failures. Browser tests used
+the running VOIC public read endpoints with an isolated guest session. Twenty public and staff
+regression cases passed across the main run and focused reruns. Two Arabic desktop staff
+scroll-position assertions failed in the combined run and passed when rerun individually.
+Staff journeys used browser-local fixtures. The port requires no server-side writes or
+configuration changes.
+
 ## Customer email codes — 2026-11-29
 
 [Implementation, security contracts and Git Bash acceptance](email-codes.md) replace customer

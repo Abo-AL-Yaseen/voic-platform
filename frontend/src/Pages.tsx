@@ -1,6 +1,7 @@
 import { usePublishedPage, useRecipes, useRecipe } from "./hooks/content/queries";
 import ContentStatus from "./components/ContentStatus";
 import RecipeImage from "./components/RecipeImage";
+import { KitchenEntry } from "./features/heritageKitchen/KitchenEntries";
 import { sizeLabel, productUseLabel } from "./utils/productLabels";
 import { useEffect, useState } from "react";
 import { type Product, type UseKey } from "./catalog";
@@ -987,6 +988,7 @@ export function RecipesPage({ lang, go }: PageProps) {
           )}
         </p>
       </section>
+      <KitchenEntry lang={lang} go={go} />
       <div className="recipe-filters">
         <label>
           <span>{pick(lang, "ابحث عن وصفة", "Search recipes")}</span>

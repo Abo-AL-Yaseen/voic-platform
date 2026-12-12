@@ -32,6 +32,8 @@ import {
 } from "./Pages";
 import ProductsPage from "./ProductsPage";
 import { useFeaturedProducts } from "./hooks/products/queries";
+import { WeeklyTable } from "./features/heritageKitchen/KitchenEntries";
+import { kitchenPath, kitchenTitle } from "./features/heritageKitchen/planner";
 import CatalogStatus, { ProductTranslation } from "./components/CatalogStatus";
 import { decodeRouteSegment } from "./utils/productScope";
 
@@ -86,6 +88,7 @@ const StoreLocatorPage = lazy(() => import("./pages/StoreLocatorPage"));
 const StaffStoresPage = lazy(() => import("./pages/StaffStoresPage"));
 const NewInquiryPage = lazy(() => import("./pages/NewInquiryPage"));
 const PrivacyPage = lazy(() => import("./pages/PrivacyPage"));
+const HeritageKitchen = lazy(() => import("./features/heritageKitchen/HeritageKitchen"));
 
 type PreviewProps = { lang: Lang; go: (href: string) => void; search: string };
 const previewModulePath = "/src/pages/PreviewPage.tsx";
@@ -311,7 +314,7 @@ export default function App() {
                                           en: "Privacy Policy",
                                         })
                                       : pick(lang, "صفحة غير موجودة", "Page not found");
-    document.title = `${routeTitle} | VOIC`;
+    document.title = `${path === kitchenPath ? msg(lang, kitchenTitle) : routeTitle} | VOIC`;
   }, [lang, path, t]);
 
   useEffect(() => {
@@ -451,6 +454,10 @@ export default function App() {
     page = <ContactPage lang={lang} go={go} search={url.search} />;
   } else if (path === "/recipes") {
     page = <RecipesPage lang={lang} go={go} search={url.search} />;
+  } else if (path === kitchenPath) {
+    const planParams = new URLSearchParams(url.search);
+    planParams.delete("lang");
+    page = <HeritageKitchen key={planParams.toString()} lang={lang} go={go} search={url.search} />;
   } else if (recipeMatch) {
     page = <RecipeRoutePage id={decodeRouteSegment(recipeMatch[1])} lang={lang} go={go} />;
   } else if (path === "/login") {
@@ -737,6 +744,7 @@ function HomePage({ lang, go }: { lang: Lang; go: (href: string) => void }) {
           ))}
         </div>
       </section>
+      <WeeklyTable lang={lang} go={go} />
       <section className="story-section section-pad" id="story">
         <div className="story-copy">
           <p className="eyebrow">{content.texts["text-20"][lang]}</p>
