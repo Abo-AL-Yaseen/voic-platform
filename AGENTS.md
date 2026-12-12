@@ -1,7 +1,7 @@
 # VOIC platform
 
-This repository contains the existing VOIC frontend, future backend work, and platform
-documentation. Work directly with Codex and the ordinary project documentation.
+This repository contains the VOIC frontend, the MySQL-backed API, and platform documentation.
+Start with the [README](README.md) and the [documentation index](docs/README.md).
 
 ## Project guidance
 

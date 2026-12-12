@@ -4,6 +4,21 @@ Inspected: 2026-11-29. Application baseline:
 `9c9c0310b74c3df34a10ad2828104bf9bc94e897` (`chore: import VOIC frontend baseline`).
 Repository: <https://github.com/Abo-AL-Yaseen/voic-platform>.
 
+## Current runtime
+
+The application runs on native MySQL/InnoDB with explicit TypeORM migrations. The current
+schema ends with `StoreLocator1796983200000`. Public catalog, recipes, company pages and store
+search read published data. Customer accounts and supply inquiries are connected. Staff MFA
+protects the administration, sales and editorial workspaces. See the [documentation index](README.md)
+for current instructions. The dated records below report the implementation and tests at each milestone.
+
+`mahmoud` is the permanent working and default branch. The older `main` branch retained
+experimental [catalog migration](https://github.com/Abo-AL-Yaseen/voic-platform/commit/0155c5c)
+and [editorial storage](https://github.com/Abo-AL-Yaseen/voic-platform/commit/6004271) commits.
+The [historical rehearsal guide](https://github.com/Abo-AL-Yaseen/voic-platform/blob/6004271092b4133194385c7ea769d44aecd9defe/docs/mongodb-catalog.md)
+documents the test-only work. The [MySQL baseline restoration](https://github.com/Abo-AL-Yaseen/voic-platform/commit/88d7f32)
+removed that path from the operating application. Its commands remain historical.
+
 ## Sufra from Nablus — 2026-12-12
 
 The frontend port of GM25 commit `62b5936f577cc392f7528e2ca4c08112066ad068` adds the
@@ -342,7 +357,9 @@ by the backend; drafts remain owner-only. No real employee identity is created a
 [Staff guide](staff-inquiries.md) records contracts, transition matrix, safe local provisioning,
 Git Bash commands and numbered two-session manual testing. Earlier records below are historical.
 
-## Implemented and present
+## Baseline at the staff-inquiry milestone
+
+This snapshot predates the later staff security and administration work. See the current runtime summary above.
 
 - One platform repository: the existing application lives in `frontend/` and the backend
   and public catalog live in `backend/`. The catalog is connected locally; no deployed API exists.
@@ -380,7 +397,7 @@ Git Bash commands and numbered two-session manual testing. Earlier records below
 - Vite imports `.figma/make/site.json`; retain the required Figma configuration. Original
   images/fonts use the existing Git LFS attributes; retain those attributes and font license.
 
-## Account integration and remaining boundaries
+## Account integration at the staff-inquiry milestone
 
 - Customer auth/account screens are connected to real registration, verification, recovery,
   server-side sessions, own-profile editing and password change; [authentication](authentication.md)
@@ -524,8 +541,8 @@ Git Bash commands and numbered two-session manual testing. Earlier records below
 - [Product data notes](../frontend/docs/product-data-notes.md) preserve unresolved availability,
   sizes, packaging, imagery, ingredient, translation, and export-content questions. Keep these
   notes internal and obtain content approval rather than combining conflicting source claims.
-- The production plan was found at `D:\voic_website\VOIC_Production_Plan_AR.md` and is preserved
-  byte-for-byte at [the reference snapshot](reference/VOIC_Production_Plan_AR.md).
+- The production plan is preserved byte-for-byte at
+  [the reference snapshot](reference/VOIC_Production_Plan_AR.md).
   SHA-256: `d19ac4c8ab002a4d044e2f50e6f579ef7c9a05173320d993efa628f43c4689cc`.
 - The reference plan is dated 2026-11-22. Its older `voic-project` inventory reports missing
   `Pages.tsx`, `InquiryForm.tsx`, `recipes.ts`, and `i18n.ts`; those files now exist in this

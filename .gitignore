@@ -5,6 +5,9 @@ dist/
 build/
 out/
 coverage/
+.test-dist/
+playwright-report/
+test-results/
 .cache/
 .vite/
 .next/
@@ -20,6 +23,11 @@ tmp/
 logs/
 *.log
 *-debug.log*
+/backups/
+/recordings/
+/demo*.mp4
+/demo*.webm
+/demo*.mov
 
 # Local environment and private credentials
 .env
