@@ -98,6 +98,11 @@ try {
       assert.equal(detail.ingredientsAr, undefined);
     }
   }
+  const untranslatedGerman = await get("/ghazal?lang=de");
+  assert.equal(untranslatedGerman.id, "ghazal");
+  assert.equal(untranslatedGerman.translationAvailable, false);
+  assert.deepEqual(untranslatedGerman.availableLocales, ["ar", "en"]);
+  assert.equal(untranslatedGerman.name, "");
   assert.deepEqual(
     (await get("/featured")).items.map((p) => p.id),
     ["ghazal-butter", "nabateen", "kawakeb", "ghazal"],

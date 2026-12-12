@@ -49,7 +49,7 @@ test("real API read contracts: combined filters, normalization, three pages, bou
     "published",
   ])
     expect(detail).not.toHaveProperty(key);
-  expect((await get("?lang=de")).items[0].name).toBe((await get("?lang=ar")).items[0].name);
+  expect(await get("?lang=fr")).toEqual(await get("?lang=ar"));
   for (const path of [
     "?page=0",
     "?pageSize=51",
