@@ -1,3 +1,5 @@
+import { demoMode } from "./demo/mode";
+import DemoNavigation from "./demo/DemoNavigation";
 import { localized, translate } from "./translations";
 import { localeCodes, localeSuffix, readLanguagePreference, rememberLanguage } from "./locale";
 import { queryClient } from "./services/queryClient";
@@ -531,6 +533,7 @@ export default function App() {
 
   return (
     <div className="site-shell" dir={direction(lang)}>
+      {demoMode && <DemoNavigation lang={lang} staff={auth.session?.user?.role === "administrator"} />}
       {auth.transitionError && path !== "/login" && (
         <p className="inline-alert" role="alert">
           {authFailure(auth.transitionError, lang)}

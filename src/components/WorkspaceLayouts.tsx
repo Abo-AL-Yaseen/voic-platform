@@ -1,3 +1,4 @@
+import { demoMode } from "../demo/mode";
 import { localized } from "../translations";
 import { useId, useState, type ReactNode } from "react";
 import AppLink from "./AppLink";
@@ -104,7 +105,7 @@ export function StaffLayout({
   const [menuOpen, setMenuOpen] = useState(false);
   const navigationId = useId();
   const visible = (href: string) =>
-    href === "/staff/security" ||
+    demoMode ? href === "/staff" || href === "/staff/inquiries" : href === "/staff/security" ||
     (href === "/staff"
       ? permissions.includes("staff:access")
       : href === "/staff/stores"

@@ -1038,3 +1038,21 @@
     min-inline-size: 100px;
   }
 }
+
+.demo-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem 1rem;
+  padding: .35rem 1rem;
+  background: #f2e7bf;
+  color: #343d24;
+  font-size: .8rem;
+}
+.demo-navigation button {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}

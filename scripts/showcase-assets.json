@@ -1,0 +1,202 @@
+[
+  {
+    "path": "public/assets/0a2ee.png",
+    "sha256": "89a655c6aa23674550aff11581f42e2abd075133f6a0161494bc44085840af12",
+    "size": 1286495
+  },
+  {
+    "path": "public/assets/18972.png",
+    "sha256": "5ab07581d5c2992f282b7b93d24e90ba6856d1ac492cf057a956c321887e8e95",
+    "size": 49281
+  },
+  {
+    "path": "public/assets/1e269.png",
+    "sha256": "44ce4bd2686bc48f4a555720149655b5caf8def1459051f5b143efa99064d458",
+    "size": 442880
+  },
+  {
+    "path": "public/assets/25cf4.png",
+    "sha256": "b6c931087effb056102e86a31edc4f64c2b6211440da1ec5b04fb1bfe039618e",
+    "size": 3523659
+  },
+  {
+    "path": "public/assets/3bfa2.png",
+    "sha256": "d14f2d10a0bae11e1d47f4543664f50501918030a4e77e26ba349167f51b4119",
+    "size": 1038784
+  },
+  {
+    "path": "public/assets/a9248.png",
+    "sha256": "bb361380fdf2461575e920e0bfa7361858b1c85558296a3fc1b96ffbf75043b1",
+    "size": 371386
+  },
+  {
+    "path": "public/assets/c43cd.png",
+    "sha256": "d8e81b9332bc7d790359c1f805b30bfd2c16fbf4b332a1f462d0dc628e1ef29e",
+    "size": 338215
+  },
+  {
+    "path": "public/assets/catalog/aseel-home.png",
+    "sha256": "3bfbf0928cdccefe08c2dc2d9ca3db2c15d9c194e3875695f4c8f2535626ce4b",
+    "size": 470597
+  },
+  {
+    "path": "public/assets/catalog/balqa.png",
+    "sha256": "afcd670ff4e34059bd8b2326b5829b432297949c5963680eb8a0dc0c24611efa",
+    "size": 284703
+  },
+  {
+    "path": "public/assets/catalog/croissants.png",
+    "sha256": "11893236de97cc7d1f29559c612f20b2f7f443decd4ebc22e04025877187e98f",
+    "size": 1081621
+  },
+  {
+    "path": "public/assets/catalog/ghazalein-corn-oil.png",
+    "sha256": "465db0e7b35e792d46436703b0727c98a7e30971f8612809a41e11c9fad523ba",
+    "size": 414665
+  },
+  {
+    "path": "public/assets/catalog/kawkab-oil.png",
+    "sha256": "0ec31cde97eab593cab623a2441106035c7308b3520b975f22d76ac45b6c5529",
+    "size": 671091
+  },
+  {
+    "path": "public/assets/catalog/mumtaz.png",
+    "sha256": "b47120a594b30b87a9f0949fbe8c8978ffd8c30f1ec91f76e48c491ff8269f8a",
+    "size": 942012
+  },
+  {
+    "path": "public/assets/catalog/reem-sunflower-oil.png",
+    "sha256": "fb802ceee369523fc968c1d6862b305899a08f36198e9dabc3b8b57be2a5d1a5",
+    "size": 1817509
+  },
+  {
+    "path": "public/assets/d46b4.png",
+    "sha256": "93a89512b1959eec4e3ca3007e96cf96cd39820891410c61aaa39d3765673338",
+    "size": 3959890
+  },
+  {
+    "path": "public/assets/fe634.png",
+    "sha256": "1a98929ecf08cc083c430b0419be528a593e087f1cd0116ea307fedab1f3780a",
+    "size": 1357470
+  },
+  {
+    "path": "public/assets/site/factory-panorama.png",
+    "sha256": "eed44ebb82a1666071fc098b2f8e40109d3ed5d3cd187b31e5047242e48f9afd",
+    "size": 6113640
+  },
+  {
+    "path": "public/assets/site/history-1954.jpg",
+    "sha256": "3570909db35aefe71cdae48a5c4a790ebd90a4274c268559094a8d803b0359b7",
+    "size": 81779
+  },
+  {
+    "path": "public/assets/site/history-1961.jpg",
+    "sha256": "c13901ecad64aaf3d80520e04a37d0c275b21b42bbec4fe6169ba45e51697b34",
+    "size": 118838
+  },
+  {
+    "path": "public/assets/site/history-2016.jpg",
+    "sha256": "ac5f83cf3f23e198cc1ff6702b738ed59f502333ac64695fa700c71af1e975f8",
+    "size": 69573
+  },
+  {
+    "path": "public/assets/site/recipe-fish-photo-1536.webp",
+    "sha256": "9ec71dd53fdeb265946da2c25bc699cef9b99ba44d3a56f2ac75f60b2c8e1ed0",
+    "size": 327118
+  },
+  {
+    "path": "public/assets/site/recipe-fish-photo-480.webp",
+    "sha256": "657682022ca966eaff9cb53a47c86f698faebad3331f5204ba8da09663924d0f",
+    "size": 41980
+  },
+  {
+    "path": "public/assets/site/recipe-fish-photo-768.webp",
+    "sha256": "200d8307471bb6b16dc923be8c67616b492bafa6afc8f92198e47a86e01620e8",
+    "size": 99442
+  },
+  {
+    "path": "public/assets/site/recipe-fish.jpg",
+    "sha256": "5c255975418ad86d2cd4a0a6689512719fdd57f5f42896bbc8e22ed89c09344e",
+    "size": 165424
+  },
+  {
+    "path": "public/assets/site/recipe-maamoul-photo-1536.webp",
+    "sha256": "b9cd0b4a715cc8bfdefb8adb71508bbfb41ffa77909127a9cd61ebb8ebc6b7e3",
+    "size": 283114
+  },
+  {
+    "path": "public/assets/site/recipe-maamoul-photo-480.webp",
+    "sha256": "26a4f0a65561d1873ba47dd05b3faa23b33fd230146692fe968cb4be952acfe6",
+    "size": 35088
+  },
+  {
+    "path": "public/assets/site/recipe-maamoul-photo-768.webp",
+    "sha256": "14de6772c5241b6af86f6f524d5f880679e32e3d2dad6de599f076c705ab55b0",
+    "size": 86810
+  },
+  {
+    "path": "public/assets/site/recipe-maamoul.jpg",
+    "sha256": "cdc179553f9ea9f89320e27e35ba8c36f9c98177464983708afd9f6fbf83d5e2",
+    "size": 602150
+  },
+  {
+    "path": "public/assets/site/recipe-qidra-lamb-photo-1536.webp",
+    "sha256": "b0bf4621589063a3dafa42941999fc599dd2412ce996abcd37c1ab205784f542",
+    "size": 237206
+  },
+  {
+    "path": "public/assets/site/recipe-qidra-lamb-photo-480.webp",
+    "sha256": "4b2da43b7eba76fde650ec0ea7d38156942e8ea9f4a47daa9b479ab3a2bebbf5",
+    "size": 35554
+  },
+  {
+    "path": "public/assets/site/recipe-qidra-lamb-photo-768.webp",
+    "sha256": "eb576f9b1ac2c6cce39fee33a3007dee71c9f1bfdccc5aa58b02b7102d27e39e",
+    "size": 77362
+  },
+  {
+    "path": "public/assets/site/recipe-qidra-lamb.jpg",
+    "sha256": "41e2b3974217dd6b9511ac3f64bb9875d4005934613a0070a7beec2b9e8a8813",
+    "size": 688584
+  },
+  {
+    "path": "public/assets/site/recipe-shishbarak-photo-1536.webp",
+    "sha256": "53b1fe58ca78ea73f4633f087fde0db32882ac9326f8835f67cf178af8812eb7",
+    "size": 172566
+  },
+  {
+    "path": "public/assets/site/recipe-shishbarak-photo-480.webp",
+    "sha256": "6ce10081a04794bae4b3843832614c6800c1003062f535dfcfaa0e13f1f5bb30",
+    "size": 28698
+  },
+  {
+    "path": "public/assets/site/recipe-shishbarak-photo-768.webp",
+    "sha256": "a294d13f1ef79da0033ff0fbeabb0f044c32a2b282b12bcea59a9ff8abcbbff7",
+    "size": 60904
+  },
+  {
+    "path": "public/assets/site/recipe-shishbarak.jpg",
+    "sha256": "1a268e0147e1241d7fbee94d678f3c8c23ee9b7ba82c7e7606a22d043c271f62",
+    "size": 143426
+  },
+  {
+    "path": "public/fonts/alexandria-400.ttf",
+    "sha256": "21b1bd7d994b3a685448f2840186fd23ab310f9484fea7f3b2074e0731e07369",
+    "size": 101604
+  },
+  {
+    "path": "public/fonts/alexandria-500.ttf",
+    "sha256": "4b3043056dbc8c52df47fcdf5f2b5ebb0aa202e56584bfd184583ca6bd9d2ee2",
+    "size": 102872
+  },
+  {
+    "path": "public/fonts/alexandria-600.ttf",
+    "sha256": "df20a9c19ca90d0ffa0985e693cb1596fa12a9d9626bf752114059b48bdb6cfc",
+    "size": 102980
+  },
+  {
+    "path": "public/fonts/alexandria-700.ttf",
+    "sha256": "9063ada724216e555b07470342770d45d8be12108294891c5863580d1a61b109",
+    "size": 102912
+  }
+]

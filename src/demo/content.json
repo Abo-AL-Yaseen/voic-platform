@@ -1,0 +1,1865 @@
+{
+  "products": [
+    {
+      "id": "ghazal-butter",
+      "slug": "ghazal-butter",
+      "name": "الغزال بنكهة الزبدة",
+      "englishName": "Al-Ghazal Butter Flavor",
+      "brand": "الغزال",
+      "brandEn": "Al-Ghazal",
+      "category": "سمن نباتي",
+      "categoryKey": "vegetable-ghee",
+      "description": "سمن نباتي بنكهة الزبدة لتحضير الحلويات والطبخ المنزلي، بعبوة 455 غم.",
+      "descriptionEn": "Butter-flavored vegetable ghee for desserts and home cooking, in a 455 g tin.",
+      "sizes": [
+        "455 غم"
+      ],
+      "uses": [
+        "الطبخ",
+        "الحلويات"
+      ],
+      "useKeys": [
+        "cooking",
+        "desserts"
+      ],
+      "image": "/assets/c43cd.png",
+      "packaging": [
+        "455 غم"
+      ],
+      "aliases": [
+        "Butter Flavor"
+      ],
+      "nameDe": "Al-Ghazal mit Buttergeschmack",
+      "descriptionDe": "Pflanzliches Ghee mit Buttergeschmack für Desserts und die Küche zu Hause, in einer 455-g-Dose."
+    },
+    {
+      "id": "nabateen",
+      "slug": "nabateen",
+      "name": "النباتين",
+      "englishName": "Al-Nabatin",
+      "brand": "النباتين",
+      "brandEn": "Al-Nabatin",
+      "category": "سمن نباتي",
+      "categoryKey": "vegetable-ghee",
+      "description": "سمن نباتي للطبخ والحلويات الشرقية والغربية والمخبوزات، بأحجام صغيرة وعبوة مهنية 15 كغم.",
+      "descriptionEn": "Vegetable ghee for cooking, Eastern and Western desserts and baking, in small packs and a 15 kg professional format.",
+      "sizes": [
+        "850 غم",
+        "1.7 كغم",
+        "15 كغم"
+      ],
+      "uses": [
+        "الطبخ",
+        "الحلويات الشرقية",
+        "المخبوزات"
+      ],
+      "useKeys": [
+        "cooking",
+        "oriental-sweets",
+        "desserts",
+        "baking"
+      ],
+      "image": "/assets/1e269.png",
+      "packaging": [
+        "850 غم",
+        "1.7 كغم",
+        "15 كغم"
+      ],
+      "aliases": [
+        "Nabateen",
+        "Nabatin",
+        "نباتين"
+      ],
+      "nameDe": "Al-Nabatin",
+      "descriptionDe": "Pflanzliches Ghee zum Kochen und Backen sowie für orientalische und westliche Süßspeisen. Erhältlich in kleinen Packungen und im 15-kg-Gebinde für Profiküchen."
+    },
+    {
+      "id": "kawakeb",
+      "slug": "kawakeb",
+      "name": "الكواكب",
+      "englishName": "Al-Kawakib",
+      "brand": "الكواكب",
+      "brandEn": "Al-Kawakib",
+      "category": "سمن نباتي",
+      "categoryKey": "vegetable-ghee",
+      "description": "سمن نباتي للطبخ والحلويات الشرقية، يرتبط بمذاق الكنافة النابلسية ويتوفر بخيارات تعبئة منزلية ومهنية.",
+      "descriptionEn": "Vegetable ghee for cooking and traditional sweets, associated with Nabulsi kunafa and offered in household and professional pack formats.",
+      "sizes": [
+        "2 كغم",
+        "15 كغم"
+      ],
+      "uses": [
+        "الطبخ",
+        "الحلويات الشرقية",
+        "الكنافة"
+      ],
+      "useKeys": [
+        "cooking",
+        "oriental-sweets",
+        "kunafa"
+      ],
+      "image": "/assets/fe634.png",
+      "packaging": [
+        "2 كغم — تنك",
+        "15 كغم — تنك",
+        "15 كغم — برميل"
+      ],
+      "aliases": [
+        "Kawakeb"
+      ],
+      "nameDe": "Al-Kawakib",
+      "descriptionDe": "Pflanzliches Ghee zum Kochen und für traditionelle Süßspeisen wie Kunafa aus Nablus. Erhältlich in Packungsgrößen für Haushalte und Profiküchen."
+    },
+    {
+      "id": "ghazal",
+      "slug": "ghazal",
+      "name": "الغزال",
+      "englishName": "Al-Ghazal",
+      "brand": "الغزال",
+      "brandEn": "Al-Ghazal",
+      "category": "سمن نباتي",
+      "categoryKey": "vegetable-ghee",
+      "description": "سمن نباتي للطبخ وتحضير الحلويات والمخبوزات، بأحجام تناسب استخدامات المطبخ المنزلي.",
+      "descriptionEn": "Vegetable ghee for cooking, sweets and baking, with pack sizes suited to home kitchens.",
+      "sizes": [
+        "1 لتر",
+        "2 كغم"
+      ],
+      "uses": [
+        "الطبخ",
+        "الحلويات",
+        "المخبوزات"
+      ],
+      "useKeys": [
+        "cooking",
+        "oriental-sweets",
+        "baking"
+      ],
+      "image": "/assets/a9248.png",
+      "packaging": [
+        "1 لتر",
+        "2 كغم"
+      ],
+      "nameDe": "Al-Ghazal",
+      "descriptionDe": "Pflanzliches Ghee zum Kochen, Backen und für Süßspeisen, in Packungsgrößen für den Haushalt."
+    },
+    {
+      "id": "balqa",
+      "slug": "balqa",
+      "name": "البلقاء",
+      "englishName": "Al-Balqa",
+      "brand": "البلقاء",
+      "brandEn": "Al-Balqa",
+      "category": "سمن نباتي",
+      "categoryKey": "vegetable-ghee",
+      "description": "سمن نباتي للطبخ والحلويات الشرقية، بعبوة 15 كغم تناسب التحضير بكميات كبيرة.",
+      "descriptionEn": "Vegetable ghee for cooking and traditional sweets, in a 15 kg pack for larger-batch preparation.",
+      "sizes": [
+        "15 كغم"
+      ],
+      "uses": [
+        "الطبخ",
+        "الحلويات الشرقية"
+      ],
+      "useKeys": [
+        "cooking",
+        "oriental-sweets"
+      ],
+      "image": "/assets/catalog/balqa.png",
+      "nameDe": "Al-Balqa",
+      "descriptionDe": "Pflanzliches Ghee zum Kochen und für traditionelle Süßspeisen, im 15-kg-Gebinde für größere Mengen."
+    },
+    {
+      "id": "mumtaz",
+      "slug": "mumtaz",
+      "name": "الممتاز",
+      "englishName": "Al-Mumtaz",
+      "brand": "الممتاز",
+      "brandEn": "Al-Mumtaz",
+      "category": "سمن نباتي",
+      "categoryKey": "vegetable-ghee",
+      "description": "سمن نباتي للطبخ وتحضير الحلويات، بخيار تعبئة 15 كغم للمطابخ المهنية والتحضير بكميات كبيرة.",
+      "descriptionEn": "Vegetable ghee for cooking and sweets, with a 15 kg tin for professional kitchens and larger batches.",
+      "sizes": [
+        "15 كغم"
+      ],
+      "uses": [
+        "الطبخ",
+        "الحلويات"
+      ],
+      "useKeys": [
+        "cooking",
+        "desserts"
+      ],
+      "image": "/assets/catalog/mumtaz.png",
+      "packaging": [
+        "15 كغم — تنك"
+      ],
+      "nameDe": "Al-Mumtaz",
+      "descriptionDe": "Pflanzliches Ghee zum Kochen und für Süßspeisen, in einer 15-kg-Dose für Profiküchen und größere Mengen."
+    },
+    {
+      "id": "aseel",
+      "slug": "aseel",
+      "name": "الأصيل",
+      "englishName": "Al-Aseel",
+      "brand": "الأصيل",
+      "brandEn": "Al-Aseel",
+      "category": "سمن نباتي",
+      "categoryKey": "vegetable-ghee",
+      "description": "سمن نباتي للطبخ والحلويات والخبز والكعك والبسكويت، بخيارات تعبئة 10 و12.5 كغم.",
+      "descriptionEn": "Vegetable ghee for cooking, sweets, bread, cakes and biscuits, in 10 kg and 12.5 kg cartons.",
+      "sizes": [
+        "10 كغم",
+        "12.5 كغم"
+      ],
+      "uses": [
+        "الطبخ",
+        "الحلويات",
+        "المخبوزات"
+      ],
+      "useKeys": [
+        "cooking",
+        "desserts",
+        "baking"
+      ],
+      "image": "/assets/catalog/aseel-home.png",
+      "packaging": [
+        "10 كغم — كرتون",
+        "12.5 كغم — كرتون"
+      ],
+      "nameDe": "Al-Aseel",
+      "descriptionDe": "Pflanzliches Ghee zum Kochen und für Süßspeisen, Brot, Kuchen und Kekse. Erhältlich in 10-kg- und 12,5-kg-Kartons."
+    },
+    {
+      "id": "kawkab-soybean-oil",
+      "slug": "kawkab-soybean-oil",
+      "name": "الكوكب — زيت صويا",
+      "englishName": "Al-Kawkab Soybean Oil",
+      "brand": "الكوكب",
+      "brandEn": "Al-Kawkab",
+      "category": "زيت صويا",
+      "categoryKey": "soybean-oil",
+      "description": "زيت صويا للقلي والطبخ، موجّه أيضًا لاستخدامات الصناعات الغذائية، بعبوة 16 كغم.",
+      "descriptionEn": "Soybean oil for frying and cooking, also intended for food-industry use, in a 16 kg PET pack.",
+      "sizes": [
+        "16 كغم"
+      ],
+      "uses": [
+        "الطبخ",
+        "القلي",
+        "الاستخدام المهني"
+      ],
+      "useKeys": [
+        "cooking",
+        "frying",
+        "food-industry"
+      ],
+      "image": "/assets/catalog/kawkab-oil.png",
+      "packaging": [
+        "16 كغم — PET"
+      ],
+      "aliases": [
+        "Kawkab Oil",
+        "Soybean Oil"
+      ],
+      "nameDe": "Al-Kawkab – Sojaöl",
+      "descriptionDe": "Sojaöl zum Braten und Kochen, auch für die Lebensmittelindustrie. Erhältlich im 16-kg-PET-Gebinde."
+    },
+    {
+      "id": "ghazalein-corn-oil",
+      "slug": "ghazalein-corn-oil",
+      "name": "الغزالين — زيت ذرة",
+      "englishName": "Al-Ghazalein Corn Oil",
+      "brand": "الغزالين",
+      "brandEn": "Al-Ghazalein",
+      "category": "زيت ذرة",
+      "categoryKey": "corn-oil",
+      "description": "زيت ذرة للطبخ والقلي وتحضير السلطات والمعجنات، من مجموعة الزيوت النباتية السائلة.",
+      "descriptionEn": "Corn oil for cooking, frying, salad dressings and pastries, from the liquid vegetable oil range.",
+      "sizes": [],
+      "uses": [
+        "الطبخ",
+        "القلي",
+        "السلطات",
+        "المعجنات"
+      ],
+      "useKeys": [
+        "cooking",
+        "frying",
+        "salads",
+        "pastry"
+      ],
+      "image": "/assets/catalog/ghazalein-corn-oil.png",
+      "aliases": [
+        "Corn Oil"
+      ],
+      "nameDe": "Al-Ghazalein – Maiskeimöl",
+      "descriptionDe": "Flüssiges Maiskeimöl zum Kochen, Braten und Backen sowie für Salatdressings."
+    },
+    {
+      "id": "reem-sunflower-oil",
+      "slug": "reem-sunflower-oil",
+      "name": "ريم — زيت دوار الشمس",
+      "englishName": "Reem Sunflower Oil",
+      "brand": "ريم",
+      "brandEn": "Reem",
+      "category": "زيت دوار الشمس",
+      "categoryKey": "sunflower-oil",
+      "description": "زيت دوار الشمس للطبخ والقلي وتحضير الحلويات، وللوصفات اليومية مثل القدرة والشيشبرك.",
+      "descriptionEn": "Sunflower oil for cooking, frying and sweets, including everyday dishes such as qidra and shishbarak.",
+      "sizes": [],
+      "uses": [
+        "الطبخ",
+        "القلي",
+        "الحلويات"
+      ],
+      "useKeys": [
+        "cooking",
+        "frying",
+        "desserts"
+      ],
+      "image": "/assets/catalog/reem-sunflower-oil.png",
+      "aliases": [
+        "Sunflower Oil"
+      ],
+      "nameDe": "Reem – Sonnenblumenöl",
+      "descriptionDe": "Sonnenblumenöl zum Kochen, Braten und für Süßspeisen, auch für Alltagsgerichte wie Qidra und Shishbarak."
+    },
+    {
+      "id": "sun-gold-sunflower-oil",
+      "slug": "sun-gold-sunflower-oil",
+      "name": "صن غولد — زيت دوار الشمس",
+      "englishName": "Sun Gold Sunflower Oil",
+      "brand": "صن غولد",
+      "brandEn": "Sun Gold",
+      "category": "زيت دوار الشمس",
+      "categoryKey": "sunflower-oil",
+      "description": "زيت دوار الشمس من علامة صن غولد، ضمن مجموعة الزيوت النباتية السائلة.",
+      "descriptionEn": "Sunflower oil under the Sun Gold brand, part of the liquid vegetable oil range.",
+      "sizes": [],
+      "uses": [],
+      "useKeys": [],
+      "aliases": [
+        "Sungold",
+        "صن جولد"
+      ],
+      "nameDe": "Sun Gold – Sonnenblumenöl",
+      "descriptionDe": "Sonnenblumenöl der Marke Sun Gold aus dem Sortiment flüssiger Pflanzenöle."
+    }
+  ],
+  "pages": [
+    {
+      "id": "home",
+      "slug": "home",
+      "texts": {
+        "text-0": {
+          "ar": "من قلب نابلس، منذ 1953",
+          "en": "From Nablus, since 1953",
+          "de": "Seit 1953 aus Nablus"
+        },
+        "text-1": {
+          "ar": "من نابلس،",
+          "en": "From Nablus,",
+          "de": "Aus Nablus,"
+        },
+        "text-2": {
+          "ar": "نكهات بتجمعنا",
+          "en": "flavours that bring us together",
+          "de": "Geschmack, der uns verbindet"
+        },
+        "text-3": {
+          "ar": "للأطباق اللي بنحبها، وللحلويات اللي بتجمعنا. اكتشف منتجاتنا للطبخ والحلويات والمخبوزات.",
+          "en": "For the dishes we love and the sweets that bring us together. Explore products for cooking, sweets and baking.",
+          "de": "Für unsere Lieblingsgerichte und die Süßspeisen, die uns zusammenbringen. Entdecken Sie unsere Produkte zum Kochen und Backen sowie für Desserts."
+        },
+        "text-5": {
+          "ar": "منتجات نعرفها… وطعم تربّينا عليه",
+          "en": "Familiar products and flavours generations grew up with",
+          "de": "Bekannte Produkte und Aromen, mit denen Generationen aufgewachsen sind"
+        },
+        "text-6": {
+          "ar": "كنافة وعبوة الغزال",
+          "en": "Kunafa and Al-Ghazal pack",
+          "de": "Kunafa und Al-Ghazal Pack"
+        },
+        "text-7": {
+          "ar": "كنافة نابلسية بالفستق",
+          "en": "Nabulsi kunafa with pistachios",
+          "de": "Nabulsi kunafa mit Pistazien"
+        },
+        "text-8": {
+          "ar": "عبوة سمن الغزال",
+          "en": "Al-Ghazal vegetable ghee pack",
+          "de": "Al-Ghazal Gemüse-Ghee-Packung"
+        },
+        "text-9": {
+          "ar": "الغزال",
+          "en": "Al-Ghazal",
+          "de": "Al-Ghazal"
+        },
+        "text-10": {
+          "ar": "نكهة ترافق وصفاتك",
+          "en": "A flavour for your recipes",
+          "de": "Ein Geschmack für Ihre Rezepte"
+        },
+        "text-11": {
+          "ar": "شو بدك تحضّر؟",
+          "en": "What are you making?",
+          "de": "Was möchten Sie zubereiten?"
+        },
+        "text-12": {
+          "ar": "ابدأ من وصفتك المفضلة",
+          "en": "Start with your favourite recipe",
+          "de": "Beginnen Sie mit Ihrem Lieblingsrezept"
+        },
+        "text-16": {
+          "ar": "أسماء مألوفة، خيارات متنوعة",
+          "en": "Familiar names, varied options",
+          "de": "Bekannte Namen, vielfältige Optionen"
+        },
+        "text-17": {
+          "ar": "تعرّف على منتجاتنا، واختار العبوة المناسبة إلك.",
+          "en": "Explore our range and choose the pack size that suits you.",
+          "de": "Entdecken Sie unser Sortiment und wählen Sie die Packungsgröße, die zu Ihnen passt."
+        },
+        "text-20": {
+          "ar": "جذور فلسطينية. حكاية مستمرة.",
+          "en": "Palestinian roots. An ongoing story.",
+          "de": "Palästinensische Wurzeln. Eine fortlaufende Geschichte."
+        },
+        "text-21": {
+          "ar": "حكاية بدأت من نابلس",
+          "en": "A story that began in Nablus",
+          "de": "Eine Geschichte, die in Nablus begann"
+        },
+        "text-22": {
+          "ar": "منذ تأسيس الشركة عام 1953، نواصل تطوير منتجات الزيوت والسمن النباتي، لنكون جزءًا من وصفات البيوت والمطابخ المهنية.",
+          "en": "Since the company was founded in 1953, we have continued developing vegetable oil and ghee products for home and professional kitchens.",
+          "de": "Seit der Gründung des Unternehmens im Jahr 1953 entwickeln wir weiterhin Pflanzenöl und Ghee-Produkte für Heim- und Profiküchen."
+        },
+        "text-24": {
+          "ar": "مصانع الشركة في نابلس",
+          "en": "VOIC factory in Nablus",
+          "de": "VOIC Fabrik in Nablus"
+        },
+        "text-25": {
+          "ar": "منذ 1953 / شركة مصانع الزيوت النباتية",
+          "en": "Since 1953 / Vegetable Oil Industries Co.",
+          "de": "Seit 1953 / Vegetable Oil Industries Co."
+        },
+        "text-26": {
+          "ar": "للمطاعم • لمحلات الحلويات • للمخابز • للتجّار",
+          "en": "For restaurants • sweet shops • bakeries • distributors",
+          "de": "Für Restaurants • Süßwarengeschäfte • Bäckereien • Händler"
+        },
+        "text-27": {
+          "ar": "منتجات تناسب حجم شغلك",
+          "en": "Products sized for your business",
+          "de": "Produkte in der Größe für Ihr Unternehmen"
+        },
+        "text-28": {
+          "ar": "اكتشف خيارات التعبئة لقطاع الأعمال، وتواصل معنا لتحديد احتياجك.",
+          "en": "Explore business pack formats and contact us to discuss your needs.",
+          "de": "Entdecken Sie Business Pack Formate und kontaktieren Sie uns, um Ihre Bedürfnisse zu besprechen."
+        },
+        "text-30": {
+          "ar": "عبوات الكواكب للمطابخ المهنية",
+          "en": "Al-Kawakib professional packs",
+          "de": "Al-Kawakib Profi-Packungen"
+        }
+      },
+      "images": {
+        "kunafa": "/assets/25cf4.png",
+        "ghazal": "/assets/a9248.png",
+        "factory": "/assets/3bfa2.png",
+        "kawakeb": "/assets/fe634.png"
+      },
+      "links": {},
+      "rows": [
+        [
+          "للطبخ",
+          "Cooking",
+          "لأطباق كل يوم",
+          "For everyday dishes",
+          "/assets/d46b4.png",
+          "الطبخ"
+        ],
+        [
+          "للحلويات الشرقية",
+          "Traditional sweets",
+          "من الكنافة إلى معمول العيد",
+          "From kunafa to festive sweets",
+          "/assets/25cf4.png",
+          "الحلويات الشرقية"
+        ],
+        [
+          "للمخبوزات",
+          "Baking",
+          "وصفات تستحق التجربة",
+          "Recipes worth trying",
+          "/assets/catalog/croissants.png",
+          "المخبوزات"
+        ]
+      ],
+      "featuredProductIds": [
+        "ghazal-butter",
+        "nabateen",
+        "kawakeb",
+        "ghazal"
+      ],
+      "availableLocales": [
+        "ar",
+        "en",
+        "de"
+      ],
+      "publishedRevision": "demo",
+      "rowsDe": [
+        [
+          "Kochen",
+          "für Alltagsgerichte"
+        ],
+        [
+          "Traditionelle Süßigkeiten",
+          "Von Kunafa bis zu festlichen Süßigkeiten"
+        ],
+        [
+          "Backen",
+          "Rezepte, die einen Versuch wert sind"
+        ]
+      ]
+    },
+    {
+      "id": "shared",
+      "slug": "shared",
+      "texts": {
+        "text-31": {
+          "ar": "شركة مصانع الزيوت النباتية",
+          "en": "Vegetable Oil Industries Co.",
+          "de": "Vegetable Oil Industries Co."
+        },
+        "text-32": {
+          "ar": "من مصانع نابلس… إلى مطبخك.",
+          "en": "From our Nablus factory to your kitchen.",
+          "de": "Von unserer Nablus-Fabrik bis zu Ihrer Küche."
+        },
+        "text-38": {
+          "ar": "شركة مصانع الزيوت النباتية",
+          "en": "Vegetable Oil Industries Co.",
+          "de": "Vegetable Oil Industries Co."
+        },
+        "address": {
+          "ar": "المنطقة الصناعية الشرقية، نابلس، فلسطين",
+          "en": "Eastern Industrial Area, Nablus, Palestine",
+          "de": "Eastern Industrial Area, Nablus, Palestine"
+        },
+        "address-short": {
+          "ar": "نابلس، فلسطين",
+          "en": "Nablus, Palestine",
+          "de": "Nablus, Palästina"
+        }
+      },
+      "images": {},
+      "links": {
+        "email": "info@voic.ps",
+        "phone": "+970 9 2324011",
+        "phone-secondary": "+970 9 2324010",
+        "fax": "+970 9 2325036",
+        "instagram": "https://www.instagram.com/voic.ltd",
+        "facebook": "https://www.facebook.com/voic.ltd/",
+        "linkedin": "https://www.linkedin.com/company/voic"
+      },
+      "rows": [],
+      "featuredProductIds": [],
+      "availableLocales": [
+        "ar",
+        "en",
+        "de"
+      ],
+      "publishedRevision": "demo"
+    },
+    {
+      "id": "business",
+      "slug": "business",
+      "texts": {
+        "text-39": {
+          "ar": "للمطاعم والمخابز والموزعين",
+          "en": "For kitchens, bakeries and distributors",
+          "de": "für Küchen, Bäckereien und Händler"
+        },
+        "text-40": {
+          "ar": "منتجات تناسب حجم شغلك",
+          "en": "Products sized for your business",
+          "de": "Produkte in der Größe für Ihr Unternehmen"
+        },
+        "text-41": {
+          "ar": "خيارات من السمن والزيوت النباتية للمطاعم ومحلات الحلويات والمخابز والموزعين. تعرّف على المنتجات وأحجام التعبئة، وتواصل معنا لمناقشة احتياجات التوريد.",
+          "en": "Vegetable ghee and oil options for restaurants, sweet shops, bakeries and distributors. Explore products and pack sizes, then contact us to discuss supply needs.",
+          "de": "Pflanzliche Ghee- und Öloptionen für Restaurants, Süßwarenläden, Bäckereien und Händler. Entdecken Sie Produkte und Packungsgrößen und kontaktieren Sie uns, um den Versorgungsbedarf zu besprechen."
+        },
+        "text-43": {
+          "ar": "عبوات الكواكب",
+          "en": "Al-Kawakib packs",
+          "de": "Al-Kawakib-Packungen"
+        },
+        "text-44": {
+          "ar": "مسارات لاحتياجك",
+          "en": "Paths for your business",
+          "de": "Wege für Ihr Business"
+        },
+        "text-45": {
+          "ar": "أحجام مهنية معروفة",
+          "en": "Known professional formats",
+          "de": "Bekannte professionelle Formate"
+        },
+        "text-46": {
+          "ar": "خيارات للتحضير والتوريد",
+          "en": "Options for preparation and supply",
+          "de": "Optionen für Aufbereitung und Versorgung"
+        },
+        "text-47": {
+          "ar": "استفسار تجاري",
+          "en": "Commercial inquiry",
+          "de": "Handelsbezogene Untersuchung"
+        },
+        "text-48": {
+          "ar": "خلّينا نتعرّف على احتياجك",
+          "en": "Tell us about your needs",
+          "de": "Erzählen Sie uns von Ihren Bedürfnissen"
+        },
+        "text-49": {
+          "ar": "شاركنا المنتجات والأحجام والكميات التقريبية وبلد الوجهة، لبدء التواصل مع فريق الشركة.",
+          "en": "Share the products, sizes, approximate quantities and destination country to begin a conversation with our team.",
+          "de": "Teilen Sie die Produkte, Größen, ungefähre Mengen und das Zielland, um ein Gespräch mit unserem Team zu beginnen."
+        },
+        "text-50": {
+          "ar": "مسار استفسار التوريد",
+          "en": "Supply inquiry journey",
+          "de": "Sondierungsreise"
+        },
+        "text-51": {
+          "ar": "اختيار المنتجات ← إنشاء حساب والتحقق ← مراجعة الاستفسار ← متابعة رد الشركة",
+          "en": "Choose products → create and verify an account → review the inquiry → track the company response",
+          "de": "Produkte auswählen → Konto erstellen und verifizieren → Anfrage überprüfen → Antwort des Unternehmens verfolgen"
+        },
+        "text-53": {
+          "ar": "أسئلة شائعة",
+          "en": "Frequently asked questions",
+          "de": "Häufig gestellte Fragen"
+        }
+      },
+      "images": {
+        "hero": "/assets/fe634.png"
+      },
+      "links": {},
+      "rows": [
+        [
+          "كيف أطلب عرض سعر؟",
+          "How do I request a quotation?",
+          "حدّد المنتجات والأحجام والكميات التقريبية وبلد الوجهة، ثم تواصل مع فريق الشركة لمناقشة طلبك.",
+          "Specify products, sizes, approximate quantities and destination country, then contact the company team to discuss your request."
+        ],
+        [
+          "هل يمكن الاستفسار عن التوريد إلى ألمانيا؟",
+          "Can I inquire about supply to Germany?",
+          "يمكنك ذكر ألمانيا أو أي وجهة مطلوبة في استفسارك، ومناقشة إمكانية التوريد ومتطلباته مباشرة مع الشركة.",
+          "You can name Germany or any requested destination in your inquiry and discuss supply feasibility and requirements directly with the company."
+        ],
+        [
+          "هل أستطيع الشراء مباشرة من الموقع؟",
+          "Can I buy directly from the website?",
+          "الموقع يعرّفك بمنتجاتنا ويساعدك على الاختيار. يتم التواصل بشأن الأسعار وشروط التوريد مباشرة مع الشركة.",
+          "The website introduces our products and helps you choose. Pricing and supply terms are discussed directly with the company."
+        ],
+        [
+          "كيف أحصل على تفاصيل التعبئة والمواصفات؟",
+          "How do I obtain packaging and specification details?",
+          "اذكر اسم المنتج والحجم المطلوب في استفسارك، وأضف المعلومات الفنية التي تحتاجها.",
+          "Include the product name, required size and the technical information you need in your inquiry."
+        ]
+      ],
+      "featuredProductIds": [],
+      "availableLocales": [
+        "ar",
+        "en",
+        "de"
+      ],
+      "publishedRevision": "demo",
+      "rowsDe": [
+        [
+          "Wie kann ich ein Angebot anfordern?",
+          "Geben Sie Produkte, Größen, ungefähre Mengen und Zielland an und wenden Sie sich dann an das Unternehmensteam, um Ihre Anfrage zu besprechen."
+        ],
+        [
+          "Kann ich mich nach Lieferungen nach Deutschland erkundigen?",
+          "Sie können in Ihrer Anfrage Deutschland oder ein beliebiges gewünschtes Ziel benennen und die Lieferdurchführbarkeit und -anforderungen direkt mit dem Unternehmen besprechen."
+        ],
+        [
+          "Kann ich direkt von der Website kaufen?",
+          "Die Website stellt unsere Produkte vor und hilft Ihnen bei der Auswahl. Preise und Lieferbedingungen werden direkt mit dem Unternehmen besprochen."
+        ],
+        [
+          "Wie bekomme ich Verpackungs- und Spezifikationsdetails?",
+          "Geben Sie den Produktnamen, die erforderliche Größe und die technischen Informationen, die Sie benötigen, in Ihre Anfrage ein."
+        ]
+      ]
+    },
+    {
+      "id": "about",
+      "slug": "about",
+      "texts": {
+        "text-54": {
+          "ar": "منذ 1953",
+          "en": "Since 1953",
+          "de": "Seit 1953"
+        },
+        "text-55": {
+          "ar": "حكاية بدأت من نابلس",
+          "en": "A story that began in Nablus",
+          "de": "Eine Geschichte, die in Nablus begann"
+        },
+        "text-56": {
+          "ar": "تأسست شركة مصانع الزيوت النباتية عام 1953 في المنطقة الصناعية الشرقية بمدينة نابلس. بدأت مسيرتها بتكرير زيت الزيتون وتعبئته، ثم توسعت إلى إنتاج السمن النباتي وتكرير الزيوت النباتية السائلة. واليوم تضم مجموعتها علامات للسمن وزيوت الصويا والذرة ودوار الشمس.",
+          "en": "Vegetable Oil Industries Co. was established in 1953 in Nablus's Eastern Industrial Area. It began by refining and packing olive oil, then expanded into vegetable ghee and liquid vegetable-oil refining. Today its range includes ghee, soybean, corn and sunflower oil brands.",
+          "de": "Vegetable Oil Industries Co. wurde 1953 im östlichen Industriegebiet von Nablus gegründet. Es begann mit der Raffination und Verpackung von Olivenöl, expandierte dann zu Gemüse-Ghee und flüssiger Pflanzenölraffination. Heute umfasst das Sortiment Ghee-, Soja-, Mais- und Sonnenblumenölmarken."
+        },
+        "text-57": {
+          "ar": "مصنع الشركة في نابلس",
+          "en": "VOIC factory in Nablus",
+          "de": "VOIC Fabrik in Nablus"
+        },
+        "text-58": {
+          "ar": "محطات من المسيرة",
+          "en": "Milestones",
+          "de": "Meilensteine"
+        },
+        "text-59": {
+          "ar": "رؤيتنا",
+          "en": "Our vision",
+          "de": "Unsere Vision"
+        },
+        "text-60": {
+          "ar": "نكهة أصيلة ومنتجات نعتزّ بها.",
+          "en": "Authentic flavour and products we are proud of.",
+          "de": "Authentisches Aroma und Produkte, auf die wir stolz sind."
+        },
+        "text-61": {
+          "ar": "رسالتنا",
+          "en": "Our mission",
+          "de": "Unsere Mission"
+        },
+        "text-62": {
+          "ar": "نعمل على تقديم السمن والزيوت النباتية وتطوير عملياتنا وبناء علاقات طويلة الأمد مع عملائنا، والمساهمة في الصناعة والاقتصاد الفلسطيني.",
+          "en": "We work to provide vegetable ghee and oils, develop our operations, build long-term customer relationships, and contribute to Palestinian industry and the economy.",
+          "de": "Wir arbeiten daran, pflanzliches Ghee und Öl zu liefern, unsere Aktivitäten zu entwickeln, langfristige Kundenbeziehungen aufzubauen und zur palästinensischen Industrie und Wirtschaft beizutragen."
+        },
+        "text-63": {
+          "ar": "نهج الجودة",
+          "en": "Our quality approach",
+          "de": "Unser Qualitätsansatz"
+        },
+        "text-64": {
+          "ar": "الجودة في صميم عملنا",
+          "en": "Quality at the heart of our work",
+          "de": "Qualität im Mittelpunkt unserer Arbeit"
+        },
+        "text-65": {
+          "ar": "نعتمد إدارة الجودة أساسًا لتطوير أعمالنا الفنية والإدارية ومتابعة جودة منتجاتنا، مع استمرار العمل على تحسين العمليات.",
+          "en": "We use quality management as a basis for developing our technical and administrative work, monitoring product quality and continuously improving our processes.",
+          "de": "Wir nutzen das Qualitätsmanagement als Grundlage für die Weiterentwicklung unserer technischen und administrativen Arbeit, die Überwachung der Produktqualität und die kontinuierliche Verbesserung unserer Prozesse."
+        },
+        "text-67": {
+          "ar": "مرافق الشركة",
+          "en": "Company facilities",
+          "de": "Betriebsstätten"
+        }
+      },
+      "images": {
+        "factory": "/assets/site/factory-panorama.png",
+        "quality": "/assets/3bfa2.png"
+      },
+      "links": {},
+      "rows": [
+        [
+          "1953",
+          "تأسيس الشركة في نابلس، وبداية العمل في تكرير زيت الزيتون وتعبئته.",
+          "VOIC was established in Nablus, beginning with olive-oil refining and packing.",
+          "/assets/site/history-1954.jpg"
+        ],
+        [
+          "1961",
+          "بدء إنتاج السمن النباتي وتطوير الخبرات الفنية بالتعاون مع خبراء هولنديين.",
+          "Vegetable ghee production began, with technical expertise developed in cooperation with Dutch experts.",
+          "/assets/site/history-1961.jpg"
+        ],
+        [
+          "1985",
+          "التوسع في تكرير الزيوت النباتية السائلة وتحديث تجهيزات المصنع.",
+          "The company expanded into liquid vegetable-oil refining and modernised factory equipment.",
+          "/assets/site/history-2016.jpg"
+        ]
+      ],
+      "featuredProductIds": [],
+      "availableLocales": [
+        "ar",
+        "en",
+        "de"
+      ],
+      "publishedRevision": "demo",
+      "rowsDe": [
+        [
+          "VOIC wurde in Nablus gegründet, beginnend mit der Raffination und Verpackung von Olivenöl."
+        ],
+        [
+          "Die Produktion von Gemüse-Ghee begann, wobei das technische Know-how in Zusammenarbeit mit niederländischen Experten entwickelt wurde."
+        ],
+        [
+          "Das Unternehmen expandierte in die flüssige Pflanzenölraffination und modernisierte Fabrikausrüstung."
+        ]
+      ]
+    },
+    {
+      "id": "contact",
+      "slug": "contact",
+      "texts": {
+        "text-68": {
+          "ar": "شركة مصانع الزيوت النباتية",
+          "en": "Vegetable Oil Industries Co.",
+          "de": "Vegetable Oil Industries Co."
+        },
+        "text-69": {
+          "ar": "خلّينا على تواصل",
+          "en": "Let's stay in touch",
+          "de": "Wir freuen uns auf Ihre Nachricht"
+        },
+        "text-70": {
+          "ar": "عندك سؤال عن منتج أو حاب تناقش احتياجات التوريد؟ تواصل معنا عبر القنوات التالية.",
+          "en": "Have a product question or want to discuss supply needs? Contact us through the following channels.",
+          "de": "Haben Sie eine Produktfrage oder möchten Sie den Versorgungsbedarf besprechen? Kontaktieren Sie uns über die folgenden Kanäle."
+        },
+        "text-75": {
+          "ar": "صندوق بريد 95",
+          "en": "P.O. Box 95",
+          "de": "P.O. Feld 95"
+        }
+      },
+      "images": {},
+      "links": {
+        "map": "https://www.google.com/maps/search/?api=1&query=Vegetable%20Oil%20Industries%20Co%20Eastern%20Industrial%20Area%20Nablus%20Palestine"
+      },
+      "rows": [],
+      "featuredProductIds": [],
+      "availableLocales": [
+        "ar",
+        "en",
+        "de"
+      ],
+      "publishedRevision": "demo"
+    },
+    {
+      "id": "privacy",
+      "slug": "privacy",
+      "texts": {
+        "text-80": {
+          "ar": "الجهة المسؤولة والتواصل",
+          "en": "Company and contact details",
+          "de": "Unternehmens- und Kontaktdaten"
+        },
+        "text-81": {
+          "ar": "شركة مصانع الزيوت النباتية، المنطقة الصناعية الشرقية، نابلس، فلسطين. لطلبات الخصوصية والاستفسارات: {{email}}.",
+          "en": "Vegetable Oil Industries Co., Eastern Industrial Area, Nablus, Palestine. For privacy requests and questions: {{email}}.",
+          "de": "Vegetable Oil Industries Co., Eastern Industrial Area, Nablus, Palestine. Bei Datenschutzanfragen oder Fragen schreiben Sie an {{email}}."
+        },
+        "text-82": {
+          "ar": "بيانات الحساب والاستفسارات",
+          "en": "Account and inquiry information",
+          "de": "Konto- und Anfrageinformationen"
+        },
+        "text-83": {
+          "ar": "عند إنشاء حساب، نحفظ اسمك وبريدك الإلكتروني ونوع الحساب والدولة، واسم الشركة لحسابات الشركات ورقم الهاتف إن أضفته. تتضمن استفسارات التوريد المنتجات والعبوات والكميات والوجهة وبيانات التواصل والملاحظات والرسائل التي ترسلها. نحفظ أيضًا سجلات الجلسات والتحقق اللازمة لأمان الحساب.",
+          "en": "When you create an account, we store your name, email, account type and country, along with the company name for company accounts and a phone number if provided. Supply inquiries include products, packages, quantities, destination, contact details, notes and messages you send. We also store session and verification records needed for account security.",
+          "de": "Wenn Sie ein Konto erstellen, speichern wir Ihren Namen, Ihre E-Mail, Ihren Kontotyp und Ihr Land, zusammen mit dem Firmennamen für Firmenkonten und gegebenenfalls einer Telefonnummer. Lieferanfragen umfassen Produkte, Pakete, Mengen, Ziel, Kontaktdaten, Notizen und Nachrichten, die Sie senden. Wir speichern auch Sitzungs- und Verifizierungsaufzeichnungen, die für die Kontosicherheit erforderlich sind."
+        },
+        "text-84": {
+          "ar": "كيف نستخدم بياناتك",
+          "en": "How we use your information",
+          "de": "Wie wir Ihre Informationen verwenden"
+        },
+        "text-85": {
+          "ar": "نستخدم هذه البيانات لإدارة حسابك، وتأكيد بريدك واستعادة كلمة المرور، وحفظ استفسارات التوريد ومراجعتها ومتابعتها، والتواصل معك بشأنها، وحماية الحسابات والخدمة.",
+          "en": "We use this information to manage your account, verify your email, support password recovery, save and review supply inquiries, communicate with you about them, and protect accounts and the service.",
+          "de": "Wir verwenden diese Informationen, um Ihr Konto zu verwalten, Ihre E-Mails zu überprüfen, die Passwortwiederherstellung zu unterstützen, Lieferanfragen zu speichern und zu überprüfen, mit Ihnen darüber zu kommunizieren und Konten und den Dienst zu schützen."
+        },
+        "text-86": {
+          "ar": "الوصول إلى البيانات",
+          "en": "Access to information",
+          "de": "Zugang zu Informationen"
+        },
+        "text-87": {
+          "ar": "يمكنك الاطلاع على بيانات حسابك واستفساراتك من حسابك. تبقى مسودات الاستفسارات خاصة بك، ويطّلع موظفو المبيعات والمديرون المخوّلون على الاستفسارات المرسلة وبيانات التواصل اللازمة لمراجعتها. يخضع وصول الموظفين إلى بيانات الموقع لصلاحيات عملهم.",
+          "en": "You can view your account details and inquiries from your account. Inquiry drafts remain private to you. Authorized sales staff and administrators can access submitted inquiries and the contact details needed to review them. Staff access to website information is restricted by their work permissions.",
+          "de": "Sie können Ihre Kontodaten und Anfragen von Ihrem Konto einsehen. Anfrageentwürfe bleiben für Sie privat. Autorisierte Verkaufsmitarbeiter und Administratoren können auf eingereichte Anfragen und die Kontaktdaten zugreifen, die zur Überprüfung erforderlich sind. Der Zugriff der Mitarbeiter auf Websiteinformationen ist durch ihre Arbeitserlaubnisse eingeschränkt."
+        },
+        "text-88": {
+          "ar": "طلبات الخصوصية",
+          "en": "Privacy requests",
+          "de": "Datenschutzanfragen"
+        },
+        "text-89": {
+          "ar": "يمكنك تعديل بيانات ملفك الشخصي من حسابك. لطلبات الاطلاع على البيانات أو تصحيحها أو حذفها، تواصل مع الشركة عبر بيانات الاتصال الواردة في هذه الصفحة مع توضيح طلبك.",
+          "en": "You can update your profile details from your account. To request access to, correction of, or deletion of your information, contact the company using the details on this page and explain your request.",
+          "de": "Um Zugriff auf, Korrektur oder Löschung Ihrer Informationen anzufordern, kontaktieren Sie das Unternehmen über die Details auf dieser Seite und erklären Sie Ihre Anfrage."
+        },
+        "text-90": {
+          "ar": "ملفات الارتباط الضرورية",
+          "en": "Essential cookies",
+          "de": "Wichtige Cookies"
+        },
+        "text-91": {
+          "ar": "نستخدم ملفات ارتباط ضرورية لتسجيل الدخول وحماية الجلسة. يمكنك تصفح المنتجات والوصفات دون إنشاء حساب. قد يؤدي حظر ملفات الارتباط إلى تعذر استخدام الحساب وإرسال الاستفسارات.",
+          "en": "We use essential cookies for sign-in and session security. You can browse products and recipes without creating an account. Blocking cookies may prevent you from using your account and submitting inquiries.",
+          "de": "Wir verwenden wesentliche Cookies für die Anmelde- und Sitzungssicherheit. Sie können Produkte und Rezepte durchsuchen, ohne ein Konto zu erstellen. Das Blockieren von Cookies kann Sie daran hindern, Ihr Konto zu verwenden und Anfragen einzureichen."
+        },
+        "text-93": {
+          "ar": "سياسة الخصوصية",
+          "en": "Privacy Policy",
+          "de": "Datenschutzerklärung"
+        },
+        "text-94": {
+          "ar": "توضح هذه السياسة كيفية استخدام بيانات حسابك واستفساراتك عند استخدام موقع شركة مصانع الزيوت النباتية.",
+          "en": "This policy explains how Vegetable Oil Industries Co. uses your account and inquiry information when you use this website.",
+          "de": "In dieser Richtlinie wird erläutert, wie Vegetable Oil Industries Co. Ihr Konto und Ihre Anfrageinformationen verwendet, wenn Sie diese Website nutzen."
+        }
+      },
+      "images": {},
+      "links": {},
+      "rows": [],
+      "featuredProductIds": [],
+      "availableLocales": [
+        "ar",
+        "en",
+        "de"
+      ],
+      "publishedRevision": "demo"
+    },
+    {
+      "id": "header",
+      "slug": "header",
+      "texts": {
+        "identity": {
+          "ar": "صناعة فلسطينية • من نابلس إلى موائدكم منذ 1953",
+          "en": "Made in Palestine • From Nablus to your table since 1953",
+          "de": "Hergestellt in Palästina • Seit 1953 aus Nablus auf Ihren Tisch"
+        }
+      },
+      "images": {},
+      "links": {},
+      "rows": [],
+      "featuredProductIds": [],
+      "availableLocales": [
+        "ar",
+        "en",
+        "de"
+      ],
+      "publishedRevision": "demo"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "semolina-maamoul",
+      "slug": "semolina-maamoul",
+      "titleAr": "معمول السميد بالتمر",
+      "titleEn": "Date-filled Semolina Maamoul",
+      "category": "sweets-baking",
+      "descriptionAr": "معمول بحشوة التمر ولمسة المحلب، مع سمن النباتين.",
+      "descriptionEn": "Semolina maamoul with date filling, mahlab and Al-Nabatin ghee.",
+      "productIds": [
+        "nabateen"
+      ],
+      "image": "/assets/site/recipe-maamoul.jpg",
+      "ingredients": [
+        {
+          "amount": 1,
+          "unitAr": "كغم",
+          "unitEn": "kg",
+          "nameAr": "سميد ناعم",
+          "nameEn": "fine semolina",
+          "nameDe": "feiner Grieß",
+          "unitDe": "kg"
+        },
+        {
+          "amount": 2,
+          "unitAr": "ملعقة كبيرة",
+          "unitEn": "tbsp",
+          "nameAr": "محلب مطحون",
+          "nameEn": "ground mahlab",
+          "nameDe": "gemahlenes Mahlab",
+          "unitDe": "EL"
+        },
+        {
+          "amount": 3,
+          "unitAr": "أكواب",
+          "unitEn": "cups",
+          "nameAr": "سمن النباتين",
+          "nameEn": "Al-Nabatin ghee",
+          "nameDe": "Ghee von Al-Nabatin",
+          "unitDe": "Tassen"
+        },
+        {
+          "amount": 1,
+          "unitAr": "ملعقة كبيرة",
+          "unitEn": "tbsp",
+          "nameAr": "خميرة فورية",
+          "nameEn": "instant yeast",
+          "nameDe": "Instanthefe",
+          "unitDe": "EL"
+        },
+        {
+          "amount": 1,
+          "unitAr": "كوب",
+          "unitEn": "cup",
+          "nameAr": "حليب كامل الدسم دافئ",
+          "nameEn": "warm whole milk",
+          "nameDe": "warme Vollmilch",
+          "unitDe": "Tasse"
+        },
+        {
+          "amount": 400,
+          "unitAr": "غم",
+          "unitEn": "g",
+          "nameAr": "تمر مهروس",
+          "nameEn": "mashed dates",
+          "nameDe": "zerdrückte Datteln",
+          "unitDe": "g"
+        },
+        {
+          "amount": 2,
+          "unitAr": "ملعقة صغيرة",
+          "unitEn": "tsp",
+          "nameAr": "جوزة الطيب",
+          "nameEn": "nutmeg",
+          "nameDe": "Muskatnuss",
+          "unitDe": "TL"
+        },
+        {
+          "amount": 1,
+          "unitAr": "ملعقة كبيرة",
+          "unitEn": "tbsp",
+          "nameAr": "قرفة",
+          "nameEn": "cinnamon",
+          "nameDe": "Zimt",
+          "unitDe": "EL"
+        },
+        {
+          "unitAr": "",
+          "unitEn": "",
+          "nameAr": "زيت زيتون للحشوة حسب الحاجة",
+          "nameEn": "olive oil for the filling, as needed",
+          "nameDe": "Olivenöl für die Füllung nach Bedarf",
+          "unitDe": ""
+        },
+        {
+          "unitAr": "",
+          "unitEn": "",
+          "nameAr": "سكر بودرة للتقديم حسب الرغبة",
+          "nameEn": "icing sugar to serve, if desired",
+          "nameDe": "Puderzucker zum Servieren nach Wunsch",
+          "unitDe": ""
+        }
+      ],
+      "stepsAr": [
+        "افرك السميد بالمحلب والسمن، ثم غطّه واتركه أربع ساعات.",
+        "أضف الخميرة والحليب بالتدريج واعجن حتى تتكوّن عجينة طرية.",
+        "حضّر حشوة التمر مع القرفة وجوزة الطيب وقليل من الزيت.",
+        "قسّم العجين واحشه بالتمر، وشكّل الحبات بالقالب. اتركها ترتاح 15 دقيقة.",
+        "اخبز على 175°م لمدة 15–20 دقيقة مع متابعة اللون، ثم برّد الحبات وقدّمها مع السكر حسب الرغبة."
+      ],
+      "stepsEn": [
+        "Rub the semolina with the mahlab and ghee, then cover and leave for four hours.",
+        "Add the yeast and milk gradually and knead until a soft dough forms.",
+        "Prepare the date filling with cinnamon, nutmeg and a little oil.",
+        "Divide the dough, fill with dates and shape in a mould. Rest for 15 minutes.",
+        "Bake at 175°C for 15–20 minutes, watching the colour. Cool and serve with sugar if desired."
+      ],
+      "knownTimeAr": "راحة العجين: 4 ساعات، ثم 15 دقيقة بعد التشكيل. الخبز: 15–20 دقيقة.",
+      "knownTimeEn": "Dough rest: 4 hours, then 15 minutes after shaping. Baking: 15–20 minutes.",
+      "temperatureC": 175,
+      "titleDe": "Grieß-Maamoul mit Dattelfüllung",
+      "descriptionDe": "Grieß-Maamoul mit Dattelfüllung, Mahlab und pflanzlichem Ghee von Al-Nabatin.",
+      "stepsDe": [
+        "Verreiben Sie Grieß, Mahlab und Ghee miteinander. Decken Sie die Mischung ab und lassen Sie sie vier Stunden ruhen.",
+        "Geben Sie Hefe und Milch nach und nach hinzu. Kneten Sie die Mischung zu einem weichen Teig.",
+        "Bereiten Sie die Dattelfüllung mit Zimt, Muskatnuss und etwas Öl zu.",
+        "Teilen Sie den Teig in Portionen, füllen Sie diese mit der Dattelmasse und formen Sie sie in einer Maamoul-Form. Lassen Sie die Stücke 15 Minuten ruhen.",
+        "Backen Sie die Maamoul bei 175 °C für 15–20 Minuten und achten Sie auf die Bräunung. Lassen Sie sie abkühlen und servieren Sie sie nach Wunsch mit Puderzucker."
+      ],
+      "knownTimeDe": "Teigruhe: 4 Stunden, nach dem Formen weitere 15 Minuten. Backzeit: 15–20 Minuten.",
+      "availableLocales": [
+        "ar",
+        "en",
+        "de"
+      ],
+      "publishedRevision": "demo"
+    },
+    {
+      "id": "qidra-with-lamb",
+      "slug": "qidra-with-lamb",
+      "titleAr": "القدرة باللحم",
+      "titleEn": "Qidra with Lamb",
+      "category": "main-dishes",
+      "descriptionAr": "أرز ولحم وحمص، مع زيت نباتي وسمن النباتين.",
+      "descriptionEn": "Rice, lamb and chickpeas prepared with vegetable oil and Al-Nabatin ghee.",
+      "productIds": [
+        "nabateen",
+        "reem-sunflower-oil",
+        "ghazalein-corn-oil"
+      ],
+      "image": "/assets/site/recipe-qidra-lamb.jpg",
+      "ingredients": [
+        {
+          "amount": 2,
+          "unitAr": "كوب",
+          "unitEn": "cups",
+          "nameAr": "أرز بسمتي",
+          "nameEn": "basmati rice",
+          "nameDe": "Basmati-Reis",
+          "unitDe": "Tassen"
+        },
+        {
+          "amount": 1,
+          "unitAr": "كغم",
+          "unitEn": "kg",
+          "nameAr": "لحم",
+          "nameEn": "lamb",
+          "nameDe": "Lammfleisch",
+          "unitDe": "kg"
+        },
+        {
+          "amount": 1,
+          "unitAr": "كوب",
+          "unitEn": "cup",
+          "nameAr": "حمص مسلوق",
+          "nameEn": "cooked chickpeas",
+          "nameDe": "gekochte Kichererbsen",
+          "unitDe": "Tasse"
+        },
+        {
+          "amount": 0.5,
+          "unitAr": "كوب",
+          "unitEn": "cup",
+          "nameAr": "زيت ريم أو الغزالين",
+          "nameEn": "Reem or Al-Ghazalein oil",
+          "nameDe": "Öl von Reem oder Al-Ghazalein",
+          "unitDe": "Tasse"
+        },
+        {
+          "amount": 1,
+          "unitAr": "ملعقة كبيرة",
+          "unitEn": "tbsp",
+          "nameAr": "سمن النباتين",
+          "nameEn": "Al-Nabatin ghee",
+          "nameDe": "Ghee von Al-Nabatin",
+          "unitDe": "EL"
+        },
+        {
+          "amount": 2,
+          "unitAr": "لتر",
+          "unitEn": "L",
+          "nameAr": "ماء",
+          "nameEn": "water",
+          "nameDe": "Wasser",
+          "unitDe": "l"
+        },
+        {
+          "amount": 2,
+          "unitAr": "",
+          "unitEn": "",
+          "nameAr": "بصلة مفرومة",
+          "nameEn": "onions, chopped",
+          "nameDe": "Zwiebeln, gehackt",
+          "unitDe": ""
+        },
+        {
+          "amount": 2,
+          "unitAr": "",
+          "unitEn": "",
+          "nameAr": "بصلة شرائح",
+          "nameEn": "onions, sliced",
+          "nameDe": "Zwiebeln, in Scheiben geschnitten",
+          "unitDe": ""
+        },
+        {
+          "amount": 3,
+          "unitAr": "ملاعق كبيرة",
+          "unitEn": "tbsp",
+          "nameAr": "ثوم مهروس",
+          "nameEn": "crushed garlic",
+          "nameDe": "zerdrückter Knoblauch",
+          "unitDe": "EL"
+        },
+        {
+          "amount": 1,
+          "unitAr": "",
+          "unitEn": "",
+          "nameAr": "مكعب مرق دجاج",
+          "nameEn": "chicken stock cube",
+          "nameDe": "Hühnerbrühwürfel",
+          "unitDe": ""
+        },
+        {
+          "amount": 2,
+          "unitAr": "",
+          "unitEn": "",
+          "nameAr": "ورقة غار",
+          "nameEn": "bay leaves",
+          "nameDe": "Lorbeerblätter",
+          "unitDe": ""
+        },
+        {
+          "amount": 0.5,
+          "unitAr": "ملعقة صغيرة",
+          "unitEn": "tsp",
+          "nameAr": "كمون",
+          "nameEn": "cumin",
+          "nameDe": "Kreuzkümmel",
+          "unitDe": "TL"
+        },
+        {
+          "amount": 1,
+          "unitAr": "ملعقة صغيرة",
+          "unitEn": "tsp",
+          "nameAr": "كركم",
+          "nameEn": "turmeric",
+          "nameDe": "Kurkuma",
+          "unitDe": "TL"
+        },
+        {
+          "amount": 1,
+          "unitAr": "ملعقة صغيرة",
+          "unitEn": "tsp",
+          "nameAr": "حب هال",
+          "nameEn": "cardamom pods",
+          "nameDe": "Kardamomkapseln",
+          "unitDe": "TL"
+        },
+        {
+          "amount": 1,
+          "unitAr": "ملعقة كبيرة",
+          "unitEn": "tbsp",
+          "nameAr": "هال مطحون",
+          "nameEn": "ground cardamom",
+          "nameDe": "gemahlener Kardamom",
+          "unitDe": "EL"
+        },
+        {
+          "unitAr": "",
+          "unitEn": "",
+          "nameAr": "ملح وفلفل أسود حسب الذوق",
+          "nameEn": "salt and black pepper to taste",
+          "nameDe": "Salz und schwarzer Pfeffer nach Geschmack",
+          "unitDe": ""
+        }
+      ],
+      "stepsAr": [
+        "شوّح البصل المفروم بنصف الزيت، وأضف اللحم والغار وحب الهال. اسكب الماء واترك اللحم حتى ينضج، ثم احفظ المرق.",
+        "حمّر شرائح البصل ببقية الزيت وقلّب معها الحمص والكمون والفلفل.",
+        "تبّل الأرز بالثوم والكركم والهال المطحون والملح. رتّب نصفه ثم خليط الحمص ثم بقية الأرز.",
+        "أضف مكعب المرق وأربعة أكواب من مرق اللحم المصفّى. ابدأ بالغليان ثم خفّف النار حتى ينضج الأرز.",
+        "وزّع السمن فوق الأرز وغطّه ليذوب، ثم قدّم الأرز مع اللحم."
+      ],
+      "stepsEn": [
+        "Sauté the chopped onion in half the oil. Add the lamb, bay leaves and cardamom pods. Add the water and cook until tender, reserving the stock.",
+        "Brown the sliced onions in the remaining oil, then stir in the chickpeas, cumin and pepper.",
+        "Season the rice with garlic, turmeric, ground cardamom and salt. Layer half the rice, the chickpea mixture, then the remaining rice.",
+        "Add the stock cube and four cups of strained lamb stock. Bring to a boil, then reduce the heat until the rice is cooked.",
+        "Spread the ghee over the rice and cover until it melts, then serve with the lamb."
+      ],
+      "titleDe": "Qidra mit Lamm",
+      "descriptionDe": "Reis, Lamm und Kichererbsen, zubereitet mit Pflanzenöl und Al-Nabatin-Ghee.",
+      "stepsDe": [
+        "Dünsten Sie die gehackten Zwiebeln in der Hälfte des Öls an. Geben Sie Lammfleisch, Lorbeerblätter und Kardamomkapseln hinzu. Gießen Sie das Wasser an und garen Sie das Fleisch, bis es zart ist. Heben Sie die Brühe auf.",
+        "Braten Sie die in Scheiben geschnittenen Zwiebeln im restlichen Öl goldbraun. Rühren Sie Kichererbsen, Kreuzkümmel und Pfeffer unter.",
+        "Würzen Sie den Reis mit Knoblauch, Kurkuma, gemahlenem Kardamom und Salz. Schichten Sie zuerst die Hälfte des Reises, dann die Kichererbsenmischung und schließlich den restlichen Reis ein.",
+        "Geben Sie den Brühwürfel und vier Tassen abgesiebte Lammbrühe dazu. Bringen Sie alles zum Kochen und garen Sie den Reis bei reduzierter Hitze fertig.",
+        "Verteilen Sie das Ghee auf dem Reis. Decken Sie den Reis ab, bis das Ghee geschmolzen ist, und servieren Sie ihn mit dem Lammfleisch."
+      ],
+      "knownTimeDe": null,
+      "availableLocales": [
+        "ar",
+        "en",
+        "de"
+      ],
+      "publishedRevision": "demo"
+    },
+    {
+      "id": "shishbarak-with-yogurt",
+      "slug": "shishbarak-with-yogurt",
+      "titleAr": "شيشبرك باللبن",
+      "titleEn": "Shishbarak with Yogurt",
+      "category": "main-dishes",
+      "descriptionAr": "عجينة محشوة باللحم، تُقدّم مع اللبن والثوم والكزبرة.",
+      "descriptionEn": "Meat-filled dumplings served with yogurt, garlic and coriander.",
+      "productIds": [
+        "reem-sunflower-oil"
+      ],
+      "image": "/assets/site/recipe-shishbarak.jpg",
+      "ingredients": [
+        {
+          "amount": 500,
+          "unitAr": "غم",
+          "unitEn": "g",
+          "nameAr": "لحم مفروم",
+          "nameEn": "minced meat",
+          "nameDe": "Hackfleisch",
+          "unitDe": "g"
+        },
+        {
+          "amount": 2,
+          "unitAr": "كوب",
+          "unitEn": "cups",
+          "nameAr": "دقيق منخول",
+          "nameEn": "sifted flour",
+          "nameDe": "gesiebtes Mehl",
+          "unitDe": "Tassen"
+        },
+        {
+          "amount": 1,
+          "unitAr": "",
+          "unitEn": "",
+          "nameAr": "بصلة صغيرة مفرومة",
+          "nameEn": "small onion, chopped",
+          "nameDe": "kleine Zwiebel, gehackt",
+          "unitDe": ""
+        },
+        {
+          "amount": 2,
+          "unitAr": "ملعقة كبيرة",
+          "unitEn": "tbsp",
+          "nameAr": "زيت ريم للحشوة",
+          "nameEn": "Reem oil for the filling",
+          "nameDe": "Öl von Reem für die Füllung",
+          "unitDe": "EL"
+        },
+        {
+          "amount": 0.5,
+          "unitAr": "ملعقة كبيرة",
+          "unitEn": "tbsp",
+          "nameAr": "زيت للثوم والكزبرة",
+          "nameEn": "oil for the garlic and coriander",
+          "nameDe": "Öl für Knoblauch und Koriander",
+          "unitDe": "EL"
+        },
+        {
+          "amount": 1,
+          "unitAr": "ملعقة صغيرة",
+          "unitEn": "tsp",
+          "nameAr": "جوزة الطيب",
+          "nameEn": "nutmeg",
+          "nameDe": "Muskatnuss",
+          "unitDe": "TL"
+        },
+        {
+          "unitAr": "",
+          "unitEn": "",
+          "nameAr": "ملح وبهارات حسب الذوق",
+          "nameEn": "salt and spices to taste",
+          "nameDe": "Salz und Gewürze nach Geschmack",
+          "unitDe": ""
+        },
+        {
+          "amount": 1,
+          "unitAr": "كغم",
+          "unitEn": "kg",
+          "nameAr": "لبن",
+          "nameEn": "yogurt",
+          "nameDe": "Joghurt",
+          "unitDe": "kg"
+        },
+        {
+          "amount": 2,
+          "unitAr": "ملعقة كبيرة",
+          "unitEn": "tbsp",
+          "nameAr": "كزبرة مفرومة",
+          "nameEn": "chopped coriander",
+          "nameDe": "gehackter Koriander",
+          "unitDe": "EL"
+        },
+        {
+          "amount": 1,
+          "unitAr": "فص",
+          "unitEn": "clove",
+          "nameAr": "ثوم مفروم",
+          "nameEn": "chopped garlic",
+          "nameDe": "gehackter Knoblauch",
+          "unitDe": "Zehe"
+        },
+        {
+          "amount": 3,
+          "unitAr": "ملاعق كبيرة",
+          "unitEn": "tbsp",
+          "nameAr": "نشا",
+          "nameEn": "starch",
+          "nameDe": "Stärke",
+          "unitDe": "EL"
+        },
+        {
+          "amount": 0.5,
+          "unitAr": "كوب",
+          "unitEn": "cup",
+          "nameAr": "ماء لإذابة النشا",
+          "nameEn": "water to dissolve the starch",
+          "nameDe": "Wasser zum Auflösen der Stärke",
+          "unitDe": "Tasse"
+        },
+        {
+          "unitAr": "",
+          "unitEn": "",
+          "nameAr": "ماء للعجين حسب الحاجة",
+          "nameEn": "water for the dough, as needed",
+          "nameDe": "Wasser für den Teig nach Bedarf",
+          "unitDe": ""
+        }
+      ],
+      "stepsAr": [
+        "اعجن الدقيق والملح بماء يضاف تدريجيًا. غطّ العجين وبرّده 30 دقيقة.",
+        "قلّب البصل في الزيت، ثم أضف اللحم والبهارات وجوزة الطيب واطبخ الحشوة حتى تنضج.",
+        "افرد العجين وقطّعه دوائر، واحشها وأغلقها بشكل الشيشبرك.",
+        "رتّبها على صينية مدهونة قليلًا، واخبز عند 180°م نحو 10 دقائق مع متابعة التحمير.",
+        "حرّك اللبن مع النشا على نار متوسطة حتى يثخن. قلّب الثوم والكزبرة بالزيت وأضفهما إلى اللبن، ثم قدّم مع الشيشبرك."
+      ],
+      "stepsEn": [
+        "Knead the flour and salt with water added gradually. Cover and chill the dough for 30 minutes.",
+        "Sauté the onion in oil, add the meat, spices and nutmeg, and cook the filling through.",
+        "Roll out the dough, cut into circles, fill and close into shishbarak shapes.",
+        "Arrange on a lightly greased tray and bake at 180°C for about 10 minutes, watching the browning.",
+        "Stir the yogurt with the starch over medium heat until thick. Sauté the garlic and coriander in oil, add to the yogurt and serve with the shishbarak."
+      ],
+      "knownTimeAr": "تبريد العجين: 30 دقيقة. خبز الحبات: نحو 10 دقائق.",
+      "knownTimeEn": "Chilling the dough: 30 minutes. Baking the dumplings: about 10 minutes.",
+      "temperatureC": 180,
+      "titleDe": "Shishbarak mit Joghurt",
+      "descriptionDe": "Gefüllte Teigtaschen mit Fleisch, serviert mit Joghurt, Knoblauch und Koriander.",
+      "stepsDe": [
+        "Kneten Sie Mehl und Salz mit dem Wasser, das Sie nach und nach hinzugeben. Decken Sie den Teig ab und stellen Sie ihn 30 Minuten kalt.",
+        "Dünsten Sie die Zwiebel in Öl an. Geben Sie Hackfleisch, Gewürze und Muskatnuss hinzu und garen Sie die Füllung vollständig durch.",
+        "Rollen Sie den Teig aus, stechen Sie Kreise aus, füllen Sie sie und verschließen Sie sie zu Shishbarak-Teigtaschen.",
+        "Legen Sie die Teigtaschen auf ein leicht gefettetes Blech. Backen Sie sie bei 180 °C etwa 10 Minuten und achten Sie dabei auf die Bräunung.",
+        "Rühren Sie den Joghurt mit der Stärke bei mittlerer Hitze, bis die Sauce eindickt. Dünsten Sie Knoblauch und Koriander in Öl an, geben Sie beides zur Joghurtsauce und servieren Sie sie mit den Teigtaschen."
+      ],
+      "knownTimeDe": "Kühlzeit für den Teig: 30 Minuten. Backzeit für die Teigtaschen: etwa 10 Minuten.",
+      "availableLocales": [
+        "ar",
+        "en",
+        "de"
+      ],
+      "publishedRevision": "demo"
+    },
+    {
+      "id": "fish-with-vegetables",
+      "slug": "fish-with-vegetables",
+      "titleAr": "صينية سمك بالخضروات",
+      "titleEn": "Baked Fish with Vegetables",
+      "category": "main-dishes",
+      "descriptionAr": "سمك بالفرن مع الخضروات والليمون والثوم والبهارات.",
+      "descriptionEn": "Oven-baked fish with vegetables, lemon, garlic and spices.",
+      "productIds": [],
+      "image": "/assets/site/recipe-fish.jpg",
+      "ingredients": [
+        {
+          "amount": 4,
+          "unitAr": "",
+          "unitEn": "",
+          "nameAr": "سمكات متوسطة",
+          "nameEn": "medium fish",
+          "nameDe": "mittelgroße Fische",
+          "unitDe": ""
+        },
+        {
+          "amount": 1,
+          "unitAr": "كوب",
+          "unitEn": "cup",
+          "nameAr": "بقدونس مفروم، وقليل للتزيين",
+          "nameEn": "chopped parsley, plus a little to garnish",
+          "nameDe": "gehackte Petersilie, zusätzlich etwas zum Garnieren",
+          "unitDe": "Tasse"
+        },
+        {
+          "amount": 0.25,
+          "unitAr": "كوب",
+          "unitEn": "cup",
+          "nameAr": "عصير ليمون",
+          "nameEn": "lemon juice",
+          "nameDe": "Zitronensaft",
+          "unitDe": "Tasse"
+        },
+        {
+          "amount": 2,
+          "unitAr": "ملعقة كبيرة",
+          "unitEn": "tbsp",
+          "nameAr": "زيت زيتون",
+          "nameEn": "olive oil",
+          "nameDe": "Olivenöl",
+          "unitDe": "EL"
+        },
+        {
+          "amount": 6,
+          "unitAr": "فصوص",
+          "unitEn": "cloves",
+          "nameAr": "ثوم مهروس",
+          "nameEn": "crushed garlic",
+          "nameDe": "zerdrückter Knoblauch",
+          "unitDe": "Zehen"
+        },
+        {
+          "amount": 1,
+          "unitAr": "ملعقة صغيرة",
+          "unitEn": "tsp each",
+          "nameAr": "كركم وكمون وبابريكا وملح",
+          "nameEn": "turmeric, cumin, paprika and salt",
+          "nameDe": "Kurkuma, Kreuzkümmel, Paprikapulver und Salz",
+          "unitDe": "je TL"
+        },
+        {
+          "amount": 0.5,
+          "unitAr": "ملعقة صغيرة",
+          "unitEn": "tsp",
+          "nameAr": "زعفران",
+          "nameEn": "saffron",
+          "nameDe": "Safran",
+          "unitDe": "TL"
+        },
+        {
+          "amount": 0.5,
+          "unitAr": "ملعقة صغيرة",
+          "unitEn": "tsp",
+          "nameAr": "فلفل أسود",
+          "nameEn": "black pepper",
+          "nameDe": "schwarzer Pfeffer",
+          "unitDe": "TL"
+        },
+        {
+          "amount": 1,
+          "unitAr": "",
+          "unitEn": "",
+          "nameAr": "قرن فلفل حار شرائح",
+          "nameEn": "hot pepper, sliced",
+          "nameDe": "Chilischote, in Scheiben geschnitten",
+          "unitDe": ""
+        },
+        {
+          "amount": 3,
+          "unitAr": "",
+          "unitEn": "",
+          "nameAr": "حبات جزر كبيرة شرائح",
+          "nameEn": "large carrots, sliced",
+          "nameDe": "große Karotten, in Scheiben geschnitten",
+          "unitDe": ""
+        },
+        {
+          "amount": 4,
+          "unitAr": "",
+          "unitEn": "",
+          "nameAr": "أوراق غار",
+          "nameEn": "bay leaves",
+          "nameDe": "Lorbeerblätter",
+          "unitDe": ""
+        },
+        {
+          "amount": 1,
+          "unitAr": "",
+          "unitEn": "",
+          "nameAr": "ليمونة شرائح",
+          "nameEn": "lemon, sliced",
+          "nameDe": "Zitrone, in Scheiben geschnitten",
+          "unitDe": ""
+        },
+        {
+          "amount": 1,
+          "unitAr": "",
+          "unitEn": "",
+          "nameAr": "بصلة شرائح",
+          "nameEn": "onion, sliced",
+          "nameDe": "Zwiebel, in Scheiben geschnitten",
+          "unitDe": ""
+        },
+        {
+          "amount": 2,
+          "unitAr": "",
+          "unitEn": "",
+          "nameAr": "فلفل أخضر حلو مكعبات",
+          "nameEn": "green sweet peppers, diced",
+          "nameDe": "grüne Paprikaschoten, gewürfelt",
+          "unitDe": ""
+        },
+        {
+          "amount": 1,
+          "unitAr": "",
+          "unitEn": "",
+          "nameAr": "طماطم مقشرة ومفرومة",
+          "nameEn": "tomato, peeled and chopped",
+          "nameDe": "Tomate, geschält und gehackt",
+          "unitDe": ""
+        }
+      ],
+      "stepsAr": [
+        "حضّر السمك ونظّفه وصفّه. اخلط العصير والزيت والثوم والبقدونس والتوابل.",
+        "تبّل السمك من الداخل والخارج، وضع ورقة غار داخل كل سمكة.",
+        "وزّع جزءًا من الخضروات والليمون في الصينية، ثم السمك وبقية الخضروات والطماطم والتتبيلة.",
+        "غطّ الصينية بورق الألمنيوم واخبزها على 190°م نحو 60 دقيقة حتى النضج، ثم اكشفها للتحمير وقدّمها ساخنة."
+      ],
+      "stepsEn": [
+        "Prepare, clean and drain the fish. Mix the lemon juice, oil, garlic, parsley and spices.",
+        "Season the fish inside and out, placing one bay leaf inside each fish.",
+        "Spread some vegetables and lemon in the tray, then add the fish, remaining vegetables, tomato and marinade.",
+        "Cover with foil and bake at 190°C for about 60 minutes until cooked, then uncover to brown and serve hot."
+      ],
+      "knownTimeAr": "الخبز: نحو 60 دقيقة، ثم التحمير.",
+      "knownTimeEn": "Baking: about 60 minutes, followed by browning.",
+      "temperatureC": 190,
+      "titleDe": "Gebackener Fisch mit Gemüse",
+      "descriptionDe": "Ofengebackener Fisch mit Gemüse, Zitrone, Knoblauch und Gewürzen.",
+      "stepsDe": [
+        "Bereiten Sie die Fische vor, säubern Sie sie und lassen Sie sie abtropfen. Verrühren Sie Zitronensaft, Öl, Knoblauch, Petersilie und Gewürze.",
+        "Würzen Sie die Fische innen und außen und geben Sie je ein Lorbeerblatt in jeden Fisch.",
+        "Verteilen Sie einen Teil des Gemüses und der Zitronenscheiben in der Form. Geben Sie die Fische, das restliche Gemüse, die Tomate und die Marinade darauf.",
+        "Decken Sie die Form mit Alufolie ab und backen Sie die Fische bei 190 °C etwa 60 Minuten, bis sie gar sind. Nehmen Sie die Abdeckung zum Bräunen ab und servieren Sie die Fische heiß."
+      ],
+      "knownTimeDe": "Backzeit: etwa 60 Minuten, anschließend bräunen.",
+      "availableLocales": [
+        "ar",
+        "en",
+        "de"
+      ],
+      "publishedRevision": "demo"
+    }
+  ],
+  "categoryDe": {
+    "categories:vegetable-ghee": "Pflanzliches Ghee",
+    "categories:soybean-oil": "Sojaöl",
+    "categories:corn-oil": "Maiskeimöl",
+    "categories:sunflower-oil": "Sonnenblumenöl"
+  },
+  "stores": [
+    {
+      "id": "demo-azzam-supermarket",
+      "name": "Azzam Supermarket",
+      "country": "Germany",
+      "region": "Berlin",
+      "city": "Berlin",
+      "address": "Sonnenallee, Neukölln",
+      "phone": null,
+      "latitude": 52.47775,
+      "longitude": 13.44776,
+      "precisionLevel": "approximate",
+      "productIds": [
+        "ghazal-butter",
+        "nabateen",
+        "kawakeb"
+      ]
+    },
+    {
+      "id": "demo-al-madina-supermarkt",
+      "name": "Al-Madina Supermarkt",
+      "country": "Germany",
+      "region": "Berlin",
+      "city": "Berlin",
+      "address": "Sonnenallee, Neukölln",
+      "phone": null,
+      "latitude": 52.47775,
+      "longitude": 13.44776,
+      "precisionLevel": "approximate",
+      "productIds": [
+        "nabateen",
+        "kawakeb",
+        "ghazal"
+      ]
+    },
+    {
+      "id": "demo-baraka-supermarkt",
+      "name": "BARAKA Supermarkt",
+      "country": "Germany",
+      "region": "Berlin",
+      "city": "Berlin",
+      "address": "Sonnenallee 39",
+      "phone": null,
+      "latitude": 52.48591763,
+      "longitude": 13.43128936,
+      "precisionLevel": "exact",
+      "productIds": [
+        "kawakeb",
+        "ghazal",
+        "balqa"
+      ]
+    },
+    {
+      "id": "demo-bolu-lebensmittel",
+      "name": "BOLU Lebensmittel",
+      "country": "Germany",
+      "region": "Berlin",
+      "city": "Berlin",
+      "address": "Kleiststraße 32",
+      "phone": null,
+      "latitude": 52.50040867,
+      "longitude": 13.3483801,
+      "precisionLevel": "exact",
+      "productIds": [
+        "ghazal",
+        "balqa",
+        "mumtaz"
+      ]
+    },
+    {
+      "id": "demo-eurogida",
+      "name": "Eurogida",
+      "country": "Germany",
+      "region": "Berlin",
+      "city": "Berlin",
+      "address": "Badstraße 9",
+      "phone": null,
+      "latitude": 52.55007978,
+      "longitude": 13.38594861,
+      "precisionLevel": "exact",
+      "productIds": [
+        "balqa",
+        "mumtaz",
+        "aseel"
+      ]
+    },
+    {
+      "id": "demo-bereket-market",
+      "name": "Bereket Market",
+      "country": "Germany",
+      "region": "Berlin",
+      "city": "Berlin",
+      "address": "Hermannstraße 166",
+      "phone": null,
+      "latitude": 52.46955692,
+      "longitude": 13.43038475,
+      "precisionLevel": "exact",
+      "productIds": [
+        "mumtaz",
+        "aseel",
+        "kawkab-soybean-oil"
+      ]
+    },
+    {
+      "id": "demo-harb-trading",
+      "name": "Harb Trading & Contracting GmbH",
+      "country": "Germany",
+      "region": "Berlin",
+      "city": "Berlin",
+      "address": "Potsdamer Straße 93",
+      "phone": null,
+      "latitude": 52.50136663,
+      "longitude": 13.36452327,
+      "precisionLevel": "exact",
+      "productIds": [
+        "aseel",
+        "kawkab-soybean-oil",
+        "ghazalein-corn-oil"
+      ]
+    },
+    {
+      "id": "demo-babas-big-bazar",
+      "name": "Baba’s Big Bazar",
+      "country": "Germany",
+      "region": "Thüringen",
+      "city": "Erfurt",
+      "address": "Am Alten Nordhäuser Bahnhof 23",
+      "phone": null,
+      "latitude": 50.982413,
+      "longitude": 11.052149,
+      "precisionLevel": "exact",
+      "productIds": [
+        "kawkab-soybean-oil",
+        "ghazalein-corn-oil",
+        "reem-sunflower-oil"
+      ]
+    },
+    {
+      "id": "demo-danyal-markt",
+      "name": "Danyal Markt",
+      "country": "Germany",
+      "region": "Thüringen",
+      "city": "Erfurt",
+      "address": "Johannesstraße 3",
+      "phone": null,
+      "latitude": 50.978719,
+      "longitude": 11.034883,
+      "precisionLevel": "exact",
+      "productIds": [
+        "ghazalein-corn-oil",
+        "reem-sunflower-oil",
+        "sun-gold-sunflower-oil"
+      ]
+    },
+    {
+      "id": "demo-alsalam-lebensmittel",
+      "name": "Alsalam für orientalische Lebensmittel",
+      "country": "Germany",
+      "region": "Thüringen",
+      "city": "Erfurt",
+      "address": "Trommsdorffstraße 7",
+      "phone": null,
+      "latitude": 50.975085,
+      "longitude": 11.039926,
+      "precisionLevel": "exact",
+      "productIds": [
+        "reem-sunflower-oil",
+        "sun-gold-sunflower-oil",
+        "ghazal-butter"
+      ]
+    },
+    {
+      "id": "demo-alkhair-markt",
+      "name": "Alkhair Markt / سوق الخير",
+      "country": "Germany",
+      "region": "Thüringen",
+      "city": "Erfurt",
+      "address": "Berliner Platz 1",
+      "phone": null,
+      "latitude": 51.003563,
+      "longitude": 11.00517,
+      "precisionLevel": "exact",
+      "productIds": [
+        "sun-gold-sunflower-oil",
+        "ghazal-butter",
+        "nabateen"
+      ]
+    },
+    {
+      "id": "demo-abu-somar",
+      "name": "Orientalische Lebensmittel Abu Somar",
+      "country": "Germany",
+      "region": "Thüringen",
+      "city": "Weimar",
+      "address": "Jakobstraße 18",
+      "phone": null,
+      "latitude": 50.982216,
+      "longitude": 11.329902,
+      "precisionLevel": "exact",
+      "productIds": [
+        "ghazal-butter",
+        "nabateen",
+        "kawakeb"
+      ]
+    },
+    {
+      "id": "demo-al-sultan",
+      "name": "السلطان للمواد العربية",
+      "country": "Germany",
+      "region": "Thüringen",
+      "city": "Weimar",
+      "address": "Jakobstraße 29",
+      "phone": null,
+      "latitude": 50.983284,
+      "longitude": 11.328478,
+      "precisionLevel": "exact",
+      "productIds": [
+        "nabateen",
+        "kawakeb",
+        "ghazal"
+      ]
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { demoMode } from "../demo/mode";
 import { dateLocale } from "../locale";
 import { translate } from "../translations";
 import { ContentDashboard } from "./EditorialPages";
@@ -42,7 +43,7 @@ export function StaffWorkspace({ lang, go, path, search }: Props) {
   const sales = !!access.data && ["administrator", "sales"].includes(access.data.role);
   return (
     <StaffLayout lang={lang} go={go} active={path}>
-      <div className="page-actions">
+      {!demoMode && <div className="page-actions">
         <button
           type="button"
           className="text-link"
@@ -56,7 +57,7 @@ export function StaffWorkspace({ lang, go, path, search }: Props) {
         >
           {translate(lang, "staff-sales-pages-forms:logOut")}
         </button>
-      </div>
+      </div>}
       {logout.error && <p role="alert">{authFailure(logout.error, lang)}</p>}
       {access.isPending ? (
         <p role="status">{translate(lang, "staff-sales-pages-forms:loadingPermissions")}</p>

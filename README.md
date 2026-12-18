@@ -1,22 +1,22 @@
-# VOIC frontend
+# VOIC frontend showcase
 
-The VOIC web application uses React, TypeScript and Vite. Arabic is the default locale with right-to-left layout. English and German use left-to-right layout.
+Static React and Vite showcase with Arabic, English and German versions. The homepage, catalog, recipes, meal planner, company pages and points of sale load from bundled display content.
 
-## Install and build
+## Run or publish
 
-Use Git LFS, Node.js 22.20.0 and pnpm 10.23.0. Run these commands from the repository root.
+Use Node.js 22.20.0 and pnpm 10.23.0.
 
 ```sh
-git lfs install
-git lfs pull
 pnpm install --frozen-lockfile
-pnpm test
-pnpm typecheck
-pnpm build
+pnpm dev
 ```
 
-## Run locally
+For static hosting, build from the branch root with `pnpm build` and publish `dist`. Leave `VITE_API_BASE_URL` unset for the showcase. The included Netlify and Vercel routing rules support opening pages directly. On another host, configure an SPA fallback to `index.html` for navigation routes.
 
-Run `pnpm dev` and open [http://127.0.0.1:8443](http://127.0.0.1:8443). Vite proxies `/api/v1` to `http://127.0.0.1:3000`. API-backed screens need a separately running VOIC API. For another API origin, see [.env.example](.env.example) and the [VOIC setup guide](https://github.com/Abo-AL-Yaseen/voic-platform/blob/mahmoud/README.md#local-setup).
+The build verifies the original VOIC images and fonts. If a checkout provides Git LFS pointers, the build resolves their pinned media files and checks their hashes. A checkout with `git lfs pull` already completed builds from the files on disk. The built site serves the images and fonts with the app.
 
-Run `pnpm test:e2e` with Chrome and a VOIC API configured for isolated browser testing.
+## Explore the showcase
+
+Start at the homepage, browse products and open a local supply inquiry. The demo customer uses sample contact information. After review and submission, open the demo admin dashboard from the banner and find the submission in the inquiries list. Requests, replies and status changes stay in this browser. The banner switches between the customer and admin views.
+
+The bundled content is drawn from VOIC's reference catalog, company pages, recipes and sample points of sale. It uses public display data and sample accounts. For a separate live VOIC installation, set `VITE_API_BASE_URL` to its API origin before building.

@@ -1,3 +1,5 @@
+import { demoMode } from "../demo/mode";
+
 export class ApiError extends Error {
   constructor(
     message: string,
@@ -22,6 +24,14 @@ export async function apiRequest<T>(
   path: string,
   options: ApiRequestOptions = {},
 ): Promise<T> {
+  if (demoMode) {
+    options.signal?.throwIfAborted();
+    const { demoResponse } = await import("../demo/request");
+    options.signal?.throwIfAborted();
+    const result = demoResponse(new URL(path, baseUrl), options.method || "GET", options.body);
+    if (result === undefined) throw new ApiError("This action is unavailable in the demo.", 404);
+    return result as T;
+  }
   if (!baseUrl) throw new ApiError("API integration is not configured.", 0);
   const response = await fetch(new URL(path, baseUrl), {
     ...options,
