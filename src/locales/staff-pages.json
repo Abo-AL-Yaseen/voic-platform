@@ -1,0 +1,377 @@
+{
+  "restrictedAccess": {
+    "ar": "وصول مقيّد",
+    "en": "Restricted access",
+    "de": "Zugangsbeschränkung"
+  },
+  "staffWorkspace": {
+    "ar": "مساحة الموظفين",
+    "en": "Staff workspace",
+    "de": "Mitarbeiterbereich"
+  },
+  "anEmployeeSessionAndServerEnforcedPermissionsAreRequired": {
+    "ar": "يلزم تسجيل دخول موظف وصلاحيات يمنحها المسؤول ويطبقها الخادم. إخفاء الروابط في الواجهة ليس حماية.",
+    "en": "An employee session and server-enforced permissions are required. Hiding frontend links is not authorization.",
+    "de": "Eine Mitarbeitersitzung und servererzwungene Berechtigungen sind erforderlich. Frontend-Links auszublenden ist keine Autorisierung."
+  },
+  "sharedSignIn": {
+    "ar": "تسجيل الدخول المشترك",
+    "en": "Shared sign in",
+    "de": "Geteiltes Zeichen in"
+  },
+  "search": {
+    "ar": "بحث",
+    "en": "Search",
+    "de": "Suchen"
+  },
+  "search2": {
+    "ar": "ابحث…",
+    "en": "Search…",
+    "de": "Suche ..."
+  },
+  "status": {
+    "ar": "الحالة",
+    "en": "Status",
+    "de": "Status"
+  },
+  "allStatuses": {
+    "ar": "كل الحالات",
+    "en": "All statuses",
+    "de": "Alle Status"
+  },
+  "accountType": {
+    "ar": "نوع الحساب",
+    "en": "Account type",
+    "de": "Kontotyp"
+  },
+  "category": {
+    "ar": "الفئة",
+    "en": "Category",
+    "de": "Kategorie"
+  },
+  "all": {
+    "ar": "الكل",
+    "en": "All",
+    "de": "alle"
+  },
+  "noDataSourceIsConnectedNoDemoRecords": {
+    "ar": "لا توجد بيانات متصلة. لم تُنشأ سجلات تجريبية.",
+    "en": "No data source is connected. No demo records were created.",
+    "de": "Keine Datenquelle ist angeschlossen. Es wurden keine Demo-Records erstellt."
+  },
+  "staffDashboard": {
+    "ar": "لوحة الموظفين",
+    "en": "Staff dashboard",
+    "de": "Personal-Dashboard"
+  },
+  "aStartingPointShapedByRealPermissions": {
+    "ar": "نقطة بداية حسب الصلاحيات الفعلية.",
+    "en": "A starting point shaped by real permissions.",
+    "de": "Ein Ausgangspunkt, der durch echte Berechtigungen geformt wird."
+  },
+  "statisticsUnavailable": {
+    "ar": "لا توجد إحصاءات متاحة",
+    "en": "Statistics unavailable",
+    "de": "Statistiken nicht verfügbar"
+  },
+  "noZeroTotalsOrChartsAreShownBefore": {
+    "ar": "لن تُعرض أرقام صفرية أو رسوم قبل وصول بيانات حقيقية.",
+    "en": "No zero totals or charts are shown before real data is available.",
+    "de": "Es werden keine Nullsummen oder Diagramme angezeigt, bevor echte Daten verfügbar sind."
+  },
+  "productManagement": {
+    "ar": "إدارة المنتجات",
+    "en": "Product management",
+    "de": "Produktmanagement"
+  },
+  "staffEditingIsADisconnectedPreviewPublicProducts": {
+    "ar": "تحرير الموظفين معاينة غير متصلة؛ المنتجات العامة تُقرأ من API.",
+    "en": "Staff editing is a disconnected preview; public products use the API.",
+    "de": "Die Personalbearbeitung ist eine getrennte Vorschau; öffentliche Produkte verwenden die API."
+  },
+  "newProduct": {
+    "ar": "منتج جديد",
+    "en": "New product",
+    "de": "Neues Produkt"
+  },
+  "product": {
+    "ar": "المنتج",
+    "en": "Product",
+    "de": "Produkt"
+  },
+  "localData": {
+    "ar": "بيانات محلية",
+    "en": "Local data",
+    "de": "Lokale Daten"
+  },
+  "edit": {
+    "ar": "تحرير",
+    "en": "Edit",
+    "de": "Bearbeiten"
+  },
+  "editProduct": {
+    "ar": "تحرير المنتج",
+    "en": "Edit product",
+    "de": "Bearbeitendes Produkt"
+  },
+  "structuredEditorForContentPackagingAndImagery": {
+    "ar": "محرر منظم للمحتوى والتعبئة والصور.",
+    "en": "Structured editor for content, packaging and imagery.",
+    "de": "Strukturierter Editor für Inhalte, Verpackungen und Bilder."
+  },
+  "preview": {
+    "ar": "معاينة",
+    "en": "Preview",
+    "de": "Vorschau"
+  },
+  "changesWereNotSavedTheCmsIsDisconnected": {
+    "ar": "لم تُحفظ التغييرات؛ CMS غير متصل.",
+    "en": "Changes were not saved; the CMS is disconnected.",
+    "de": "Änderungen wurden nicht gespeichert; das CMS ist getrennt."
+  },
+  "english": {
+    "ar": "العربية",
+    "en": "English",
+    "de": "Englisch"
+  },
+  "productName": {
+    "ar": "اسم المنتج",
+    "en": "Product name",
+    "de": "Produktbezeichnung"
+  },
+  "description": {
+    "ar": "الوصف",
+    "en": "Description",
+    "de": "Beschreibung"
+  },
+  "approvedIngredientsOptional": {
+    "ar": "المكونات المعتمدة (اختياري)",
+    "en": "Approved ingredients (optional)",
+    "de": "Zugelassene Zutaten (fakultativ)"
+  },
+  "brand": {
+    "ar": "العلامة",
+    "en": "Brand",
+    "de": "Marke"
+  },
+  "uses": {
+    "ar": "الاستخدامات",
+    "en": "Uses",
+    "de": "Verwendung"
+  },
+  "packageVariants": {
+    "ar": "خيارات التعبئة",
+    "en": "Package variants",
+    "de": "Packungsvarianten"
+  },
+  "addVariant": {
+    "ar": "إضافة خيار",
+    "en": "Add variant",
+    "de": "Add-Variante"
+  },
+  "numericValue": {
+    "ar": "القيمة الرقمية",
+    "en": "Numeric value",
+    "de": "Numerischer Wert"
+  },
+  "unit": {
+    "ar": "الوحدة",
+    "en": "Unit",
+    "de": "Einheit"
+  },
+  "packagingType": {
+    "ar": "نوع التغليف",
+    "en": "Packaging type",
+    "de": "Verpackungsart"
+  },
+  "imagesAndAltText": {
+    "ar": "الصور والنص البديل",
+    "en": "Images and alt text",
+    "de": "Bilder und alt text"
+  },
+  "altText": {
+    "ar": "النص البديل",
+    "en": "Alt text",
+    "de": "Alttext"
+  },
+  "saveDraft": {
+    "ar": "حفظ المسودة",
+    "en": "Save draft",
+    "de": "Entwurf speichern"
+  },
+  "publish": {
+    "ar": "نشر",
+    "en": "Publish",
+    "de": "Veröffentlichen"
+  },
+  "publicationStatus": {
+    "ar": "حالة النشر",
+    "en": "Publication status",
+    "de": "Veröffentlichungsstatus"
+  },
+  "archiveProduct": {
+    "ar": "أرشفة المنتج…",
+    "en": "Archive product…",
+    "de": "Archivprodukt..."
+  },
+  "directDeletionIsUnavailableForProductsReferencedBy": {
+    "ar": "الحذف المباشر غير متاح للمنتجات المرتبطة بالاستفسارات.",
+    "en": "Direct deletion is unavailable for products referenced by inquiries.",
+    "de": "Direkte Löschung ist nicht verfügbar für Produkte, die von Anfragen verwiesen."
+  },
+  "categories": {
+    "ar": "الفئات",
+    "en": "Categories",
+    "de": "Kategorien"
+  },
+  "localizedNamesAndProductRelationships": {
+    "ar": "أسماء مترجمة وعلاقات مع المنتجات.",
+    "en": "Localized names and product relationships.",
+    "de": "Lokalisierte Namen und Produktbeziehungen."
+  },
+  "add": {
+    "ar": "إضافة",
+    "en": "Add",
+    "de": "Addition"
+  },
+  "relationshipWarning": {
+    "ar": "تحذير العلاقات",
+    "en": "Relationship warning",
+    "de": "Beziehungswarnung"
+  },
+  "save": {
+    "ar": "حفظ",
+    "en": "Save",
+    "de": "Sparen"
+  },
+  "recipeManagement": {
+    "ar": "إدارة الوصفات",
+    "en": "Recipe management",
+    "de": "Rezeptverwaltung"
+  },
+  "theFourCurrentRecipesAndPublicationEditor": {
+    "ar": "الوصفات الأربع الحالية ومحرر النشر.",
+    "en": "The four current recipes and publication editor.",
+    "de": "Die vier aktuellen Rezepte und Publikation Editor."
+  },
+  "newRecipe": {
+    "ar": "وصفة جديدة",
+    "en": "New recipe",
+    "de": "Neues Rezept"
+  },
+  "editRecipe": {
+    "ar": "تحرير الوصفة",
+    "en": "Edit recipe",
+    "de": "Rezept für die Bearbeitung"
+  },
+  "structuredIngredientsAndStepsWithoutInventedNutritionOr": {
+    "ar": "مكونات وخطوات منظمة دون اختلاق تغذية أو حصص.",
+    "en": "Structured ingredients and steps without invented nutrition or servings.",
+    "de": "Strukturierte Zutaten und Schritte ohne erfundene Ernährung oder Portionen."
+  },
+  "title": {
+    "ar": "العنوان",
+    "en": "Title",
+    "de": "Titel"
+  },
+  "ingredients": {
+    "ar": "المكونات",
+    "en": "Ingredients",
+    "de": "Zutaten"
+  },
+  "orderedSteps": {
+    "ar": "الخطوات المرتبة",
+    "en": "Ordered steps",
+    "de": "Ordnungsgemäße Schritte"
+  },
+  "knownTime": {
+    "ar": "الوقت المعروف",
+    "en": "Known time",
+    "de": "Bekannte Zeit"
+  },
+  "relatedProducts": {
+    "ar": "المنتجات المرتبطة",
+    "en": "Related products",
+    "de": "Ähnliche Produkte"
+  },
+  "pageContent": {
+    "ar": "محتوى الصفحات",
+    "en": "Page content",
+    "de": "Seiteninhalt"
+  },
+  "structuredFieldsForApprovedSectionsWithoutExecutableHtml": {
+    "ar": "حقول منظمة للأقسام المعتمدة، دون HTML أو JavaScript قابل للتنفيذ.",
+    "en": "Structured fields for approved sections, without executable HTML or JavaScript.",
+    "de": "Strukturierte Felder für genehmigte Abschnitte, ohne ausführbares HTML oder JavaScript."
+  },
+  "mediaLibrary": {
+    "ar": "مكتبة الوسائط",
+    "en": "Media library",
+    "de": "Medienbibliothek"
+  },
+  "reviewCurrentPublicAssetsAndPreviewTransientLocal": {
+    "ar": "عرض الأصول العامة الحالية ومعاينة ملفات محلية مؤقتة.",
+    "en": "Review current public assets and preview transient local files.",
+    "de": "Überprüfen Sie aktuelle öffentliche Assets und sehen Sie sich vorübergehende lokale Dateien an."
+  },
+  "chooseLocalFile": {
+    "ar": "اختر ملفًا محليًا",
+    "en": "Choose local file",
+    "de": "Lokale Datei auswählen"
+  },
+  "selectionIsNotAnUpload": {
+    "ar": "الاختيار لا يعني الرفع",
+    "en": "Selection is not an upload",
+    "de": "Auswahl ist kein Upload"
+  },
+  "inquiryManagement": {
+    "ar": "إدارة الاستفسارات",
+    "en": "Inquiry management",
+    "de": "Untersuchungsmanagement"
+  },
+  "forAuthorizedSalesStaff": {
+    "ar": "للمبيعات المصرّح لهم.",
+    "en": "For authorized sales staff.",
+    "de": "Für autorisiertes Verkaufspersonal."
+  },
+  "inquiryDetails": {
+    "ar": "تفاصيل الاستفسار",
+    "en": "Inquiry details",
+    "de": "Einzelheiten der Anfrage"
+  },
+  "customerDetailsArePrivateAndRequireServerAuthorization": {
+    "ar": "تفاصيل العملاء محمية وتحتاج تحقق صلاحية الخادم.",
+    "en": "Customer details are private and require server authorization.",
+    "de": "Die Kundendaten sind privat und erfordern eine Serverautorisierung."
+  },
+  "employeesAndPermissions": {
+    "ar": "الموظفون والصلاحيات",
+    "en": "Employees and permissions",
+    "de": "Mitarbeiter und Berechtigungen"
+  },
+  "customers": {
+    "ar": "العملاء",
+    "en": "Customers",
+    "de": "Kunden"
+  },
+  "administratorOnlyInterfaceThereIsNoPublicStaffRegistration": {
+    "ar": "واجهة للمسؤول فقط؛ لا يوجد تسجيل موظفين عام.",
+    "en": "Administrator-only interface; there is no public staff registration.",
+    "de": "Nur Administrator-Schnittstelle; Es gibt keine Registrierung von öffentlichen Mitarbeitern."
+  },
+  "individualCompanyContextVerificationAndRelatedInquiries": {
+    "ar": "سياق الفرد أو الشركة وحالة التحقق والاستفسارات.",
+    "en": "Individual/company context, verification and related inquiries.",
+    "de": "Individueller/Firmenkontext, Verifizierung und damit verbundene Anfragen."
+  },
+  "auditLog": {
+    "ar": "سجل التدقيق",
+    "en": "Audit log",
+    "de": "Prüfprotokoll"
+  },
+  "serverGeneratedImmutableHistoryForAdministrators": {
+    "ar": "سجل خادمي غير قابل للتعديل للمسؤولين.",
+    "en": "Server-generated, immutable history for administrators.",
+    "de": "Servergenerierte, unveränderliche Historie für Administratoren."
+  }
+}

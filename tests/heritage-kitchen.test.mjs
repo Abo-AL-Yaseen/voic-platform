@@ -1,0 +1,76 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { loadSource } from "./load-source.mjs";
+
+const {
+  availableDishes,
+  formatAmount,
+  getOccasion,
+  makePlan,
+  occasionIds,
+  planQuery,
+  readPlan,
+  shoppingList,
+  timeOptions,
+  weeklyPlan,
+} = await loadSource("features/heritageKitchen/planner.ts");
+
+test("builds an eight-guest family menu and combines only matching shopping units", () => {
+  const plan = readPlan("");
+  assert.deepEqual(plan.dishes, ["qidra", "salad"]);
+  assert.equal(plan.guests, 8);
+  const match = (table, key) => shoppingList(table).find((row) => row.key === key)?.amount;
+  assert.equal(match(plan, "rice:cup"), 4);
+  assert.equal(match(plan, "tomato:item"), 4);
+  const fishTable = makePlan("everyday", 8, 90, ["fish", "salad"]);
+  assert.equal(match(fishTable, "parsley:cup"), 2.5);
+  assert.equal(match(fishTable, "lemonJuice:cup"), 0.5);
+  assert.equal(match(fishTable, "lemonJuice:tbsp"), 4);
+  assert.equal(match(plan, "salt:"), undefined);
+  assert.equal(match(makePlan("family", 4), "rice:cup"), 2);
+  assert.equal(match(makePlan("family", 1), "rice:cup"), 0.5);
+  assert.equal(match(makePlan("family", 24), "rice:cup"), 12);
+});
+
+test("formats singular and plural shopping units without converting amounts", () => {
+  const row = (guests, key) =>
+    shoppingList(makePlan("family", guests)).find((item) => item.key === key);
+  assert.equal(formatAmount(row(2, "rice:cup"), "en"), "1 cup");
+  assert.equal(formatAmount(row(1, "rice:cup"), "de"), "0,5 Tassen");
+  assert.equal(formatAmount(row(12, "rice:cup"), "de"), "6 Tassen");
+  assert.equal(formatAmount(row(2, "bay:leaf"), "en"), "1 leaf");
+  assert.equal(formatAmount(row(8, "rice:cup"), "en"), "4 cups");
+  assert.equal(formatAmount(row(8, "rice:cup"), "ar").endsWith("أكواب"), true);
+  assert.equal(formatAmount(row(4, "rice:cup"), "ar"), "كوبان");
+  assert.equal(formatAmount(row(1, "rice:cup"), "en"), "0.5 cups");
+  assert.equal(formatAmount(row(24, "salt:"), "en"), "As needed");
+});
+
+test("round trips shared menus and falls back from invalid or slow dish choices", () => {
+  const plan = makePlan("ramadan", 17, 150, ["qidra", "yogurt", "datesWalnuts"]);
+  assert.deepEqual(readPlan(`?lang=en&${planQuery(plan)}`), plan);
+  assert.deepEqual(readPlan(`?lang=de&${planQuery(plan)}`), plan);
+  assert.deepEqual(readPlan("?occasion=ramadan&time=45&guests=250&menu=qidra,yogurt,dateBites"), {
+    occasion: "ramadan",
+    time: 45,
+    guests: 24,
+    dishes: ["mujadara", "yogurt", "dateBites"],
+  });
+  assert.equal(readPlan("?occasion=constructor&time=28&guests=Infinity").guests, 8);
+  for (const id of occasionIds) {
+    for (const time of timeOptions) {
+      const selection = makePlan(id, 8, time);
+      for (const [index, course] of getOccasion(id).courses.entries()) {
+        assert.ok(availableDishes(course, time).includes(selection.dishes[index]));
+      }
+    }
+  }
+});
+
+test("rotates the weekly proposal on Monday in Hebron across a UTC date split", () => {
+  const sunday = weeklyPlan(new Date("2026-12-13T21:59:59Z"));
+  const monday = weeklyPlan(new Date("2026-12-13T22:00:00Z"));
+  assert.deepEqual(sunday, weeklyPlan(new Date("2026-12-10T08:00:00Z")));
+  assert.notEqual(sunday.occasion, monday.occasion);
+  assert.equal(monday.guests, 8);
+});

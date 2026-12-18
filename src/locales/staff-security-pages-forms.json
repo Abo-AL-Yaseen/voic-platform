@@ -1,0 +1,232 @@
+{
+  "staffSecurity": {
+    "ar": "أمان الموظف",
+    "en": "Staff security",
+    "de": "Sicherheit für Mitarbeitende"
+  },
+  "signInToYourStaffAccount": {
+    "ar": "تسجيل الدخول إلى حساب الموظف",
+    "en": "Sign in to your staff account",
+    "de": "Melden Sie sich mit Ihrem Mitarbeiterkonto an"
+  },
+  "accountSuspended": {
+    "ar": "الحساب موقوف",
+    "en": "Account suspended",
+    "de": "Konto gesperrt"
+  },
+  "contactAVoicAdministrator": {
+    "ar": "راجع مسؤول VOIC.",
+    "en": "Contact a VOIC administrator.",
+    "de": "Wenden Sie sich an die VOIC-Administration."
+  },
+  "logOut": {
+    "ar": "تسجيل الخروج",
+    "en": "Log out",
+    "de": "Abmelden"
+  },
+  "staffSecurityAndMfa": {
+    "ar": "أمان الموظف والتحقق بخطوتين",
+    "en": "Staff security and MFA",
+    "de": "Sicherheit und Zwei-Faktor-Authentifizierung"
+  },
+  "checking": {
+    "ar": "جارٍ التحقق…",
+    "en": "Checking…",
+    "de": "Wird geprüft …"
+  },
+  "verifyYourEmailFirst": {
+    "ar": "أكد بريدك الإلكتروني أولًا",
+    "en": "Verify your email first",
+    "de": "Bestätigen Sie zuerst Ihre E-Mail-Adresse"
+  },
+  "thisSessionIsRestrictedForFiveMinutesStaff": {
+    "ar": "الجلسة مقيدة لخمس دقائق. لا تتاح بيانات الموظفين قبل إكمال التحقق. عند انتهائها سجّل الدخول مجددًا.",
+    "en": "This session is restricted for five minutes. Staff data is unavailable until verification succeeds. Sign in again if it expires.",
+    "de": "Diese Sitzung ist für fünf Minuten begrenzt. Die Daten des Personals sind nicht verfügbar, bis die Überprüfung erfolgreich ist. Melden Sie sich erneut an, wenn sie abläuft."
+  },
+  "retry": {
+    "ar": "إعادة المحاولة",
+    "en": "Retry",
+    "de": "Erneut versuchen"
+  },
+  "recoveryCodes": {
+    "ar": "رموز الاسترداد",
+    "en": "Recovery codes",
+    "de": "Wiederherstellungscodes"
+  },
+  "storeTheseCodesPrivately": {
+    "ar": "احفظ الرموز بشكل خاص",
+    "en": "Store these codes privately",
+    "de": "Bewahren Sie diese Codes sicher auf"
+  },
+  "theseAppearOnlyOnceEachCodeWorksOnce": {
+    "ar": "تظهر مرة واحدة فقط. كل رمز صالح لاستخدام واحد. لا تشاركها في المحادثات أو البريد.",
+    "en": "These appear only once. Each code works once. Keep them private and out of chats or email.",
+    "de": "Die Codes werden nur einmal angezeigt und jeder Code ist einmal verwendbar. Bewahren Sie sie vertraulich auf und verschicken Sie sie weder per Chat noch per E-Mail."
+  },
+  "iStoredTheCodesSecurely": {
+    "ar": "حفظت الرموز بشكل آمن",
+    "en": "I stored the codes securely",
+    "de": "Ich habe die Codes sicher gespeichert"
+  },
+  "connectYourAuthenticator": {
+    "ar": "اربط تطبيق المصادقة",
+    "en": "Connect your authenticator",
+    "de": "Authentifizierungs-App verbinden"
+  },
+  "authenticatorSetupQrCode": {
+    "ar": "رمز إعداد تطبيق المصادقة",
+    "en": "Authenticator setup QR code",
+    "de": "QR-Code zur Einrichtung der Authentifizierungs-App"
+  },
+  "privateManualSetupKey": {
+    "ar": "المفتاح اليدوي الخاص:",
+    "en": "Private manual setup key:",
+    "de": "Geheimer Schlüssel für die manuelle Einrichtung:"
+  },
+  "enterTheCodeToActivateMfaThisStep": {
+    "ar": "أدخل الرمز لتفعيل العامل. تنتهي هذه الخطوة خلال خمس دقائق.",
+    "en": "Enter the code to activate MFA. This step expires in five minutes.",
+    "de": "Geben Sie den Code ein, um MFA zu aktivieren. Dieser Schritt läuft in fünf Minuten ab."
+  },
+  "remainingRecoveryCodes": {
+    "ar": "رموز الاسترداد المتبقية:",
+    "en": "Remaining recovery codes:",
+    "de": "Verbleibende Wiederherstellungscodes:"
+  },
+  "securityAction": {
+    "ar": "الإجراء الأمني",
+    "en": "Security action",
+    "de": "Sicherheitsaktion"
+  },
+  "reauthenticateForSensitiveActions": {
+    "ar": "تأكيد حديث للإجراءات الحساسة",
+    "en": "Reauthenticate for sensitive actions",
+    "de": "Identität für geschützte Aktionen erneut bestätigen"
+  },
+  "replaceAuthenticator": {
+    "ar": "استبدال تطبيق المصادقة",
+    "en": "Replace authenticator",
+    "de": "Authentifizierungs-App wechseln"
+  },
+  "regenerateRecoveryCodes": {
+    "ar": "إنشاء رموز استرداد جديدة",
+    "en": "Regenerate recovery codes",
+    "de": "Neue Wiederherstellungscodes erstellen"
+  },
+  "changePassword": {
+    "ar": "تغيير كلمة المرور",
+    "en": "Change password",
+    "de": "Passwort ändern"
+  },
+  "replacementPasswordChangesAndCodeRegenerationRevokeOther": {
+    "ar": "الاستبدال أو تغيير كلمة المرور أو الرموز يلغي الجلسات الأخرى. الرموز القديمة تُلغى عند التجديد.",
+    "en": "Replacement, password changes and code regeneration revoke other sessions. Regeneration invalidates old recovery codes.",
+    "de": "Wenn Sie die App wechseln, das Passwort ändern oder neue Codes erstellen, werden andere Sitzungen beendet. Neue Codes machen die bisherigen ungültig."
+  },
+  "currentPassword": {
+    "ar": "كلمة المرور الحالية",
+    "en": "Current password",
+    "de": "Aktuelles Passwort"
+  },
+  "newPassword": {
+    "ar": "كلمة المرور الجديدة",
+    "en": "New password",
+    "de": "Neues Passwort"
+  },
+  "useARecoveryCodeInstead": {
+    "ar": "استخدام رمز استرداد بدل رمز التطبيق",
+    "en": "Use a recovery code instead",
+    "de": "Verwenden Sie stattdessen einen Wiederherstellungscode"
+  },
+  "recoveryCode": {
+    "ar": "رمز الاسترداد",
+    "en": "Recovery code",
+    "de": "Wiederherstellungscode"
+  },
+  "authenticatorCode": {
+    "ar": "رمز تطبيق المصادقة",
+    "en": "Authenticator code",
+    "de": "Authentifizierungscode"
+  },
+  "verifying": {
+    "ar": "جارٍ التحقق…",
+    "en": "Verifying…",
+    "de": "Wird geprüft …"
+  },
+  "confirmEnrollment": {
+    "ar": "تأكيد التفعيل",
+    "en": "Confirm enrollment",
+    "de": "Einrichtung bestätigen"
+  },
+  "startMfaSetup": {
+    "ar": "بدء إعداد التحقق",
+    "en": "Start MFA setup",
+    "de": "Zwei-Faktor-Authentifizierung einrichten"
+  },
+  "confirm": {
+    "ar": "تأكيد",
+    "en": "Confirm",
+    "de": "Bestätigen"
+  },
+  "cancelSetup": {
+    "ar": "إلغاء الإعداد",
+    "en": "Cancel setup",
+    "de": "Einrichtung abbrechen"
+  },
+  "verificationCompleted": {
+    "ar": "اكتمل التحقق بنجاح.",
+    "en": "Verification completed.",
+    "de": "Prüfung abgeschlossen."
+  },
+  "staffWorkspace": {
+    "ar": "مساحة الموظفين",
+    "en": "Staff workspace",
+    "de": "Mitarbeiterbereich"
+  },
+  "acceptStaffInvitation": {
+    "ar": "قبول دعوة الموظف",
+    "en": "Accept staff invitation",
+    "de": "Einladung für Mitarbeitende annehmen"
+  },
+  "setYourOwnPasswordMfaEnrollmentIsRequired": {
+    "ar": "اختر كلمة مرورك الخاصة. بعد الدخول يلزم إعداد التحقق بخطوتين.",
+    "en": "Set your own password. MFA enrollment is required after sign-in.",
+    "de": "Legen Sie Ihr eigenes Passwort fest. Nach der Anmeldung müssen Sie die Zwei-Faktor-Authentifizierung einrichten."
+  },
+  "yourAccountIsReadySignInAndComplete": {
+    "ar": "تم إنشاء حسابك. سجّل الدخول وأكمل التحقق.",
+    "en": "Your account is ready. Sign in and complete MFA.",
+    "de": "Ihr Konto ist bereit. Melden Sie sich an und richten Sie die Zwei-Faktor-Authentifizierung ein."
+  },
+  "signIn": {
+    "ar": "تسجيل الدخول",
+    "en": "Sign in",
+    "de": "Anmelden"
+  },
+  "openAValidInvitationLinkFromItsMessage": {
+    "ar": "افتح رابط دعوة صالح من رسالة الدعوة. إذا أعدت تحميل الصفحة، افتح الرابط من جديد.",
+    "en": "Open a valid invitation link from its message. If you reloaded, reopen the original link.",
+    "de": "Öffnen Sie einen gültigen Einladungslink aus der Nachricht. Wenn Sie neu geladen haben, öffnen Sie den ursprünglichen Link erneut."
+  },
+  "name": {
+    "ar": "الاسم",
+    "en": "Name",
+    "de": "Name"
+  },
+  "country": {
+    "ar": "الدولة",
+    "en": "Country",
+    "de": "Land"
+  },
+  "password": {
+    "ar": "كلمة المرور",
+    "en": "Password",
+    "de": "Passwort"
+  },
+  "acceptInvitation": {
+    "ar": "قبول الدعوة",
+    "en": "Accept invitation",
+    "de": "Einladung annehmen"
+  }
+}

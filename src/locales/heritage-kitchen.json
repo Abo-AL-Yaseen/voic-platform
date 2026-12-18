@@ -1,0 +1,157 @@
+{
+  "tableSavedOnThisDevice": {
+    "ar": "انحفظت السفرة على هذا الجهاز.",
+    "en": "Table saved on this device.",
+    "de": "Das Menü wurde auf diesem Gerät gespeichert."
+  },
+  "savedTableRemoved": {
+    "ar": "انحذفت السفرة المحفوظة.",
+    "en": "Saved table removed.",
+    "de": "Gespeichertes Menü entfernt."
+  },
+  "thisBrowserCouldnTSaveTheChange": {
+    "ar": "هالمتصفّح ما قدر يحفظ التغيير.",
+    "en": "This browser couldn’t save the change.",
+    "de": "Dieser Browser konnte die Änderung nicht speichern."
+  },
+  "shoppingListCopied": {
+    "ar": "اننسخت قائمة التسوّق.",
+    "en": "Shopping list copied.",
+    "de": "Einkaufsliste kopiert."
+  },
+  "tableLinkCopied": {
+    "ar": "اننسخ رابط السفرة.",
+    "en": "Table link copied.",
+    "de": "Link zum Menü kopiert."
+  },
+  "about": {
+    "ar": "حوالي",
+    "en": "About",
+    "de": "Etwa"
+  },
+  "minutes": {
+    "ar": "دقيقة",
+    "en": "minutes",
+    "de": "Minuten"
+  },
+  "originalRecipe": {
+    "ar": "الوصفة الأصلية",
+    "en": "Original recipe",
+    "de": "Originalrezept"
+  },
+  "someSuggestedProductsAreUnavailable": {
+    "ar": "بعض المنتجات المقترحة غير متاحة.",
+    "en": "Some suggested products are unavailable.",
+    "de": "Einige vorgeschlagene Produkte sind nicht verfügbar."
+  },
+  "swap": {
+    "ar": "بدّل",
+    "en": "Swap",
+    "de": "Ändern"
+  },
+  "breadcrumb": {
+    "ar": "مسار التنقل",
+    "en": "Breadcrumb",
+    "de": "Pfadnavigation"
+  },
+  "fromFamilyGatheringsToEidSweetsChooseDishes": {
+    "ar": "من عزومة العيلة لضيافة العيد، اختار الأطباق واحسب مقادير السفرة على قدّ ضيوفك.",
+    "en": "From family gatherings to Eid sweets, choose dishes and scale the ingredients to your table.",
+    "de": "Von Familientreffen bis hin zu Eid-Süßigkeiten, wählen Sie Gerichte und skalieren Sie die Zutaten auf Ihren Tisch."
+  },
+  "tableSettings": {
+    "ar": "إعدادات السفرة",
+    "en": "Table settings",
+    "de": "Menüeinstellungen"
+  },
+  "occasion": {
+    "ar": "المناسبة",
+    "en": "Occasion",
+    "de": "Anlass"
+  },
+  "guests": {
+    "ar": "عدد الأشخاص",
+    "en": "Guests",
+    "de": "Gäste"
+  },
+  "timeAvailable": {
+    "ar": "وقت التحضير المتاح",
+    "en": "Time available",
+    "de": "Verfügbare Zeit"
+  },
+  "6Hours": {
+    "ar": "٦ ساعات",
+    "en": "6 hours",
+    "de": "6 Stunden"
+  },
+  "timesAreApproximateAndAssumeDishesArePrepared": {
+    "ar": "الأوقات تقديرية وبتفترض إنك بتحضّر الأطباق مع بعض.",
+    "en": "Times are approximate and assume dishes are prepared in parallel.",
+    "de": "Die Zeiten sind ungefähr und nehmen an, dass die Gerichte parallel zubereitet werden."
+  },
+  "yourMenu": {
+    "ar": "أطباق السفرة",
+    "en": "Your menu",
+    "de": "Ihr Menü"
+  },
+  "shoppingList": {
+    "ar": "قائمة التسوّق",
+    "en": "Shopping list",
+    "de": "Einkaufsliste"
+  },
+  "theseEstimatesUseThePlannerSPortionsPublishedRecipes": {
+    "ar": "المقادير تقديرية حسب حصص السفرة. بتلاقي الكميات الأصلية في الوصفات المنشورة.",
+    "en": "These estimates use the planner’s portions. Published recipes show their original quantities.",
+    "de": "In diesen Schätzungen werden die Portionen des Planers verwendet, in den veröffentlichten Rezepturen sind die Originalmengen angegeben."
+  },
+  "copyList": {
+    "ar": "انسخ القائمة",
+    "en": "Copy list",
+    "de": "Liste kopieren"
+  },
+  "saveOnThisDevice": {
+    "ar": "احفظ على هذا الجهاز",
+    "en": "Save on this device",
+    "de": "Auf diesem Gerät speichern"
+  },
+  "copyShareLink": {
+    "ar": "انسخ رابط المشاركة",
+    "en": "Copy share link",
+    "de": "Link zum Teilen kopieren"
+  },
+  "copyTheLinkManually": {
+    "ar": "انسخ الرابط يدوياً",
+    "en": "Copy the link manually",
+    "de": "Den Link manuell kopieren"
+  },
+  "copyTheListManually": {
+    "ar": "انسخ القائمة يدوياً",
+    "en": "Copy the list manually",
+    "de": "Kopieren Sie die Liste manuell"
+  },
+  "couldnTReadTheTablesSavedOnThisDevice": {
+    "ar": "تعذّر فتح السفرات المحفوظة على هذا الجهاز.",
+    "en": "Couldn’t read the tables saved on this device.",
+    "de": "Konnte die auf diesem Gerät gespeicherten Tabellen nicht lesen."
+  },
+  "savedOnThisDevice": {
+    "ar": "محفوظة على هذا الجهاز",
+    "en": "Saved on this device",
+    "de": "Auf diesem Gerät gespeichert"
+  },
+  "guests2": {
+    "ar": "عدد الضيوف",
+    "en": "Guests",
+    "de": "Gäste"
+  },
+  "remove": {
+    "ar": "احذف",
+    "en": "Remove",
+    "de": "Entfernen"
+  },
+  "swapDish": {
+    "ar": "بدّل {{dish}}",
+    "en": "Swap {{dish}}",
+    "de": "{{dish}} ändern"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "recipeTitleRequiredForPublication": {
+    "ar": "عنوان الوصفة — مطلوب للنشر",
+    "en": "Recipe title — required for publication",
+    "de": "Titel des Rezepts — für die Veröffentlichung erforderlich"
+  },
+  "descriptionRequiredForPublication": {
+    "ar": "الوصف — مطلوب للنشر",
+    "en": "Description — required for publication",
+    "de": "Beschreibung — erforderlich für die Veröffentlichung"
+  },
+  "preparationTimeOptional": {
+    "ar": "مدة التحضير — اختياري",
+    "en": "Preparation time — optional",
+    "de": "Vorbereitungszeit — fakultativ"
+  },
+  "recipeCategory": {
+    "ar": "فئة الوصفة",
+    "en": "Recipe category",
+    "de": "Rezeptkategorie"
+  },
+  "sweetsBaking": {
+    "ar": "حلويات ومخبوزات",
+    "en": "Sweets & baking",
+    "de": "Süßspeisen und Gebäck"
+  },
+  "mainDishes": {
+    "ar": "أطباق رئيسية",
+    "en": "Main dishes",
+    "de": "Hauptgerichte"
+  },
+  "temperatureCOptional": {
+    "ar": "درجة الحرارة °م — اختياري",
+    "en": "Temperature °C — optional",
+    "de": "Temperatur °C — fakultativ"
+  },
+  "ingredient": {
+    "ar": "المكوّن {{i1}}",
+    "en": "Ingredient {{i1}}",
+    "de": "Inhaltsstoff {{i1}}"
+  },
+  "quantity": {
+    "ar": "الكمية",
+    "en": "Quantity",
+    "de": "Menge"
+  },
+  "optional": {
+    "ar": "اختياري",
+    "en": "Optional",
+    "de": "Fakultativ"
+  },
+  "unit": {
+    "ar": "الوحدة",
+    "en": "Unit",
+    "de": "Einheit"
+  },
+  "remove": {
+    "ar": "إزالة",
+    "en": "Remove",
+    "de": "Entfernen"
+  },
+  "moveIngredientUp": {
+    "ar": "نقل المكوّن لأعلى",
+    "en": "Move ingredient up",
+    "de": "Verschieben Sie die Zutat nach oben"
+  },
+  "moveIngredientDown": {
+    "ar": "نقل المكوّن لأسفل",
+    "en": "Move ingredient down",
+    "de": "Bewege die Zutat nach unten"
+  },
+  "addIngredient": {
+    "ar": "إضافة مكوّن",
+    "en": "Add ingredient",
+    "de": "Inhaltsstoff hinzufügen"
+  },
+  "step": {
+    "ar": "الخطوة {{i1}}",
+    "en": "Step {{i1}}",
+    "de": "Schritt {{i1}}"
+  },
+  "moveUp": {
+    "ar": "نقل لأعلى",
+    "en": "Move up",
+    "de": "Steigen Sie nach oben"
+  },
+  "moveDown": {
+    "ar": "نقل لأسفل",
+    "en": "Move down",
+    "de": "Bewegen Sie sich nach unten"
+  },
+  "removeStep": {
+    "ar": "إزالة الخطوة",
+    "en": "Remove step",
+    "de": "Schritt entfernen"
+  },
+  "addStep": {
+    "ar": "إضافة خطوة",
+    "en": "Add step",
+    "de": "Hinzufügen von Schritten"
+  },
+  "retry": {
+    "ar": "إعادة المحاولة",
+    "en": "Retry",
+    "de": "Erneut versuchen"
+  },
+  "relatedProducts": {
+    "ar": "المنتجات المرتبطة",
+    "en": "Related products",
+    "de": "Ähnliche Produkte"
+  },
+  "searchToNarrowTheProductList": {
+    "ar": "استخدم البحث لتضييق قائمة المنتجات.",
+    "en": "Search to narrow the product list.",
+    "de": "Suchen Sie, um die Produktliste einzugrenzen."
+  }
+}

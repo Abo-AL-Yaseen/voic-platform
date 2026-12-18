@@ -1,0 +1,267 @@
+{
+  "selectedImage": {
+    "ar": "الصورة المحددة",
+    "en": "Selected image",
+    "de": "Ausgewähltes Bild"
+  },
+  "imageUnavailable": {
+    "ar": "تعذّر عرض الصورة.",
+    "en": "Image unavailable.",
+    "de": "Bild nicht verfügbar."
+  },
+  "noImageSelected": {
+    "ar": "لم تُحدد صورة.",
+    "en": "No image selected.",
+    "de": "Kein Bild ausgewählt."
+  },
+  "productNameRequiredForPublication": {
+    "ar": "اسم المنتج — مطلوب للنشر",
+    "en": "Product name — required for publication",
+    "de": "Produktbezeichnung — für die Veröffentlichung erforderlich"
+  },
+  "descriptionRequiredForPublication": {
+    "ar": "الوصف — مطلوب للنشر",
+    "en": "Description — required for publication",
+    "de": "Beschreibung — erforderlich für die Veröffentlichung"
+  },
+  "ingredientsOptional": {
+    "ar": "المكونات — اختياري",
+    "en": "Ingredients — optional",
+    "de": "Zutaten — fakultativ"
+  },
+  "brandRequired": {
+    "ar": "العلامة التجارية — مطلوب",
+    "en": "Brand — required",
+    "de": "Marke — erforderlich"
+  },
+  "selectBrand": {
+    "ar": "اختر العلامة",
+    "en": "Select brand",
+    "de": "Auswählen der Marke"
+  },
+  "currentBrandUnavailable": {
+    "ar": "العلامة الحالية غير متاحة",
+    "en": "Current brand unavailable",
+    "de": "Aktuelle Marke nicht verfügbar"
+  },
+  "categoryRequired": {
+    "ar": "الفئة — مطلوب",
+    "en": "Category — required",
+    "de": "Kategorie — vorgeschrieben"
+  },
+  "selectCategory": {
+    "ar": "اختر الفئة",
+    "en": "Select category",
+    "de": "Kategorie auswählen"
+  },
+  "currentCategoryUnavailable": {
+    "ar": "الفئة الحالية غير متاحة",
+    "en": "Current category unavailable",
+    "de": "Aktuelle Kategorie nicht verfügbar"
+  },
+  "retry": {
+    "ar": "إعادة المحاولة",
+    "en": "Retry",
+    "de": "Erneut versuchen"
+  },
+  "uses": {
+    "ar": "الاستخدامات",
+    "en": "Uses",
+    "de": "Verwendung"
+  },
+  "advancedDisplayUses": {
+    "ar": "إعدادات عرض الاستخدامات",
+    "en": "Advanced display uses",
+    "de": "Erweiterte Display-Anwendungen"
+  },
+  "displayAndFilterUsesCurrentlyMatch": {
+    "ar": "تتطابق استخدامات العرض والتصفية حاليًا.",
+    "en": "Display and filter uses currently match.",
+    "de": "Anzeige und Filter verwenden derzeit übereinstimmen."
+  },
+  "theDisplaySelectionAndItsOrderAreSaved": {
+    "ar": "يُحفظ اختيار العرض وترتيبه بشكل مستقل.",
+    "en": "The display selection and its order are saved independently.",
+    "de": "Die Displayauswahl und deren Reihenfolge werden unabhängig voneinander gespeichert."
+  },
+  "displayUses": {
+    "ar": "استخدامات العرض",
+    "en": "Display uses",
+    "de": "Display-Anwendungen"
+  },
+  "copyFilterUsesToDisplay": {
+    "ar": "نسخ الاستخدامات الحالية للعرض",
+    "en": "Copy filter uses to display",
+    "de": "Kopierfilter verwendet, um anzuzeigen"
+  },
+  "replaceDisplayUses": {
+    "ar": "استبدال استخدامات العرض؟",
+    "en": "Replace display uses?",
+    "de": "Display-Nutzung ersetzen?"
+  },
+  "yourCurrentUsesAndTheirOrderWillReplace": {
+    "ar": "سيحل اختيار الاستخدامات الحالي وترتيبه محل استخدامات العرض الحالية.",
+    "en": "Your current uses and their order will replace the current display uses.",
+    "de": "Ihre aktuellen verwendungen und ihre bestellung ersetzen die aktuellen display-nutzungen."
+  },
+  "replaceDisplayUses2": {
+    "ar": "استبدال استخدامات العرض",
+    "en": "Replace display uses",
+    "de": "Ersetzen Sie die Verwendung von Displays"
+  },
+  "sizeNotSet": {
+    "ar": "حجم غير محدد",
+    "en": "Size not set",
+    "de": "Größe nicht festgelegt"
+  },
+  "enterAPositiveAmountAndItsUnitOr": {
+    "ar": "أدخل مقدارًا موجبًا ووحدة، أو اترك الحقلين فارغين.",
+    "en": "Enter a positive amount and its unit, or leave both fields empty.",
+    "de": "Geben Sie einen positiven Betrag und seine Einheit ein oder lassen Sie beide Felder leer."
+  },
+  "checkTheOrderAndSizeKeyUnderAdvanced": {
+    "ar": "راجع الترتيب ومفتاح الحجم في الإعدادات المتقدمة.",
+    "en": "Check the order and size key under Advanced settings.",
+    "de": "Überprüfen Sie die Reihenfolge und Größe Schlüssel unter Erweiterte Einstellungen."
+  },
+  "addAPackageWhenTheProductHasA": {
+    "ar": "أضف عبوة إذا كان للمنتج حجم أو نوع تعبئة معروف.",
+    "en": "Add a package when the product has a known size or container.",
+    "de": "Fügen Sie ein Paket hinzu, wenn das Produkt eine bekannte Größe oder einen Behälter hat."
+  },
+  "containerNotSet": {
+    "ar": "نوع التعبئة غير محدد",
+    "en": "Container not set",
+    "de": "Container nicht eingestellt"
+  },
+  "visibleAfterPublication": {
+    "ar": "ظاهر بعد النشر",
+    "en": "Visible after publication",
+    "de": "Sichtbar nach Veröffentlichung"
+  },
+  "hidden": {
+    "ar": "مخفي",
+    "en": "Hidden",
+    "de": "Versteckt"
+  },
+  "edit": {
+    "ar": "تعديل",
+    "en": "Edit",
+    "de": "Bearbeiten"
+  },
+  "hide": {
+    "ar": "إخفاء",
+    "en": "Hide",
+    "de": "Hüllen"
+  },
+  "remove": {
+    "ar": "إزالة",
+    "en": "Remove",
+    "de": "Entfernen"
+  },
+  "moveUp": {
+    "ar": "نقل لأعلى",
+    "en": "Move up",
+    "de": "Steigen Sie nach oben"
+  },
+  "moveDown": {
+    "ar": "نقل لأسفل",
+    "en": "Move down",
+    "de": "Bewegen Sie sich nach unten"
+  },
+  "addPackage": {
+    "ar": "إضافة عبوة",
+    "en": "Add package",
+    "de": "Paket hinzufügen"
+  },
+  "editPackage": {
+    "ar": "تعديل العبوة",
+    "en": "Edit package",
+    "de": "Bearbeiten-Paket"
+  },
+  "amount": {
+    "ar": "المقدار",
+    "en": "Amount",
+    "de": "Betrag"
+  },
+  "unit": {
+    "ar": "الوحدة",
+    "en": "Unit",
+    "de": "Einheit"
+  },
+  "notSet": {
+    "ar": "غير محددة",
+    "en": "Not set",
+    "de": "Nicht eingestellt"
+  },
+  "gramsG": {
+    "ar": "غرام (g)",
+    "en": "Grams (g)",
+    "de": "Gramm (g)"
+  },
+  "kilogramsKg": {
+    "ar": "كيلوغرام (kg)",
+    "en": "Kilograms (kg)",
+    "de": "Kilogramm (kg)"
+  },
+  "litersL": {
+    "ar": "لتر (L)",
+    "en": "Liters (L)",
+    "de": "Liter (L)"
+  },
+  "showSizeAfterPublication": {
+    "ar": "إظهار الحجم عند النشر",
+    "en": "Show size after publication",
+    "de": "Größe der Sendung nach Veröffentlichung"
+  },
+  "showContainerAfterPublication": {
+    "ar": "إظهار نوع التعبئة عند النشر",
+    "en": "Show container after publication",
+    "de": "Verpackungsart nach der Veröffentlichung anzeigen"
+  },
+  "advancedSettings": {
+    "ar": "إعدادات متقدمة",
+    "en": "Advanced settings",
+    "de": "Erweiterte Einstellungen"
+  },
+  "packageId": {
+    "ar": "معرّف العبوة",
+    "en": "Package ID",
+    "de": "Packungskennung"
+  },
+  "sizeKey": {
+    "ar": "مفتاح الحجم",
+    "en": "Size key",
+    "de": "Größenschlüssel"
+  },
+  "displayOrder": {
+    "ar": "ترتيب العرض",
+    "en": "Display order",
+    "de": "Anzeigeauftrag"
+  },
+  "savePackageToDraft": {
+    "ar": "حفظ العبوة في المسودة",
+    "en": "Save package to draft",
+    "de": "Speichern des Pakets zum Entwurf"
+  },
+  "cancel": {
+    "ar": "إلغاء",
+    "en": "Cancel",
+    "de": "Abbrechen"
+  },
+  "thePackageAndItsReferencesAreRetainedThe": {
+    "ar": "تُحفظ بيانات العبوة ومراجعها. يتوقف عرضها بعد نشر المسودة.",
+    "en": "The package and its references are retained. The website hides it after the draft is published.",
+    "de": "Das Paket und seine Referenzen werden beibehalten, die Website verbirgt es nach der Veröffentlichung des Entwurfs."
+  },
+  "thisPackageWillBeRemovedFromTheDraft": {
+    "ar": "ستُزال العبوة من هذه المسودة.",
+    "en": "This package will be removed from the draft.",
+    "de": "Dieses Paket wird aus dem Entwurf entfernt."
+  },
+  "confirm": {
+    "ar": "تأكيد",
+    "en": "Confirm",
+    "de": "Bestätigung"
+  }
+}

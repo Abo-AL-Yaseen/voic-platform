@@ -1,0 +1,392 @@
+{
+  "administrator": {
+    "ar": "مسؤول",
+    "en": "Administrator",
+    "de": "Administrator"
+  },
+  "sales": {
+    "ar": "مبيعات",
+    "en": "Sales",
+    "de": "Vertrieb"
+  },
+  "contentEditor": {
+    "ar": "محرر محتوى",
+    "en": "Content editor",
+    "de": "Redaktion"
+  },
+  "customer": {
+    "ar": "عميل",
+    "en": "Customer",
+    "de": "Kunde"
+  },
+  "pages": {
+    "ar": "الصفحات",
+    "en": "Pages",
+    "de": "Seiten"
+  },
+  "previous": {
+    "ar": "السابق",
+    "en": "Previous",
+    "de": "Zurück"
+  },
+  "next": {
+    "ar": "التالي",
+    "en": "Next",
+    "de": "Weiter"
+  },
+  "invitationSavedInLocalMailCaptureOnly": {
+    "ar": "حُفظت الدعوة في البريد المحلي فقط.",
+    "en": "Invitation saved in local mail capture only.",
+    "de": "Die Einladung wurde in der lokalen E-Mail-Erfassung gespeichert."
+  },
+  "invitationSavedDeliveryFailedUseResend": {
+    "ar": "حُفظت الدعوة لكن تعذر تسليم الرسالة. استخدم إعادة الإرسال.",
+    "en": "Invitation saved; delivery failed. Use resend.",
+    "de": "Die Einladung wurde gespeichert. Die Zustellung ist fehlgeschlagen. Senden Sie die Einladung erneut."
+  },
+  "actionSaved": {
+    "ar": "تم حفظ الإجراء.",
+    "en": "Action saved.",
+    "de": "Änderung gespeichert."
+  },
+  "employeeManagement": {
+    "ar": "إدارة الموظفين",
+    "en": "Employee management",
+    "de": "Mitarbeiterverwaltung"
+  },
+  "sensitiveActionsRequirePasswordAndMfaVerificationWithin": {
+    "ar": "الإجراءات الحساسة تتطلب كلمة مرور وتحققًا ثانيًا خلال آخر خمس دقائق. لا تُحذف هويات الموظفين.",
+    "en": "Sensitive actions require password and MFA verification within five minutes. Employee identities are retained.",
+    "de": "Für geschützte Aktionen müssen Sie Ihr Passwort und den zweiten Faktor innerhalb der letzten fünf Minuten bestätigt haben. Die Kennungen der Mitarbeitenden bleiben erhalten."
+  },
+  "reauthenticateInStaffSecurity": {
+    "ar": "تأكيد حديث من أمان الموظف",
+    "en": "Reauthenticate in Staff security",
+    "de": "Identität im Sicherheitsbereich erneut bestätigen"
+  },
+  "employees": {
+    "ar": "الموظفون",
+    "en": "Employees",
+    "de": "Mitarbeitende"
+  },
+  "searchNameOrEmail": {
+    "ar": "بحث بالاسم أو البريد",
+    "en": "Search name or email",
+    "de": "Nach Name oder E-Mail-Adresse suchen"
+  },
+  "role": {
+    "ar": "الدور",
+    "en": "Role",
+    "de": "Rolle"
+  },
+  "all": {
+    "ar": "الكل",
+    "en": "All",
+    "de": "Alle"
+  },
+  "status": {
+    "ar": "الحالة",
+    "en": "Status",
+    "de": "Status"
+  },
+  "active": {
+    "ar": "نشط",
+    "en": "Active",
+    "de": "Aktiv"
+  },
+  "suspended": {
+    "ar": "موقوف",
+    "en": "Suspended",
+    "de": "Gesperrt"
+  },
+  "refresh": {
+    "ar": "تحديث",
+    "en": "Refresh",
+    "de": "Aktualisieren"
+  },
+  "loading": {
+    "ar": "جارٍ التحميل…",
+    "en": "Loading…",
+    "de": "Wird geladen …"
+  },
+  "noResults": {
+    "ar": "لا توجد نتائج.",
+    "en": "No results.",
+    "de": "Keine Ergebnisse."
+  },
+  "inviteANewEmployee": {
+    "ar": "دعوة موظف جديد",
+    "en": "Invite a new employee",
+    "de": "Mitarbeitende einladen"
+  },
+  "confirmInvitation": {
+    "ar": "تأكيد إرسال الدعوة",
+    "en": "Confirm invitation",
+    "de": "Einladung bestätigen"
+  },
+  "invitationEmail": {
+    "ar": "بريد الدعوة",
+    "en": "Invitation email",
+    "de": "E-Mail-Adresse für die Einladung"
+  },
+  "invitationRole": {
+    "ar": "دور الدعوة",
+    "en": "Invitation role",
+    "de": "Rolle für die Einladung"
+  },
+  "actionReasonAtLeast10Characters": {
+    "ar": "سبب الإجراء (10 أحرف على الأقل)",
+    "en": "Action reason (at least 10 characters)",
+    "de": "Begründung (mindestens 10 Zeichen)"
+  },
+  "createInvitation": {
+    "ar": "إنشاء دعوة",
+    "en": "Create invitation",
+    "de": "Einladung erstellen"
+  },
+  "explicitlyPromoteAnExistingAccount": {
+    "ar": "ترقية حساب موجود صراحةً",
+    "en": "Explicitly promote an existing account",
+    "de": "Einem bestehenden Konto eine Mitarbeiterrolle zuweisen"
+  },
+  "existingAccountEmail": {
+    "ar": "بريد الحساب الموجود",
+    "en": "Existing account email",
+    "de": "E-Mail-Adresse des bestehenden Kontos"
+  },
+  "reviewAccount": {
+    "ar": "مراجعة الحساب",
+    "en": "Review account",
+    "de": "Konto prüfen"
+  },
+  "passwordProfileAndInquiriesArePreserved": {
+    "ar": "تظل كلمة المرور والملف والاستفسارات كما هي.",
+    "en": "Password, profile and inquiries are preserved.",
+    "de": "Passwort, Profil und Anfragen bleiben erhalten."
+  },
+  "accountDetails": {
+    "ar": "تفاصيل الحساب",
+    "en": "Account details",
+    "de": "Kontodaten"
+  },
+  "mfaEnrolled": {
+    "ar": "التحقق مفعّل",
+    "en": "MFA enrolled",
+    "de": "Zwei-Faktor-Authentifizierung eingerichtet"
+  },
+  "mfaEnrollmentRequired": {
+    "ar": "يلزم إعداد التحقق",
+    "en": "MFA enrollment required",
+    "de": "Zwei-Faktor-Authentifizierung erforderlich"
+  },
+  "version": {
+    "ar": "الإصدار:",
+    "en": "Version:",
+    "de": "Version:"
+  },
+  "newRole": {
+    "ar": "الدور الجديد",
+    "en": "New role",
+    "de": "Neue Rolle"
+  },
+  "confirmAccountPromotion": {
+    "ar": "تأكيد ترقية الحساب",
+    "en": "Confirm account promotion",
+    "de": "Änderung der Kontorolle bestätigen"
+  },
+  "confirmRoleChange": {
+    "ar": "تأكيد تغيير الدور",
+    "en": "Confirm role change",
+    "de": "Rollenwechsel bestätigen"
+  },
+  "confirmReactivation": {
+    "ar": "تأكيد إعادة التفعيل",
+    "en": "Confirm reactivation",
+    "de": "Reaktivierung bestätigen"
+  },
+  "confirmSuspension": {
+    "ar": "تأكيد إيقاف الموظف",
+    "en": "Confirm suspension",
+    "de": "Sperrung bestätigen"
+  },
+  "confirmSessionRevocation": {
+    "ar": "تأكيد إلغاء جميع الجلسات",
+    "en": "Confirm session revocation",
+    "de": "Beenden der Sitzungen bestätigen"
+  },
+  "confirmMfaReset": {
+    "ar": "تأكيد إعادة ضبط التحقق",
+    "en": "Confirm MFA reset",
+    "de": "Zurücksetzen der Zwei-Faktor-Authentifizierung bestätigen"
+  },
+  "promoteToStaff": {
+    "ar": "ترقية إلى موظف",
+    "en": "Promote to staff",
+    "de": "Mitarbeiterrolle zuweisen"
+  },
+  "changeRole": {
+    "ar": "تغيير الدور",
+    "en": "Change role",
+    "de": "Rolle ändern"
+  },
+  "reactivate": {
+    "ar": "إعادة التفعيل",
+    "en": "Reactivate",
+    "de": "Konto reaktivieren"
+  },
+  "suspend": {
+    "ar": "إيقاف",
+    "en": "Suspend",
+    "de": "Konto sperren"
+  },
+  "revokeSessions": {
+    "ar": "إلغاء الجلسات",
+    "en": "Revoke sessions",
+    "de": "Sitzungen beenden"
+  },
+  "resetMfa": {
+    "ar": "إعادة ضبط MFA",
+    "en": "Reset MFA",
+    "de": "Zwei-Faktor-Authentifizierung zurücksetzen"
+  },
+  "refreshDetails": {
+    "ar": "تحديث التفاصيل",
+    "en": "Refresh details",
+    "de": "Kontodaten aktualisieren"
+  },
+  "recentInvitations": {
+    "ar": "الدعوات الأخيرة",
+    "en": "Recent invitations",
+    "de": "Letzte Einladungen"
+  },
+  "accepted": {
+    "ar": "مقبولة",
+    "en": "Accepted",
+    "de": "Angenommen"
+  },
+  "revoked": {
+    "ar": "ملغاة",
+    "en": "Revoked",
+    "de": "Widerrufen"
+  },
+  "expired": {
+    "ar": "منتهية",
+    "en": "Expired",
+    "de": "Abgelaufen"
+  },
+  "pending": {
+    "ar": "بانتظار القبول",
+    "en": "Pending",
+    "de": "Ausstehend"
+  },
+  "confirmRenewedInvitation": {
+    "ar": "تأكيد تجديد وإعادة إرسال الدعوة",
+    "en": "Confirm renewed invitation",
+    "de": "Erneutes Senden der Einladung bestätigen"
+  },
+  "confirmInvitationRevocation": {
+    "ar": "تأكيد إلغاء الدعوة",
+    "en": "Confirm invitation revocation",
+    "de": "Widerruf der Einladung bestätigen"
+  },
+  "resend": {
+    "ar": "إعادة الإرسال",
+    "en": "Resend",
+    "de": "Erneut senden"
+  },
+  "revokeInvitation": {
+    "ar": "إلغاء الدعوة",
+    "en": "Revoke invitation",
+    "de": "Einladung widerrufen"
+  },
+  "theReasonIsRecordedAndSessionsMayBe": {
+    "ar": "سيُسجَّل السبب، وقد تُلغى جلسات الحساب. راجع الهوية والإجراء قبل التأكيد.",
+    "en": "The reason is recorded and sessions may be revoked. Review the account and action before confirming.",
+    "de": "Die Begründung wird protokolliert. Sitzungen können beendet werden. Prüfen Sie das Konto und die Aktion, bevor Sie bestätigen."
+  },
+  "cancel": {
+    "ar": "إلغاء",
+    "en": "Cancel",
+    "de": "Abbrechen"
+  },
+  "saving": {
+    "ar": "جارٍ الحفظ…",
+    "en": "Saving…",
+    "de": "Wird gespeichert …"
+  },
+  "confirmAction": {
+    "ar": "تأكيد الإجراء",
+    "en": "Confirm action",
+    "de": "Aktion bestätigen"
+  },
+  "auditLog": {
+    "ar": "سجل التدقيق",
+    "en": "Audit log",
+    "de": "Prüfprotokoll"
+  },
+  "staffSecurityEditorialAndInquiryHistoryHistoricalRecords": {
+    "ar": "سجل الموظفين والأمان والتحرير والاستفسارات. السجلات السابقة محفوظة؛ قد لا تحتوي القديمة على معرّف طلب.",
+    "en": "Staff, security, editorial and inquiry history. Historical records are retained; older events may lack request correlation.",
+    "de": "Das Protokoll enthält Aktionen zu Mitarbeitenden, Sicherheit, Redaktion und Lieferanfragen. Bei älteren Einträgen kann die Anforderungs-ID fehlen."
+  },
+  "actorId": {
+    "ar": "معرّف المنفذ",
+    "en": "Actor ID",
+    "de": "ID der handelnden Person"
+  },
+  "exactAction": {
+    "ar": "الإجراء المطابق",
+    "en": "Exact action",
+    "de": "Aktion (genauer Bezeichner)"
+  },
+  "exactTarget": {
+    "ar": "الهدف المطابق",
+    "en": "Exact target",
+    "de": "Ziel (genauer Bezeichner)"
+  },
+  "fromDate": {
+    "ar": "من تاريخ",
+    "en": "From date",
+    "de": "Von"
+  },
+  "toDate": {
+    "ar": "إلى تاريخ",
+    "en": "To date",
+    "de": "Bis"
+  },
+  "applyFilters": {
+    "ar": "تطبيق المرشحات",
+    "en": "Apply filters",
+    "de": "Filter anwenden"
+  },
+  "retry": {
+    "ar": "إعادة المحاولة",
+    "en": "Retry",
+    "de": "Erneut versuchen"
+  },
+  "actor": {
+    "ar": "المنفذ:",
+    "en": "Actor:",
+    "de": "Handelnde Person:"
+  },
+  "target": {
+    "ar": "الهدف:",
+    "en": "Target:",
+    "de": "Ziel:"
+  },
+  "requestId": {
+    "ar": "معرّف الطلب:",
+    "en": "Request ID:",
+    "de": "Anforderungs-ID:"
+  },
+  "historicalEvent": {
+    "ar": "سجل سابق",
+    "en": "Historical event",
+    "de": "Historisches Ereignis"
+  },
+  "noMatchingRecords": {
+    "ar": "لا توجد سجلات مطابقة.",
+    "en": "No matching records.",
+    "de": "Keine passenden Einträge."
+  }
+}

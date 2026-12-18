@@ -1,0 +1,22 @@
+{
+  "weight": {
+    "ar": "الوزن",
+    "en": "Weight",
+    "de": "Gewicht"
+  },
+  "volume": {
+    "ar": "الحجم",
+    "en": "Volume",
+    "de": "Volumen"
+  },
+  "businessIntro": {
+    "ar": "اختر المنتجات التي تريد الاستفسار عن توريدها.",
+    "en": "Select products for a supply inquiry.",
+    "de": "Wählen Sie die Produkte für Ihre Lieferanfrage aus."
+  },
+  "intro": {
+    "ar": "تصفّح المنتجات والأحجام واعثر على نقاط البيع.",
+    "en": "Browse products and pack sizes and find points of sale.",
+    "de": "Entdecken Sie Produkte, Packungsgrößen und Verkaufsstellen."
+  }
+}

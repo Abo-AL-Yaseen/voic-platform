@@ -1,0 +1,237 @@
+{
+  "text": {
+    "ar": "، ",
+    "en": ", ",
+    "de": ", "
+  },
+  "approximateLocation": {
+    "ar": "موقع تقريبي",
+    "en": "Approximate location",
+    "de": "Ungefährer Standort"
+  },
+  "locationUnavailable": {
+    "ar": "الموقع غير محدد",
+    "en": "Location unavailable",
+    "de": "Standort nicht verfügbar"
+  },
+  "straightLine": {
+    "ar": "خط مستقيم",
+    "en": "straight line",
+    "de": "gerade Linie"
+  },
+  "associatedProducts": {
+    "ar": "المنتجات المرتبطة",
+    "en": "Associated products",
+    "de": "Zugeordnete Produkte"
+  },
+  "viewArea": {
+    "ar": "عرض المنطقة",
+    "en": "View area",
+    "de": "Umgebung ansehen"
+  },
+  "directions": {
+    "ar": "الاتجاهات",
+    "en": "Directions",
+    "de": "Route planen"
+  },
+  "addressCopied": {
+    "ar": "تم نسخ العنوان",
+    "en": "Address copied",
+    "de": "Adresse kopiert"
+  },
+  "copyAddress": {
+    "ar": "نسخ العنوان",
+    "en": "Copy address",
+    "de": "Adresse kopieren"
+  },
+  "locationPermissionWasDeniedSearchByAddressOr": {
+    "ar": "لم تُمنح صلاحية الموقع. يمكنك اختيار المدينة أو البحث بالعنوان.",
+    "en": "Location permission was denied. Search by address or choose a city.",
+    "de": "Ortserlaubnis wurde verweigert. Suchen Sie nach Adresse oder wählen Sie eine Stadt aus."
+  },
+  "yourLocationIsUnavailableYouCanStillSearch": {
+    "ar": "تعذّر تحديد موقعك. يمكنك مواصلة البحث بالمدينة أو العنوان.",
+    "en": "Your location is unavailable. You can still search by city or address.",
+    "de": "Ihr Standort ist nicht verfügbar. Sie können immer noch nach Stadt oder Adresse suchen."
+  },
+  "findingYourLocation": {
+    "ar": "جارٍ تحديد موقعك…",
+    "en": "Finding your location…",
+    "de": "Ihr Standort wird ermittelt …"
+  },
+  "products": {
+    "ar": "المنتجات",
+    "en": "Products",
+    "de": "Produkte"
+  },
+  "pointsOfSale": {
+    "ar": "نقاط البيع",
+    "en": "Points of sale",
+    "de": "Verkaufsstellen"
+  },
+  "findAStoreForYourVoicProducts": {
+    "ar": "اعثر على متجر يبيع منتجات VOIC بالقرب منك.",
+    "en": "Find a store for your VOIC products.",
+    "de": "Finden Sie ein Geschäft für Ihre VOIC-Produkte."
+  },
+  "findStores": {
+    "ar": "البحث عن متاجر",
+    "en": "Find stores",
+    "de": "Geschäfte finden"
+  },
+  "filterStores": {
+    "ar": "تصفية المتاجر",
+    "en": "Filter stores",
+    "de": "Geschäfte filtern"
+  },
+  "product": {
+    "ar": "المنتج",
+    "en": "Product",
+    "de": "Produkt"
+  },
+  "allProducts": {
+    "ar": "كل المنتجات",
+    "en": "All products",
+    "de": "Alle Produkte"
+  },
+  "productUnavailable": {
+    "ar": "المنتج غير متاح",
+    "en": "Product unavailable",
+    "de": "Produkt nicht verfügbar"
+  },
+  "selectedProduct": {
+    "ar": "المنتج المحدد",
+    "en": "Selected product",
+    "de": "Ausgewähltes Produkt"
+  },
+  "cityOrRegion": {
+    "ar": "المدينة أو الولاية",
+    "en": "City or region",
+    "de": "Stadt oder Region"
+  },
+  "allAreas": {
+    "ar": "كل المناطق",
+    "en": "All areas",
+    "de": "Alle Gebiete"
+  },
+  "region": {
+    "ar": "الولاية",
+    "en": "region",
+    "de": "Region"
+  },
+  "search": {
+    "ar": "بحث",
+    "en": "Search",
+    "de": "Suchen"
+  },
+  "nameOrAddress": {
+    "ar": "اسم أو عنوان",
+    "en": "Name or address",
+    "de": "Name oder Anschrift"
+  },
+  "resetFilters": {
+    "ar": "مسح الفلاتر",
+    "en": "Reset filters",
+    "de": "Filter zurücksetzen"
+  },
+  "reset": {
+    "ar": "مسح",
+    "en": "Reset",
+    "de": "Zurücksetzen"
+  },
+  "loadingMap": {
+    "ar": "جارٍ تحميل الخريطة…",
+    "en": "Loading map…",
+    "de": "Karte wird geladen …"
+  },
+  "searchResults": {
+    "ar": "نتائج البحث",
+    "en": "Search results",
+    "de": "Suchergebnisse"
+  },
+  "expandResults": {
+    "ar": "توسيع النتائج",
+    "en": "Expand results",
+    "de": "Ergebnisse ausklappen"
+  },
+  "collapseResults": {
+    "ar": "طي النتائج",
+    "en": "Collapse results",
+    "de": "Ergebnisse einklappen"
+  },
+  "updatingResults": {
+    "ar": "جارٍ تحديث النتائج…",
+    "en": "Updating results…",
+    "de": "Ergebnisse werden aktualisiert …"
+  },
+  "for": {
+    "ar": " لمنتج ",
+    "en": " for ",
+    "de": "für"
+  },
+  "stores": {
+    "ar": "المتاجر",
+    "en": "Stores",
+    "de": "Geschäfte"
+  },
+  "resultsView": {
+    "ar": "طريقة العرض",
+    "en": "Results view",
+    "de": "Ergebnisansicht"
+  },
+  "map": {
+    "ar": "خريطة",
+    "en": "Map",
+    "de": "Karte"
+  },
+  "list": {
+    "ar": "قائمة",
+    "en": "List",
+    "de": "Liste"
+  },
+  "storesCouldNotBeLoaded": {
+    "ar": "تعذّر تحميل المتاجر",
+    "en": "Stores could not be loaded",
+    "de": "Geschäfte konnten nicht geladen werden"
+  },
+  "retry": {
+    "ar": "إعادة المحاولة",
+    "en": "Retry",
+    "de": "Erneut versuchen"
+  },
+  "loadingStores": {
+    "ar": "جارٍ تحميل المتاجر…",
+    "en": "Loading stores…",
+    "de": "Geschäfte werden geladen …"
+  },
+  "noMatchingStores": {
+    "ar": "لا توجد متاجر مطابقة",
+    "en": "No matching stores",
+    "de": "Keine passenden Geschäfte"
+  },
+  "tryAnotherProductOrAWiderArea": {
+    "ar": "جرّب منتجًا آخر أو منطقة أوسع.",
+    "en": "Try another product or a wider area.",
+    "de": "Probieren Sie ein anderes Produkt oder einen größeren Bereich aus."
+  },
+  "clearFilters": {
+    "ar": "مسح الفلاتر",
+    "en": "Clear filters",
+    "de": "Filter zurücksetzen"
+  },
+  "matchingStores": {
+    "ar": "المتاجر المطابقة",
+    "en": "Matching stores",
+    "de": "Passende Geschäfte"
+  },
+  "showAllStores": {
+    "ar": "عرض كل المتاجر",
+    "en": "Show all stores",
+    "de": "Alle Geschäfte anzeigen"
+  },
+  "checkProductAvailabilityWithTheStoreBeforeVisiting": {
+    "ar": "اسأل المتجر عن توفّر المنتج قبل الزيارة.",
+    "en": "Check product availability with the store before visiting.",
+    "de": "Überprüfen Sie die Produktverfügbarkeit mit dem Shop vor dem Besuch."
+  }
+}

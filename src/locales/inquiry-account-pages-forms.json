@@ -1,0 +1,287 @@
+{
+  "supplyInquiries": {
+    "ar": "استفسارات التوريد",
+    "en": "Supply inquiries",
+    "de": "Lieferanfragen"
+  },
+  "loading": {
+    "ar": "جارٍ التحميل…",
+    "en": "Loading…",
+    "de": "Wird geladen …"
+  },
+  "retry": {
+    "ar": "إعادة المحاولة",
+    "en": "Retry",
+    "de": "Erneut versuchen"
+  },
+  "drafts": {
+    "ar": "مسودة",
+    "en": "drafts",
+    "de": "Entwürfe"
+  },
+  "submitted": {
+    "ar": "مرسل",
+    "en": "submitted",
+    "de": "Vorgelegt"
+  },
+  "viewMyInquiries": {
+    "ar": "عرض استفساراتي",
+    "en": "View my inquiries",
+    "de": "Sehen Sie meine Anfragen"
+  },
+  "myInquiries": {
+    "ar": "استفساراتي",
+    "en": "My inquiries",
+    "de": "Meine Anfragen"
+  },
+  "yourDraftsAndSupplyInquiriesSubmittedFromThis": {
+    "ar": "مسوداتك واستفسارات التوريد المرسلة من حسابك.",
+    "en": "Your drafts and supply inquiries submitted from this account.",
+    "de": "Ihre Entwürfe und Lieferanfragen, die von diesem Konto eingereicht wurden."
+  },
+  "newInquiry": {
+    "ar": "استفسار جديد",
+    "en": "New inquiry",
+    "de": "Neue Untersuchung"
+  },
+  "searchReference": {
+    "ar": "ابحث بالمرجع",
+    "en": "Search reference",
+    "de": "Suchreferenz"
+  },
+  "search": {
+    "ar": "بحث",
+    "en": "Search",
+    "de": "Suchen"
+  },
+  "status": {
+    "ar": "الحالة",
+    "en": "Status",
+    "de": "Status"
+  },
+  "allStatuses": {
+    "ar": "كل الحالات",
+    "en": "All statuses",
+    "de": "Alle Status"
+  },
+  "dateOrder": {
+    "ar": "ترتيب التاريخ",
+    "en": "Date order",
+    "de": "Datum der Bestellung"
+  },
+  "newestFirst": {
+    "ar": "الأحدث أولًا",
+    "en": "Newest first",
+    "de": "Neueste erste"
+  },
+  "oldestFirst": {
+    "ar": "الأقدم أولًا",
+    "en": "Oldest first",
+    "de": "Ältester Erster"
+  },
+  "loadingInquiries": {
+    "ar": "جارٍ تحميل الاستفسارات…",
+    "en": "Loading inquiries…",
+    "de": "Ladeanfragen..."
+  },
+  "results": {
+    "ar": "نتيجة",
+    "en": "results",
+    "de": "Ergebnisse"
+  },
+  "noInquiriesMatchThisSearch": {
+    "ar": "لا توجد استفسارات تطابق البحث.",
+    "en": "No inquiries match this search.",
+    "de": "Keine Anfragen stimmen mit dieser Suche überein."
+  },
+  "inquiryList": {
+    "ar": "قائمة الاستفسارات",
+    "en": "Inquiry list",
+    "de": "Anfrageliste"
+  },
+  "reference": {
+    "ar": "المرجع",
+    "en": "Reference",
+    "de": "Referenznummer"
+  },
+  "destination": {
+    "ar": "الوجهة",
+    "en": "Destination",
+    "de": "Bestimmungsort"
+  },
+  "date": {
+    "ar": "التاريخ",
+    "en": "Date",
+    "de": "Datum"
+  },
+  "inquiryPages": {
+    "ar": "صفحات الاستفسارات",
+    "en": "Inquiry pages",
+    "de": "Anfrageseiten"
+  },
+  "previous": {
+    "ar": "السابق",
+    "en": "Previous",
+    "de": "Zurück"
+  },
+  "next": {
+    "ar": "التالي",
+    "en": "Next",
+    "de": "Weiter"
+  },
+  "inquiryDetails": {
+    "ar": "تفاصيل الاستفسار",
+    "en": "Inquiry details",
+    "de": "Einzelheiten der Anfrage"
+  },
+  "aRecordPrivateToYourAccount": {
+    "ar": "سجل خاص بحسابك.",
+    "en": "A record private to your account.",
+    "de": "Eine private aufzeichnung für ihr konto."
+  },
+  "continueDraft": {
+    "ar": "متابعة المسودة",
+    "en": "Continue draft",
+    "de": "Weiterer Entwurf"
+  },
+  "yourInquiryHasBeenSentToTheCompany": {
+    "ar": "أُرسل استفسارك إلى الشركة ولا يُعد طلب شراء مقبولًا. لا يمكن تعديل تفاصيله بعد الإرسال.",
+    "en": "Your inquiry has been sent to the company and is not an accepted purchase order. Submitted details cannot be edited.",
+    "de": "Ihre Anfrage wurde an das Unternehmen gesendet und ist keine akzeptierte Bestellung."
+  },
+  "productsAndQuantities": {
+    "ar": "المنتجات والكميات",
+    "en": "Products and quantities",
+    "de": "Erzeugnisse und Mengen"
+  },
+  "noProductsHaveBeenSavedToThisDraft": {
+    "ar": "لم تُحفظ منتجات في هذه المسودة بعد.",
+    "en": "No products have been saved to this draft yet.",
+    "de": "Es wurden noch keine Produkte in diesem Entwurf gespeichert."
+  },
+  "packageOptionCurrentlyUnavailableContinueTheDraftTo": {
+    "ar": "خيار العبوة غير متاح حاليًا. تابع المسودة للمراجعة.",
+    "en": "Package option currently unavailable. Continue the draft to review it.",
+    "de": "Paketoption, die derzeit nicht verfügbar ist."
+  },
+  "discussPackagingWithSales": {
+    "ar": "مناقشة التعبئة مع المبيعات",
+    "en": "Discuss packaging with sales",
+    "de": "Besprechen Sie Verpackungen mit Verkäufen"
+  },
+  "packages": {
+    "ar": "عبوة",
+    "en": "packages",
+    "de": "Packungen"
+  },
+  "kg": {
+    "ar": "كيلوغرام",
+    "en": "kg",
+    "de": "kg"
+  },
+  "l": {
+    "ar": "لتر",
+    "en": "L",
+    "de": "L"
+  },
+  "contactAndDestination": {
+    "ar": "التواصل والوجهة",
+    "en": "Contact and destination",
+    "de": "Kontakt und Bestimmungsort"
+  },
+  "name": {
+    "ar": "الاسم",
+    "en": "Name",
+    "de": "Name"
+  },
+  "company": {
+    "ar": "الشركة",
+    "en": "Company",
+    "de": "Unternehmen"
+  },
+  "email": {
+    "ar": "البريد الإلكتروني",
+    "en": "Email",
+    "de": "E-Mail"
+  },
+  "phone": {
+    "ar": "الهاتف",
+    "en": "Phone",
+    "de": "Telefon"
+  },
+  "notes": {
+    "ar": "ملاحظات",
+    "en": "Notes",
+    "de": "Anmerkungen"
+  },
+  "lastSaved": {
+    "ar": "آخر حفظ",
+    "en": "Last saved",
+    "de": "Zuletzt gerettet"
+  },
+  "submittedAt": {
+    "ar": "وقت الإرسال",
+    "en": "Submitted at",
+    "de": "Eingereicht am"
+  },
+  "statusHistory": {
+    "ar": "سجل الحالة",
+    "en": "Status history",
+    "de": "Statushistorie"
+  },
+  "thisDraftHasNotBeenSubmitted": {
+    "ar": "لم تُرسل هذه المسودة بعد.",
+    "en": "This draft has not been submitted.",
+    "de": "Dieser Entwurf wurde nicht vorgelegt."
+  },
+  "verifyEmailToReply": {
+    "ar": "أكد البريد للرد",
+    "en": "Verify email to reply",
+    "de": "Überprüfen Sie die E-Mail zur Antwort"
+  },
+  "notifications": {
+    "ar": "الإشعارات",
+    "en": "Notifications",
+    "de": "Meldungen"
+  },
+  "customerAcknowledgment": {
+    "ar": "إشعار العميل",
+    "en": "Customer acknowledgment",
+    "de": "Kundenbestätigung"
+  },
+  "companyNotification": {
+    "ar": "إشعار الشركة",
+    "en": "Company notification",
+    "de": "Anmeldung des Unternehmens"
+  },
+  "notSentByEmailYouCanFollowUpdates": {
+    "ar": "لم يُرسل بالبريد الإلكتروني. يمكنك متابعة التحديثات من حسابك.",
+    "en": "Not sent by email. You can follow updates from your account.",
+    "de": "Sie können Updates von Ihrem Konto aus verfolgen."
+  },
+  "notificationSentByEmail": {
+    "ar": "أُرسل الإشعار بالبريد الإلكتروني",
+    "en": "Notification sent by email",
+    "de": "Benachrichtigung per E-Mail"
+  },
+  "notificationFailedInquiryRemainsSaved": {
+    "ar": "تعذّر إرسال الإشعار؛ الاستفسار محفوظ",
+    "en": "Notification failed; inquiry remains saved",
+    "de": "Benachrichtigung fehlgeschlagen; Anfrage bleibt gespeichert"
+  },
+  "pendingDeliveryOrRetry": {
+    "ar": "بانتظار الإرسال أو إعادة المحاولة",
+    "en": "Pending delivery or retry",
+    "de": "Ausstehende Lieferung oder Wiederholung"
+  },
+  "refreshState": {
+    "ar": "تحديث الحالة",
+    "en": "Refresh state",
+    "de": "Auffrischungszustand"
+  },
+  "allMyInquiries": {
+    "ar": "كل استفساراتي",
+    "en": "All my inquiries",
+    "de": "Alle meine Anfragen"
+  }
+}

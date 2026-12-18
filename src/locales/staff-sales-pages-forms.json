@@ -1,0 +1,267 @@
+{
+  "logOut": {
+    "ar": "تسجيل الخروج",
+    "en": "Log out",
+    "de": "Abmelden"
+  },
+  "loadingPermissions": {
+    "ar": "جارٍ تحميل الصلاحيات…",
+    "en": "Loading permissions…",
+    "de": "Ladeberechtigungen..."
+  },
+  "retry": {
+    "ar": "إعادة المحاولة",
+    "en": "Retry",
+    "de": "Erneut versuchen"
+  },
+  "verifyEmailBeforeUsingAccountActions": {
+    "ar": "أكد البريد لتفعيل إجراءات حسابك",
+    "en": "Verify email before using account actions",
+    "de": "Überprüfen Sie E-Mails, bevor Sie Kontoaktionen verwenden"
+  },
+  "staffCustomerDirectory": {
+    "ar": "دليل العملاء للموظفين",
+    "en": "Staff customer directory",
+    "de": "Kundenverzeichnis des Personals"
+  },
+  "employeeManagement": {
+    "ar": "إدارة الموظفين",
+    "en": "Employee management",
+    "de": "Mitarbeitermanagement"
+  },
+  "generalAuditWorkspace": {
+    "ar": "واجهة التدقيق العامة",
+    "en": "General audit workspace",
+    "de": "Allgemeines Audit-Arbeitsfeld"
+  },
+  "thisSectionIsNotConnectedYetContentManagement": {
+    "ar": "هذا القسم وحده غير متصل بعد. إدارة المحتوى والاستفسارات تعملان عبر الخدمات الفعلية.",
+    "en": "This section is not connected yet. Content management and inquiry workflows use the real APIs.",
+    "de": "Dieser Abschnitt ist noch nicht verbunden. Content Management und Abfrage-Workflows verwenden die echten APIs."
+  },
+  "salesDashboard": {
+    "ar": "لوحة المبيعات",
+    "en": "Sales dashboard",
+    "de": "Verkaufs-Dashboard"
+  },
+  "statisticsForAllSubmittedInquiriesOnlyCustomerDrafts": {
+    "ar": "إحصاءات جميع الاستفسارات المرسلة فقط؛ لا تشمل مسودات العملاء أو فلاتر القائمة.",
+    "en": "Statistics for all submitted inquiries only; customer drafts and list filters are excluded.",
+    "de": "Statistiken nur für alle eingereichten Anfragen; Kundenentwürfe und Listenfilter sind ausgeschlossen."
+  },
+  "managePointsOfSale": {
+    "ar": "إدارة نقاط البيع",
+    "en": "Manage points of sale",
+    "de": "Verwalten von Verkaufsstellen"
+  },
+  "loadingStatistics": {
+    "ar": "جارٍ تحميل الإحصاءات…",
+    "en": "Loading statistics…",
+    "de": "Ladestatistiken..."
+  },
+  "totalSubmittedInquiries": {
+    "ar": "إجمالي الاستفسارات المرسلة",
+    "en": "Total submitted inquiries",
+    "de": "Insgesamt eingereichte Untersuchungen"
+  },
+  "staffBusinessActionsAreReadOnlyInThisEnvironment": {
+    "ar": "هذه البيئة تتيح القراءة فقط لإجراءات الموظفين.",
+    "en": "Staff business actions are read-only in this environment.",
+    "de": "Die Geschäftsaktionen der Mitarbeiter sind in diesem Umfeld nur lesbar."
+  },
+  "refreshStatistics": {
+    "ar": "تحديث الإحصاءات",
+    "en": "Refresh statistics",
+    "de": "Auffrischungsstatistiken"
+  },
+  "statisticsScope": {
+    "ar": "حدود الإحصاءات",
+    "en": "Statistics scope",
+    "de": "Anwendungsbereich der Statistik"
+  },
+  "theseStatisticsDescribeActualInquiriesOnlyRevenueAnd": {
+    "ar": "الإحصاءات تخص الاستفسارات الفعلية فقط. لا توجد أرقام مبيعات أو مخزون.",
+    "en": "These statistics describe actual inquiries only. Revenue and stock figures are not available.",
+    "de": "In diesen Statistiken werden nur die tatsächlichen Anfragen beschrieben, es liegen keine Zahlen zu den Einnahmen und den Beständen vor."
+  },
+  "inquiryManagement": {
+    "ar": "إدارة الاستفسارات",
+    "en": "Inquiry management",
+    "de": "Untersuchungsmanagement"
+  },
+  "submittedInquiriesAndContactInformationNeededForReview": {
+    "ar": "الاستفسارات المرسلة وبيانات التواصل اللازمة للمراجعة. مسودات العملاء خاصة بأصحابها.",
+    "en": "Submitted inquiries and contact information needed for review. Customer drafts remain private to their owners.",
+    "de": "Eingereichte Anfragen und Kontaktinformationen, die für die Überprüfung erforderlich sind. Kundenentwürfe bleiben für ihre Eigentümer privat."
+  },
+  "searchReferenceOrCustomer": {
+    "ar": "بحث بالمرجع أو العميل",
+    "en": "Search reference or customer",
+    "de": "Suchreferenz oder Kunde"
+  },
+  "destinationExactMatch": {
+    "ar": "الوجهة (مطابقة كاملة)",
+    "en": "Destination (exact match)",
+    "de": "Bestimmungsort (genaue Übereinstimmung)"
+  },
+  "status": {
+    "ar": "الحالة",
+    "en": "Status",
+    "de": "Status"
+  },
+  "allStatuses": {
+    "ar": "كل الحالات",
+    "en": "All statuses",
+    "de": "Alle Status"
+  },
+  "submissionDateOrder": {
+    "ar": "ترتيب تاريخ الإرسال",
+    "en": "Submission date order",
+    "de": "Bestellungsdatum"
+  },
+  "newestFirst": {
+    "ar": "الأحدث أولًا",
+    "en": "Newest first",
+    "de": "Neueste erste"
+  },
+  "oldestFirst": {
+    "ar": "الأقدم أولًا",
+    "en": "Oldest first",
+    "de": "Ältester Erster"
+  },
+  "applySearch": {
+    "ar": "تطبيق البحث",
+    "en": "Apply search",
+    "de": "Suchen anwenden"
+  },
+  "clearFilters": {
+    "ar": "مسح الفلاتر",
+    "en": "Clear filters",
+    "de": "Filter zurücksetzen"
+  },
+  "refreshList": {
+    "ar": "تحديث القائمة",
+    "en": "Refresh list",
+    "de": "Auffrischungsliste"
+  },
+  "loadingInquiries": {
+    "ar": "جارٍ تحميل الاستفسارات…",
+    "en": "Loading inquiries…",
+    "de": "Ladeanfragen..."
+  },
+  "noInquiriesMatchThisSearch": {
+    "ar": "لا توجد استفسارات تطابق البحث.",
+    "en": "No inquiries match this search.",
+    "de": "Keine Anfragen stimmen mit dieser Suche überein."
+  },
+  "salesInquiries": {
+    "ar": "استفسارات المبيعات",
+    "en": "Sales inquiries",
+    "de": "Verkaufsuntersuchungen"
+  },
+  "reference": {
+    "ar": "المرجع",
+    "en": "Reference",
+    "de": "Referenznummer"
+  },
+  "customer": {
+    "ar": "العميل",
+    "en": "Customer",
+    "de": "Kunde"
+  },
+  "destination": {
+    "ar": "الوجهة",
+    "en": "Destination",
+    "de": "Bestimmungsort"
+  },
+  "submittedAt": {
+    "ar": "تاريخ الإرسال",
+    "en": "Submitted at",
+    "de": "Eingereicht am"
+  },
+  "inquiryDetails": {
+    "ar": "تفاصيل الاستفسار",
+    "en": "Inquiry details",
+    "de": "Einzelheiten der Anfrage"
+  },
+  "loading": {
+    "ar": "جارٍ التحميل…",
+    "en": "Loading…",
+    "de": "Wird geladen …"
+  },
+  "anInquiryIsNotAnAcceptedOrderResponding": {
+    "ar": "الاستفسار ليس طلب شراء مقبولًا؛ الرد والإغلاق لا يعنيان دفعًا أو تنفيذًا.",
+    "en": "An inquiry is not an accepted order; responding or closing does not mean payment or fulfillment.",
+    "de": "Eine Anfrage ist keine akzeptierte Bestellung; Antworten oder Schließen bedeutet nicht Zahlung oder Erfüllung."
+  },
+  "customerAndContact": {
+    "ar": "العميل والتواصل",
+    "en": "Customer and contact",
+    "de": "Kunde und Kontakt"
+  },
+  "name": {
+    "ar": "الاسم",
+    "en": "Name",
+    "de": "Name"
+  },
+  "company": {
+    "ar": "الشركة",
+    "en": "Company",
+    "de": "Unternehmen"
+  },
+  "email": {
+    "ar": "البريد الإلكتروني",
+    "en": "Email",
+    "de": "E-Mail"
+  },
+  "phone": {
+    "ar": "الهاتف",
+    "en": "Phone",
+    "de": "Telefon"
+  },
+  "customerNotes": {
+    "ar": "ملاحظات العميل",
+    "en": "Customer notes",
+    "de": "Kundennotizen"
+  },
+  "productsAndQuantitiesAtSubmission": {
+    "ar": "المنتجات والكميات عند الإرسال",
+    "en": "Products and quantities at submission",
+    "de": "Erzeugnisse und Mengen bei Vorlage"
+  },
+  "discussPackagingWithSales": {
+    "ar": "مناقشة التعبئة مع المبيعات",
+    "en": "Discuss packaging with sales",
+    "de": "Besprechen Sie Verpackungen mit Verkäufen"
+  },
+  "packages": {
+    "ar": "عبوة",
+    "en": "packages",
+    "de": "Packungen"
+  },
+  "kg": {
+    "ar": "كيلوغرام",
+    "en": "kg",
+    "de": "kg"
+  },
+  "l": {
+    "ar": "لتر",
+    "en": "L",
+    "de": "L"
+  },
+  "customerVisibleStatusHistory": {
+    "ar": "سجل الحالة المرئي للعميل",
+    "en": "Customer-visible status history",
+    "de": "Kundensichtbarer Statusverlauf"
+  },
+  "internalNotesStaffOnly": {
+    "ar": "الملاحظات الداخلية — للموظفين فقط",
+    "en": "Internal notes — staff only",
+    "de": "Interne Notizen — nur für das Personal"
+  },
+  "noNotesOnThisPage": {
+    "ar": "لا توجد ملاحظات في هذه الصفحة.",
+    "en": "No notes on this page.",
+    "de": "Keine Notizen auf dieser Seite."
+  }
+}

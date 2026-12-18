@@ -1,0 +1,62 @@
+{
+  "checkingSession": {
+    "ar": "جارٍ التحقق من الجلسة…",
+    "en": "Checking session…",
+    "de": "Kontrollsitzung..."
+  },
+  "theSessionCouldNotBeChecked": {
+    "ar": "تعذّر التحقق من الجلسة.",
+    "en": "The session could not be checked.",
+    "de": "Die Sitzung konnte nicht überprüft werden."
+  },
+  "retry": {
+    "ar": "إعادة المحاولة",
+    "en": "Retry",
+    "de": "Erneut versuchen"
+  },
+  "signInToContinue": {
+    "ar": "سجّل الدخول للمتابعة",
+    "en": "Sign in to continue",
+    "de": "Melden Sie sich an, um weiterzumachen"
+  },
+  "signIn": {
+    "ar": "تسجيل الدخول",
+    "en": "Sign in",
+    "de": "Anmelden"
+  },
+  "completeStaffVerification": {
+    "ar": "أكمل التحقق بخطوتين",
+    "en": "Complete staff verification",
+    "de": "Vollständige Personalüberprüfung"
+  },
+  "thisSessionIsRestrictedCompleteVerificationToAccess": {
+    "ar": "الجلسة مقيدة. أكمل التحقق للوصول إلى مساحة الموظفين.",
+    "en": "This session is restricted. Complete verification to access staff data.",
+    "de": "Diese Sitzung ist eingeschränkt. Vollständige Überprüfung, um auf Personaldaten zuzugreifen."
+  },
+  "staffSecurity": {
+    "ar": "أمان الموظف",
+    "en": "Staff security",
+    "de": "Sicherheit für Mitarbeitende"
+  },
+  "youDoNotHaveAccessToThisWorkspace": {
+    "ar": "لا تملك صلاحية الوصول لهذه المساحة",
+    "en": "You do not have access to this workspace",
+    "de": "Sie haben keinen Zugriff auf diesen Arbeitsbereich"
+  },
+  "thisWorkspaceRequiresADifferentRoleYouCan": {
+    "ar": "هذه المساحة مخصصة لصلاحيات أخرى. يمكنك متابعة بياناتك واستفساراتك من حسابك.",
+    "en": "This workspace requires a different role. You can continue to your own account and inquiries.",
+    "de": "Dieser Arbeitsbereich erfordert eine andere Rolle. Sie können zu Ihrem eigenen Konto und Anfragen fortfahren."
+  },
+  "returnToMyAccount": {
+    "ar": "العودة إلى حسابي",
+    "en": "Return to my account",
+    "de": "Zurück zu meinem Konto"
+  },
+  "returnToMyWorkspace": {
+    "ar": "العودة إلى مساحتي",
+    "en": "Return to my workspace",
+    "de": "Zurück zu meinem Workspace"
+  }
+}

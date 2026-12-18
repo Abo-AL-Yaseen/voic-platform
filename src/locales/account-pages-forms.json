@@ -1,0 +1,177 @@
+{
+  "signInToViewYourAccount": {
+    "ar": "سجّل الدخول لعرض حسابك",
+    "en": "Sign in to view your account",
+    "de": "Melden Sie sich an, um Ihr Konto anzusehen"
+  },
+  "productsAndRecipesRemainPublic": {
+    "ar": "تبقى المنتجات والوصفات متاحة للجميع.",
+    "en": "Products and recipes remain public.",
+    "de": "Produkte und Rezepte bleiben öffentlich."
+  },
+  "signIn": {
+    "ar": "تسجيل الدخول",
+    "en": "Sign in",
+    "de": "Anmelden"
+  },
+  "createAccount": {
+    "ar": "إنشاء حساب",
+    "en": "Create account",
+    "de": "Konto erstellen"
+  },
+  "accountOverview": {
+    "ar": "نظرة عامة",
+    "en": "Account overview",
+    "de": "Kontoübersicht"
+  },
+  "emailStatus": {
+    "ar": "حالة البريد",
+    "en": "Email status",
+    "de": "E-Mail-Status"
+  },
+  "verified": {
+    "ar": "تم التحقق",
+    "en": "Verified",
+    "de": "Geprüft"
+  },
+  "notVerifiedYet": {
+    "ar": "لم يتم التحقق بعد",
+    "en": "Not verified yet",
+    "de": "Noch nicht überprüft"
+  },
+  "verifyEmail": {
+    "ar": "تحقق من البريد الإلكتروني",
+    "en": "Verify email",
+    "de": "E-Mail-Adresse bestätigen"
+  },
+  "loadingProfile": {
+    "ar": "جارٍ تحميل الملف…",
+    "en": "Loading profile…",
+    "de": "Ladeprofil ..."
+  },
+  "retry": {
+    "ar": "إعادة المحاولة",
+    "en": "Retry",
+    "de": "Erneut versuchen"
+  },
+  "profile": {
+    "ar": "الملف الشخصي",
+    "en": "Profile",
+    "de": "Profil"
+  },
+  "updateYourNameAndContactDetails": {
+    "ar": "حدّث اسمك وبيانات التواصل الخاصة بك.",
+    "en": "Update your name and contact details.",
+    "de": "Aktualisieren Sie Ihren Namen und Ihre Kontaktdaten."
+  },
+  "fullName": {
+    "ar": "الاسم الكامل",
+    "en": "Full name",
+    "de": "Vollständiger Name"
+  },
+  "accountType": {
+    "ar": "نوع الحساب",
+    "en": "Account type",
+    "de": "Kontotyp"
+  },
+  "individual": {
+    "ar": "فرد",
+    "en": "Individual",
+    "de": "Einzelperson"
+  },
+  "company": {
+    "ar": "شركة",
+    "en": "Company",
+    "de": "Unternehmen"
+  },
+  "companyName": {
+    "ar": "اسم الشركة",
+    "en": "Company name",
+    "de": "Unternehmensname"
+  },
+  "country": {
+    "ar": "الدولة",
+    "en": "Country",
+    "de": "Land"
+  },
+  "phoneOptional": {
+    "ar": "الهاتف (اختياري)",
+    "en": "Phone (optional)",
+    "de": "Telefon (optional)"
+  },
+  "email": {
+    "ar": "البريد الإلكتروني",
+    "en": "Email",
+    "de": "E-Mail"
+  },
+  "thisEmailIsUsedToSignInAnd": {
+    "ar": "هذا هو البريد المرتبط بتسجيل الدخول وتأكيد حسابك.",
+    "en": "This email is used to sign in and verify your account.",
+    "de": "Diese E-Mail wird verwendet, um sich anzumelden und Ihr Konto zu verifizieren."
+  },
+  "saveChanges": {
+    "ar": "حفظ التغييرات",
+    "en": "Save changes",
+    "de": "Änderungen speichern"
+  },
+  "cancel": {
+    "ar": "إلغاء",
+    "en": "Cancel",
+    "de": "Abbrechen"
+  },
+  "changesSaved": {
+    "ar": "حُفظت التغييرات.",
+    "en": "Changes saved.",
+    "de": "Änderungen gespeichert."
+  },
+  "accountSecurity": {
+    "ar": "أمان الحساب",
+    "en": "Account security",
+    "de": "Kontosicherheit"
+  },
+  "changingYourPasswordRevokesEveryAccountSessionAnd": {
+    "ar": "تغيير كلمة المرور يلغي جميع جلسات الحساب ويطلب تسجيل الدخول مجددًا.",
+    "en": "Changing your password revokes every account session and requires sign-in again.",
+    "de": "Das Ändern Ihres Passworts widerruft jede Kontositzung und erfordert eine erneute Anmeldung."
+  },
+  "passwordsDoNotMatch": {
+    "ar": "كلمتا المرور غير متطابقتين.",
+    "en": "Passwords do not match.",
+    "de": "Passwörter stimmen nicht überein."
+  },
+  "currentPassword": {
+    "ar": "كلمة المرور الحالية",
+    "en": "Current password",
+    "de": "Aktuelles Passwort"
+  },
+  "newPassword": {
+    "ar": "كلمة المرور الجديدة",
+    "en": "New password",
+    "de": "Neues Passwort"
+  },
+  "atLeast15Characters": {
+    "ar": "15 محرفًا على الأقل.",
+    "en": "At least 15 characters.",
+    "de": "Mindestens 15 Zeichen."
+  },
+  "confirmPassword": {
+    "ar": "تأكيد كلمة المرور",
+    "en": "Confirm password",
+    "de": "Passwort bestätigen"
+  },
+  "updatePassword": {
+    "ar": "تحديث كلمة المرور",
+    "en": "Update password",
+    "de": "Passwort aktualisieren"
+  },
+  "currentSession": {
+    "ar": "الجلسة الحالية",
+    "en": "Current session",
+    "de": "Aktuelle Sitzung"
+  },
+  "logOutOfThisSession": {
+    "ar": "تسجيل الخروج من هذه الجلسة",
+    "en": "Log out of this session",
+    "de": "Abmelden dieser Sitzung"
+  }
+}

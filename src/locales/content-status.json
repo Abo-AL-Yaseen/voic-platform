@@ -1,0 +1,22 @@
+{
+  "loadingContent": {
+    "ar": "جارٍ تحميل المحتوى…",
+    "en": "Loading content…",
+    "de": "Ladeinhalt..."
+  },
+  "thisContentIsCurrentlyUnavailable": {
+    "ar": "هذا المحتوى غير متاح حاليًا.",
+    "en": "This content is currently unavailable.",
+    "de": "Dieser Inhalt ist derzeit nicht verfügbar."
+  },
+  "couldNotLoadContentPleaseRetry": {
+    "ar": "تعذر تحميل المحتوى. أعد المحاولة.",
+    "en": "Could not load content. Please retry.",
+    "de": "Konnte keine Inhalte laden."
+  },
+  "retry": {
+    "ar": "إعادة المحاولة",
+    "en": "Retry",
+    "de": "Erneut versuchen"
+  }
+}
