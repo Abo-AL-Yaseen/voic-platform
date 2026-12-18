@@ -64,6 +64,9 @@ export default defineConfig(({ mode }) => {
         "@": path.resolve(__dirname, "./src"),
       },
     },
+    optimizeDeps: {
+      include: ["maplibre-gl"],
+    },
     server: {
       proxy: { "/api/v1": { target: "http://127.0.0.1:3000" } },
       host: process.env.FIGMA_DEV_SERVER_HOST || "127.0.0.1",
